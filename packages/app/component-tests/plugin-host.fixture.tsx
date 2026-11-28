@@ -50,7 +50,7 @@ import { createRegion, RegionContent } from "../src/runtime/plugin/panels"
 import { createSessionScreenLayout } from "../src/session/screen-layout"
 import type { SessionModel } from "../src/session/model"
 import { createClosedTabs } from "../src/runtime/plugin/closed-tabs"
-import { PluginLinks, PluginSlot, PluginThemes } from "../src/runtime/plugin/render"
+import { PluginLinks, PluginSlot, PluginStyles, PluginThemes } from "../src/runtime/plugin/render"
 import { Markdown } from "@opencode/session-ui/markdown"
 import { ThemeProvider, useTheme, type ColorScheme } from "@opencode/ui/theme/context"
 import { persistedHandle } from "../src/runtime/plugin/stores"
@@ -251,6 +251,7 @@ export function mountPlugins(input: {
   commands?: Commands
   sessions?: Sessions
   screen?: Screen
+  sessionSlots?: { session: MountedSession; screen: SessionScreen }
   /** Whether main failed to answer the window's subscribe to an Ipc. */
   ipcFailed?: (token: Ipc) => boolean
   /** What a plugin's GUI reads of its server plugin. Omitted: every plugin is a built-in. */
@@ -313,6 +314,15 @@ export function mountPlugins(input: {
           )}
         </Show>
         <PluginSlot at="window.bottom" input={{}} />
+        <Show when={input.sessionSlots}>
+          {(slots) => (
+            <>
+              <PluginStyles />
+              <PluginSlot at="session.header" input={{ ...slots(), active: true, compact: false }} />
+              <PluginSlot at="session.composer.todo.icon" input={{}} />
+            </>
+          )}
+        </Show>
       </Show>
     )
   }

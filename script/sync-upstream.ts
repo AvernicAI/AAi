@@ -37,7 +37,7 @@ const brand = [
   ["packages/core/src/mcp/index.ts", "config.tools?.includes(input.name)", "MCP per-tool restrictions"],
   ["packages/desktop/src/main/service/background-service.ts", 'OPENCODE_DESKTOP_MCP_HOST: "1"', "desktop MCP endpoint"],
   ["packages/gui-plugins/src/ide/renderer.tsx", "ctx.provide(IdeEditor", "IDE plugin"],
-  ["packages/core/src/plugin/internal.ts", "AlphiePlugin.Plugin", "Alphie personality"],
+  ["packages/core/src/plugin/internal.ts", "JarvisPlugin.Plugin", "Jarvis personality"],
 ] as const
 
 // OpenCode names that must stay: they belong to the products this fork still connects to.

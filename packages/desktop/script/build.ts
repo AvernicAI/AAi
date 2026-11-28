@@ -5,6 +5,7 @@ import path from "node:path"
 import { copyBuiltCliToResources, downloadCliToResources, getCurrentCli, resolveChannel } from "./utils"
 import { verifyBundles } from "./verify-bundles"
 import { bundleUltima3d } from "./bundle-ultima3d"
+import { bundleJarvisVoice } from "./bundle-jarvis-voice"
 
 // Prepares resources/ (icons, metainfo, the bundled CLI) for OPENCODE_CHANNEL and builds the app into out/.
 // The CLI comes from ../cli/dist when it holds the target; otherwise dev downloads the published dev CLI,
@@ -31,6 +32,10 @@ if (built) await copyBuiltCliToResources(cli)
 if (!built) await downloadCliToResources(channel === "beta" ? "beta" : undefined)
 
 await bundleUltima3d(path.join(dir, "resources"))
+
+const target = getCurrentCli()
+
+if (target.os === "win32" && target.cpu === "x64") await bundleJarvisVoice(path.join(dir, "resources"))
 
 await $`bunx electron-vite build`
 

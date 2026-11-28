@@ -2,7 +2,7 @@ export default {
   title: "Chat-Box AI",
   open: "Open Chat-Box AI workspace",
   description:
-    "Use Chat-Box’s live web app and available models with your own account. Alphie and other browser-enabled agents can interact with this same saved sign-in.",
+    "Use Chat-Box’s live web app and available models with your own account. Jarvis and other browser-enabled agents can interact with this same saved sign-in.",
   capabilities: "Chat-Box AI · Official account workspace",
   limits:
     "Chat-Box controls model availability, history, features, credits and plan restrictions. Sign in on its page. This web workspace does not convert website sessions into native model API credentials.",

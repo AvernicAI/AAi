@@ -26,5 +26,6 @@ out/
 
 resources/opencode-cli*
 resources/ultima3d/
+resources/jarvis-voice/
 resources/icons
 resources/*.metainfo.xml

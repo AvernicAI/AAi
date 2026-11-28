@@ -55,7 +55,6 @@ function build() {
   tray.setContextMenu(
     Menu.buildFromTemplate(
       trayItems({
-        // Utility windows such as Alphie remain visible while the workspace is hidden.
         visible: getMainWindows().some((win) => !win.isDestroyed() && win.isVisible()),
         closeBehavior: preferences.closeBehavior,
         launchAtLogin: preferences.launchAtLogin,

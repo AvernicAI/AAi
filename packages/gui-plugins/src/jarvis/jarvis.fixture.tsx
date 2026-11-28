@@ -1,16 +1,14 @@
 import { createStore } from "solid-js/store"
 import type { SessionInfo, SessionMessageInfo, ShellInfo } from "@opencode/client/promise"
-import { Slot, createKeyed, type MountedSession, type SessionScreen, type SetupContext } from "@opencode/plugin/gui"
+import { type MountedSession, type SessionScreen, type SetupContext } from "@opencode/plugin/gui"
 import type { Data } from "@opencode/client/solid"
 import type { Entry } from "@opencode/plugin/gui/host"
-import { Alphie } from "./contract"
 import definition from "./index"
 import renderer from "./renderer"
 import { IdeEditor } from "../ide/contract"
 import { AgentTerminal } from "../terminal/contract"
-import css from "./styles.css?inline"
 
-export function createAlphieFixture() {
+export function createJarvisFixture() {
   const [store, setStore] = createStore<{
     busy: boolean
     messages: SessionMessageInfo[]
@@ -21,7 +19,7 @@ export function createAlphieFixture() {
     messages: [],
     shells: [],
     info: {
-      id: "ses_alphie",
+      id: "ses_jarvis",
       projectID: "project",
       cost: 0,
       tokens: { input: 0, output: 0, reasoning: 0, cache: { read: 0, write: 0 } },
@@ -43,16 +41,16 @@ export function createAlphieFixture() {
     },
   }
 
-  // SAFETY: Alphie reads precisely the Data methods above; this fixture never calls the server client.
+  // SAFETY: Jarvis reads precisely the Data methods above; this fixture never calls the server client.
   // oxlint-disable-next-line anti-slop/no-chained-type-assertions -- checked fixture boundary described above
   const serverData = data as unknown as Data
   // SAFETY: no fixture action invokes server APIs; navigation is captured by the IDE and terminal contracts below.
   const server = { id: "local", connected: true, local: true, data: serverData } as MountedSession["server"]
 
   const session: MountedSession = {
-    key: "local\nses_alphie",
-    id: "ses_alphie",
-    tab: "ses_alphie",
+    key: "local\nses_jarvis",
+    id: "ses_jarvis",
+    tab: "ses_jarvis",
     server,
     pending: false,
     location: { directory: "B:/alpha" },
@@ -76,7 +74,7 @@ export function createAlphieFixture() {
   } as unknown as SessionScreen
 
   const entries: Entry[] = [
-    { id: "alphie", ...definition, windowEntry: async () => ({ default: renderer }) },
+    { id: "jarvis", ...definition, windowEntry: async () => ({ default: renderer }) },
     {
       id: "ide",
       windowEntry: async () => ({
@@ -102,41 +100,11 @@ export function createAlphieFixture() {
         },
       }),
     },
-    {
-      id: "probe",
-      windowEntry: async () => ({
-        default: (ctx: SetupContext<typeof definition>) => {
-          const alphie = ctx.use(Alphie)
-          createKeyed(alphie, () => {
-            const style = document.createElement("style")
-            style.textContent = css
-            document.head.append(style)
-            ctx.signal.addEventListener("abort", () => style.remove(), { once: true })
-          })
-          ctx.add(Slot, {
-            at: "window.bottom",
-            render: () => {
-              const value = () => {
-                const service = alphie()
-
-                return service.status === "active" ? service.value.snapshot() : undefined
-              }
-
-              return (
-                <>
-                  <output data-testid="shared-state">{value()?.pose}</output>
-                  <input aria-label="Chat input" />
-                </>
-              )
-            },
-          })
-        },
-      }),
-    },
   ]
 
   return {
     entries,
+    slots: { session, screen },
     sessions: { current: () => session, list: () => [session] },
     screen: { current: () => screen },
     revealed,

@@ -2,7 +2,7 @@ export default {
   title: "Google AI Studio",
   open: "Open Google AI Studio workspace",
   description:
-    "Open Google AI Studio’s chat application in its own saved AAi session. Alphie and browser-enabled agents can interact with its models and tools when available to the signed-in account.",
+    "Open Google AI Studio’s chat application in its own saved AAi session. Jarvis and browser-enabled agents can interact with its models and tools when available to the signed-in account.",
   capabilities: "Google AI Studio · Official account workspace",
   limits:
     "Google AI Studio controls available models, chat features, plan limits and browser compatibility. Available models and generation features depend on your Google account and plan. Website sign-in is separate from CLI and API credentials.",

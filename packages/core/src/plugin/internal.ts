@@ -115,7 +115,7 @@ import { BrowserTunnelHost } from "@opencode/plugin-browser/experimental/tunnel-
 import { BrowserTunnelGateway } from "../experimental/browser-tunnel.js"
 import { CommandPlugin } from "./command.js"
 import { IdentityPlugin } from "./identity.js"
-import { AlphiePlugin } from "./alphie.js"
+import { JarvisPlugin } from "./jarvis.js"
 import { ForkNoticePlugin } from "./fork-notice.js"
 import { HomeMemoryPlugin } from "./home-memory.js"
 import { PlanPlugin } from "./plan.js"
@@ -232,7 +232,7 @@ const pre = [
   ...OptimizePlugin.Plugins,
   VerbosityPlugin.Plugin,
   IdentityPlugin.Plugin,
-  AlphiePlugin.Plugin,
+  JarvisPlugin.Plugin,
   EditTool.Plugin,
   ComputerTool.Plugin,
   GlobTool.Plugin,

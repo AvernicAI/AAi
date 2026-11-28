@@ -44,7 +44,7 @@ export default {
   title: "Devin",
   open: "Open Devin workspace",
   description:
-    "Open Cognition’s official workspace in its own saved AAi session. Alphie and browser-enabled agents can interact with its models and tools when available to the signed-in account.",
+    "Open Cognition’s official workspace in its own saved AAi session. Jarvis and browser-enabled agents can interact with its models and tools when available to the signed-in account.",
   capabilities: "Devin · Official account workspace",
   limits:
     "Devin controls available models, cloud sessions, reviews, plan limits and browser compatibility. Available models and cloud features depend on your Devin account and plan. Website sign-in is separate from CLI and API credentials.",

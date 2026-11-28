@@ -43,6 +43,7 @@ import { SessionFreeLimitPanel, useFreeLimit } from "./free-limit-panel"
 import { reuseActivityItems, SessionActivityChips, type SessionActivityItem } from "./activity-chips"
 import { SessionComposerLane, useComposerLaneAlignment } from "./composer-lane"
 import { SessionTodoPill } from "./todo-pill"
+import { PluginSlot } from "@/runtime/plugin/render"
 import { sessionTodos, todoFinished } from "./todos"
 import { useOpenSessionRoute } from "../session-identity-header"
 import { resolveSessionComposerSelection } from "./selection"
@@ -641,7 +642,10 @@ export function ActiveSessionComposerRegion(props: {
               onEmpty={props.model.region.focusPrompt}
             />
             <Show when={todosVisible()}>
-              <SessionTodoPill todos={todos()} />
+              <SessionTodoPill
+                todos={todos()}
+                icon={(fallback) => <PluginSlot at="session.composer.todo.icon" input={{}} fallback={fallback} />}
+              />
             </Show>
             <SessionPluginPills session={props.view()} screen={props.screen} alignment={alignment} />
           </SessionComposerLane>

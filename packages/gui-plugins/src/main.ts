@@ -28,11 +28,11 @@ import antigravity from "./antigravity"
 import googleAIStudio from "./google-ai-studio"
 import ace from "./ace-ai"
 import chatBox from "./chat-box"
-import alphie from "./alphie"
+import jarvis from "./jarvis"
 
 /** Built-in plugins with their main entries, by id. Lists every built-in so their ids stay reserved. */
 export const builtins = compose({
-  alphie: { ...alphie, mainEntry: () => import("./alphie/main") },
+  jarvis: { ...jarvis, mainEntry: () => import("./jarvis/main") },
   merlin: { ...merlin, mainEntry: () => import("./merlin/main") },
   orlon: { ...orlon, mainEntry: () => import("./orlon/main") },
   "meta-ai": { ...metaAI, mainEntry: () => import("./meta-ai/main") },

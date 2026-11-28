@@ -2,7 +2,7 @@ export default {
   title: "Gemini",
   open: "Open Gemini workspace",
   description:
-    "Use Gemini with your Google account inside AAi. Alphie and other browser-enabled agents can use this same saved sign-in through browser.accounts and browser.tabs.open({account: 'gemini'}).",
+    "Use Gemini with your Google account inside AAi. Jarvis and other browser-enabled agents can use this same saved sign-in through browser.accounts and browser.tabs.open({account: 'gemini'}).",
   capabilities: "Gemini · Chat, images, video, research & Canvas",
   limits:
     "Choose Sign in on Google’s page. Google controls model access, regional availability, generation limits and your plan. This account workspace is separate from the Google/Gemini API provider, which keeps its existing API credentials. Browser sign-in does not transfer into AAi.",

@@ -98,7 +98,7 @@ export default defineConfig(({ command }) => {
       build: {
         minify: command === "build",
         rolldownOptions: {
-          input: { index: "src/preload/index.ts", alphie: "src/preload/alphie.ts" },
+          input: { index: "src/preload/index.ts" },
           output: {
             format: "cjs",
             // The package is "type": "module". Under --no-sandbox Electron loads the preload
@@ -129,7 +129,6 @@ export default defineConfig(({ command }) => {
         rolldownOptions: {
           input: {
             main: "src/renderer/index.html",
-            alphie: "src/renderer/alphie.html",
           },
           output: {
             codeSplitting: {

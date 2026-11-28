@@ -1,5 +1,7 @@
 # Alphie integration
 
+This document records the earlier Alphie integration. AAi 2.4.3 replaces the floating companion with Jarvis in the session header and checklist pill. The [Windows build instructions](../README.md#quick-start-windows) cover the bundled Jarvis Prime runtime.
+
 The combined working tree was audited again on 2026-11-12. See [FEATURE-IMPLEMENTATION-AUDIT.md](./FEATURE-IMPLEMENTATION-AUDIT.md) for the latest integration fixes, full-suite results and release verification. The current audit build is `2.2.12-audit.1`; the build record below describes the earlier Alphie integration.
 
 Alphie extends the existing AAi desktop application. The chat runner, provider credentials, model selection, permission checks, workspace handling, Monaco editor, task runner, interactive terminals and chat history remain the existing implementations.

@@ -2,7 +2,7 @@ import { Popover } from "@kobalte/core/popover"
 import { Badge } from "@opencode/ui/badge"
 import { MenuScroll } from "@opencode/ui/menu-scroll"
 import { createOverlayFocus } from "@opencode/ui/context/overlay-focus"
-import { createEffect, createMemo, For, Match, on, Show, Switch } from "solid-js"
+import { createEffect, createMemo, For, Match, on, Show, Switch, type JSX } from "solid-js"
 import { createStore } from "solid-js/store"
 import { useLanguage } from "@/runtime/i18n/language"
 import { composerLanePlacement, useComposerLaneAlignment } from "./composer-lane"
@@ -11,7 +11,11 @@ import "./todo-pill.css"
 
 // The agent's plan as one capsule in the composer lane, beside the background activity capsule: the todo in hand,
 // opening a popover with the whole list.
-export function SessionTodoPill(props: { todos: readonly Todo[]; defaultOpen?: boolean }) {
+export function SessionTodoPill(props: {
+  todos: readonly Todo[]
+  defaultOpen?: boolean
+  icon?: (fallback: JSX.Element) => JSX.Element
+}) {
   const language = useLanguage()
   const alignment = useComposerLaneAlignment()
   const [state, setState] = createStore({ open: props.defaultOpen ?? false })
@@ -54,7 +58,7 @@ export function SessionTodoPill(props: { todos: readonly Todo[]; defaultOpen?: b
             {(todo) => (
               <>
                 <span data-composer-pill-icon class="flex size-4 shrink-0 items-center justify-center">
-                  <TodoGlyph status={todo().status} />
+                  {props.icon ? props.icon(<TodoGlyph status={todo().status} />) : <TodoGlyph status={todo().status} />}
                 </span>
                 <span dir="auto" class="min-w-0 max-w-[260px] truncate">
                   {todo().content}

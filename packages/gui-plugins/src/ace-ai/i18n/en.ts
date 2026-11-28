@@ -2,7 +2,7 @@ export default {
   title: "Ace AI",
   open: "Open Ace AI workspace",
   description:
-    "Open Ace’s chat application in its own saved AAi session. Alphie and browser-enabled agents can interact with its models and tools when available to the signed-in account.",
+    "Open Ace’s chat application in its own saved AAi session. Jarvis and browser-enabled agents can interact with its models and tools when available to the signed-in account.",
   capabilities: "Ace AI · Official account workspace",
   limits:
     "Ace controls available models, chat features, plan limits and browser compatibility. If Ace displays Get Ace Browser instead of chat, it is requiring a compatible client; AAi does not bypass that restriction or invent model API endpoints.",

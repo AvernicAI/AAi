@@ -1,5 +1,5 @@
 export default {
-  "agent.title": "Alphie commands",
+  "agent.title": "Jarvis commands",
   "agent.interactive": "Interactive terminal",
   "agent.empty": "Agent commands will appear here as they run.",
   "agent.running": "Running",

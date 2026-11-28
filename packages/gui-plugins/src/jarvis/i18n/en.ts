@@ -1,0 +1,15 @@
+export default {
+  title: "Jarvis",
+  idle: "Ready",
+  typing: "Responding",
+  thinking: "Thinking",
+  running: "Running command",
+  editing: "Editing files",
+  success: "Task complete",
+  error: "Needs attention",
+  disconnected: "Disconnected",
+  waiting: "Waiting for approval",
+  changes: "View changes",
+  voice: "Jarvis voice",
+  unavailable: "Jarvis voice is unavailable",
+} as const

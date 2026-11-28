@@ -21,7 +21,7 @@ export default {
   title: "Antigravity",
   open: "Open Antigravity workspace",
   description:
-    "Open Antigravity’s chat application in its own saved AAi session. Alphie and browser-enabled agents can interact with its models and tools when available to the signed-in account.",
+    "Open Antigravity’s chat application in its own saved AAi session. Jarvis and browser-enabled agents can interact with its models and tools when available to the signed-in account.",
   capabilities: "Antigravity · Official account workspace",
   limits:
     "Antigravity controls available models, chat features, plan limits and browser compatibility. Available models and generation features depend on your Google account and plan. Website sign-in is separate from CLI and API credentials.",

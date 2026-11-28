@@ -7,6 +7,7 @@ import { NativeArch } from "../../script/native-arch"
 import { DESKTOP_NATIVE_ENGLISH } from "@opencode/app/i18n/desktop-native"
 import { CLI_BINARIES, getCurrentCli, nodePtyPackage } from "./script/utils"
 import { previewBinding, verifyPreviewBinding } from "./script/preview-binding"
+import { verifyJarvisVoice } from "./script/bundle-jarvis-voice"
 
 import { APP_IDS, AAI_DEV_UPGRADE_GUID, APP_PROTOCOL } from "./src/shared/app-identity"
 
@@ -75,6 +76,7 @@ const getBase = (appId: string): Configuration => {
       "resources/**/*",
       "!resources/opencode-cli*",
       "!resources/ultima3d{,/**/*}",
+      "!resources/jarvis-voice{,/**/*}",
       "!resources/pullstack{,/**/*}",
       `!**/node_modules/@yuuang/ffi-rs-!(${binding}){,/**/*}`,
       // Keep only the target platform's node-pty prebuild when cross-packaging with --cpu=*.
@@ -101,7 +103,14 @@ const getBase = (appId: string): Configuration => {
       {
         from: "resources/",
         to: "",
-        filter: ["opencode-cli", "opencode-cli.exe", "opencode-cli.version", "ultima3d/**/*", "pullstack/**/*"],
+        filter: [
+          "opencode-cli",
+          "opencode-cli.exe",
+          "opencode-cli.version",
+          "ultima3d/**/*",
+          "pullstack/**/*",
+          ...(target.os === "win32" && target.cpu === "x64" ? ["jarvis-voice/**/*"] : []),
+        ],
       },
     ],
     // Electron stores cookies in plain text by default. The browser pane keeps sign-ins, so encrypt them with the OS
@@ -146,14 +155,18 @@ const getBase = (appId: string): Configuration => {
         arch,
       )
       const worker = path.join(ultima3d, "blender", "worker.py")
+
       if ((await stat(worker)).size === 0)
         throw new Error(`Bundled Ultima3D worker must be a non-empty file: ${worker}`)
       // With an Icon Composer mac.icon, electron-builder bundles the ICNS that actool generates as the pre-macOS 26
       // fallback. That one tops out at 256px and draws a light ring around the squircle, so ship ours instead.
+
       if (context.electronPlatformName === "darwin")
         await copyFile(path.join(packageDir, "resources/icons/icon.icns"), path.join(resources, "icon.icns"))
 
       if (context.electronPlatformName !== "win32") return
+
+      if (arch === "x64") await verifyJarvisVoice(path.join(resources, "jarvis-voice"))
 
       const prebuilds = path.join(
         resources,

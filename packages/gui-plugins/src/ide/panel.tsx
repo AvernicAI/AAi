@@ -12,7 +12,7 @@ import {
   type SessionScreen,
 } from "@opencode/plugin/gui"
 import { Ide, IdeEditor } from "./contract"
-import { Alphie } from "../alphie/contract"
+import { Jarvis } from "../jarvis/contract"
 import type definition from "./index"
 import { createIdeModel, type IdeModel } from "./model"
 import CodeEditor from "./editor"
@@ -118,23 +118,8 @@ export default function WorkspacePanel(props: { session: MountedSession; screen:
 function IdeWorkspace(props: { model: IdeModel; session: MountedSession; screen: SessionScreen }) {
   const ctx = usePlugin<typeof definition>()
   const preferences = ctx.stores.preferences
-  const alphie = ctx.use(Alphie)
+  const jarvis = ctx.use(Jarvis)
   const editorBridge = ctx.use(IdeEditor)
-  createKeyed(
-    () => props.model.state.active || undefined,
-    () => {
-      const service = alphie()
-
-      if (service.status === "active") service.value.navigate()
-    },
-  )
-
-  const alphieStatus = () => {
-    const service = alphie()
-
-    return service.status === "active" && service.value.enabled() ? service.value.snapshot() : undefined
-  }
-
   // Exposes real IDE task outcomes to the companion; closing the IDE tears down this subscription.
   createKeyed(
     () => {
@@ -144,14 +129,14 @@ function IdeWorkspace(props: { model: IdeModel; session: MountedSession; screen:
     },
     () => {
       const task = props.model.state.task
-      const service = alphie()
+      const service = jarvis()
 
       if (task && service.status === "active") service.value.task({ ...task, session: props.session.key })
     },
   )
   onCleanup(() => {
     const task = props.model.state.task
-    const service = alphie()
+    const service = jarvis()
 
     if (task?.status === "running" && service.status === "active")
       service.value.task({ ...task, session: props.session.key, status: "stopped" })
@@ -1206,14 +1191,6 @@ function IdeWorkspace(props: { model: IdeModel; session: MountedSession; screen:
         </main>
       </div>
       <footer class="aai-ide-status">
-        <Show when={alphieStatus()}>
-          {(status) => (
-            <span class="alphie-status" role="status">
-              <span class="alphie-status-dot" />
-              Alphie · {status().label}
-            </span>
-          )}
-        </Show>
         <button class="aai-ide-branch" onClick={() => tool("git")} title={ctx.t("git")}>
           <Icon name="branch" size="small" />
           {state.branch || workspaceName()}

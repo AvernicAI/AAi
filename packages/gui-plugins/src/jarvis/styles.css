@@ -1,0 +1,56 @@
+.jarvis-orb {
+  position: relative;
+  display: inline-block;
+  flex: none;
+  width: 16px;
+  height: 16px;
+}
+
+.jarvis-orb::before,
+.jarvis-orb::after {
+  position: absolute;
+  content: "";
+  pointer-events: none;
+}
+
+.jarvis-orb::before {
+  inset: 0 auto auto 0;
+  width: 1px;
+  height: 1px;
+  box-shadow: var(--jarvis-pixels);
+  filter: brightness(calc(1 + var(--jarvis-level, 0) * 0.8));
+}
+
+.jarvis-orb::after {
+  inset: -3px;
+  background: repeating-conic-gradient(from -12deg, #85e8ff 0deg 9deg, #2580e8 9deg 19deg, transparent 19deg 30deg);
+  mask-image: radial-gradient(transparent 49%, #000 50% 55%, transparent 56% 63%, #000 64% 69%, transparent 70%);
+  opacity: calc(var(--jarvis-level, 0) * 1.5);
+  transform: scale(calc(1 + var(--jarvis-level, 0) * 0.22)) rotate(calc(var(--jarvis-level, 0) * 18deg));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .jarvis-orb::after {
+    transform: none;
+  }
+}
+
+.jarvis-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--text-weak);
+  white-space: nowrap;
+}
+
+.jarvis-status button {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: inherit;
+  font: inherit;
+}
+
+.jarvis-status button[aria-pressed="false"] .jarvis-orb {
+  opacity: 0.55;
+}
