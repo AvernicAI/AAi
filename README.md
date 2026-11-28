@@ -34,14 +34,15 @@ The scripts find both native and npm-installed Bun. They install the locked depe
 and its embedded web UI from this checkout, bundle the desktop renderer and all built-in extensions,
 and create the Windows installer. They never substitute a downloaded OpenCode server for your AAi build.
 
-Windows x64 desktop builds bundle Jarvis Prime speech. On a clean build machine, set
+Both AAi Dev and AAi Windows x64 installers require the Jarvis Prime voice files. On a clean build machine, set
 `AAI_JARVIS_VOICE_ASSETS` to a directory containing `jarvis-voice.exe`, `kokoro-v1.0.int8.onnx`,
 `voices-v1.0.bin`, `jarvis-prime.npy`, `LICENSE`, and `NOTICE`. Use the portable x64 sidecar from
 the Jarvis worktree and the weights and notices from the pinned [Jarvis LVM model package](https://huggingface.co/broduer/Jarvis/tree/9f93cee11e4b2420b13f80858be1ebb14274490c).
 The build verifies these files and stages them under `packages/desktop/resources/jarvis-voice` for later builds.
+Packaging fails if the voice files are missing or invalid.
 `desktop.bat` also stages them when `AAI_JARVIS_VOICE_ASSETS` is set.
 The installed app synthesizes speech locally. The sphere in the session header toggles voice playback.
-Voice is optional; Jarvis chat and delegation work without it.
+On other platforms, Jarvis chat and delegation work without local speech.
 
 Jarvis is the default Build agent. It delegates to Explore, General, and configured subagents the current session
 can access. Each worker runs in its own session and returns its findings to Jarvis. Configure additional workers
