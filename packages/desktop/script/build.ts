@@ -14,6 +14,7 @@ const dir = path.resolve(import.meta.dir, "..")
 const cli = path.resolve(process.env.OPENCODE_CLI_DIST ?? path.join(dir, "../cli/dist"))
 
 const channel = resolveChannel()
+
 const target = getCurrentCli()
 
 if (!(await exists(path.join(cli, target.package.replace("@opencode/", "")))))

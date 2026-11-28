@@ -14,4 +14,5 @@ export const APP_NAMES = {
 } as const
 
 export const AAI_DEV_UPGRADE_GUID = "b82a3793-6cb8-5d2a-9ed8-4e6f2297ac4b"
+
 export const APP_PROTOCOL = "aai"
