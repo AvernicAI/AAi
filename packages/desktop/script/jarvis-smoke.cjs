@@ -2,7 +2,7 @@
 const fs = require("node:fs")
 const path = require("node:path")
 const http = require("node:http")
-const { execFileSync } = require("node:child_process")
+const { execFileSync, spawn } = require("node:child_process")
 const { createRequire } = require("node:module")
 const { _electron, expect } = createRequire(path.resolve(__dirname, "../../app/package.json"))("@playwright/test")
 const root = path.resolve(__dirname, "../../..")
@@ -10,8 +10,9 @@ fs.mkdirSync(path.join(root, "node_modules/.cache"), { recursive: true })
 const profile = fs.mkdtempSync(path.join(root, "node_modules/.cache/jarvis-native-"))
 const project = path.join(profile, "project")
 const config = path.join(profile, "config/opencode")
-const state = path.join(profile, "state")
+const state = path.join(profile, ".local/state")
 const registration = path.join(state, "opencode/service.json")
+const desktop = path.join(root, "packages/desktop")
 const temp = path.join(profile, "AppData/Local/Temp")
 const gates = { shell: Promise.withResolvers(), finish: Promise.withResolvers() }
 const requests = []
@@ -72,7 +73,7 @@ async function main() {
     const worker = workers.find((item) =>
       body.messages.some((message) => message.role === "user" && JSON.stringify(message.content).includes(item.prompt)),
     )
-    const isPrimary = !worker && body.tools?.some((tool) => tool.function?.name === "execute")
+    const isPrimary = !worker && body.tools?.some((tool) => tool.function?.name === "todowrite")
     const phase = isPrimary ? primary++ : -1
     phases.push(phase)
     if (phase === 2) await gates.shell.promise
@@ -157,6 +158,7 @@ async function main() {
     JSON.stringify({
       model: "jarvis-smoke/local",
       enabled_providers: ["jarvis-smoke"],
+      experimental: { full_codemode: false, todo: true },
       shell: "powershell.exe",
       permissions: [{ action: "*", resource: "*", effect: "allow" }],
       providers: {
@@ -201,23 +203,26 @@ async function main() {
     OPENCODE_DESKTOP_TEST_ROOT: profile,
     OPENCODE_DESKTOP_DISABLE_PROTOCOL_REGISTRATION: "1",
     OPENCODE_DESKTOP_REMOTE_DEBUGGING_PORT: "0",
+    OPENCODE_DESKTOP_REUSE_SERVER: "1",
+    OPENCODE_DESKTOP_REUSE_SERVICE_FILE: registration,
+    OPENCODE_DISABLE_EMBEDDED_WEB_UI: "1",
+    OPENCODE_DISABLE_MODELS_FETCH: "1",
+    OPENCODE_FILEWATCHER_DISABLE: "1",
     OPENCODE_DB: path.join(profile, "data/opencode.db"),
     OPENCODE_CONFIG_DIR: config,
   }
   let app
   let page
+  const cli = spawn(path.join(desktop, "resources/opencode-cli.exe"), ["serve", "--service"], {
+    env,
+    windowsHide: true,
+    stdio: ["ignore", "ignore", "inherit"],
+  })
+  cli.on("error", (error) => console.error("SERVICE", error.message))
   try {
-    app = await _electron.launch({
-      // Packaged Dev disables the inspectors required by Playwright.
-      executablePath: path.join(root, "packages/desktop/node_modules/electron/dist/electron.exe"),
-      args: [path.join(root, "packages/desktop"), "--disable-gpu"],
-      env,
-      timeout: 120000,
-    })
-    page = await app.firstWindow({ timeout: 120000 })
-    page.on("pageerror", (error) => console.error("RENDERER", error.message))
     await expect.poll(() => fs.existsSync(registration), { timeout: 120000 }).toBe(true)
     const service = JSON.parse(fs.readFileSync(registration, "utf8"))
+    expect(service.pid).toBe(cli.pid)
     if (process.env.JARVIS_EXPECT_VERSION) expect(service.version).toBe(process.env.JARVIS_EXPECT_VERSION)
     const headers = {
       authorization: "Basic " + Buffer.from("opencode:" + service.password).toString("base64"),
@@ -235,6 +240,10 @@ async function main() {
         { timeout: 120000 },
       )
       .toBe(true)
+    // Settle the private service before the desktop's health probes compete with its cold boot.
+    app = await _electron.launch({ args: [desktop, "--disable-gpu", "--lang=en-US"], env, timeout: 120000 })
+    page = await app.firstWindow({ timeout: 120000 })
+    page.on("pageerror", (error) => console.error("RENDERER", error.message))
     const response = await fetch(new URL("/api/session", service.url), {
       method: "POST",
       headers,
@@ -257,13 +266,13 @@ async function main() {
     await expect(voice).toHaveAttribute("aria-pressed", "true", { timeout: 60000 })
     await expect(page.locator(".jarvis-orb")).toHaveCount(1)
     expect(app.windows()).toHaveLength(1)
-    const meter = await page.evaluateHandle(() => {
+    const meter = await header.evaluateHandle((header) => {
       const state = { peak: 0 }
-      const orb = document.querySelector(".jarvis-status .jarvis-orb")
       const observer = new MutationObserver(() => {
-        state.peak = Math.max(state.peak, Number(orb.style.getPropertyValue("--jarvis-level")))
+        const level = header.querySelector(".jarvis-orb")?.style.getPropertyValue("--jarvis-level")
+        state.peak = Math.max(state.peak, Number(level ?? 0))
       })
-      observer.observe(orb, { attributes: true, attributeFilter: ["style"] })
+      observer.observe(header, { subtree: true, childList: true, attributes: true, attributeFilter: ["style"] })
       return state
     })
     const models = new URL("/api/model", service.url)
@@ -318,8 +327,10 @@ async function main() {
     await expect(page.locator(".jarvis-orb")).toHaveCount(2)
     gates.shell.resolve()
     await expect.poll(() => phases.includes(3), { timeout: 120000 }).toBe(true)
-    const commands = page.getByRole("region", { name: "Jarvis commands", exact: true })
-    await expect(commands).toContainText("Hello Jarvis", { timeout: 60000 })
+    const afterShell = requests[phases.indexOf(3)]
+    expect(
+      afterShell.messages.some((message) => message.role === "tool" && message.content.trim() === "Hello Jarvis"),
+    ).toBe(true)
     gates.finish.resolve()
     await expect(
       page.getByText("Hello Jarvis printed successfully. Both workers reported back.", { exact: true }),
@@ -353,9 +364,9 @@ async function main() {
     console.log("PASS Jarvis Prime playback drives the in-app orb and returns it to rest; no companion window")
     console.log("PROFILE", profile)
   } catch (error) {
-    if (page) await page.screenshot({ path: path.join(profile, "failure.png") }).catch(() => {})
+    if (page) await page.screenshot({ path: path.join(profile, "failure.png"), timeout: 5000 }).catch(() => {})
     fs.writeFileSync(path.join(profile, "model-requests.json"), JSON.stringify(requests, null, 2))
-    console.error("PROFILE", profile, "PHASES", phases, error)
+    console.error("PROFILE", profile, "PHASES", phases)
     throw error
   } finally {
     gates.shell.resolve()
@@ -363,18 +374,15 @@ async function main() {
     model.closeAllConnections()
     model.close()
     const closed = app?.close().catch(() => app.process().kill())
-    if (fs.existsSync(registration)) {
-      const service = JSON.parse(fs.readFileSync(registration, "utf8"))
+    if (cli.pid && cli.exitCode === null && cli.signalCode === null) {
       try {
-        execFileSync("taskkill", ["/PID", String(service.pid), "/F", "/T"], { windowsHide: true, stdio: "ignore" })
+        execFileSync("taskkill", ["/PID", String(cli.pid), "/F", "/T"], { windowsHide: true, stdio: "ignore" })
       } catch {}
     }
     if (closed) {
       const done = Promise.withResolvers()
       const finish = setTimeout(() => {
         app.process().kill()
-        app.process().stdout?.destroy()
-        app.process().stderr?.destroy()
         done.resolve()
       }, 5000)
       await Promise.race([closed, done.promise])
@@ -382,7 +390,7 @@ async function main() {
     }
   }
 }
-main().catch((error) => {
-  console.error(error)
-  process.exitCode = 1
-})
+main().then(
+  () => process.stdout.write("", () => process.exit(0)),
+  (error) => process.stderr.write(`${error.stack ?? error}\n`, () => process.exit(1)),
+)

@@ -14,9 +14,9 @@ import { verifyPreviewBinding } from "./script/preview-binding"
 const { FileMatcher } = createRequire(import.meta.resolve("electron-builder"))("app-builder-lib/out/fileMatcher")
 
 const channels = [
-  { channel: "dev", appId: "ai.opencode.desktop.dev", releaseType: undefined },
-  { channel: "beta", appId: "com.avernic.aai.beta", releaseType: "prerelease" },
-  { channel: "prod", appId: "com.avernic.aai", releaseType: "release" },
+  { channel: "dev", appId: "ai.opencode.desktop.dev", productName: "AAi Dev", protocol: "AAi", releaseType: undefined },
+  { channel: "beta", appId: "com.avernic.aai.beta", productName: "AAi Beta", protocol: "AAi Beta", releaseType: "prerelease" },
+  { channel: "prod", appId: "com.avernic.aai", productName: "AAi", protocol: "AAi", releaseType: "release" },
 ] as const
 
 function load(channel: string, target?: string): Configuration {
@@ -48,9 +48,11 @@ function trimFilter(dir: string, config: Configuration) {
   ]).createFilter()
 }
 
-test.each(channels)("channel identity for $channel", ({ channel, appId, releaseType }) => {
+test.each(channels)("channel identity for $channel", ({ channel, appId, productName, protocol, releaseType }) => {
   const config = load(channel)
   expect(config.appId).toBe(appId)
+  expect(config.productName).toBe(productName)
+  expect(config.protocols).toEqual({ name: protocol, schemes: ["aai"] })
   expect(config.publish).toEqual(
     releaseType ? { provider: "github", owner: "AvernicAI", repo: "AAi", releaseType, channel: "latest" } : undefined,
   )
@@ -139,13 +141,23 @@ test("shared packaging defaults", async () => {
   expect(config.nsis?.include).toBe(include)
   expect(await Bun.file(include).exists()).toBe(true)
   expect(config.files).toContain("!resources/opencode-cli*")
-  expect(config.extraResources).toEqual([
-    {
-      from: "resources/",
-      to: "",
-      filter: ["opencode-cli", "opencode-cli.exe", "opencode-cli.version", "ultima3d/**/*", "pullstack/**/*"],
-    },
-  ])
+
+  for (const { target } of CLI_BINARIES) {
+    expect(load("dev", target).extraResources, target).toEqual([
+      {
+        from: "resources/",
+        to: "",
+        filter: [
+          "opencode-cli",
+          "opencode-cli.exe",
+          "opencode-cli.version",
+          "ultima3d/**/*",
+          "pullstack/**/*",
+          ...(target === "windows-x64" ? ["jarvis-voice/**/*"] : []),
+        ],
+      },
+    ])
+  }
 })
 
 test("trims external dependencies without excluding runtime files", () => {
@@ -289,17 +301,6 @@ test("the trimmed Zip.js package can still export compressed logs", async () => 
   }
 })
 
-test("AAi Dev upgrades the existing AAi Dev registration without using OpenCode's production identity", () => {
-  const config = load("dev")
-  expect(config.productName).toBe("AAi Dev")
-  expect(config.appId).toBe("ai.opencode.desktop.dev")
-  expect(config.nsis?.guid).toBe("b82a3793-6cb8-5d2a-9ed8-4e6f2297ac4b")
-  for (const channel of ["dev", "beta", "prod"]) {
-    const item = load(channel)
-    expect(item.appId).not.toBe("ai.opencode.desktop")
-    expect(item.protocols).toEqual({
-      name: channel === "dev" ? "AAi" : channel === "beta" ? "AAi Beta" : "AAi",
-      schemes: ["aai"],
-    })
-  }
+test("AAi Dev upgrades the existing AAi Dev registration", () => {
+  expect(load("dev").nsis?.guid).toBe("b82a3793-6cb8-5d2a-9ed8-4e6f2297ac4b")
 })
