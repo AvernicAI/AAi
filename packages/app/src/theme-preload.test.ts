@@ -28,14 +28,14 @@ describe("theme preload", () => {
     { stored: "system", systemDark: true, scheme: "dark", background: "#080808" },
     { stored: "system", systemDark: false, scheme: "light", background: "#fafafa" },
   ])(
-    "paints the default theme in $scheme for stored scheme $stored (system dark: $systemDark)",
+    "paints Avernic Ember in $scheme for stored scheme $stored (system dark: $systemDark)",
     ({ stored, systemDark, scheme, background }) => {
       setSystemDark(systemDark)
 
       if (stored) localStorage.setItem("opencode-color-scheme", stored)
       run()
 
-      expect(document.documentElement.dataset.theme).toBe("oc-2")
+      expect(document.documentElement.dataset.theme).toBe("aai-ember")
       expect(document.documentElement.dataset.colorScheme).toBe(scheme)
       expect(document.documentElement.style.backgroundColor).toBe(background)
     },

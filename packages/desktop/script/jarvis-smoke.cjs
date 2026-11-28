@@ -10,7 +10,8 @@ fs.mkdirSync(path.join(root, "node_modules/.cache"), { recursive: true })
 const profile = fs.mkdtempSync(path.join(root, "node_modules/.cache/jarvis-native-"))
 const project = path.join(profile, "project")
 const config = path.join(profile, "config/opencode")
-const registration = path.join(profile, ".local/state/opencode/service.json")
+const state = path.join(profile, "state")
+const registration = path.join(state, "opencode/service.json")
 const temp = path.join(profile, "AppData/Local/Temp")
 const gates = { shell: Promise.withResolvers(), finish: Promise.withResolvers() }
 const requests = []
@@ -190,9 +191,9 @@ async function main() {
     USERPROFILE: profile,
     OPENCODE_TEST_HOME: profile,
     XDG_CONFIG_HOME: path.join(profile, "config"),
-    XDG_DATA_HOME: path.join(profile, ".local/share"),
-    XDG_STATE_HOME: path.join(profile, ".local/state"),
-    XDG_CACHE_HOME: path.join(profile, ".cache"),
+    XDG_DATA_HOME: path.join(profile, "data"),
+    XDG_STATE_HOME: state,
+    XDG_CACHE_HOME: path.join(profile, "cache"),
     APPDATA: path.join(profile, "AppData/Roaming"),
     LOCALAPPDATA: path.join(profile, "AppData/Local"),
     TEMP: temp,
