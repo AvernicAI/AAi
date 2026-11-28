@@ -20,6 +20,7 @@ import {
 import { homedir } from "node:os"
 import { VERSION } from "../constants"
 import { marks } from "../lifecycle/marks"
+import { configureConsoleTransport } from "./console-transport"
 import {
   EXPORT_ARCHIVE_TIMEOUT_MS,
   initialLoggingState,
@@ -246,8 +247,8 @@ function initLogging(fs: FileSystem.FileSystem, path: Path.Path) {
           run,
           `${safeLogName(message?.scope ?? (message?.variables?.processType === "renderer" ? "renderer" : "main"))}.log`,
         )
+      configureConsoleTransport(log.transports.console, app.isPackaged)
       log.initialize({ preload: false, spyRendererConsole: true })
-      initConsoleTransport()
     })
   })
 }
@@ -404,28 +405,6 @@ function writeZip(fs: FileSystem.FileSystem, output: string, entries: Entry[]) {
     const zip = yield* Effect.tryPromise(() => writer.close())
     yield* fs.writeFile(output, new Uint8Array(yield* Effect.tryPromise(() => zip.arrayBuffer())))
   })
-}
-
-function initConsoleTransport() {
-  if (app.isPackaged) {
-    log.transports.console.level = false
-
-    return
-  }
-
-  const writeConsole = log.transports.console.writeFn.bind(log.transports.console)
-  log.transports.console.writeFn = (options) => {
-    try {
-      writeConsole(options)
-    } catch (err) {
-      if (!isBrokenPipe(err)) throw err
-      log.transports.console.level = false
-    }
-  }
-}
-
-function isBrokenPipe(cause: unknown) {
-  return Predicate.hasProperty(cause, "code") && cause.code === "EPIPE"
 }
 
 export function scoped(name: string, effect: Effect.Effect<void>) {
