@@ -374,11 +374,6 @@ async function main() {
     model.closeAllConnections()
     model.close()
     const closed = app?.close().catch(() => app.process().kill())
-    if (cli.pid && cli.exitCode === null && cli.signalCode === null) {
-      try {
-        execFileSync("taskkill", ["/PID", String(cli.pid), "/F", "/T"], { windowsHide: true, stdio: "ignore" })
-      } catch {}
-    }
     if (closed) {
       const done = Promise.withResolvers()
       const finish = setTimeout(() => {
@@ -387,6 +382,12 @@ async function main() {
       }, 5000)
       await Promise.race([closed, done.promise])
       clearTimeout(finish)
+    }
+    // Keep the service up until the window closes so the desktop doesn't start a replacement.
+    if (cli.pid && cli.exitCode === null && cli.signalCode === null) {
+      try {
+        execFileSync("taskkill", ["/PID", String(cli.pid), "/F", "/T"], { windowsHide: true, stdio: "ignore" })
+      } catch {}
     }
   }
 }
