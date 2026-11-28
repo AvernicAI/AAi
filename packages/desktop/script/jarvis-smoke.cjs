@@ -1,13 +1,13 @@
 // Acceptance test for the compiled app. Uses a private profile, workspace and loopback test model.
 const fs = require("node:fs")
+const os = require("node:os")
 const path = require("node:path")
 const http = require("node:http")
 const { execFileSync, spawn } = require("node:child_process")
 const { createRequire } = require("node:module")
 const { _electron, expect } = createRequire(path.resolve(__dirname, "../../app/package.json"))("@playwright/test")
 const root = path.resolve(__dirname, "../../..")
-fs.mkdirSync(path.join(root, "node_modules/.cache"), { recursive: true })
-const profile = fs.mkdtempSync(path.join(root, "node_modules/.cache/jarvis-native-"))
+const profile = fs.mkdtempSync(path.join(os.tmpdir(), "jarvis-native-"))
 const project = path.join(profile, "project")
 const config = path.join(profile, "config/opencode")
 const state = path.join(profile, ".local/state")
@@ -33,12 +33,26 @@ const workers = [
   },
 ]
 
+function stopTree(child) {
+  if (!child.pid || child.exitCode !== null || child.signalCode !== null) return
+
+  try {
+    execFileSync("taskkill", ["/PID", String(child.pid), "/F", "/T"], {
+      windowsHide: true,
+      stdio: "ignore",
+      timeout: 10000,
+    })
+  } catch {
+    child.kill()
+  }
+}
+
 async function main() {
   for (const directory of [project, config, temp, path.join(profile, "desktop")])
     fs.mkdirSync(directory, { recursive: true })
   fs.writeFileSync(
     path.join(profile, "desktop/opencode.settings"),
-    JSON.stringify({ firstLaunchOnboardingComplete: true }),
+    JSON.stringify({ firstLaunchOnboardingComplete: true, backgroundNoticeShown: true }),
   )
   execFileSync("git", ["init", "-q", project], { windowsHide: true, stdio: "ignore" })
   fs.writeFileSync(path.join(project, "README.md"), "# Jarvis acceptance workspace\n")
@@ -371,26 +385,23 @@ async function main() {
   } finally {
     gates.shell.resolve()
     gates.finish.resolve()
-    model.closeAllConnections()
-    model.close()
-    const closed = app?.close().catch(() => app.process().kill())
-    if (closed) {
-      const done = Promise.withResolvers()
-      const finish = setTimeout(() => {
-        app.process().kill()
-        done.resolve()
-      }, 5000)
-      await Promise.race([closed, done.promise])
+    if (app) {
+      const child = app.process()
+      const exited = child.exitCode !== null || child.signalCode !== null
+      const closed = exited ? Promise.resolve() : new Promise((resolve) => child.once("exit", resolve))
+      const finish = setTimeout(() => stopTree(child), 15000)
+      await app.close().catch(() => stopTree(child))
+      await closed
       clearTimeout(finish)
     }
+
     // Keep the service up until the window closes so the desktop doesn't start a replacement.
-    if (cli.pid && cli.exitCode === null && cli.signalCode === null) {
-      try {
-        execFileSync("taskkill", ["/PID", String(cli.pid), "/F", "/T"], { windowsHide: true, stdio: "ignore" })
-      } catch {}
-    }
+    stopTree(cli)
+    model.closeAllConnections()
+    model.close()
   }
 }
+
 main().then(
   () => process.stdout.write("", () => process.exit(0)),
   (error) => process.stderr.write(`${error.stack ?? error}\n`, () => process.exit(1)),
