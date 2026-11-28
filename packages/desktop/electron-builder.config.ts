@@ -5,11 +5,11 @@ import { fileURLToPath } from "node:url"
 import { Arch, type Configuration } from "electron-builder"
 import { NativeArch } from "../../script/native-arch"
 import { DESKTOP_NATIVE_ENGLISH } from "@opencode/app/i18n/desktop-native"
-import { CLI_BINARIES, getCurrentCli, nodePtyPackage } from "./script/utils"
+import { CLI_BINARIES, getCurrentCli, nodePtyPackage, resolveChannel } from "./script/utils"
 import { previewBinding, verifyPreviewBinding } from "./script/preview-binding"
 import { verifyJarvisVoice } from "./script/bundle-jarvis-voice"
 
-import { APP_IDS, AAI_DEV_UPGRADE_GUID, APP_PROTOCOL } from "./src/shared/app-identity"
+import { APP_IDS, AAI_DEV_UPGRADE_GUID, APP_NAMES, APP_PROTOCOL } from "./src/shared/app-identity"
 
 const packageDir = path.dirname(fileURLToPath(import.meta.url))
 
@@ -26,16 +26,6 @@ const metainfoFpm = (appId: string) =>
 // Dev and beta package every commit, so they trade about 5% (deb) and 17% (rpm) larger files for xz -1, which
 // compresses the payload about 3x faster than the deb default (-3) and 5x faster than the rpm default (-9).
 const previewCompressionFpm = (target: "deb" | "rpm") => [`--${target}-compression-level`, "1"]
-
-function resolveChannel() {
-  const raw = process.env.OPENCODE_CHANNEL
-
-  if (raw === "dev" || raw === "beta" || raw === "prod") return raw
-
-  if (raw === "latest") return "prod"
-
-  return "dev"
-}
 
 // libappimage (used by AppImageLauncher) resolves the .desktop entry inside an
 // AppImage by globbing `*.desktop` at the squashfs root. If the main
@@ -255,7 +245,7 @@ export function getConfig() {
       return {
         ...base,
         appId,
-        productName: "AAi Dev",
+        productName: APP_NAMES.dev,
         nsis: { ...base.nsis, guid: AAI_DEV_UPGRADE_GUID },
         deb: { fpm: [...previewCompressionFpm("deb"), metainfoFpm(appId)] },
         rpm: {
@@ -269,7 +259,7 @@ export function getConfig() {
       return {
         ...base,
         appId,
-        productName: "AAi Beta",
+        productName: APP_NAMES.beta,
         protocols: { name: "AAi Beta", schemes: [APP_PROTOCOL] },
         publish: {
           provider: "github",
@@ -290,7 +280,7 @@ export function getConfig() {
       return {
         ...base,
         appId,
-        productName: "AAi",
+        productName: APP_NAMES.prod,
         protocols: { name: "AAi", schemes: [APP_PROTOCOL] },
         publish: {
           provider: "github",

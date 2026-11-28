@@ -3,31 +3,34 @@
 //
 //   bun script/sync-upstream.ts               # fetch, merge, install if needed, run check
 //   bun script/sync-upstream.ts --dry-run     # list the incoming commits; change nothing
+//   bun script/sync-upstream.ts --audit-only  # verify AAi markers in this checkout; change nothing
 //   bun script/sync-upstream.ts --no-check    # merge, audit, and install, but skip the check
 //   bun script/sync-upstream.ts --no-install  # never run bun install
-//   bun script/sync-upstream.ts --branch=fix-1 # merge into another local branch instead of dev
+//   bun script/sync-upstream.ts --branch=production # merge upstream/production into local production
 //
-// The run refuses a dirty worktree, keeps `pre-upstream-sync` at the commit it started from, and fails when
+// The run refuses a dirty worktree, records the starting commit, and fails when
 // the AAi brand surface disappears. OpenCode names that upstream adds to client code are listed for review: product
 // names such as `OpenCode Go` are kept on purpose so OpenCode still works out of the box. Nothing is pushed.
 import { $ } from "bun"
 
 const args = process.argv.slice(2)
 const remote = "upstream"
-const upstreamBranch = "dev"
-const upstream = `${remote}/${upstreamBranch}`
 const branch = args.find((arg) => arg.startsWith("--branch="))?.slice("--branch=".length) ?? "dev"
-const backup = "pre-upstream-sync"
+const upstreamBranch = branch === "production" ? "production" : "dev"
+const upstream = `${remote}/${upstreamBranch}`
+const backup = `pre-upstream-${upstreamBranch}`
 const dryRun = args.includes("--dry-run")
+const auditOnly = args.includes("--audit-only")
 const check = !args.includes("--no-check") && !dryRun
 const install = !args.includes("--no-install") && !dryRun
 
 // The user-visible AAi surface. A merge that drops one of these has silently undone the rebrand.
 const brand = [
   ["packages/desktop/src/shared/app-identity.ts", `prod: "com.avernic.aai"`, "AAi installation identity"],
+  ["packages/desktop/src/shared/app-identity.ts", `APP_PROTOCOL = "aai"`, "AAi desktop protocol"],
   ["packages/desktop/electron-builder.config.ts", "guid: AAI_DEV_UPGRADE_GUID", "existing AAi Dev upgrade identity"],
-  ["packages/desktop/src/main/identity.ts", `prod: "AAi"`, "desktop app name"],
-  ["packages/desktop/src/main/identity.ts", `dev: "AAi Dev"`, "desktop dev name"],
+  ["packages/desktop/src/shared/app-identity.ts", `prod: "AAi"`, "desktop app name"],
+  ["packages/desktop/src/shared/app-identity.ts", `dev: "AAi Dev"`, "desktop dev name"],
   ["packages/app/index.html", "<title data-sm>AAi</title>", "renderer title"],
   ["packages/cli/package.json", `"aai": "./bin/opencode.cjs"`, "aai command alias"],
   ["packages/core/src/plugin/provider.ts", "AvernicAIPlugin", "AvernicAi provider registration"],
@@ -38,6 +41,8 @@ const brand = [
   ["packages/desktop/src/main/service/background-service.ts", 'OPENCODE_DESKTOP_MCP_HOST: "1"', "desktop MCP endpoint"],
   ["packages/gui-plugins/src/ide/renderer.tsx", "ctx.provide(IdeEditor", "IDE plugin"],
   ["packages/core/src/plugin/internal.ts", "JarvisPlugin.Plugin", "Jarvis personality"],
+  ["packages/gui-plugins/src/renderer.ts", "jarvis:", "Jarvis interface"],
+  ["packages/gui-plugins/src/main.ts", "jarvis:", "Jarvis voice integration"],
 ] as const
 
 // OpenCode names that must stay: they belong to the products this fork still connects to.
@@ -63,6 +68,10 @@ const surfaces = [
 await sync()
 
 async function sync() {
+  if (auditOnly) {
+    await audit()
+    return
+  }
   await requireClean()
   const current = (await $`git branch --show-current`.text()).trim()
   if (current !== branch) fail(`sync: run this on ${branch}, not ${current}`)
@@ -71,6 +80,7 @@ async function sync() {
   const incoming = (await $`git log --oneline HEAD..${upstream}`.text()).trim()
   if (incoming.length === 0) {
     console.log(`sync: already up to date with ${upstream}`)
+    await audit()
     return
   }
   console.log(`sync: ${incoming.split("\n").length} upstream commit(s) to merge:\n${indent(incoming)}\n`)
@@ -89,7 +99,7 @@ async function merge(previous: string) {
   const count = (await $`git rev-list --count ${previous}..${upstream}`.text()).trim()
   const tip = (await $`git rev-parse --short ${upstream}`.text()).trim()
   const message = [
-    `chore: sync upstream dev`,
+    `chore: sync upstream ${upstreamBranch}`,
     ``,
     `Merge ${count} upstream commit(s) through ${upstream} at ${tip} into ${branch}.`,
     ``,
@@ -107,7 +117,7 @@ async function merge(previous: string) {
   process.exit(1)
 }
 
-async function audit(previous: string) {
+async function audit(previous?: string) {
   const missing = (
     await Promise.all(
       brand.map(async ([file, marker, label]) => {
@@ -118,17 +128,13 @@ async function audit(previous: string) {
   ).filter((problem): problem is string => problem !== undefined)
   console.log(`sync: rebrand audit: ${brand.length - missing.length}/${brand.length} brand checks intact`)
   missing.forEach((problem) => console.error(`  MISSING  ${problem}`))
-  const notes = await opencodeMentions(previous)
+  const notes = previous === undefined ? [] : await opencodeMentions(previous)
   if (notes.length > 0) {
     console.log(`sync: ${notes.length} new OpenCode mention(s) in client code to review:`)
     notes.forEach((note) => console.log(`  ${note}`))
   }
   if (missing.length === 0) return
-  console.error(
-    `\nsync: the merge is committed but the rebrand regressed.\n` +
-      `Restore the brand, or undo with: git reset --hard ${backup}`,
-  )
-  process.exit(1)
+  fail("sync: restore the missing AAi customizations before building or publishing")
 }
 
 async function opencodeMentions(previous: string) {
@@ -190,7 +196,7 @@ async function report(previous: string) {
   const files = (await $`git diff --name-only ${previous} HEAD`.text()).split("\n").filter(Boolean)
   console.log(`\nsync: merged ${upstream} into ${branch} as ${head}, ${files.length} file(s) changed`)
   console.log(`sync: undo with git reset --hard ${backup} (${previous.slice(0, 10)})`)
-  console.log("sync: not pushed; publish with git push origin dev once the result looks right")
+  console.log(`sync: ${branch} is local; review the result before publishing`)
 }
 
 async function requireClean() {

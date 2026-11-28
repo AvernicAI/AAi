@@ -23,7 +23,7 @@ it.effect("Jarvis appends personality without replacing the agent system, tools,
     yield* JarvisPlugin.Plugin.effect(host)
     const input: SessionHooks["context"] = {
       sessionID: Session.ID.make("ses_jarvis"),
-      agent: Agent.ID.make("build"),
+      agent: Agent.defaultID,
       model: Model.Ref.make({ providerID: Provider.ID.make("test"), id: Model.ID.make("test") }),
       system: [SystemPart.make("Existing project and permission instructions")],
       messages: [],
@@ -48,5 +48,12 @@ it.effect("Jarvis appends personality without replacing the agent system, tools,
     ])
     expect(secondary.model).toEqual(input.model)
     expect(secondary.tools).toEqual(input.tools)
+
+    const child = yield* hooks.trigger("session", "context", {
+      ...input,
+      agent: Agent.ID.make("explore"),
+      system: [SystemPart.make("Find files and report what you find.")],
+    })
+    expect(child.system.map((part) => part.text)).toEqual(["Find files and report what you find."])
   }),
 )

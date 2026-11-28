@@ -104,6 +104,8 @@ export const key = (
             } satisfies Record<keyof Mcp.OAuthConfig, Schema.Json>),
       // A remote server's URL gains ?codemode=false unless Code Mode is off.
       codemode: input.config.codemode !== false,
+      // Tool selection is enforced by each Location, not by the shared connection.
+      tools: null,
     } satisfies Record<keyof Mcp.RemoteConfig | "credential", Schema.Json>)
   }
   // Only Locations on this host share local servers, so the execution plane is always the host.

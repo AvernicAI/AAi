@@ -16,6 +16,8 @@ import {
 import { constants, homedir, hostname, setPriority, tmpdir } from "node:os"
 import { join } from "node:path"
 import { fileURLToPath } from "node:url"
+import { APP_IDS, APP_NAMES } from "../src/shared/app-identity"
+import { bundleJarvisVoice } from "./bundle-jarvis-voice"
 import { prepareDevElectron } from "./dev-electron"
 import { downloadCliToResources, windowsify } from "./utils"
 
@@ -41,6 +43,9 @@ async function prepareDesktop() {
   await Promise.all([
     $`bun run install-electron`,
     $`bun ./script/copy-icons.ts ${process.env.OPENCODE_CHANNEL ?? "dev"}`,
+    process.platform === "win32" && process.arch === "x64" && process.env.AAI_JARVIS_VOICE_ASSETS
+      ? bundleJarvisVoice(join(import.meta.dirname, "../resources"))
+      : undefined,
   ])
 
   if (process.platform === "darwin") process.env.ELECTRON_EXEC_PATH = await prepareDevElectron()
@@ -110,14 +115,14 @@ function buildWebUi() {
 
 function defaultDevUserData() {
   if (process.platform === "win32") {
-    return join(process.env.APPDATA ?? join(homedir(), "AppData", "Roaming"), "ai.opencode.desktop.dev")
+    return join(process.env.APPDATA ?? join(homedir(), "AppData", "Roaming"), APP_IDS.dev)
   }
 
   if (process.platform === "darwin") {
-    return join(homedir(), "Library", "Application Support", "ai.opencode.desktop.dev")
+    return join(homedir(), "Library", "Application Support", APP_IDS.dev)
   }
 
-  return join(process.env.XDG_CONFIG_HOME ?? join(homedir(), ".config"), "ai.opencode.desktop.dev")
+  return join(process.env.XDG_CONFIG_HOME ?? join(homedir(), ".config"), APP_IDS.dev)
 }
 
 function isPidAlive(pid: number) {
@@ -226,7 +231,9 @@ function cloneLockedDevProfile() {
   process.env.OPENCODE_DESKTOP_REUSE_SERVER = "1"
   process.env.OPENCODE_DESKTOP_ISOLATED_SERVER = "0"
   process.env.OPENCODE_DESKTOP_REMOTE_DEBUGGING_PORT ??= "0"
-  console.log(`OpenCode Dev is already running; cloned UI state into ${cloneDir} and reusing live background server`)
+  console.log(
+    `${APP_NAMES.dev} is already running; cloned UI state into ${cloneDir} and reusing live background server`,
+  )
 }
 
 async function startDesktop(args: string[]) {

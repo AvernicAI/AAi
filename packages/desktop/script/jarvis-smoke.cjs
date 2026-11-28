@@ -6,6 +6,7 @@ const { execFileSync } = require("node:child_process")
 const { createRequire } = require("node:module")
 const { _electron, expect } = createRequire(path.resolve(__dirname, "../../app/package.json"))("@playwright/test")
 const root = path.resolve(__dirname, "../../..")
+fs.mkdirSync(path.join(root, "node_modules/.cache"), { recursive: true })
 const profile = fs.mkdtempSync(path.join(root, "node_modules/.cache/jarvis-native-"))
 const project = path.join(profile, "project")
 const config = path.join(profile, "config/opencode")
@@ -15,6 +16,20 @@ const gates = { shell: Promise.withResolvers(), finish: Promise.withResolvers() 
 const requests = []
 const phases = []
 const prompt = "Create hello.js that prints Hello Jarvis and run it"
+const workers = [
+  {
+    agent: "explore",
+    description: "Review fixture layout",
+    prompt: "Inspect the fixture layout",
+    result: "Fixture layout checked",
+  },
+  {
+    agent: "general",
+    description: "Review terminal output",
+    prompt: "Verify the expected terminal output",
+    result: "Terminal output checked",
+  },
+]
 
 async function main() {
   for (const directory of [project, config, temp, path.join(profile, "desktop")])
@@ -53,7 +68,10 @@ async function main() {
     }
     const body = JSON.parse(Buffer.concat(chunks).toString())
     requests.push(body)
-    const isPrimary = body.tools?.some((tool) => tool.function?.name === "execute")
+    const worker = workers.find((item) =>
+      body.messages.some((message) => message.role === "user" && JSON.stringify(message.content).includes(item.prompt)),
+    )
+    const isPrimary = !worker && body.tools?.some((tool) => tool.function?.name === "execute")
     const phase = isPrimary ? primary++ : -1
     phases.push(phase)
     if (phase === 2) await gates.shell.promise
@@ -88,26 +106,36 @@ async function main() {
                 },
               }
             : undefined
-    const text =
-      phase === -1
+    const calls =
+      phase === 4
+        ? workers.map(({ agent, description, prompt }) => ({
+            name: "subagent",
+            input: { agent, description, prompt },
+          }))
+        : call
+          ? [call]
+          : []
+    const text = worker
+      ? worker.result
+      : phase === -1
         ? "Hello Jarvis verification"
         : phase === 0
-          ? "We got this! I’ll create the file, run it, and verify the output."
-          : phase >= 4
-            ? "Hello Jarvis printed successfully. Let’s ship it!"
-            : ""
-    const delta = call
+          ? "I'll create the file, run it, and verify the output."
+          : phase >= 5 && workers.every((item) => JSON.stringify(body.messages).includes(item.result))
+            ? "Hello Jarvis printed successfully. Both workers reported back."
+            : phase >= 5
+              ? "Waiting for the reviewers."
+              : ""
+    const delta = calls.length
       ? {
           role: "assistant",
           ...(text ? { content: text } : {}),
-          tool_calls: [
-            {
-              index: 0,
-              id: `call_${phase}`,
-              type: "function",
-              function: { name: call.name, arguments: JSON.stringify(call.input) },
-            },
-          ],
+          tool_calls: calls.map((tool, index) => ({
+            index,
+            id: `call_${phase}_${index}`,
+            type: "function",
+            function: { name: tool.name, arguments: JSON.stringify(tool.input) },
+          })),
         }
       : { role: "assistant", content: text }
     res.writeHead(200, { "content-type": "text/event-stream", "cache-control": "no-cache" })
@@ -119,7 +147,7 @@ async function main() {
       choices: [{ index: 0, delta, finish_reason: reason }],
     })
     res.write(`data: ${JSON.stringify(frame(delta, null))}\n\n`)
-    res.write(`data: ${JSON.stringify(frame({}, call ? "tool_calls" : "stop"))}\n\n`)
+    res.write(`data: ${JSON.stringify(frame({}, calls.length ? "tool_calls" : "stop"))}\n\n`)
     res.end("data: [DONE]\n\n")
   })
   await new Promise((resolve) => model.listen(0, "127.0.0.1", resolve))
@@ -292,6 +320,25 @@ async function main() {
     const commands = page.getByRole("region", { name: "Jarvis commands", exact: true })
     await expect(commands).toContainText("Hello Jarvis", { timeout: 60000 })
     gates.finish.resolve()
+    await expect(
+      page.getByText("Hello Jarvis printed successfully. Both workers reported back.", { exact: true }),
+    ).toBeVisible({
+      timeout: 120000,
+    })
+    for (const worker of workers) {
+      const request = requests.find((request) =>
+        request.messages.some(
+          (message) => message.role === "user" && JSON.stringify(message.content).includes(worker.prompt),
+        ),
+      )
+      expect(request).toBeDefined()
+      expect(
+        request.messages.some(
+          (message) => message.role === "system" && JSON.stringify(message.content).includes("You are Jarvis"),
+        ),
+      ).toBe(false)
+    }
+    console.log("PASS Jarvis delegated to Explore and General and received both background results")
     await expect.poll(() => meter.evaluate((state) => state.peak), { timeout: 150000 }).toBeGreaterThan(0.03)
     await expect
       .poll(

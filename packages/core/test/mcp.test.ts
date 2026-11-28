@@ -3536,22 +3536,23 @@ describe("MCP pool", () => {
       return { mcp, forms: Context.get(context, Form.Service), shutdown: Scope.close(scope, Exit.void) }
     })
 
-  live("shares one connection and one tool list between Locations", () =>
+  live("shares the connection and catalog without sharing a Location's tool restrictions", () =>
     Effect.gen(function* () {
       const server = yield* resourceServer({ modern: true, resources: false })
       const pool = yield* makePool
       const a = yield* open(pooled(server.url), pool, directories[0])
-      const b = yield* open(pooled(server.url), pool, directories[1])
+      const b = yield* open(pooled(server.url, { tools: [] }), pool, directories[1])
 
-      const [toolsA, toolsB] = [yield* a.mcp.tools(), yield* b.mcp.tools()]
+      const toolsA = yield* a.mcp.tools()
       expect(toolsA.map((tool) => tool.name)).toEqual(["echo"])
-      expect(toolsB.map((tool) => tool.name)).toEqual(["echo"])
-      // Each Location tags its own copy of the one listed tool.
-      expect(toolsA[0]?.inputSchema).toBe(toolsB[0]?.inputSchema)
+      expect(yield* b.mcp.tools()).toEqual([])
+      const catalogB = yield* b.mcp.toolCatalog("resources")
+      expect(catalogB[0]?.inputSchema).toBe(toolsA[0]?.inputSchema)
       expect(server.state.toolLists).toBe(1)
       yield* a.mcp.callTool({ server: "resources", name: "echo" })
-      yield* b.mcp.callTool({ server: "resources", name: "echo" })
-      expect(server.state.toolCalls).toHaveLength(2)
+      const denied = yield* b.mcp.callTool({ server: "resources", name: "echo" }).pipe(Effect.flip)
+      expect(denied.message).toContain("disabled")
+      expect(server.state.toolCalls).toHaveLength(1)
     }),
   )
 

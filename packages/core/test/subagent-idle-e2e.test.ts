@@ -1,6 +1,6 @@
 import { describe, expect } from "bun:test"
 import path from "path"
-import { LanguageModel } from "@opencode/ai/effect"
+import { LanguageModel, LLMEvent } from "@opencode/ai/effect"
 import type { LLMClientService } from "@opencode/ai/effect"
 import { OpenAIChat } from "@opencode/ai/protocols"
 import { TestLLM } from "@opencode/ai/testing"
@@ -15,6 +15,7 @@ import { KV } from "@opencode/core/kv"
 import { Location } from "@opencode/core/location"
 import { LocationServiceMap } from "@opencode/core/location-service-map"
 import { Plugin } from "@opencode/core/plugin"
+import { JarvisPlugin } from "@opencode/core/plugin/jarvis"
 import { PluginSupervisor } from "@opencode/core/plugin/supervisor"
 import { Provider } from "@opencode/core/provider"
 import { AbsolutePath } from "@opencode/core/schema"
@@ -50,6 +51,7 @@ import { offlineModels } from "./fixture/models"
 import { tmpdirScoped } from "./fixture/tmpdir"
 import { testEffect } from "./lib/effect"
 import { executeTool, registerToolPlugin, toolIdentity } from "./lib/tool"
+import { agentHost, host } from "./plugin/host"
 
 const e2e = testEffect(Layer.empty)
 
@@ -404,6 +406,61 @@ describe("Code Mode session jobs", () => {
 })
 
 describe("subagent idle reports end to end", () => {
+  e2e.live("Jarvis delegates two calls from one turn and receives both reports", () =>
+    Effect.gen(function* () {
+      const h = yield* harness()
+      yield* Effect.gen(function* () {
+        const agents = yield* Agent.Service
+        const hooks = yield* PluginHooks.Service
+        yield* JarvisPlugin.Plugin.effect(
+          host({
+            agent: agentHost(agents),
+            session: { hook: (name, callback, options) => hooks.register("session", name, callback, options) },
+          }),
+        )
+      }).pipe(Effect.provide(h.locations.get(h.location)))
+
+      const workers = [
+        { id: "reviewer", description: "Review changed files", answer: "The changes preserve the public API." },
+        { id: "fallback", description: "Check test coverage", answer: "The regression has a test." },
+      ] as const
+      yield* h.llm.serve(
+        script({
+          build: [
+            TestLLM.toolCalls(
+              ...workers.map((worker) =>
+                LLMEvent.toolCall({
+                  id: `call-${worker.id}`,
+                  name: SubagentTool.name,
+                  input: { agent: worker.id, description: worker.description, prompt: worker.description },
+                }),
+              ),
+            ),
+            TestLLM.text("I started both reviews.", "launched"),
+            TestLLM.text("I received the reviews.", "ack"),
+          ],
+          reviewer: [TestLLM.text(workers[0].answer, "review")],
+          fallback: [TestLLM.text(workers[1].answer, "coverage")],
+        }),
+      )
+
+      yield* h.sessions.prompt({ sessionID: h.parent.id, text: "Delegate a code review and a coverage review." })
+      yield* waitForReports(h, h.parent.id, 2)
+
+      const requests = yield* h.llm.requests()
+      expect(requests[0]?.system.map((part) => part.text)).toContain(JarvisPlugin.personality)
+      const reports = yield* deliveredReports(h, h.parent.id)
+      expect(reports).toHaveLength(2)
+      expect(new Set(reports.map((report) => report.metadata?.childID)).size).toBe(2)
+      for (const worker of workers) {
+        const request = requests.find((request) => request.model.id === worker.id)
+        expect(request).toBeDefined()
+        expect(request?.system.map((part) => part.text)).not.toContain(JarvisPlugin.personality)
+        expect(reports.find((report) => report.text.includes(worker.answer))?.metadata?.state).toBe("completed")
+      }
+    }),
+  )
+
   e2e.live(
     "reports immediately with running background work and again after the shell exits",
     () =>

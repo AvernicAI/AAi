@@ -1,14 +1,7 @@
 import path from "node:path"
-import { APP_IDS } from "../shared/app-identity"
+import { APP_IDS, APP_NAMES } from "../shared/app-identity"
 
 export type Channel = "local" | "dev" | "beta" | "prod"
-
-const appNames: Record<Channel, string> = {
-  local: "AAi Dev",
-  dev: "AAi Dev",
-  beta: "AAi Beta",
-  prod: "AAi",
-}
 
 const appIDs: Record<Channel, string> = {
   local: APP_IDS.dev,
@@ -20,7 +13,7 @@ const LOCAL_APP_USER_MODEL_ID = "com.avernic.aai.local"
 
 export function resolveIdentity(channel: Channel, packaged: boolean) {
   return {
-    appName: packaged ? appNames[channel] : appNames.local,
+    appName: packaged ? APP_NAMES[channel] : APP_NAMES.local,
     appID: packaged ? appIDs[channel] : APP_IDS.dev,
     appUserModelID: packaged ? appIDs[channel] : LOCAL_APP_USER_MODEL_ID,
   }
