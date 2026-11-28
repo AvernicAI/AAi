@@ -45,10 +45,11 @@ export function createVoice(directory: string) {
     current.ready = new Promise<string>((resolve, reject) => {
       const lines = createInterface({ input: child.stdout })
 
+      // The Windows voice executable extracts its bundled runtime before announcing its port.
       const timer = setTimeout(() => {
         stop(child)
         fail()
-      }, 60_000)
+      }, 120_000)
 
       const cleanup = () => {
         clearTimeout(timer)
