@@ -22,6 +22,8 @@ if (!(await exists(path.join(cli, target.package.replace("@opencode/", "")))))
 
 process.chdir(dir)
 
+if (target.os === "win32" && target.cpu === "x64") await bundleJarvisVoice(path.join(dir, "resources"))
+
 await $`bun ./script/copy-icons.ts ${channel}`
 
 await $`bun ./script/copy-metainfo.ts ${channel}`
@@ -29,8 +31,6 @@ await $`bun ./script/copy-metainfo.ts ${channel}`
 await copyBuiltCliToResources(cli)
 
 await bundleUltima3d(path.join(dir, "resources"))
-
-if (target.os === "win32" && target.cpu === "x64") await bundleJarvisVoice(path.join(dir, "resources"))
 
 await $`bunx electron-vite build`
 
