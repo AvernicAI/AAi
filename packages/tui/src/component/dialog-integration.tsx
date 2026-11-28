@@ -51,9 +51,10 @@ const INTEGRATION_PRIORITY: Record<string, number> = {
   opencode: 0,
   "opencode-go": 1,
   openai: 2,
-  "github-copilot": 3,
-  anthropic: 4,
-  google: 5,
+  anthropic: 3,
+  "claude-agent": 4,
+  "github-copilot": 5,
+  google: 6,
 }
 
 type ConnectMethod = Exclude<IntegrationInfo["methods"][number], { type: "env" }>
@@ -77,7 +78,7 @@ export function integrationOptions(list: IntegrationInfo[]) {
     if (pricing === "paid") return 3
     return 4
   }
-  return list.toSorted(
+  return list.filter((item) => item.id !== "opencode-go" || credentialConnections(item).length > 0).toSorted(
     (a, b) =>
       rank(a) - rank(b) ||
       Number(b.connections.length > 0) - Number(a.connections.length > 0) ||
@@ -116,12 +117,9 @@ export function DialogIntegration(
   const dialog = useDialog()
   const theme = useTheme().surface("dialog")
   const location = currentLocation.ref ?? data.location.default()
-  // The MCP dialog signs its servers in through `integrationID`; the connect menu leaves them to it.
   const integrations = createMemo(() =>
-    integrationOptions(data.location.integration.list(location) ?? []).filter((integration) =>
-      props.integrationID === undefined
-        ? integration.metadata?.source !== "mcp"
-        : integration.id === props.integrationID,
+    integrationOptions(data.location.integration.list(location) ?? []).filter(
+      (integration) => props.integrationID === undefined || integration.id === props.integrationID,
     ),
   )
 

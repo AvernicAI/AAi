@@ -25,3 +25,7 @@ export const LAUNCH_AT_LOGIN_KEY = "launchAtLogin"
 export const CLOSE_BEHAVIOR_KEY = "closeBehavior"
 
 export const SUMMON_SHORTCUT_KEY = "summonShortcut"
+
+export const KEEP_SERVICE_RUNNING_KEY = "keepServiceRunning"
+
+export const BACKGROUND_NOTICE_SHOWN_KEY = "backgroundNoticeShown"

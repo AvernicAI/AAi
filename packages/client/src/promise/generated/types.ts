@@ -751,6 +751,7 @@ export type ModelCompatibility = {
   cacheFormat?: ModelCacheFormat
   supportsThinkingBlockBinding?: boolean
   supportsEffortUpdates?: boolean
+  supportsSystemUpdates?: boolean
   mediaInput?: ModelMediaInput
 }
 
@@ -5386,6 +5387,7 @@ export type ExperimentalConfigUpdateInput = {
                 readonly cacheFormat?: "anthropic" | "alibaba"
                 readonly supportsThinkingBlockBinding?: boolean
                 readonly supportsEffortUpdates?: boolean
+                readonly supportsSystemUpdates?: boolean
                 readonly mediaInput?: "assets" | "state" | "root"
               }
               readonly package?: string

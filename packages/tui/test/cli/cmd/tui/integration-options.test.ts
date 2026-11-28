@@ -31,8 +31,10 @@ describe("integrationOptions", () => {
     expect(
       integrationOptions([
         integration({ id: "mistral", name: "Mistral" }),
+        integration({ id: "github-copilot", name: "GitHub Copilot" }),
         integration({ id: "openai", name: "OpenAI" }),
         integration({ id: "custom-z", name: "Zebra" }),
+        integration({ id: "claude-agent", name: "Claude Agent" }),
         integration({ id: "anthropic", name: "Anthropic" }),
         integration({ id: "opencode", name: "OpenCode Zen" }),
         integration({
@@ -41,7 +43,16 @@ describe("integrationOptions", () => {
           connections: [{ type: "credential", id: "go", label: "Go", method: "key" }],
         }),
       ]).map((item) => item.id),
-    ).toEqual(["openai", "anthropic", "mistral", "opencode", "opencode-go", "custom-z"])
+    ).toEqual([
+      "openai",
+      "anthropic",
+      "mistral",
+      "opencode-go",
+      "opencode",
+      "claude-agent",
+      "github-copilot",
+      "custom-z",
+    ])
   })
 
   test("keeps MCP integrations above popular integrations without relying on their IDs", () => {
@@ -53,7 +64,7 @@ describe("integrationOptions", () => {
         integration({ id: "opencode", name: "OpenCode Zen" }),
         integration({ id: "opencode-go", name: "OpenCode Go" }),
       ]).map((item) => item.id),
-    ).toEqual(["github", "linear", "openai", "opencode", "opencode-go"])
+    ).toEqual(["github", "linear", "openai", "opencode"])
   })
 
   test("hides OpenCode Go until a Go key is saved", () => {
