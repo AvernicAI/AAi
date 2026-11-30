@@ -347,7 +347,7 @@ export const dict = {
   "dialog.model.empty": "Geen modelresultaten",
   "dialog.model.manage": "Beheer modellen",
   "dialog.model.manage.description": "Pas aan welke modellen in de modelkiezer verschijnen.",
-  "dialog.model.unpaid.freeModels.title": "Gratis modellen geleverd door OpenCode",
+  "dialog.model.unpaid.freeModels.title": "Gratis modellen geleverd door AAi",
   "dialog.model.unpaid.addMore.title": "Voeg meer modellen toe van populaire aanbieders",
   "dialog.model.unpaid.viewMoreProviders": "Bekijk nog 70+ aanbieders",
   "dialog.provider.viewAll": "Toon meer aanbieders",
@@ -846,22 +846,22 @@ export const dict = {
   "voice.captions.hide": "Ondertiteling verbergen",
   "voice.connecting": "Verbinden…",
   "voice.you": "Jij:",
-  "voice.assistant": "OpenCode:",
+  "voice.assistant": "AAi:",
   "voice.failure.unavailable": "Voor spraakoproepen is een OpenAI-API-sleutel op deze server nodig.",
   "voice.failure.microphone": "Microfoontoegang is vereist om te bellen.",
   "voice.failure.dropped": "De verbinding met de oproep is verbroken.",
   "voice.failure.connection": "Kan de oproep niet verbinden.",
-  "desktop.microphoneUsage": "OpenCode gebruikt je microfoon voor spraakoproepen.",
+  "desktop.microphoneUsage": "AAi gebruikt je microfoon voor spraakoproepen.",
   "desktop.documentsFolderUsage":
-    "OpenCode gebruikt bestanden in je map Documenten voor projecten die je opent en opdrachten die je daar uitvoert.",
+    "AAi gebruikt bestanden in je map Documenten voor projecten die je opent en opdrachten die je daar uitvoert.",
   "desktop.desktopFolderUsage":
-    "OpenCode gebruikt bestanden op je bureaublad voor projecten die je opent en opdrachten die je daar uitvoert.",
+    "AAi gebruikt bestanden op je bureaublad voor projecten die je opent en opdrachten die je daar uitvoert.",
   "desktop.downloadsFolderUsage":
-    "OpenCode gebruikt bestanden in je map Downloads voor projecten die je opent en opdrachten die je daar uitvoert.",
+    "AAi gebruikt bestanden in je map Downloads voor projecten die je opent en opdrachten die je daar uitvoert.",
   "desktop.networkVolumesUsage":
-    "OpenCode gebruikt bestanden op netwerkvolumes voor projecten die je opent en opdrachten die je daar uitvoert.",
+    "AAi gebruikt bestanden op netwerkvolumes voor projecten die je opent en opdrachten die je daar uitvoert.",
   "desktop.removableVolumesUsage":
-    "OpenCode gebruikt bestanden op verwisselbare volumes voor projecten die je opent en opdrachten die je daar uitvoert.",
+    "AAi gebruikt bestanden op verwisselbare volumes voor projecten die je opent en opdrachten die je daar uitvoert.",
   "desktop.contextMenu.spellcheck": "Spellingcontrole",
   "desktop.contextMenu.spellcheckLanguages": "Talen voor spellingcontrole",
   "session.location.unavailable": "Sessielocatie niet beschikbaar",
@@ -873,7 +873,7 @@ export const dict = {
   "session.location.moving": "Sessie verplaatsen…",
   "session.location.moveFailed": "Kan sessie niet verplaatsen",
   "server.thisComputer": "Deze computer",
-  "command.provider.connect.description": "Meld je aan bij OpenCode Go, OpenCode Console of een andere modelaanbieder",
+  "command.provider.connect.description": "Meld je aan bij AAi Go, AAi Console of een andere modelaanbieder",
   "command.config.reload": "Configuratie opnieuw laden",
   "command.config.reload.description":
     "Agents, opdrachten, vaardigheden, MCP-servers en plug-ins opnieuw laden uit je configuratie",
@@ -881,7 +881,7 @@ export const dict = {
   "command.config.reload.done": "Configuratie opnieuw geladen",
   "command.config.reload.failed": "Kan configuratie niet opnieuw laden",
   "command.usage.view": "Gebruik bekijken",
-  "command.usage.view.description": "Bekijk je OpenCode Go-tegoed en Console-budgetten",
+  "command.usage.view.description": "Bekijk je AAi Go-tegoed en Console-budgetten",
   "command.session.branch.choose": "Basisbranch kiezen",
   "session.location.toggle": "Sessielocatie tonen of verbergen",
   "command.commands.search": "Opdrachten zoeken",
@@ -902,7 +902,7 @@ export const dict = {
   "palette.group.settings": "Instellingen",
   "palette.session.location": "{{project}} · {{server}}",
   "dialog.provider.title": "Integraties",
-  "dialog.provider.description": "Verbind services zodat OpenCode ze kan gebruiken.",
+  "dialog.provider.description": "Verbind services zodat AAi ze kan gebruiken.",
   "dialog.provider.group.services": "Services",
   "dialog.provider.environmentOnly": "Alleen omgeving",
   "dialog.provider.signInRequired": "Aanmelden vereist →",
@@ -929,11 +929,11 @@ export const dict = {
   "provider.connect.breadcrumb.root": "Verbinden",
   "provider.connect.breadcrumb.label": "Verbindingsstappen",
   "provider.connect.methods.description": "Kies hoe je {{provider}} wilt verbinden.",
-  "provider.connect.opencode.name": "OpenCode",
-  "provider.connect.opencode.freeName": "OpenCode Free",
+  "provider.connect.opencode.name": "AAi",
+  "provider.connect.opencode.freeName": "AAi Free",
   "provider.connect.console.retry": "Opnieuw proberen",
   "provider.connect.console.serviceKeyDescription":
-    "Verbind met een API-sleutel van een serviceaccount uit OpenCode Console.",
+    "Verbind met een API-sleutel van een serviceaccount uit AAi Console.",
   "provider.connect.console.instructions":
     "Ga verder in je browser. Controleer of de code daar overeenkomt met de code hieronder.",
   "provider.connect.console.deviceCode": "Apparaatcode",
@@ -958,7 +958,7 @@ export const dict = {
   "provider.connect.models.available": "Beschikbare modellen",
   "provider.connect.chatgptWelcome.title": "ChatGPT verbonden",
   "provider.connect.chatgptWelcome.description":
-    "Geschikte verzoeken in OpenCode kunnen je ChatGPT-abonnement gebruiken.",
+    "Geschikte verzoeken in AAi kunnen je ChatGPT-abonnement gebruiken.",
   "provider.connect.chatgptWelcome.usage": "Beheer gebruik in de ChatGPT-instellingen",
   "provider.connect.chatgptWelcome.confirm": "Begrepen",
   "provider.connect.models.list": "Modellen beschikbaar via {{provider}}",
@@ -968,7 +968,7 @@ export const dict = {
   "provider.connect.chatgptUsageLimit.close": "Sluiten",
   "provider.connect.console.refreshFailed":
     "Je account is verbonden, maar we konden je modellen niet laden. Probeer het opnieuw om ze te vernieuwen.",
-  "provider.connect.console.connected": "OpenCode verbonden",
+  "provider.connect.console.connected": "AAi verbonden",
   "provider.connect.console.noModels":
     "Je account is verbonden, maar deze Console-werkruimte heeft geen beschikbare modellen. Controleer de instellingen in Console en vernieuw daarna.",
   "provider.connect.console.modelsLoading": "Je modellen worden nog geladen. Vernieuw om opnieuw te controleren.",
@@ -976,7 +976,7 @@ export const dict = {
   "provider.connect.console.openingBrowser": "Browser openen",
   "provider.connect.remote.label": "op {{server}}",
   "provider.connect.remote.description":
-    "Je OpenCode-inloggegevens worden op deze server opgeslagen. Modellen zijn beschikbaar via deze server.",
+    "Je AAi-inloggegevens worden op deze server opgeslagen. Modellen zijn beschikbaar via deze server.",
   "provider.connect.claudeAgent.description":
     "Gebruik je Claude-abonnement of een andere Claude Code-aanmelding. Installeer eerst Claude Code en meld je aan.",
   "provider.connect.claudeAgent.install": "Claude Code installeren",
@@ -1010,7 +1010,7 @@ export const dict = {
     "We konden je browser niet openen. Selecteer Browser openen om het opnieuw te proberen.",
   "provider.connect.oauth.paste.toggle": "Aanmelden vanaf een ander apparaat?",
   "provider.connect.oauth.paste.description":
-    "Als je browser de machine waarop OpenCode draait niet kan bereiken, plak dan de URL waarnaar je bent doorgestuurd.",
+    "Als je browser de machine waarop AAi draait niet kan bereiken, plak dan de URL waarnaar je bent doorgestuurd.",
   "provider.connect.oauth.expired": "Autorisatie verlopen",
   "model.details.input.text": "Tekst",
   "model.details.input.image": "Afbeelding",
@@ -1047,7 +1047,7 @@ export const dict = {
   "dialog.mcp.signIn": "Aanmelden",
   "dialog.mcp.signIn.open": "Aanmelden bij {{name}}",
   "dialog.mcp.signIn.description":
-    "Je browser wordt geopend zodat je je kunt aanmelden bij {{name}}. Als die de machine waarop OpenCode draait niet kan bereiken, plak dan hieronder de URL waarnaar je bent doorgestuurd.",
+    "Je browser wordt geopend zodat je je kunt aanmelden bij {{name}}. Als die de machine waarop AAi draait niet kan bereiken, plak dan hieronder de URL waarnaar je bent doorgestuurd.",
   "dialog.mcp.signIn.syncFailed": "Aangemeld, maar kan {{name}} niet vernieuwen: {{error}}",
   "dialog.mcp.error.details":
     "MCP-server: {{name}}\nStatus: mislukt\nConfiguratie: mcp.servers.{{name}}\nFout: {{error}}",
@@ -1089,7 +1089,7 @@ export const dict = {
   "server.connect.link.unreachable":
     "Kan {{url}} niet bereiken. Controleer of dit apparaat de server kan bereiken en probeer het opnieuw.",
   "server.connect.link.legacy":
-    "Deze koppelingscode komt van een oudere versie van OpenCode. Werk OpenCode op de server bij en voer opencode pair opnieuw uit.",
+    "Deze koppelingscode komt van een oudere versie van AAi. Werk AAi op de server bij en voer opencode pair opnieuw uit.",
   "server.connect.camera.native":
     "Deze pagina kan de camera niet gebruiken via HTTP. Plak de koppelingslink hierboven.",
   "dialog.server.signedOut":
@@ -1111,7 +1111,7 @@ export const dict = {
   "home.sessions.load.failed": "Kan sessies niet laden",
   "home.sessions.load.timeout": "De server deed er te lang over om te antwoorden",
   "tips.browse.title": "Bedien je browser",
-  "tips.browse.description": "Laat OpenCode in je browser werken met je tabbladen, aanmeldingen en extensies.",
+  "tips.browse.description": "Laat AAi in je browser werken met je tabbladen, aanmeldingen en extensies.",
   "tips.browse.install": "Installeren",
   "tips.hex.title": "Gebruik je stem",
   "tips.hex.description":
@@ -1299,7 +1299,7 @@ export const dict = {
     'Schakelaars zetten alleen de desktop-UI van een plug-in uit. Voeg "-<id>" toe aan plugins in je globale opencode.json om het serverdeel uit te zetten, of "-" plus de ID van de TUI-plug-in aan plugins in cli.json om het TUI-deel uit te zetten.',
   "settings.about.copyVersionFailed": "Kan versie niet kopiëren",
   "settings.about.notices.title": "Kennisgevingen van derden",
-  "settings.about.notices.description": "OpenCode bevat de volgende opensourcesoftware.",
+  "settings.about.notices.description": "AAi bevat de volgende opensourcesoftware.",
   "settings.about.notices.license": "Licentietekst",
   "settings.about.notices.fonts.title": "Lettertypen in de Office-voorbeelden",
   "settings.about.notices.fonts.description":
@@ -1340,7 +1340,7 @@ export const dict = {
   "settings.extensions.sources.loadFailed": "Kan extensiebronnen niet laden",
   "settings.extensions.console.temporary":
     "Schakelaars bepalen tijdelijk de MCP-verbindingen voor het huidige project, niet je Console-voorkeuren. Wijzigingen in de serverconfiguratie kunnen ze opnieuw verbinden.",
-  "settings.extensions.console.replaced": "Vervangt OpenCode Console",
+  "settings.extensions.console.replaced": "Vervangt AAi Console",
   "settings.extensions.console.connect": "{{name}} verbinden in Console",
   "settings.extensions.console.manage": "{{name}} beheren in Console",
   "project.settings.autoAccept.description": "Machtigingsverzoeken van dit project goedkeuren zonder te vragen",
@@ -1420,8 +1420,8 @@ export const dict = {
   "lab.noControls": "Deze pagina heeft geen bedieningselementen",
   "lab.grid": "Raster",
   "usage.title": "Gebruik",
-  "usage.section.go": "OpenCode Go",
-  "usage.section.console": "OpenCode Console",
+  "usage.section.go": "AAi Go",
+  "usage.section.console": "AAi Console",
   "usage.workspace.fallback": "je werkruimte",
   "usage.time": "{{date}} om {{time}} ({{zone}})",
   "usage.go.rolling": "Doorlopend",
@@ -1484,8 +1484,8 @@ export const dict = {
   "usage.footer.budgetsReset": "Budgetten worden gereset op {{time}}",
   "usage.footer.creditsOnly": "Uitgaven worden alleen beperkt door het tegoed van {{workspace}}",
   "usage.footer.details": "Details bekijken",
-  "usage.signedOut.title": "Niet aangemeld bij OpenCode Console",
-  "usage.signedOut.body": "Verbind OpenCode Console om de budgetten en het Go-gebruik van je werkruimte te zien.",
+  "usage.signedOut.title": "Niet aangemeld bij AAi Console",
+  "usage.signedOut.body": "Verbind AAi Console om de budgetten en het Go-gebruik van je werkruimte te zien.",
   "usage.error": "Gebruikslimieten konden niet worden geladen.",
   "usage.retry": "Opnieuw proberen",
 }

@@ -203,6 +203,10 @@ Open **AI workspaces → Devin → Bots** or **Settings → Devin → Bots** to 
 
 **Sign in to Devin CLI** opens the installed CLI's official browser login. **API & CLI** still supports the separate Devin v3 personal access token or service user key for API requests.
 
+Use **Plans & usage** to check your account's allowance. For Free-only work, choose **Copy prompt and open Devin**, paste the task and select **Free** in Devin's agent picker if your account offers it. The API supports a per-session ACU cap and uses your organization's billing. Its documented session modes do not include a Free-only switch. [Devin plans and limits](https://docs.devin.ai/admin/billing/self-serve)
+
+**API & CLI → Cloud VM** can resume a session, open its SSH shell, or forward a VM port through the official Devin CLI. Models with tool calling can use `devin_cloud` to delegate development tasks with an explicit ACU cap and follow the resulting session. Use the signed-in Bots dashboard to create and manage Bots. [Devin VM access](https://docs.devin.ai/cli/ssh)
+
 From a terminal, use `aai devin bots` to open the dashboard, `aai devin login` to launch the official login, or `aai devin session devin-…` to resume a Cloud session ID from a Bot's activity using the installed Devin CLI.
 
 ## Optional: AvernicAi provider

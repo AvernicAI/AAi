@@ -142,7 +142,7 @@ export const dict = {
   "dialog.model.empty": "Asnjë rezultat modeli",
   "dialog.model.manage": "Menaxhoni modelet",
   "dialog.model.manage.description": "Personalizo cilat modele shfaqen në përzgjedhësin e modelit.",
-  "dialog.model.unpaid.freeModels.title": "Modele falas të ofruara nga OpenCode",
+  "dialog.model.unpaid.freeModels.title": "Modele falas të ofruara nga AAi",
   "dialog.model.unpaid.addMore.title": "Shtoni më shumë modele nga ofruesit e njohur",
   "dialog.model.unpaid.viewMoreProviders": "Shiko mbi 70 ofrues të tjerë",
   "dialog.provider.viewAll": "Shfaq më shumë ofrues",
@@ -837,22 +837,22 @@ export const dict = {
   "voice.captions.hide": "Fshih titrat",
   "voice.connecting": "Po lidhet…",
   "voice.you": "Ju:",
-  "voice.assistant": "OpenCode:",
+  "voice.assistant": "AAi:",
   "voice.failure.unavailable": "Thirrjet zanore kërkojnë një çelës API të OpenAI në këtë server.",
   "voice.failure.microphone": "Për të thirrur kërkohet qasja në mikrofon.",
   "voice.failure.dropped": "Thirrja u shkëput.",
   "voice.failure.connection": "Thirrja nuk mund të lidhej.",
-  "desktop.microphoneUsage": "OpenCode përdor mikrofonin tuaj për thirrjet zanore.",
+  "desktop.microphoneUsage": "AAi përdor mikrofonin tuaj për thirrjet zanore.",
   "desktop.documentsFolderUsage":
-    "OpenCode përdor skedarët në dosjen Dokumentet për projektet që hapni dhe komandat që ekzekutoni atje.",
+    "AAi përdor skedarët në dosjen Dokumentet për projektet që hapni dhe komandat që ekzekutoni atje.",
   "desktop.desktopFolderUsage":
-    "OpenCode përdor skedarët në Desktop për projektet që hapni dhe komandat që ekzekutoni atje.",
+    "AAi përdor skedarët në Desktop për projektet që hapni dhe komandat që ekzekutoni atje.",
   "desktop.downloadsFolderUsage":
-    "OpenCode përdor skedarët në dosjen Shkarkimet për projektet që hapni dhe komandat që ekzekutoni atje.",
+    "AAi përdor skedarët në dosjen Shkarkimet për projektet që hapni dhe komandat që ekzekutoni atje.",
   "desktop.networkVolumesUsage":
-    "OpenCode përdor skedarët në vëllimet e rrjetit për projektet që hapni dhe komandat që ekzekutoni atje.",
+    "AAi përdor skedarët në vëllimet e rrjetit për projektet që hapni dhe komandat që ekzekutoni atje.",
   "desktop.removableVolumesUsage":
-    "OpenCode përdor skedarët në vëllimet e lëvizshme për projektet që hapni dhe komandat që ekzekutoni atje.",
+    "AAi përdor skedarët në vëllimet e lëvizshme për projektet që hapni dhe komandat që ekzekutoni atje.",
   "desktop.contextMenu.spellcheck": "Kontrolli drejtshkrimor",
   "desktop.contextMenu.spellcheckLanguages": "Gjuhët e kontrollit drejtshkrimor",
   "session.location.unavailable": "Vendndodhja e sesionit nuk është e disponueshme",
@@ -864,7 +864,7 @@ export const dict = {
   "session.location.moving": "Po zhvendoset sesioni…",
   "session.location.moveFailed": "Zhvendosja e sesionit dështoi",
   "server.thisComputer": "Ky kompjuter",
-  "command.provider.connect.description": "Hyni në OpenCode Go, OpenCode Console ose një ofrues tjetër modelesh",
+  "command.provider.connect.description": "Hyni në AAi Go, AAi Console ose një ofrues tjetër modelesh",
   "command.config.reload": "Ringarko konfigurimin",
   "command.config.reload.description":
     "Ringarko agjentët, komandat, aftësitë, serverët MCP dhe shtojcat nga konfigurimi juaj",
@@ -872,7 +872,7 @@ export const dict = {
   "command.config.reload.done": "Konfigurimi u ringarkua",
   "command.config.reload.failed": "Konfigurimi nuk mund të ringarkohej",
   "command.usage.view": "Shiko përdorimin",
-  "command.usage.view.description": "Shihni kuotën e OpenCode Go dhe buxhetet e Console",
+  "command.usage.view.description": "Shihni kuotën e AAi Go dhe buxhetet e Console",
   "command.session.branch.choose": "Zgjidhni degën bazë",
   "session.location.toggle": "Shfaq/fshih vendndodhjen e sesionit",
   "command.commands.search": "Kërko komanda",
@@ -893,7 +893,7 @@ export const dict = {
   "palette.group.settings": "Cilësimet",
   "palette.session.location": "{{project}} · {{server}}",
   "dialog.provider.title": "Integrimet",
-  "dialog.provider.description": "Lidhni shërbime që OpenCode t'i përdorë.",
+  "dialog.provider.description": "Lidhni shërbime që AAi t'i përdorë.",
   "dialog.provider.group.services": "Shërbimet",
   "dialog.provider.environmentOnly": "Vetëm nga mjedisi",
   "dialog.provider.signInRequired": "Kërkohet hyrja →",
@@ -920,11 +920,11 @@ export const dict = {
   "provider.connect.breadcrumb.root": "Lidhu",
   "provider.connect.breadcrumb.label": "Hapat e lidhjes",
   "provider.connect.methods.description": "Zgjidhni si të lidhni {{provider}}.",
-  "provider.connect.opencode.name": "OpenCode",
-  "provider.connect.opencode.freeName": "OpenCode Free",
+  "provider.connect.opencode.name": "AAi",
+  "provider.connect.opencode.freeName": "AAi Free",
   "provider.connect.console.retry": "Provo sërish",
   "provider.connect.console.serviceKeyDescription":
-    "Lidhuni me një çelës API të llogarisë së shërbimit nga OpenCode Console.",
+    "Lidhuni me një çelës API të llogarisë së shërbimit nga AAi Console.",
   "provider.connect.console.instructions":
     "Vazhdoni në shfletues. Konfirmoni që kodi i shfaqur atje përputhet me atë më poshtë.",
   "provider.connect.console.deviceCode": "Kodi i pajisjes",
@@ -948,7 +948,7 @@ export const dict = {
   "provider.connect.models.available": "Modelet e disponueshme",
   "provider.connect.chatgptWelcome.title": "ChatGPT u lidh",
   "provider.connect.chatgptWelcome.description":
-    "Kërkesat e përshtatshme në OpenCode mund të përdorin planin tuaj ChatGPT.",
+    "Kërkesat e përshtatshme në AAi mund të përdorin planin tuaj ChatGPT.",
   "provider.connect.chatgptWelcome.usage": "Menaxhoni përdorimin te cilësimet e ChatGPT",
   "provider.connect.chatgptWelcome.confirm": "Në rregull",
   "provider.connect.models.list": "Modelet e disponueshme nga {{provider}}",
@@ -958,7 +958,7 @@ export const dict = {
   "provider.connect.chatgptUsageLimit.close": "Mbylle",
   "provider.connect.console.refreshFailed":
     "Llogaria juaj është e lidhur, por nuk mundëm të ngarkonim modelet. Provoni sërish për t'i rifreskuar.",
-  "provider.connect.console.connected": "OpenCode u lidh",
+  "provider.connect.console.connected": "AAi u lidh",
   "provider.connect.console.noModels":
     "Llogaria juaj është e lidhur, por kjo hapësirë pune e Console nuk ka modele të disponueshme. Kontrolloni konfigurimin në Console, pastaj rifreskoni.",
   "provider.connect.console.modelsLoading": "Modelet tuaja po ngarkohen ende. Rifreskoni për të kontrolluar sërish.",
@@ -966,7 +966,7 @@ export const dict = {
   "provider.connect.console.openingBrowser": "Po hapet shfletuesi",
   "provider.connect.remote.label": "në {{server}}",
   "provider.connect.remote.description":
-    "Kredencialet tuaja të OpenCode do të ruhen në këtë server. Modelet do të jenë të disponueshme përmes këtij serveri.",
+    "Kredencialet tuaja të AAi do të ruhen në këtë server. Modelet do të jenë të disponueshme përmes këtij serveri.",
   "provider.connect.claudeAgent.description":
     "Përdorni planin tuaj Claude ose një hyrje tjetër në Claude Code. Fillimisht instaloni Claude Code dhe hyni.",
   "provider.connect.claudeAgent.install": "Instalo Claude Code",
@@ -1000,7 +1000,7 @@ export const dict = {
     "Nuk mundëm të hapnim shfletuesin. Zgjidhni Hap shfletuesin për të provuar sërish.",
   "provider.connect.oauth.paste.toggle": "Po hyni nga një pajisje tjetër?",
   "provider.connect.oauth.paste.description":
-    "Nëse shfletuesi nuk arrin te makina ku ekzekutohet OpenCode, ngjitni URL-në ku u ridrejtua.",
+    "Nëse shfletuesi nuk arrin te makina ku ekzekutohet AAi, ngjitni URL-në ku u ridrejtua.",
   "provider.connect.oauth.expired": "Autorizimi skadoi",
   "model.details.input.text": "Tekst",
   "model.details.input.image": "Imazh",
@@ -1037,7 +1037,7 @@ export const dict = {
   "dialog.mcp.signIn": "Hyr",
   "dialog.mcp.signIn.open": "Hyr në {{name}}",
   "dialog.mcp.signIn.description":
-    "Shfletuesi do të hapet që të hyni në {{name}}. Nëse nuk arrin te makina ku ekzekutohet OpenCode, ngjitni më poshtë URL-në ku u ridrejtua.",
+    "Shfletuesi do të hapet që të hyni në {{name}}. Nëse nuk arrin te makina ku ekzekutohet AAi, ngjitni më poshtë URL-në ku u ridrejtua.",
   "dialog.mcp.signIn.syncFailed": "Hyrja u krye, por {{name}} nuk mund të rifreskohej: {{error}}",
   "dialog.mcp.error.details":
     "Serveri MCP: {{name}}\nStatusi: dështoi\nKonfigurimi: mcp.servers.{{name}}\nGabimi: {{error}}",
@@ -1079,7 +1079,7 @@ export const dict = {
   "server.connect.link.unreachable":
     "{{url}} nuk u arrit. Kontrolloni që kjo pajisje mund të arrijë serverin, pastaj provoni sërish.",
   "server.connect.link.legacy":
-    "Ky kod çiftimi është nga një version më i vjetër i OpenCode. Përditësoni OpenCode në server, pastaj ekzekutoni sërish opencode pair.",
+    "Ky kod çiftimi është nga një version më i vjetër i AAi. Përditësoni AAi në server, pastaj ekzekutoni sërish opencode pair.",
   "server.connect.camera.native":
     "Kjo faqe nuk mund të përdorë kamerën përmes HTTP. Ngjitni lidhjen e çiftimit më lart.",
   "dialog.server.signedOut":
@@ -1100,7 +1100,7 @@ export const dict = {
   "home.sessions.load.failed": "Sesionet nuk mund të ngarkoheshin",
   "home.sessions.load.timeout": "Serveri vonoi shumë të përgjigjej",
   "tips.browse.title": "Kontrolloni shfletuesin tuaj",
-  "tips.browse.description": "Lejoni OpenCode të punojë në shfletuesin tuaj me skedat, hyrjet dhe zgjerimet tuaja.",
+  "tips.browse.description": "Lejoni AAi të punojë në shfletuesin tuaj me skedat, hyrjet dhe zgjerimet tuaja.",
   "tips.browse.install": "Instalo",
   "tips.hex.title": "Përdorni zërin tuaj",
   "tips.hex.description":
@@ -1288,7 +1288,7 @@ export const dict = {
     'Çelësat çaktivizojnë vetëm ndërfaqen desktop të një shtojce. Shtoni "-<id>" te plugins në opencode.json global për të çaktivizuar pjesën e saj të serverit, ose "-" dhe ID-në e shtojcës TUI te plugins në cli.json për të çaktivizuar pjesën TUI.',
   "settings.about.copyVersionFailed": "Kopjimi i versionit dështoi",
   "settings.about.notices.title": "Njoftimet e palëve të treta",
-  "settings.about.notices.description": "OpenCode përfshin softuerin me burim të hapur të mëposhtëm.",
+  "settings.about.notices.description": "AAi përfshin softuerin me burim të hapur të mëposhtëm.",
   "settings.about.notices.license": "Teksti i licencës",
   "settings.about.notices.fonts.title": "Fontet në pamjet paraprake të Office",
   "settings.about.notices.fonts.description":
@@ -1330,7 +1330,7 @@ export const dict = {
   "settings.extensions.sources.loadFailed": "Burimet e zgjerimeve nuk mund të ngarkoheshin",
   "settings.extensions.console.temporary":
     "Çelësat kontrollojnë përkohësisht lidhjet MCP për projektin aktual, jo preferencat tuaja në Console. Ndryshimet e konfigurimit të serverit mund t'i rilidhin.",
-  "settings.extensions.console.replaced": "Zëvendëson OpenCode Console",
+  "settings.extensions.console.replaced": "Zëvendëson AAi Console",
   "settings.extensions.console.connect": "Lidh {{name}} në Console",
   "settings.extensions.console.manage": "Menaxho {{name}} në Console",
   "project.settings.autoAccept.description": "Miratoni kërkesat për leje të këtij projekti pa pyetur",
@@ -1408,8 +1408,8 @@ export const dict = {
   "lab.noControls": "Kjo faqe nuk ka kontrolle",
   "lab.grid": "Rrjeta",
   "usage.title": "Përdorimi",
-  "usage.section.go": "OpenCode Go",
-  "usage.section.console": "OpenCode Console",
+  "usage.section.go": "AAi Go",
+  "usage.section.console": "AAi Console",
   "usage.workspace.fallback": "hapësira juaj e punës",
   "usage.time": "{{date}} në {{time}} ({{zone}})",
   "usage.go.rolling": "Rrëshqitëse",
@@ -1472,8 +1472,8 @@ export const dict = {
   "usage.footer.budgetsReset": "Buxhetet rivendosen {{time}}",
   "usage.footer.creditsOnly": "Shpenzimi kufizohet vetëm nga kreditet e {{workspace}}",
   "usage.footer.details": "Shiko detajet",
-  "usage.signedOut.title": "Nuk keni hyrë në OpenCode Console",
-  "usage.signedOut.body": "Lidhni OpenCode Console për të parë buxhetet e hapësirës së punës dhe përdorimin e Go.",
+  "usage.signedOut.title": "Nuk keni hyrë në AAi Console",
+  "usage.signedOut.body": "Lidhni AAi Console për të parë buxhetet e hapësirës së punës dhe përdorimin e Go.",
   "usage.error": "Kufijtë e përdorimit nuk mund të ngarkoheshin.",
   "usage.retry": "Provo sërish",
 }

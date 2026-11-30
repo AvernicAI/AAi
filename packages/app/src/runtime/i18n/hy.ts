@@ -142,7 +142,7 @@ export const dict = {
   "dialog.model.empty": "Մոդելի արդյունքներ չկա",
   "dialog.model.manage": "Կառավարել մոդելները",
   "dialog.model.manage.description": "Անհատականացրեք, թե որ մոդելները կհայտնվեն մոդելի ընտրիչում:",
-  "dialog.model.unpaid.freeModels.title": "Անվճար մոդելները տրամադրվում են OpenCode",
+  "dialog.model.unpaid.freeModels.title": "Անվճար մոդելները տրամադրվում են AAi",
   "dialog.model.unpaid.addMore.title": "Ավելացնել ավելի շատ մոդելներ հանրաճանաչ մատակարարներից",
   "dialog.model.unpaid.viewMoreProviders": "Տես 70+ այլ մատակարարներ",
   "dialog.provider.viewAll": "Ցույց տալ ավելի շատ մատակարարներ",
@@ -834,22 +834,22 @@ export const dict = {
   "voice.captions.hide": "Թաքցնել ենթագրերը",
   "voice.connecting": "Միացում…",
   "voice.you": "Դուք՝",
-  "voice.assistant": "OpenCode՝",
+  "voice.assistant": "AAi՝",
   "voice.failure.unavailable": "Ձայնային զանգերի համար այս սերվերում անհրաժեշտ է OpenAI API բանալի։",
   "voice.failure.microphone": "Զանգելու համար անհրաժեշտ է խոսափողի հասանելիություն։",
   "voice.failure.dropped": "Զանգն անջատվեց։",
   "voice.failure.connection": "Չհաջողվեց միացնել զանգը։",
-  "desktop.microphoneUsage": "OpenCode-ն օգտագործում է ձեր խոսափողը ձայնային զանգերի համար։",
+  "desktop.microphoneUsage": "AAi-ն օգտագործում է ձեր խոսափողը ձայնային զանգերի համար։",
   "desktop.documentsFolderUsage":
-    "OpenCode-ն օգտագործում է ձեր Documents թղթապանակի ֆայլերը այնտեղ բացվող նախագծերի և գործարկվող հրամանների համար։",
+    "AAi-ն օգտագործում է ձեր Documents թղթապանակի ֆայլերը այնտեղ բացվող նախագծերի և գործարկվող հրամանների համար։",
   "desktop.desktopFolderUsage":
-    "OpenCode-ն օգտագործում է ձեր Desktop-ի ֆայլերը այնտեղ բացվող նախագծերի և գործարկվող հրամանների համար։",
+    "AAi-ն օգտագործում է ձեր Desktop-ի ֆայլերը այնտեղ բացվող նախագծերի և գործարկվող հրամանների համար։",
   "desktop.downloadsFolderUsage":
-    "OpenCode-ն օգտագործում է ձեր Downloads թղթապանակի ֆայլերը այնտեղ բացվող նախագծերի և գործարկվող հրամանների համար։",
+    "AAi-ն օգտագործում է ձեր Downloads թղթապանակի ֆայլերը այնտեղ բացվող նախագծերի և գործարկվող հրամանների համար։",
   "desktop.networkVolumesUsage":
-    "OpenCode-ն օգտագործում է ցանցային կրիչների ֆայլերը այնտեղ բացվող նախագծերի և գործարկվող հրամանների համար։",
+    "AAi-ն օգտագործում է ցանցային կրիչների ֆայլերը այնտեղ բացվող նախագծերի և գործարկվող հրամանների համար։",
   "desktop.removableVolumesUsage":
-    "OpenCode-ն օգտագործում է շարժական կրիչների ֆայլերը այնտեղ բացվող նախագծերի և գործարկվող հրամանների համար։",
+    "AAi-ն օգտագործում է շարժական կրիչների ֆայլերը այնտեղ բացվող նախագծերի և գործարկվող հրամանների համար։",
   "desktop.contextMenu.spellcheck": "Ուղղագրության ստուգում",
   "desktop.contextMenu.spellcheckLanguages": "Ուղղագրության ստուգման լեզուներ",
   "session.location.unavailable": "Նիստի գտնվելու վայրն անհասանելի է",
@@ -861,7 +861,7 @@ export const dict = {
   "session.location.moving": "Նիստը տեղափոխվում է…",
   "session.location.moveFailed": "Չհաջողվեց տեղափոխել նիստը",
   "server.thisComputer": "Այս համակարգիչը",
-  "command.provider.connect.description": "Մուտք գործեք OpenCode Go, OpenCode Console կամ մոդելների այլ մատակարար",
+  "command.provider.connect.description": "Մուտք գործեք AAi Go, AAi Console կամ մոդելների այլ մատակարար",
   "command.config.reload": "Վերբեռնել կազմաձևումը",
   "command.config.reload.description":
     "Վերբեռնել գործակալները, հրամանները, հմտությունները, MCP սերվերները և պլագինները ձեր կազմաձևից",
@@ -869,7 +869,7 @@ export const dict = {
   "command.config.reload.done": "Կազմաձևումը վերբեռնված է",
   "command.config.reload.failed": "Չհաջողվեց վերբեռնել կազմաձևումը",
   "command.usage.view": "Դիտել օգտագործումը",
-  "command.usage.view.description": "Տեսեք ձեր OpenCode Go սահմանաչափը և Console բյուջեները",
+  "command.usage.view.description": "Տեսեք ձեր AAi Go սահմանաչափը և Console բյուջեները",
   "command.session.branch.choose": "Ընտրել հիմնական ճյուղը",
   "session.location.toggle": "Փոխարկել նիստի գտնվելու վայրը",
   "command.commands.search": "Որոնել հրամաններ",
@@ -890,7 +890,7 @@ export const dict = {
   "palette.group.settings": "Կարգավորումներ",
   "palette.session.location": "{{project}} · {{server}}",
   "dialog.provider.title": "Ինտեգրումներ",
-  "dialog.provider.description": "Միացրեք ծառայություններ, որպեսզի OpenCode-ը կարողանա օգտագործել դրանք։",
+  "dialog.provider.description": "Միացրեք ծառայություններ, որպեսզի AAi-ը կարողանա օգտագործել դրանք։",
   "dialog.provider.group.services": "Ծառայություններ",
   "dialog.provider.environmentOnly": "Միայն միջավայրից",
   "dialog.provider.signInRequired": "Անհրաժեշտ է մուտք գործել →",
@@ -917,10 +917,10 @@ export const dict = {
   "provider.connect.breadcrumb.root": "Միացում",
   "provider.connect.breadcrumb.label": "Միացման քայլեր",
   "provider.connect.methods.description": "Ընտրեք, թե ինչպես միացնել {{provider}}-ը։",
-  "provider.connect.opencode.name": "OpenCode",
-  "provider.connect.opencode.freeName": "OpenCode Free",
+  "provider.connect.opencode.name": "AAi",
+  "provider.connect.opencode.freeName": "AAi Free",
   "provider.connect.console.retry": "Կրկին փորձել",
-  "provider.connect.console.serviceKeyDescription": "Միացեք OpenCode Console-ի ծառայողական հաշվի API բանալիով։",
+  "provider.connect.console.serviceKeyDescription": "Միացեք AAi Console-ի ծառայողական հաշվի API բանալիով։",
   "provider.connect.console.instructions":
     "Շարունակեք ձեր դիտարկչում։ Հաստատեք, որ այնտեղ ցուցադրված կոդը համընկնում է ստորև նշվածի հետ։",
   "provider.connect.console.deviceCode": "Սարքի կոդ",
@@ -942,7 +942,7 @@ export const dict = {
   "provider.connect.models.available": "Հասանելի մոդելներ",
   "provider.connect.chatgptWelcome.title": "ChatGPT-ն միացված է",
   "provider.connect.chatgptWelcome.description":
-    "OpenCode-ի համապատասխան հարցումները կարող են օգտագործել ձեր ChatGPT պլանը։",
+    "AAi-ի համապատասխան հարցումները կարող են օգտագործել ձեր ChatGPT պլանը։",
   "provider.connect.chatgptWelcome.usage": "Կառավարեք օգտագործումը ChatGPT-ի կարգավորումներում",
   "provider.connect.chatgptWelcome.confirm": "Հասկանալի է",
   "provider.connect.models.list": "{{provider}}-ից հասանելի մոդելներ",
@@ -953,7 +953,7 @@ export const dict = {
   "provider.connect.chatgptUsageLimit.close": "Փակել",
   "provider.connect.console.refreshFailed":
     "Ձեր հաշիվը միացված է, բայց չհաջողվեց բեռնել ձեր մոդելները։ Կրկին փորձեք՝ դրանք թարմացնելու համար։",
-  "provider.connect.console.connected": "OpenCode-ը միացված է",
+  "provider.connect.console.connected": "AAi-ը միացված է",
   "provider.connect.console.noModels":
     "Ձեր հաշիվը միացված է, բայց Console-ի այս աշխատանքային տարածքում հասանելի մոդելներ չկան։ Ստուգեք դրա կարգավորումը Console-ում, ապա թարմացրեք։",
   "provider.connect.console.modelsLoading": "Ձեր մոդելները դեռ բեռնվում են։ Թարմացրեք՝ կրկին ստուգելու համար։",
@@ -961,7 +961,7 @@ export const dict = {
   "provider.connect.console.openingBrowser": "Դիտարկիչը բացվում է",
   "provider.connect.remote.label": "{{server}}-ում",
   "provider.connect.remote.description":
-    "Ձեր OpenCode հավատարմագրերը կպահվեն այս սերվերում։ Մոդելները հասանելի կլինեն այս սերվերի միջոցով։",
+    "Ձեր AAi հավատարմագրերը կպահվեն այս սերվերում։ Մոդելները հասանելի կլինեն այս սերվերի միջոցով։",
   "provider.connect.claudeAgent.description":
     "Օգտագործեք ձեր Claude պլանը կամ Claude Code-ի այլ մուտք։ Նախ տեղադրեք Claude Code-ը և մուտք գործեք։",
   "provider.connect.claudeAgent.install": "Տեղադրել Claude Code",
@@ -995,7 +995,7 @@ export const dict = {
     "Չհաջողվեց բացել ձեր դիտարկիչը։ Ընտրեք «Բացել դիտարկիչը»՝ կրկին փորձելու համար։",
   "provider.connect.oauth.paste.toggle": "Մուտք եք գործում այլ սարքի՞ց",
   "provider.connect.oauth.paste.description":
-    "Եթե ձեր դիտարկիչը չի կարողանում հասնել OpenCode-ն աշխատեցնող մեքենային, տեղադրեք այն URL-ը, որին այն վերահղվել է։",
+    "Եթե ձեր դիտարկիչը չի կարողանում հասնել AAi-ն աշխատեցնող մեքենային, տեղադրեք այն URL-ը, որին այն վերահղվել է։",
   "provider.connect.oauth.expired": "Լիազորման ժամկետը սպառվեց",
   "model.details.input.text": "Տեքստ",
   "model.details.input.image": "Պատկեր",
@@ -1032,7 +1032,7 @@ export const dict = {
   "dialog.mcp.signIn": "Մուտք գործել",
   "dialog.mcp.signIn.open": "Մուտք գործել {{name}}",
   "dialog.mcp.signIn.description":
-    "Ձեր դիտարկիչը կբացվի, որպեսզի կարողանաք մուտք գործել {{name}}։ Եթե այն չի կարողանում հասնել OpenCode-ն աշխատեցնող մեքենային, տեղադրեք ստորև այն URL-ը, որին այն վերահղվել է։",
+    "Ձեր դիտարկիչը կբացվի, որպեսզի կարողանաք մուտք գործել {{name}}։ Եթե այն չի կարողանում հասնել AAi-ն աշխատեցնող մեքենային, տեղադրեք ստորև այն URL-ը, որին այն վերահղվել է։",
   "dialog.mcp.signIn.syncFailed": "Մուտքը կատարված է, բայց չհաջողվեց թարմացնել {{name}}-ը՝ {{error}}",
   "dialog.mcp.error.details":
     "MCP սերվեր՝ {{name}}\nԿարգավիճակ՝ ձախողված\nԿազմաձևում՝ mcp.servers.{{name}}\nՍխալ՝ {{error}}",
@@ -1073,7 +1073,7 @@ export const dict = {
   "server.connect.link.unreachable":
     "Չհաջողվեց հասնել {{url}}-ին։ Ստուգեք, որ այս սարքը կարող է հասնել սերվերին, ապա կրկին փորձեք։",
   "server.connect.link.legacy":
-    "Այս զուգակցման կոդը OpenCode-ի ավելի հին տարբերակից է։ Թարմացրեք OpenCode-ը սերվերում, ապա կրկին գործարկեք opencode pair։",
+    "Այս զուգակցման կոդը AAi-ի ավելի հին տարբերակից է։ Թարմացրեք AAi-ը սերվերում, ապա կրկին գործարկեք opencode pair։",
   "server.connect.camera.native": "Այս էջը չի կարող օգտագործել տեսախցիկը HTTP-ով։ Տեղադրեք զուգակցման հղումը վերևում։",
   "dialog.server.signedOut":
     "Այս սերվերում ձեր մուտքն այլևս վավեր չէ։ Տեղադրեք նոր զուգակցման հղում կամ մուտքագրեք սերվերի գաղտնաբառը։",
@@ -1094,7 +1094,7 @@ export const dict = {
   "home.sessions.load.timeout": "Սերվերը չափազանց երկար էր պատասխանում",
   "tips.browse.title": "Կառավարեք ձեր դիտարկիչը",
   "tips.browse.description":
-    "Թույլ տվեք OpenCode-ին աշխատել ձեր դիտարկչում՝ ձեր ներդիրներով, մուտքերով և ընդլայնումներով։",
+    "Թույլ տվեք AAi-ին աշխատել ձեր դիտարկչում՝ ձեր ներդիրներով, մուտքերով և ընդլայնումներով։",
   "tips.browse.install": "Տեղադրել",
   "tips.hex.title": "Օգտագործեք ձեր ձայնը",
   "tips.hex.description":
@@ -1282,7 +1282,7 @@ export const dict = {
     'Փոխարկիչներն անջատում են միայն պլագինի desktop ինտերֆեյսը։ Դրա սերվերային մասն անջատելու համար ձեր գլոբալ opencode.json-ի plugins-ում ավելացրեք "-<id>", իսկ TUI մասն անջատելու համար cli.json-ի plugins-ում ավելացրեք "-" և դրա TUI պլագինի ID-ն։',
   "settings.about.copyVersionFailed": "Չհաջողվեց պատճենել տարբերակը",
   "settings.about.notices.title": "Երրորդ կողմի ծանուցումներ",
-  "settings.about.notices.description": "OpenCode-ը ներառում է հետևյալ բաց կոդով ծրագրակազմը։",
+  "settings.about.notices.description": "AAi-ը ներառում է հետևյալ բաց կոդով ծրագրակազմը։",
   "settings.about.notices.license": "Արտոնագրի տեքստ",
   "settings.about.notices.fonts.title": "Տառատեսակներ Office նախադիտումներում",
   "settings.about.notices.fonts.description":
@@ -1324,7 +1324,7 @@ export const dict = {
   "settings.extensions.sources.loadFailed": "Չհաջողվեց բեռնել ընդլայնումների աղբյուրները",
   "settings.extensions.console.temporary":
     "Փոխարկիչները ժամանակավորապես կառավարում են ընթացիկ նախագծի MCP միացումները, ոչ թե ձեր Console նախընտրությունները։ Սերվերի կազմաձևման փոփոխությունները կարող են դրանք վերամիացնել։",
-  "settings.extensions.console.replaced": "Փոխարինում է OpenCode Console-ին",
+  "settings.extensions.console.replaced": "Փոխարինում է AAi Console-ին",
   "settings.extensions.console.connect": "Միացնել {{name}}-ը Console-ում",
   "settings.extensions.console.manage": "Կառավարել {{name}}-ը Console-ում",
   "project.settings.autoAccept.description": "Հաստատել այս նախագծի թույլտվության հարցումներն առանց հարցնելու",
@@ -1405,8 +1405,8 @@ export const dict = {
   "lab.noControls": "Այս էջը կառավարման տարրեր չունի",
   "lab.grid": "Ցանց",
   "usage.title": "Օգտագործում",
-  "usage.section.go": "OpenCode Go",
-  "usage.section.console": "OpenCode Console",
+  "usage.section.go": "AAi Go",
+  "usage.section.console": "AAi Console",
   "usage.workspace.fallback": "ձեր աշխատանքային տարածքը",
   "usage.time": "{{date}}, {{time}} ({{zone}})",
   "usage.go.rolling": "Սահող",
@@ -1470,9 +1470,9 @@ export const dict = {
   "usage.footer.budgetsReset": "Բյուջեները կվերակայվեն {{time}}",
   "usage.footer.creditsOnly": "Ծախսերը սահմանափակված են միայն {{workspace}}-ի միավորներով",
   "usage.footer.details": "Դիտել մանրամասները",
-  "usage.signedOut.title": "Մուտք գործված չէ OpenCode Console",
+  "usage.signedOut.title": "Մուտք գործված չէ AAi Console",
   "usage.signedOut.body":
-    "Միացրեք OpenCode Console-ը՝ ձեր աշխատանքային տարածքի բյուջեներն ու Go-ի օգտագործումը տեսնելու համար։",
+    "Միացրեք AAi Console-ը՝ ձեր աշխատանքային տարածքի բյուջեներն ու Go-ի օգտագործումը տեսնելու համար։",
   "usage.error": "Չհաջողվեց բեռնել օգտագործման սահմանաչափերը։",
   "usage.retry": "Կրկին փորձել",
 }

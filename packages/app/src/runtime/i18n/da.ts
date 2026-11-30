@@ -285,7 +285,7 @@ export const dict = {
   "dialog.model.manage": "Administrer modeller",
   "dialog.model.manage.description": "Tilpas hvilke modeller der vises i modelvælgeren.",
 
-  "dialog.model.unpaid.freeModels.title": "Gratis modeller leveret af OpenCode",
+  "dialog.model.unpaid.freeModels.title": "Gratis modeller leveret af AAi",
   "dialog.model.unpaid.addMore.title": "Tilføj flere modeller fra populære udbydere",
   "dialog.model.unpaid.viewMoreProviders": "Se mere end 70 yderligere udbydere",
 
@@ -894,22 +894,22 @@ export const dict = {
   "voice.captions.hide": "Skjul undertekster",
   "voice.connecting": "Opretter forbindelse…",
   "voice.you": "Du:",
-  "voice.assistant": "OpenCode:",
+  "voice.assistant": "AAi:",
   "voice.failure.unavailable": "Stemmeopkald kræver en OpenAI API-nøgle på denne server.",
   "voice.failure.microphone": "Der kræves adgang til mikrofonen for at ringe op.",
   "voice.failure.dropped": "Opkaldet blev afbrudt.",
   "voice.failure.connection": "Kunne ikke forbinde opkaldet.",
-  "desktop.microphoneUsage": "OpenCode bruger din mikrofon til stemmeopkald.",
+  "desktop.microphoneUsage": "AAi bruger din mikrofon til stemmeopkald.",
   "desktop.documentsFolderUsage":
-    "OpenCode bruger filer i din Dokumenter-mappe til projekter, du åbner, og kommandoer, du kører der.",
+    "AAi bruger filer i din Dokumenter-mappe til projekter, du åbner, og kommandoer, du kører der.",
   "desktop.desktopFolderUsage":
-    "OpenCode bruger filer på dit skrivebord til projekter, du åbner, og kommandoer, du kører der.",
+    "AAi bruger filer på dit skrivebord til projekter, du åbner, og kommandoer, du kører der.",
   "desktop.downloadsFolderUsage":
-    "OpenCode bruger filer i din Overførsler-mappe til projekter, du åbner, og kommandoer, du kører der.",
+    "AAi bruger filer i din Overførsler-mappe til projekter, du åbner, og kommandoer, du kører der.",
   "desktop.networkVolumesUsage":
-    "OpenCode bruger filer på netværksdrev til projekter, du åbner, og kommandoer, du kører der.",
+    "AAi bruger filer på netværksdrev til projekter, du åbner, og kommandoer, du kører der.",
   "desktop.removableVolumesUsage":
-    "OpenCode bruger filer på flytbare drev til projekter, du åbner, og kommandoer, du kører der.",
+    "AAi bruger filer på flytbare drev til projekter, du åbner, og kommandoer, du kører der.",
   "desktop.contextMenu.spellcheck": "Stavekontrol",
   "desktop.contextMenu.spellcheckLanguages": "Sprog til stavekontrol",
   "session.location.unavailable": "Sessionens placering er ikke tilgængelig",
@@ -921,7 +921,7 @@ export const dict = {
   "session.location.moving": "Flytter session…",
   "session.location.moveFailed": "Kunne ikke flytte session",
   "server.thisComputer": "Denne computer",
-  "command.provider.connect.description": "Log ind på OpenCode Go, OpenCode Console eller en anden modeludbyder",
+  "command.provider.connect.description": "Log ind på AAi Go, AAi Console eller en anden modeludbyder",
   "command.config.reload": "Genindlæs konfiguration",
   "command.config.reload.description":
     "Genindlæs agenter, kommandoer, færdigheder, MCP-servere og plugins fra din konfiguration",
@@ -929,7 +929,7 @@ export const dict = {
   "command.config.reload.done": "Konfiguration genindlæst",
   "command.config.reload.failed": "Kunne ikke genindlæse konfiguration",
   "command.usage.view": "Se forbrug",
-  "command.usage.view.description": "Se din OpenCode Go-kvote og dine Console-budgetter",
+  "command.usage.view.description": "Se din AAi Go-kvote og dine Console-budgetter",
   "command.session.branch.choose": "Vælg basisgren",
   "session.location.toggle": "Vis eller skjul sessionens placering",
   "command.commands.search": "Søg i kommandoer",
@@ -950,7 +950,7 @@ export const dict = {
   "palette.group.settings": "Indstillinger",
   "palette.session.location": "{{project}} · {{server}}",
   "dialog.provider.title": "Integrationer",
-  "dialog.provider.description": "Forbind tjenester, så OpenCode kan bruge dem.",
+  "dialog.provider.description": "Forbind tjenester, så AAi kan bruge dem.",
   "dialog.provider.group.services": "Tjenester",
   "dialog.provider.environmentOnly": "Kun miljø",
   "dialog.provider.signInRequired": "Login påkrævet →",
@@ -977,11 +977,11 @@ export const dict = {
   "provider.connect.breadcrumb.root": "Forbind",
   "provider.connect.breadcrumb.label": "Forbindelsestrin",
   "provider.connect.methods.description": "Vælg, hvordan {{provider}} skal forbindes.",
-  "provider.connect.opencode.name": "OpenCode",
-  "provider.connect.opencode.freeName": "OpenCode Free",
+  "provider.connect.opencode.name": "AAi",
+  "provider.connect.opencode.freeName": "AAi Free",
   "provider.connect.console.retry": "Prøv igen",
   "provider.connect.console.serviceKeyDescription":
-    "Forbind med en API-nøgle til en tjenestekonto fra OpenCode Console.",
+    "Forbind med en API-nøgle til en tjenestekonto fra AAi Console.",
   "provider.connect.console.instructions":
     "Fortsæt i din browser. Bekræft, at koden, der vises der, matcher koden nedenfor.",
   "provider.connect.console.deviceCode": "Enhedskode",
@@ -1002,7 +1002,7 @@ export const dict = {
   "provider.connect.models.available": "Tilgængelige modeller",
   "provider.connect.chatgptWelcome.title": "ChatGPT forbundet",
   "provider.connect.chatgptWelcome.description":
-    "Berettigede forespørgsler i OpenCode kan bruge dit ChatGPT-abonnement.",
+    "Berettigede forespørgsler i AAi kan bruge dit ChatGPT-abonnement.",
   "provider.connect.chatgptWelcome.usage": "Administrer forbrug i ChatGPT-indstillingerne",
   "provider.connect.chatgptWelcome.confirm": "Forstået",
   "provider.connect.models.list": "Modeller tilgængelige fra {{provider}}",
@@ -1012,7 +1012,7 @@ export const dict = {
   "provider.connect.chatgptUsageLimit.close": "Luk",
   "provider.connect.console.refreshFailed":
     "Din konto er forbundet, men vi kunne ikke indlæse dine modeller. Prøv igen for at opdatere dem.",
-  "provider.connect.console.connected": "OpenCode forbundet",
+  "provider.connect.console.connected": "AAi forbundet",
   "provider.connect.console.noModels":
     "Din konto er forbundet, men dette Console-arbejdsområde har ingen tilgængelige modeller. Tjek opsætningen i Console, og opdater derefter.",
   "provider.connect.console.modelsLoading": "Dine modeller indlæses stadig. Opdater for at tjekke igen.",
@@ -1020,7 +1020,7 @@ export const dict = {
   "provider.connect.console.openingBrowser": "Åbner browser",
   "provider.connect.remote.label": "på {{server}}",
   "provider.connect.remote.description":
-    "Dine OpenCode-legitimationsoplysninger gemmes på denne server. Modeller bliver tilgængelige via denne server.",
+    "Dine AAi-legitimationsoplysninger gemmes på denne server. Modeller bliver tilgængelige via denne server.",
   "provider.connect.claudeAgent.description":
     "Brug dit Claude-abonnement eller et andet Claude Code-login. Installer Claude Code, og log ind først.",
   "provider.connect.claudeAgent.install": "Installer Claude Code",
@@ -1053,7 +1053,7 @@ export const dict = {
   "provider.connect.oauth.browserFailed": "Vi kunne ikke åbne din browser. Vælg Åbn browser for at prøve igen.",
   "provider.connect.oauth.paste.toggle": "Logger du ind fra en anden enhed?",
   "provider.connect.oauth.paste.description":
-    "Hvis din browser ikke kan nå den maskine, der kører OpenCode, så indsæt den URL, den blev omdirigeret til.",
+    "Hvis din browser ikke kan nå den maskine, der kører AAi, så indsæt den URL, den blev omdirigeret til.",
   "provider.connect.oauth.expired": "Godkendelsen er udløbet",
   "model.details.input.text": "Tekst",
   "model.details.input.image": "Billede",
@@ -1090,7 +1090,7 @@ export const dict = {
   "dialog.mcp.signIn": "Log ind",
   "dialog.mcp.signIn.open": "Log ind på {{name}}",
   "dialog.mcp.signIn.description":
-    "Din browser åbnes, så du kan logge ind på {{name}}. Hvis den ikke kan nå den maskine, der kører OpenCode, så indsæt den URL, den blev omdirigeret til, nedenfor.",
+    "Din browser åbnes, så du kan logge ind på {{name}}. Hvis den ikke kan nå den maskine, der kører AAi, så indsæt den URL, den blev omdirigeret til, nedenfor.",
   "dialog.mcp.signIn.syncFailed": "Logget ind, men kunne ikke opdatere {{name}}: {{error}}",
   "dialog.mcp.error.details":
     "MCP-server: {{name}}\nStatus: fejlede\nKonfiguration: mcp.servers.{{name}}\nFejl: {{error}}",
@@ -1130,7 +1130,7 @@ export const dict = {
     "Dette parringslink er udløbet eller allerede brugt. Kør opencode pair for at få et nyt.",
   "server.connect.link.unreachable": "Kunne ikke nå {{url}}. Tjek, at denne enhed kan nå serveren, og prøv igen.",
   "server.connect.link.legacy":
-    "Denne parringskode er fra en ældre version af OpenCode. Opdater OpenCode på serveren, og kør derefter opencode pair igen.",
+    "Denne parringskode er fra en ældre version af AAi. Opdater AAi på serveren, og kør derefter opencode pair igen.",
   "server.connect.camera.native": "Denne side kan ikke bruge kameraet over HTTP. Indsæt parringslinket ovenfor.",
   "dialog.server.signedOut":
     "Dit login til denne server er ikke længere gyldigt. Indsæt et nyt parringslink, eller indtast serverens adgangskode.",
@@ -1150,7 +1150,7 @@ export const dict = {
   "home.sessions.load.failed": "Kunne ikke indlæse sessioner",
   "home.sessions.load.timeout": "Serveren var for længe om at svare",
   "tips.browse.title": "Styr din browser",
-  "tips.browse.description": "Lad OpenCode arbejde i din browser med dine faner, logins og udvidelser.",
+  "tips.browse.description": "Lad AAi arbejde i din browser med dine faner, logins og udvidelser.",
   "tips.browse.install": "Installer",
   "tips.hex.title": "Brug din stemme",
   "tips.hex.description":
@@ -1338,7 +1338,7 @@ export const dict = {
     'Kontakterne slår kun et plugins desktop-UI fra. Tilføj "-<id>" til plugins i din globale opencode.json for at slå dets serverdel fra, eller "-" og dets TUI-plugins ID til plugins i cli.json for at slå dets TUI-del fra.',
   "settings.about.copyVersionFailed": "Kunne ikke kopiere version",
   "settings.about.notices.title": "Tredjepartsmeddelelser",
-  "settings.about.notices.description": "OpenCode indeholder følgende open source-software.",
+  "settings.about.notices.description": "AAi indeholder følgende open source-software.",
   "settings.about.notices.license": "Licenstekst",
   "settings.about.notices.fonts.title": "Skrifttyper i Office-forhåndsvisningerne",
   "settings.about.notices.fonts.description":
@@ -1380,7 +1380,7 @@ export const dict = {
   "settings.extensions.sources.loadFailed": "Kunne ikke indlæse udvidelseskilder",
   "settings.extensions.console.temporary":
     "Kontakterne styrer midlertidigt MCP-forbindelser for det aktuelle projekt, ikke dine Console-præferencer. Ændringer i serverkonfigurationen kan genforbinde dem.",
-  "settings.extensions.console.replaced": "Erstatter OpenCode Console",
+  "settings.extensions.console.replaced": "Erstatter AAi Console",
   "settings.extensions.console.connect": "Forbind {{name}} i Console",
   "settings.extensions.console.manage": "Administrer {{name}} i Console",
   "project.settings.autoAccept.description": "Godkend dette projekts anmodninger om tilladelse uden at spørge",
@@ -1456,8 +1456,8 @@ export const dict = {
   "lab.noControls": "Denne side har ingen kontroller",
   "lab.grid": "Gitter",
   "usage.title": "Forbrug",
-  "usage.section.go": "OpenCode Go",
-  "usage.section.console": "OpenCode Console",
+  "usage.section.go": "AAi Go",
+  "usage.section.console": "AAi Console",
   "usage.workspace.fallback": "dit arbejdsområde",
   "usage.time": "{{date}} kl. {{time}} ({{zone}})",
   "usage.go.rolling": "Løbende",
@@ -1520,8 +1520,8 @@ export const dict = {
   "usage.footer.budgetsReset": "Budgetter nulstilles {{time}}",
   "usage.footer.creditsOnly": "Forbruget begrænses kun af kreditterne i {{workspace}}",
   "usage.footer.details": "Se detaljer",
-  "usage.signedOut.title": "Ikke logget ind på OpenCode Console",
-  "usage.signedOut.body": "Forbind OpenCode Console for at se dit arbejdsområdes budgetter og Go-forbrug.",
+  "usage.signedOut.title": "Ikke logget ind på AAi Console",
+  "usage.signedOut.body": "Forbind AAi Console for at se dit arbejdsområdes budgetter og Go-forbrug.",
   "usage.error": "Forbrugsgrænserne kunne ikke indlæses.",
   "usage.retry": "Prøv igen",
 }

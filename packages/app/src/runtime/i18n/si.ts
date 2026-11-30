@@ -145,7 +145,7 @@ export const dict = {
   "dialog.model.empty": "ආදර්ශ ප්‍රතිඵල නැත",
   "dialog.model.manage": "ආකෘති කළමනාකරණය කරන්න",
   "dialog.model.manage.description": "ආකෘති තේරීම්කාරකයේ දිස්වන මාදිලි අභිරුචිකරණය කරන්න.",
-  "dialog.model.unpaid.freeModels.title": "OpenCode මඟින් සපයනු ලබන නිදහස් මාදිලි",
+  "dialog.model.unpaid.freeModels.title": "AAi මඟින් සපයනු ලබන නිදහස් මාදිලි",
   "dialog.model.unpaid.addMore.title": "ජනප්‍රිය සැපයුම්කරුවන්ගෙන් තවත් ආකෘති එක් කරන්න",
   "dialog.model.unpaid.viewMoreProviders": "තවත් සපයන්නන් 70+ බලන්න",
   "dialog.provider.viewAll": "තවත් සපයන්නන් පෙන්වන්න",
@@ -835,22 +835,22 @@ export const dict = {
   "voice.captions.hide": "උපසිරැසි සඟවන්න",
   "voice.connecting": "සම්බන්ධ වෙමින්…",
   "voice.you": "ඔබ:",
-  "voice.assistant": "OpenCode:",
+  "voice.assistant": "AAi:",
   "voice.failure.unavailable": "හඬ ඇමතුම් සඳහා මෙම සේවාදායකයේ OpenAI API යතුරක් අවශ්‍යයි.",
   "voice.failure.microphone": "ඇමතීමට මයික්‍රෆෝන ප්‍රවේශය අවශ්‍යයි.",
   "voice.failure.dropped": "ඇමතුම විසන්ධි විය.",
   "voice.failure.connection": "ඇමතුම සම්බන්ධ කළ නොහැකි විය.",
-  "desktop.microphoneUsage": "OpenCode හඬ ඇමතුම් සඳහා ඔබගේ මයික්‍රෆෝනය භාවිතා කරයි.",
+  "desktop.microphoneUsage": "AAi හඬ ඇමතුම් සඳහා ඔබගේ මයික්‍රෆෝනය භාවිතා කරයි.",
   "desktop.documentsFolderUsage":
-    "ඔබ විවෘත කරන ව්‍යාපෘති සහ එහි ධාවනය කරන විධාන සඳහා OpenCode ඔබගේ Documents ෆෝල්ඩරයේ ගොනු භාවිතා කරයි.",
+    "ඔබ විවෘත කරන ව්‍යාපෘති සහ එහි ධාවනය කරන විධාන සඳහා AAi ඔබගේ Documents ෆෝල්ඩරයේ ගොනු භාවිතා කරයි.",
   "desktop.desktopFolderUsage":
-    "ඔබ විවෘත කරන ව්‍යාපෘති සහ එහි ධාවනය කරන විධාන සඳහා OpenCode ඔබගේ Desktop හි ගොනු භාවිතා කරයි.",
+    "ඔබ විවෘත කරන ව්‍යාපෘති සහ එහි ධාවනය කරන විධාන සඳහා AAi ඔබගේ Desktop හි ගොනු භාවිතා කරයි.",
   "desktop.downloadsFolderUsage":
-    "ඔබ විවෘත කරන ව්‍යාපෘති සහ එහි ධාවනය කරන විධාන සඳහා OpenCode ඔබගේ Downloads ෆෝල්ඩරයේ ගොනු භාවිතා කරයි.",
+    "ඔබ විවෘත කරන ව්‍යාපෘති සහ එහි ධාවනය කරන විධාන සඳහා AAi ඔබගේ Downloads ෆෝල්ඩරයේ ගොනු භාවිතා කරයි.",
   "desktop.networkVolumesUsage":
-    "ඔබ විවෘත කරන ව්‍යාපෘති සහ එහි ධාවනය කරන විධාන සඳහා OpenCode ජාල වෙළුම්වල ගොනු භාවිතා කරයි.",
+    "ඔබ විවෘත කරන ව්‍යාපෘති සහ එහි ධාවනය කරන විධාන සඳහා AAi ජාල වෙළුම්වල ගොනු භාවිතා කරයි.",
   "desktop.removableVolumesUsage":
-    "ඔබ විවෘත කරන ව්‍යාපෘති සහ එහි ධාවනය කරන විධාන සඳහා OpenCode ඉවත් කළ හැකි වෙළුම්වල ගොනු භාවිතා කරයි.",
+    "ඔබ විවෘත කරන ව්‍යාපෘති සහ එහි ධාවනය කරන විධාන සඳහා AAi ඉවත් කළ හැකි වෙළුම්වල ගොනු භාවිතා කරයි.",
   "desktop.contextMenu.spellcheck": "අක්ෂර වින්‍යාස පරීක්ෂාව",
   "desktop.contextMenu.spellcheckLanguages": "අක්ෂර වින්‍යාස පරීක්ෂා භාෂා",
   "session.location.unavailable": "සැසියේ ස්ථානය නොමැත",
@@ -862,7 +862,7 @@ export const dict = {
   "session.location.moving": "සැසිය ගෙන යමින්…",
   "session.location.moveFailed": "සැසිය ගෙන යාමට අසමත් විය",
   "server.thisComputer": "මෙම පරිගණකය",
-  "command.provider.connect.description": "OpenCode Go, OpenCode Console හෝ වෙනත් ආකෘති සපයන්නෙකුට පුරනය වන්න",
+  "command.provider.connect.description": "AAi Go, AAi Console හෝ වෙනත් ආකෘති සපයන්නෙකුට පුරනය වන්න",
   "command.config.reload": "වින්‍යාසය නැවත පූරණය කරන්න",
   "command.config.reload.description":
     "ඔබගේ වින්‍යාසයෙන් නියෝජිතයන්, විධාන, කුසලතා, MCP සේවාදායක සහ ප්ලගීන නැවත පූරණය කරන්න",
@@ -870,7 +870,7 @@ export const dict = {
   "command.config.reload.done": "වින්‍යාසය නැවත පූරණය කර ඇත",
   "command.config.reload.failed": "වින්‍යාසය නැවත පූරණය කළ නොහැකි විය",
   "command.usage.view": "භාවිතය බලන්න",
-  "command.usage.view.description": "ඔබගේ OpenCode Go දීමනාව සහ Console අයවැය බලන්න",
+  "command.usage.view.description": "ඔබගේ AAi Go දීමනාව සහ Console අයවැය බලන්න",
   "command.session.branch.choose": "මූලික ශාඛාව තෝරන්න",
   "session.location.toggle": "සැසියේ ස්ථානය ටොගල් කරන්න",
   "command.commands.search": "විධාන සොයන්න",
@@ -891,7 +891,7 @@ export const dict = {
   "palette.group.settings": "සැකසීම්",
   "palette.session.location": "{{project}} · {{server}}",
   "dialog.provider.title": "ඒකාබද්ධ කිරීම්",
-  "dialog.provider.description": "OpenCode හට භාවිතා කළ හැකි වන පරිදි සේවා සම්බන්ධ කරන්න.",
+  "dialog.provider.description": "AAi හට භාවිතා කළ හැකි වන පරිදි සේවා සම්බන්ධ කරන්න.",
   "dialog.provider.group.services": "සේවා",
   "dialog.provider.environmentOnly": "පරිසරය පමණි",
   "dialog.provider.signInRequired": "පුරනය වීම අවශ්‍යයි →",
@@ -918,11 +918,11 @@ export const dict = {
   "provider.connect.breadcrumb.root": "සම්බන්ධ කරන්න",
   "provider.connect.breadcrumb.label": "සම්බන්ධ කිරීමේ පියවර",
   "provider.connect.methods.description": "{{provider}} සම්බන්ධ කරන ආකාරය තෝරන්න.",
-  "provider.connect.opencode.name": "OpenCode",
-  "provider.connect.opencode.freeName": "OpenCode Free",
+  "provider.connect.opencode.name": "AAi",
+  "provider.connect.opencode.freeName": "AAi Free",
   "provider.connect.console.retry": "නැවත උත්සාහ කරන්න",
   "provider.connect.console.serviceKeyDescription":
-    "OpenCode Console වෙතින් සේවා-ගිණුම් API යතුරක් භාවිතයෙන් සම්බන්ධ වන්න.",
+    "AAi Console වෙතින් සේවා-ගිණුම් API යතුරක් භාවිතයෙන් සම්බන්ධ වන්න.",
   "provider.connect.console.instructions":
     "ඔබගේ බ්‍රවුසරයේ දිගටම කරගෙන යන්න. එහි පෙන්වන කේතය පහත කේතයට ගැළපෙන බව තහවුරු කරන්න.",
   "provider.connect.console.deviceCode": "උපාංග කේතය",
@@ -947,7 +947,7 @@ export const dict = {
   "provider.connect.models.available": "ලබා ගත හැකි ආකෘති",
   "provider.connect.chatgptWelcome.title": "ChatGPT සම්බන්ධයි",
   "provider.connect.chatgptWelcome.description":
-    "OpenCode හි සුදුසුකම් ලත් ඉල්ලීම්වලට ඔබගේ ChatGPT සැලැස්ම භාවිතා කළ හැක.",
+    "AAi හි සුදුසුකම් ලත් ඉල්ලීම්වලට ඔබගේ ChatGPT සැලැස්ම භාවිතා කළ හැක.",
   "provider.connect.chatgptWelcome.usage": "ChatGPT සැකසීම්වල භාවිතය කළමනාකරණය කරන්න",
   "provider.connect.chatgptWelcome.confirm": "තේරුණා",
   "provider.connect.models.list": "{{provider}} වෙතින් ලබා ගත හැකි ආකෘති",
@@ -957,7 +957,7 @@ export const dict = {
   "provider.connect.chatgptUsageLimit.close": "වසන්න",
   "provider.connect.console.refreshFailed":
     "ඔබගේ ගිණුම සම්බන්ධයි, නමුත් ඔබගේ ආකෘති පූරණය කළ නොහැකි විය. ඒවා නැවුම් කිරීමට නැවත උත්සාහ කරන්න.",
-  "provider.connect.console.connected": "OpenCode සම්බන්ධයි",
+  "provider.connect.console.connected": "AAi සම්බන්ධයි",
   "provider.connect.console.noModels":
     "ඔබගේ ගිණුම සම්බන්ධයි, නමුත් මෙම Console වැඩබිමේ ලබා ගත හැකි ආකෘති නොමැත. Console හි එහි සැකසුම පරීක්ෂා කර, පසුව නැවුම් කරන්න.",
   "provider.connect.console.modelsLoading": "ඔබගේ ආකෘති තවමත් පූරණය වෙමින් පවතී. නැවත පරීක්ෂා කිරීමට නැවුම් කරන්න.",
@@ -965,7 +965,7 @@ export const dict = {
   "provider.connect.console.openingBrowser": "බ්‍රවුසරය විවෘත කරමින්",
   "provider.connect.remote.label": "{{server}} මත",
   "provider.connect.remote.description":
-    "ඔබගේ OpenCode අක්තපත්‍ර මෙම සේවාදායකයේ ගබඩා කෙරේ. ආකෘති මෙම සේවාදායකය හරහා ලබා ගත හැක.",
+    "ඔබගේ AAi අක්තපත්‍ර මෙම සේවාදායකයේ ගබඩා කෙරේ. ආකෘති මෙම සේවාදායකය හරහා ලබා ගත හැක.",
   "provider.connect.claudeAgent.description":
     "ඔබගේ Claude සැලැස්ම හෝ වෙනත් Claude Code පිවිසුමක් භාවිතා කරන්න. පළමුව Claude Code ස්ථාපනය කර පුරනය වන්න.",
   "provider.connect.claudeAgent.install": "Claude Code ස්ථාපනය කරන්න",
@@ -999,7 +999,7 @@ export const dict = {
     'ඔබගේ බ්‍රවුසරය විවෘත කළ නොහැකි විය. නැවත උත්සාහ කිරීමට "බ්‍රවුසරය විවෘත කරන්න" තෝරන්න.',
   "provider.connect.oauth.paste.toggle": "වෙනත් උපාංගයකින් පුරනය වෙනවාද?",
   "provider.connect.oauth.paste.description":
-    "ඔබගේ බ්‍රවුසරයට OpenCode ධාවනය වන යන්ත්‍රය වෙත ළඟා විය නොහැකි නම්, එය යළි-යොමු කළ URL එක අලවන්න.",
+    "ඔබගේ බ්‍රවුසරයට AAi ධාවනය වන යන්ත්‍රය වෙත ළඟා විය නොහැකි නම්, එය යළි-යොමු කළ URL එක අලවන්න.",
   "provider.connect.oauth.expired": "අවසරය කල් ඉකුත් විය",
   "model.details.input.text": "පෙළ",
   "model.details.input.image": "රූපය",
@@ -1036,7 +1036,7 @@ export const dict = {
   "dialog.mcp.signIn": "පුරනය වන්න",
   "dialog.mcp.signIn.open": "{{name}} වෙත පුරනය වන්න",
   "dialog.mcp.signIn.description":
-    "ඔබට {{name}} වෙත පුරනය වීමට ඔබගේ බ්‍රවුසරය විවෘත වේ. එයට OpenCode ධාවනය වන යන්ත්‍රය වෙත ළඟා විය නොහැකි නම්, එය යළි-යොමු කළ URL එක පහතින් අලවන්න.",
+    "ඔබට {{name}} වෙත පුරනය වීමට ඔබගේ බ්‍රවුසරය විවෘත වේ. එයට AAi ධාවනය වන යන්ත්‍රය වෙත ළඟා විය නොහැකි නම්, එය යළි-යොමු කළ URL එක පහතින් අලවන්න.",
   "dialog.mcp.signIn.syncFailed": "පුරනය විය, නමුත් {{name}} නැවුම් කළ නොහැකි විය: {{error}}",
   "dialog.mcp.error.details":
     "MCP සේවාදායකය: {{name}}\nතත්ත්වය: අසාර්ථකයි\nවින්‍යාසය: mcp.servers.{{name}}\nදෝෂය: {{error}}",
@@ -1078,7 +1078,7 @@ export const dict = {
   "server.connect.link.unreachable":
     "{{url}} වෙත ළඟා විය නොහැකි විය. මෙම උපාංගයට සේවාදායකය වෙත ළඟා විය හැකි බව පරීක්ෂා කර, නැවත උත්සාහ කරන්න.",
   "server.connect.link.legacy":
-    "මෙම යුගල කිරීමේ කේතය OpenCode හි පැරණි අනුවාදයකින්. සේවාදායකයේ OpenCode යාවත්කාලීන කර, opencode pair නැවත ධාවනය කරන්න.",
+    "මෙම යුගල කිරීමේ කේතය AAi හි පැරණි අනුවාදයකින්. සේවාදායකයේ AAi යාවත්කාලීන කර, opencode pair නැවත ධාවනය කරන්න.",
   "server.connect.camera.native": "මෙම පිටුවට HTTP හරහා කැමරාව භාවිතා කළ නොහැක. ඉහත යුගල කිරීමේ සබැඳිය අලවන්න.",
   "dialog.server.signedOut":
     "මෙම සේවාදායකය සඳහා ඔබගේ පිවිසුම තවදුරටත් වලංගු නොවේ. නව යුගල කිරීමේ සබැඳියක් අලවන්න, නැතහොත් සේවාදායක මුරපදය ඇතුළත් කරන්න.",
@@ -1098,7 +1098,7 @@ export const dict = {
   "home.sessions.load.failed": "සැසි පූරණය කළ නොහැකි විය",
   "home.sessions.load.timeout": "සේවාදායකය පිළිතුරු දීමට වැඩි කාලයක් ගත්තේය",
   "tips.browse.title": "ඔබගේ බ්‍රවුසරය පාලනය කරන්න",
-  "tips.browse.description": "ඔබගේ ටැබ්, පිවිසුම් සහ දිගු සමඟ ඔබගේ බ්‍රවුසරයේ OpenCode හට වැඩ කිරීමට ඉඩ දෙන්න.",
+  "tips.browse.description": "ඔබගේ ටැබ්, පිවිසුම් සහ දිගු සමඟ ඔබගේ බ්‍රවුසරයේ AAi හට වැඩ කිරීමට ඉඩ දෙන්න.",
   "tips.browse.install": "ස්ථාපනය කරන්න",
   "tips.hex.title": "ඔබගේ හඬ භාවිතා කරන්න",
   "tips.hex.description":
@@ -1286,7 +1286,7 @@ export const dict = {
     'ස්විච මඟින් ප්ලගිනයක ඩෙස්ක්ටොප් UI පමණක් අක්‍රිය කරයි. එහි සේවාදායක කොටස අක්‍රිය කිරීමට ඔබගේ ගෝලීය opencode.json හි plugins වෙත "-<id>" එක් කරන්න, නැතහොත් එහි TUI කොටස අක්‍රිය කිරීමට cli.json හි plugins වෙත "-" සහ එහි TUI ප්ලගිනයේ ID එක එක් කරන්න.',
   "settings.about.copyVersionFailed": "අනුවාදය පිටපත් කිරීමට අසමත් විය",
   "settings.about.notices.title": "තෙවන පාර්ශ්ව දැන්වීම්",
-  "settings.about.notices.description": "OpenCode හි පහත විවෘත මූලාශ්‍ර මෘදුකාංග ඇතුළත් වේ.",
+  "settings.about.notices.description": "AAi හි පහත විවෘත මූලාශ්‍ර මෘදුකාංග ඇතුළත් වේ.",
   "settings.about.notices.license": "බලපත්‍ර පෙළ",
   "settings.about.notices.fonts.title": "Office පෙරදසුන්වල අකුරු",
   "settings.about.notices.fonts.description":
@@ -1328,7 +1328,7 @@ export const dict = {
   "settings.extensions.sources.loadFailed": "දිගු මූලාශ්‍ර පූරණය කළ නොහැකි විය",
   "settings.extensions.console.temporary":
     "ස්විච මඟින් වත්මන් ව්‍යාපෘතිය සඳහා MCP සම්බන්ධතා තාවකාලිකව පාලනය කරයි, ඔබගේ Console මනාප නොවේ. සේවාදායක වින්‍යාස වෙනස්කම් මඟින් ඒවා නැවත සම්බන්ධ කළ හැක.",
-  "settings.extensions.console.replaced": "OpenCode Console ප්‍රතිස්ථාපනය කරයි",
+  "settings.extensions.console.replaced": "AAi Console ප්‍රතිස්ථාපනය කරයි",
   "settings.extensions.console.connect": "Console හි {{name}} සම්බන්ධ කරන්න",
   "settings.extensions.console.manage": "Console හි {{name}} කළමනාකරණය කරන්න",
   "project.settings.autoAccept.description": "මෙම ව්‍යාපෘතියේ අවසර ඉල්ලීම් නොඅසාම අනුමත කරන්න",
@@ -1406,8 +1406,8 @@ export const dict = {
   "lab.noControls": "මෙම පිටුවට පාලන නැත",
   "lab.grid": "ජාලකය",
   "usage.title": "භාවිතය",
-  "usage.section.go": "OpenCode Go",
-  "usage.section.console": "OpenCode Console",
+  "usage.section.go": "AAi Go",
+  "usage.section.console": "AAi Console",
   "usage.workspace.fallback": "ඔබගේ වැඩබිම",
   "usage.time": "{{date}} {{time}} ට ({{zone}})",
   "usage.go.rolling": "චලිත",
@@ -1470,8 +1470,8 @@ export const dict = {
   "usage.footer.budgetsReset": "අයවැය {{time}} යළි පිහිටුවේ",
   "usage.footer.creditsOnly": "වියදම සීමා වන්නේ {{workspace}} හි බැර ශේෂයෙන් පමණි",
   "usage.footer.details": "විස්තර බලන්න",
-  "usage.signedOut.title": "OpenCode Console වෙත පුරනය වී නැත",
-  "usage.signedOut.body": "ඔබගේ වැඩබිමේ අයවැය සහ Go භාවිතය බැලීමට OpenCode Console සම්බන්ධ කරන්න.",
+  "usage.signedOut.title": "AAi Console වෙත පුරනය වී නැත",
+  "usage.signedOut.body": "ඔබගේ වැඩබිමේ අයවැය සහ Go භාවිතය බැලීමට AAi Console සම්බන්ධ කරන්න.",
   "usage.error": "භාවිත සීමා පූරණය කළ නොහැකි විය.",
   "usage.retry": "නැවත උත්සාහ කරන්න",
 } satisfies Partial<Record<Keys, string>>

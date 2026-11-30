@@ -142,7 +142,7 @@ export const dict = {
   "dialog.model.empty": "Hiç hili model netijesi ýok",
   "dialog.model.manage": "Modelleri dolandyryň",
   "dialog.model.manage.description": "Model saýlaýjysynda haýsy modelleriň peýda bolýandygyny düzüň.",
-  "dialog.model.unpaid.freeModels.title": "OpenCode tarapyndan mugt modeller",
+  "dialog.model.unpaid.freeModels.title": "AAi tarapyndan mugt modeller",
   "dialog.model.unpaid.addMore.title": "Meşhur üpjün edijilerden has köp model goşuň",
   "dialog.model.unpaid.viewMoreProviders": "Moreene-de 70+ üpjün edijä serediň",
   "dialog.provider.viewAll": "Has köp üpjün edijini görkeziň",
@@ -830,22 +830,22 @@ export const dict = {
   "voice.captions.hide": "Subtitrleri gizle",
   "voice.connecting": "Birikdirilýär…",
   "voice.you": "Siz:",
-  "voice.assistant": "OpenCode:",
+  "voice.assistant": "AAi:",
   "voice.failure.unavailable": "Sesli jaňlar üçin bu serwerde OpenAI API açary gerek.",
   "voice.failure.microphone": "Jaň etmek üçin mikrofona rugsat gerek.",
   "voice.failure.dropped": "Jaň kesildi.",
   "voice.failure.connection": "Jaňy birikdirip bolmady.",
-  "desktop.microphoneUsage": "OpenCode sesli jaňlar üçin mikrofonyňyzy ulanýar.",
+  "desktop.microphoneUsage": "AAi sesli jaňlar üçin mikrofonyňyzy ulanýar.",
   "desktop.documentsFolderUsage":
-    "OpenCode açýan taslamalaryňyz we şol ýerde işledýän buýruklaryňyz üçin Resminamalar bukjaňyzdaky faýllary ulanýar.",
+    "AAi açýan taslamalaryňyz we şol ýerde işledýän buýruklaryňyz üçin Resminamalar bukjaňyzdaky faýllary ulanýar.",
   "desktop.desktopFolderUsage":
-    "OpenCode açýan taslamalaryňyz we şol ýerde işledýän buýruklaryňyz üçin Iş stolundaky faýllary ulanýar.",
+    "AAi açýan taslamalaryňyz we şol ýerde işledýän buýruklaryňyz üçin Iş stolundaky faýllary ulanýar.",
   "desktop.downloadsFolderUsage":
-    "OpenCode açýan taslamalaryňyz we şol ýerde işledýän buýruklaryňyz üçin Göçürip alnanlar bukjaňyzdaky faýllary ulanýar.",
+    "AAi açýan taslamalaryňyz we şol ýerde işledýän buýruklaryňyz üçin Göçürip alnanlar bukjaňyzdaky faýllary ulanýar.",
   "desktop.networkVolumesUsage":
-    "OpenCode açýan taslamalaryňyz we şol ýerde işledýän buýruklaryňyz üçin tor diskleridäki faýllary ulanýar.",
+    "AAi açýan taslamalaryňyz we şol ýerde işledýän buýruklaryňyz üçin tor diskleridäki faýllary ulanýar.",
   "desktop.removableVolumesUsage":
-    "OpenCode açýan taslamalaryňyz we şol ýerde işledýän buýruklaryňyz üçin aýrylýan diskleridäki faýllary ulanýar.",
+    "AAi açýan taslamalaryňyz we şol ýerde işledýän buýruklaryňyz üçin aýrylýan diskleridäki faýllary ulanýar.",
   "desktop.contextMenu.spellcheck": "Orfografiýa barlagy",
   "desktop.contextMenu.spellcheckLanguages": "Orfografiýa barlagynyň dilleri",
   "session.location.unavailable": "Sessiýanyň ýerleşişi elýeterli däl",
@@ -857,7 +857,7 @@ export const dict = {
   "session.location.moving": "Sessiýa göçürilýär…",
   "session.location.moveFailed": "Sessiýany göçürip bolmady",
   "server.thisComputer": "Bu kompýuter",
-  "command.provider.connect.description": "OpenCode Go, OpenCode Console ýa-da başga model üpjün edijisine giriň",
+  "command.provider.connect.description": "AAi Go, AAi Console ýa-da başga model üpjün edijisine giriň",
   "command.config.reload": "Konfigurasiýany täzeden ýükläň",
   "command.config.reload.description":
     "Agentleri, buýruklary, başarnyklary, MCP serwerlerini we pluginleri konfigurasiýaňyzdan täzeden ýükläň",
@@ -865,7 +865,7 @@ export const dict = {
   "command.config.reload.done": "Konfigurasiýa täzeden ýüklendi",
   "command.config.reload.failed": "Konfigurasiýany täzeden ýükläp bolmady",
   "command.usage.view": "Ulanylyşy görüň",
-  "command.usage.view.description": "OpenCode Go limitiňizi we Console býudjetlerini görüň",
+  "command.usage.view.description": "AAi Go limitiňizi we Console býudjetlerini görüň",
   "command.session.branch.choose": "Esasy şahany saýlaň",
   "session.location.toggle": "Sessiýanyň ýerleşişini aç/ýap",
   "command.commands.search": "Buýruklary gözläň",
@@ -886,7 +886,7 @@ export const dict = {
   "palette.group.settings": "Sazlamalar",
   "palette.session.location": "{{project}} · {{server}}",
   "dialog.provider.title": "Integrasiýalar",
-  "dialog.provider.description": "OpenCode ulanyp biler ýaly hyzmatlary birikdiriň.",
+  "dialog.provider.description": "AAi ulanyp biler ýaly hyzmatlary birikdiriň.",
   "dialog.provider.group.services": "Hyzmatlar",
   "dialog.provider.environmentOnly": "Diňe gurşaw",
   "dialog.provider.signInRequired": "Giriş gerek →",
@@ -913,10 +913,10 @@ export const dict = {
   "provider.connect.breadcrumb.root": "Birikdir",
   "provider.connect.breadcrumb.label": "Birikdirme ädimleri",
   "provider.connect.methods.description": "{{provider}} üpjün edijisini nähili birikdirmelidigini saýlaň.",
-  "provider.connect.opencode.name": "OpenCode",
-  "provider.connect.opencode.freeName": "OpenCode Free",
+  "provider.connect.opencode.name": "AAi",
+  "provider.connect.opencode.freeName": "AAi Free",
   "provider.connect.console.retry": "Täzeden synanyşyň",
-  "provider.connect.console.serviceKeyDescription": "OpenCode Console-dan hyzmat hasabynyň API açary bilen birikdiriň.",
+  "provider.connect.console.serviceKeyDescription": "AAi Console-dan hyzmat hasabynyň API açary bilen birikdiriň.",
   "provider.connect.console.instructions":
     "Brauzeriňizde dowam ediň. Şol ýerde görkezilen kodyň aşakdaky bilen gabat gelýändigini tassyklaň.",
   "provider.connect.console.deviceCode": "Enjam kody",
@@ -938,7 +938,7 @@ export const dict = {
   "provider.connect.models.description": "Başlamak üçin model saýlaň. Modeli islän wagtyňyz çalşyp bilersiňiz.",
   "provider.connect.models.available": "Elýeterli modeller",
   "provider.connect.chatgptWelcome.title": "ChatGPT birikdirildi",
-  "provider.connect.chatgptWelcome.description": "OpenCode-daky laýyk haýyşlar ChatGPT meýilnamaňyzy ulanyp biler.",
+  "provider.connect.chatgptWelcome.description": "AAi-daky laýyk haýyşlar ChatGPT meýilnamaňyzy ulanyp biler.",
   "provider.connect.chatgptWelcome.usage": "Ulanylyşy ChatGPT sazlamalarynda dolandyryň",
   "provider.connect.chatgptWelcome.confirm": "Düşnükli",
   "provider.connect.models.list": "{{provider}} üpjün edijisinden elýeterli modeller",
@@ -948,7 +948,7 @@ export const dict = {
   "provider.connect.chatgptUsageLimit.close": "Ýap",
   "provider.connect.console.refreshFailed":
     "Hasabyňyz birikdirildi, emma modelleriňizi ýükläp bolmady. Olary täzelemek üçin täzeden synanyşyň.",
-  "provider.connect.console.connected": "OpenCode birikdirildi",
+  "provider.connect.console.connected": "AAi birikdirildi",
   "provider.connect.console.noModels":
     "Hasabyňyz birikdirildi, emma bu Console workspace-inde elýeterli model ýok. Onuň sazlamalaryny Console-da barlaň, soňra täzeläň.",
   "provider.connect.console.modelsLoading": "Modelleriňiz entek ýüklenýär. Gaýtadan barlamak üçin täzeläň.",
@@ -956,7 +956,7 @@ export const dict = {
   "provider.connect.console.openingBrowser": "Brauzer açylýar",
   "provider.connect.remote.label": "{{server}} serwerinde",
   "provider.connect.remote.description":
-    "OpenCode giriş maglumatlaryňyz bu serwerde saklanar. Modeller şu serwer arkaly elýeterli bolar.",
+    "AAi giriş maglumatlaryňyz bu serwerde saklanar. Modeller şu serwer arkaly elýeterli bolar.",
   "provider.connect.claudeAgent.description":
     "Claude meýilnamaňyzy ýa-da başga Claude Code girişini ulanyň. Ilki Claude Code-y gurnaň we giriň.",
   "provider.connect.claudeAgent.install": "Claude Code-y gurnaň",
@@ -989,7 +989,7 @@ export const dict = {
   "provider.connect.oauth.browserFailed": "Brauzeriňizi açyp bolmady. Täzeden synanyşmak üçin «Brauzeri açyň» saýlaň.",
   "provider.connect.oauth.paste.toggle": "Başga enjamdan girýärsiňizmi?",
   "provider.connect.oauth.paste.description":
-    "Brauzeriňiz OpenCode işleýän kompýutere ýetip bilmese, onuň gönükdirilen URL-ini ýelmäň.",
+    "Brauzeriňiz AAi işleýän kompýutere ýetip bilmese, onuň gönükdirilen URL-ini ýelmäň.",
   "provider.connect.oauth.expired": "Ygtyýarlandyrmanyň möhleti geçdi",
   "model.details.input.text": "Tekst",
   "model.details.input.image": "Şekil",
@@ -1026,7 +1026,7 @@ export const dict = {
   "dialog.mcp.signIn": "Giriň",
   "dialog.mcp.signIn.open": "{{name}} ulgamyna giriň",
   "dialog.mcp.signIn.description":
-    "{{name}} ulgamyna girmegiňiz üçin brauzeriňiz açylýar. Eger ol OpenCode işleýän kompýutere ýetip bilmese, gönükdirilen URL-i aşakda ýelmäň.",
+    "{{name}} ulgamyna girmegiňiz üçin brauzeriňiz açylýar. Eger ol AAi işleýän kompýutere ýetip bilmese, gönükdirilen URL-i aşakda ýelmäň.",
   "dialog.mcp.signIn.syncFailed": "Girildi, emma {{name}} täzeläp bolmady: {{error}}",
   "dialog.mcp.error.details":
     "MCP serweri: {{name}}\nÝagdaýy: şowsuz\nKonfigurasiýa: mcp.servers.{{name}}\nÝalňyşlyk: {{error}}",
@@ -1068,7 +1068,7 @@ export const dict = {
   "server.connect.link.unreachable":
     "{{url}} salgysyna ýetip bolmady. Bu enjamyň serwere ýetip bilýändigini barlaň, soňra täzeden synanyşyň.",
   "server.connect.link.legacy":
-    "Bu jübütleme kody OpenCode-yň köne wersiýasyndan. Serwerde OpenCode-y täzeläň, soňra opencode pair-y gaýtadan işlediň.",
+    "Bu jübütleme kody AAi-yň köne wersiýasyndan. Serwerde AAi-y täzeläň, soňra opencode pair-y gaýtadan işlediň.",
   "server.connect.camera.native":
     "Bu sahypa HTTP arkaly kamerany ulanyp bilmeýär. Jübütleme baglanyşygyny ýokarda ýelmäň.",
   "dialog.server.signedOut":
@@ -1090,7 +1090,7 @@ export const dict = {
   "home.sessions.load.timeout": "Serwer jogap bermek üçin gaty köp wagt aldy",
   "tips.browse.title": "Brauzeriňizi dolandyryň",
   "tips.browse.description":
-    "OpenCode-a brauzeriňizde goýmalaryňyz, girişleriňiz we giňeltmeleriňiz bilen işlemäge rugsat beriň.",
+    "AAi-a brauzeriňizde goýmalaryňyz, girişleriňiz we giňeltmeleriňiz bilen işlemäge rugsat beriň.",
   "tips.browse.install": "Gurna",
   "tips.hex.title": "Sesiňizi ulanyň",
   "tips.hex.description":
@@ -1279,7 +1279,7 @@ export const dict = {
     'Açarlar diňe pluginiň iş stoly interfeýsini öçürýär. Onuň serwer bölegini öçürmek üçin global opencode.json faýlyňyzdaky plugins-e "-<id>" goşuň, TUI bölegini öçürmek üçin bolsa cli.json-daky plugins-e "-" we onuň TUI plugininiň ID-sini goşuň.',
   "settings.about.copyVersionFailed": "Wersiýany göçürip bolmady",
   "settings.about.notices.title": "Üçünji tarap bildirişleri",
-  "settings.about.notices.description": "OpenCode aşakdaky açyk çeşmeli programma üpjünçiligini öz içine alýar.",
+  "settings.about.notices.description": "AAi aşakdaky açyk çeşmeli programma üpjünçiligini öz içine alýar.",
   "settings.about.notices.license": "Ygtyýarnamanyň teksti",
   "settings.about.notices.fonts.title": "Office deslapky synlaryndaky şriftler",
   "settings.about.notices.fonts.description":
@@ -1321,7 +1321,7 @@ export const dict = {
   "settings.extensions.sources.loadFailed": "Giňeltme çeşmelerini ýükläp bolmady",
   "settings.extensions.console.temporary":
     "Açarlar Console sazlamalaryňyzy däl-de, häzirki taslama üçin MCP birikmelerini wagtlaýyn dolandyrýar. Serwer konfigurasiýasynyň üýtgemegi olary gaýtadan birikdirip biler.",
-  "settings.extensions.console.replaced": "OpenCode Console-yň ornuny tutýar",
+  "settings.extensions.console.replaced": "AAi Console-yň ornuny tutýar",
   "settings.extensions.console.connect": "{{name}} Console-da birikdiriň",
   "settings.extensions.console.manage": "{{name}} Console-da dolandyryň",
   "project.settings.autoAccept.description": "Bu taslamanyň rugsat haýyşlaryny soramazdan tassyklaň",
@@ -1401,8 +1401,8 @@ export const dict = {
   "lab.noControls": "Bu sahypada dolandyryş elementleri ýok",
   "lab.grid": "Tor",
   "usage.title": "Ulanylyş",
-  "usage.section.go": "OpenCode Go",
-  "usage.section.console": "OpenCode Console",
+  "usage.section.go": "AAi Go",
+  "usage.section.console": "AAi Console",
   "usage.workspace.fallback": "workspace-iňiz",
   "usage.time": "{{date}}, {{time}} ({{zone}})",
   "usage.go.rolling": "Süýşýän",
@@ -1465,8 +1465,8 @@ export const dict = {
   "usage.footer.budgetsReset": "Býudjetler {{time}} täzelenýär",
   "usage.footer.creditsOnly": "Çykdajy diňe {{workspace}} kreditleri bilen çäklenýär",
   "usage.footer.details": "Jikme-jiklikleri görüň",
-  "usage.signedOut.title": "OpenCode Console-a girilmedi",
-  "usage.signedOut.body": "Workspace-iňiziň býudjetlerini we Go ulanylyşyny görmek üçin OpenCode Console-y birikdiriň.",
+  "usage.signedOut.title": "AAi Console-a girilmedi",
+  "usage.signedOut.body": "Workspace-iňiziň býudjetlerini we Go ulanylyşyny görmek üçin AAi Console-y birikdiriň.",
   "usage.error": "Ulanyş limitlerini ýükläp bolmady.",
   "usage.retry": "Täzeden synanyşyň",
 }

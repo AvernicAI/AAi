@@ -152,7 +152,7 @@ export const dict = {
   "dialog.model.empty": "Nėra modelio rezultatų",
   "dialog.model.manage": "Tvarkyti modelius",
   "dialog.model.manage.description": "Tinkinkite, kurie modeliai rodomi modelio parinkiklyje.",
-  "dialog.model.unpaid.freeModels.title": "Nemokami OpenCode modeliai",
+  "dialog.model.unpaid.freeModels.title": "Nemokami AAi modeliai",
   "dialog.model.unpaid.addMore.title": "Pridėkite daugiau populiarių tiekėjų modelių",
   "dialog.model.unpaid.viewMoreProviders": "Žr. daugiau nei 70 tiekėjų",
   "dialog.provider.viewAll": "Rodyti daugiau teikėjų",
@@ -863,7 +863,7 @@ export const dict = {
   "voice.captions.hide": "Slėpti subtitrus",
   "voice.connecting": "Jungiamasi…",
   "voice.you": "Jūs:",
-  "voice.assistant": "OpenCode:",
+  "voice.assistant": "AAi:",
   "voice.failure.unavailable": "Balso skambučiams šiame serveryje reikia OpenAI API rakto.",
   "voice.failure.microphone": "Norint skambinti, reikia prieigos prie mikrofono.",
   "voice.failure.dropped": "Skambutis nutrūko.",
@@ -884,7 +884,7 @@ export const dict = {
   "session.location.moving": "Perkeliamas seansas…",
   "session.location.moveFailed": "Nepavyko perkelti seanso",
   "server.thisComputer": "Šis kompiuteris",
-  "command.provider.connect.description": "Prisijunkite prie OpenCode Go, OpenCode Console ar kito modelių teikėjo",
+  "command.provider.connect.description": "Prisijunkite prie AAi Go, AAi Console ar kito modelių teikėjo",
   "command.config.reload": "Įkelti konfigūraciją iš naujo",
   "command.config.reload.description":
     "Iš naujo įkelti agentus, komandas, įgūdžius, MCP serverius ir papildinius iš konfigūracijos",
@@ -892,7 +892,7 @@ export const dict = {
   "command.config.reload.done": "Konfigūracija įkelta iš naujo",
   "command.config.reload.failed": "Nepavyko iš naujo įkelti konfigūracijos",
   "command.usage.view": "Peržiūrėti naudojimą",
-  "command.usage.view.description": "Peržiūrėkite OpenCode Go limitą ir Console biudžetus",
+  "command.usage.view.description": "Peržiūrėkite AAi Go limitą ir Console biudžetus",
   "command.session.branch.choose": "Pasirinkti bazinę šaką",
   "session.location.toggle": "Perjungti seanso vietą",
   "command.commands.search": "Ieškoti komandų",
@@ -913,7 +913,7 @@ export const dict = {
   "palette.group.settings": "Nustatymai",
   "palette.session.location": "{{project}} · {{server}}",
   "dialog.provider.title": "Integracijos",
-  "dialog.provider.description": "Prijunkite paslaugas, kad OpenCode galėtų jomis naudotis.",
+  "dialog.provider.description": "Prijunkite paslaugas, kad AAi galėtų jomis naudotis.",
   "dialog.provider.group.services": "Paslaugos",
   "dialog.provider.environmentOnly": "Tik aplinka",
   "dialog.provider.signInRequired": "Reikia prisijungti →",
@@ -942,11 +942,11 @@ export const dict = {
   "provider.connect.breadcrumb.root": "Prijungti",
   "provider.connect.breadcrumb.label": "Prijungimo žingsniai",
   "provider.connect.methods.description": "Pasirinkite, kaip prijungti {{provider}}.",
-  "provider.connect.opencode.name": "OpenCode",
-  "provider.connect.opencode.freeName": "OpenCode Free",
+  "provider.connect.opencode.name": "AAi",
+  "provider.connect.opencode.freeName": "AAi Free",
   "provider.connect.console.retry": "Bandyti dar kartą",
   "provider.connect.console.serviceKeyDescription":
-    "Prisijunkite naudodami paslaugos paskyros API raktą iš OpenCode Console.",
+    "Prisijunkite naudodami paslaugos paskyros API raktą iš AAi Console.",
   "provider.connect.console.instructions":
     "Tęskite naršyklėje. Patvirtinkite, kad ten rodomas kodas sutampa su žemiau esančiu.",
   "provider.connect.console.deviceCode": "Įrenginio kodas",
@@ -971,7 +971,7 @@ export const dict = {
   "provider.connect.models.description": "Pasirinkite modelį pradžiai. Modelį galite pakeisti bet kada.",
   "provider.connect.models.available": "Pasiekiami modeliai",
   "provider.connect.chatgptWelcome.title": "ChatGPT prijungtas",
-  "provider.connect.chatgptWelcome.description": "Tinkamos OpenCode užklausos gali naudoti jūsų ChatGPT planą.",
+  "provider.connect.chatgptWelcome.description": "Tinkamos AAi užklausos gali naudoti jūsų ChatGPT planą.",
   "provider.connect.chatgptWelcome.usage": "Tvarkykite naudojimą ChatGPT nustatymuose",
   "provider.connect.chatgptWelcome.confirm": "Supratau",
   "provider.connect.models.list": "{{provider}} pasiekiami modeliai",
@@ -981,7 +981,7 @@ export const dict = {
   "provider.connect.chatgptUsageLimit.close": "Uždaryti",
   "provider.connect.console.refreshFailed":
     "Paskyra prijungta, tačiau nepavyko įkelti modelių. Bandykite atnaujinti dar kartą.",
-  "provider.connect.console.connected": "OpenCode prijungtas",
+  "provider.connect.console.connected": "AAi prijungtas",
   "provider.connect.console.noModels":
     "Paskyra prijungta, tačiau šioje Console darbo srityje nėra pasiekiamų modelių. Patikrinkite jos sąranką Console, tada atnaujinkite.",
   "provider.connect.console.modelsLoading": "Modeliai dar įkeliami. Atnaujinkite, kad patikrintumėte dar kartą.",
@@ -989,7 +989,7 @@ export const dict = {
   "provider.connect.console.openingBrowser": "Atveriama naršyklė",
   "provider.connect.remote.label": "serveryje {{server}}",
   "provider.connect.remote.description":
-    "Jūsų OpenCode prisijungimo duomenys bus saugomi šiame serveryje. Modeliai bus pasiekiami per šį serverį.",
+    "Jūsų AAi prisijungimo duomenys bus saugomi šiame serveryje. Modeliai bus pasiekiami per šį serverį.",
   "provider.connect.claudeAgent.description":
     "Naudokite savo Claude planą arba kitą Claude Code prisijungimą. Pirmiausia įdiekite Claude Code ir prisijunkite.",
   "provider.connect.claudeAgent.install": "Įdiegti Claude Code",
@@ -1023,7 +1023,7 @@ export const dict = {
     "Nepavyko atverti naršyklės. Pasirinkite „Atverti naršyklę“, kad bandytumėte dar kartą.",
   "provider.connect.oauth.paste.toggle": "Jungiatės iš kito įrenginio?",
   "provider.connect.oauth.paste.description":
-    "Jei naršyklė negali pasiekti kompiuterio, kuriame veikia OpenCode, įklijuokite URL, į kurį buvote nukreipti.",
+    "Jei naršyklė negali pasiekti kompiuterio, kuriame veikia AAi, įklijuokite URL, į kurį buvote nukreipti.",
   "provider.connect.oauth.expired": "Autorizacija nebegalioja",
   "model.details.input.text": "Tekstas",
   "model.details.input.image": "Vaizdas",
@@ -1060,7 +1060,7 @@ export const dict = {
   "dialog.mcp.signIn": "Prisijungti",
   "dialog.mcp.signIn.open": "Prisijungti prie {{name}}",
   "dialog.mcp.signIn.description":
-    "Atsivers naršyklė, kad galėtumėte prisijungti prie {{name}}. Jei ji negali pasiekti kompiuterio, kuriame veikia OpenCode, žemiau įklijuokite URL, į kurį buvote nukreipti.",
+    "Atsivers naršyklė, kad galėtumėte prisijungti prie {{name}}. Jei ji negali pasiekti kompiuterio, kuriame veikia AAi, žemiau įklijuokite URL, į kurį buvote nukreipti.",
   "dialog.mcp.signIn.syncFailed": "Prisijungta, tačiau nepavyko atnaujinti {{name}}: {{error}}",
   "dialog.mcp.error.details":
     "MCP serveris: {{name}}\nBūsena: nepavyko\nKonfigūracija: mcp.servers.{{name}}\nKlaida: {{error}}",
@@ -1103,7 +1103,7 @@ export const dict = {
   "server.connect.link.unreachable":
     "Nepavyko pasiekti {{url}}. Patikrinkite, ar šis įrenginys gali pasiekti serverį, ir bandykite dar kartą.",
   "server.connect.link.legacy":
-    "Šis susiejimo kodas yra iš senesnės OpenCode versijos. Atnaujinkite OpenCode serveryje, tada vėl paleiskite opencode pair.",
+    "Šis susiejimo kodas yra iš senesnės AAi versijos. Atnaujinkite AAi serveryje, tada vėl paleiskite opencode pair.",
   "server.connect.camera.native":
     "Šis puslapis negali naudoti kameros per HTTP. Įklijuokite susiejimo nuorodą aukščiau.",
   "dialog.server.signedOut":
@@ -1125,7 +1125,7 @@ export const dict = {
   "home.sessions.load.timeout": "Serveris per ilgai neatsakė",
   "tips.browse.title": "Valdykite naršyklę",
   "tips.browse.description":
-    "Leiskite OpenCode dirbti jūsų naršyklėje su jūsų skirtukais, prisijungimais ir plėtiniais.",
+    "Leiskite AAi dirbti jūsų naršyklėje su jūsų skirtukais, prisijungimais ir plėtiniais.",
   "tips.browse.install": "Įdiegti",
   "tips.hex.title": "Naudokite balsą",
   "tips.hex.description":
@@ -1329,7 +1329,7 @@ export const dict = {
     'Jungikliai išjungia tik papildinio darbalaukio sąsają. Norėdami išjungti jo serverio dalį, pridėkite "-<id>" prie plugins globaliame opencode.json, o norėdami išjungti TUI dalį – pridėkite "-" ir jo TUI papildinio ID prie plugins faile cli.json.',
   "settings.about.copyVersionFailed": "Nepavyko nukopijuoti versijos",
   "settings.about.notices.title": "Trečiųjų šalių pranešimai",
-  "settings.about.notices.description": "OpenCode apima šią atvirojo kodo programinę įrangą.",
+  "settings.about.notices.description": "AAi apima šią atvirojo kodo programinę įrangą.",
   "settings.about.notices.license": "Licencijos tekstas",
   "settings.about.notices.fonts.title": "Office peržiūrose naudojami šriftai",
   "settings.about.notices.fonts.description":
@@ -1372,7 +1372,7 @@ export const dict = {
   "settings.extensions.sources.loadFailed": "Nepavyko įkelti plėtinių šaltinių",
   "settings.extensions.console.temporary":
     "Jungikliai laikinai valdo dabartinio projekto MCP ryšius, o ne jūsų Console nuostatas. Pakeitus serverio konfigūraciją, jie gali būti vėl prijungti.",
-  "settings.extensions.console.replaced": "Pakeičia OpenCode Console",
+  "settings.extensions.console.replaced": "Pakeičia AAi Console",
   "settings.extensions.console.connect": "Prijungti {{name}} per Console",
   "settings.extensions.console.manage": "Tvarkyti {{name}} per Console",
   "project.settings.autoAccept.description": "Tvirtinti šio projekto leidimų užklausas neklausiant",
@@ -1453,8 +1453,8 @@ export const dict = {
   "lab.noControls": "Šis puslapis neturi valdiklių",
   "lab.grid": "Tinklelis",
   "usage.title": "Naudojimas",
-  "usage.section.go": "OpenCode Go",
-  "usage.section.console": "OpenCode Console",
+  "usage.section.go": "AAi Go",
+  "usage.section.console": "AAi Console",
   "usage.workspace.fallback": "jūsų darbo sritis",
   "usage.time": "{{date}} {{time}} ({{zone}})",
   "usage.go.rolling": "Slankusis",
@@ -1519,8 +1519,8 @@ export const dict = {
   "usage.footer.budgetsReset": "Biudžetai atsinaujins {{time}}",
   "usage.footer.creditsOnly": "Išlaidas riboja tik {{workspace}} kreditai",
   "usage.footer.details": "Peržiūrėti informaciją",
-  "usage.signedOut.title": "Neprisijungta prie OpenCode Console",
-  "usage.signedOut.body": "Prijunkite OpenCode Console, kad matytumėte darbo srities biudžetus ir Go naudojimą.",
+  "usage.signedOut.title": "Neprisijungta prie AAi Console",
+  "usage.signedOut.body": "Prijunkite AAi Console, kad matytumėte darbo srities biudžetus ir Go naudojimą.",
   "usage.error": "Nepavyko įkelti naudojimo limitų.",
   "usage.retry": "Bandyti dar kartą",
 }

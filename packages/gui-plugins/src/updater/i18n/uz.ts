@@ -33,7 +33,7 @@ export default {
   "action.reloading": "Qayta yuklanmoqda…",
   "web.ready.title": "Yangilanish tayyor",
   "web.ready.message":
-    "OpenCode’ning yangi versiyasi tayyor. Uni barcha ochiq oynalarda ishlatish uchun qayta yuklang.",
+    "AAi’ning yangi versiyasi tayyor. Uni barcha ochiq oynalarda ishlatish uchun qayta yuklang.",
   "web.reload": "Qayta yuklash",
   "web.reset.title": "Serverdan qayta yuklash",
   "web.reset.description": "Ilovaning saqlangan nusxasini tozalash va serverning joriy versiyasini yuklash",

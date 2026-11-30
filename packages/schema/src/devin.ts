@@ -4,7 +4,19 @@ import { Schema } from "effect"
 import { Rpc } from "./rpc.js"
 
 const Org = Schema.String.check(Schema.isPattern(/^org-[a-zA-Z0-9-]+$/))
-const Session = Schema.String.check(Schema.isPattern(/^devin-[a-zA-Z0-9-]+$/))
+export const Session = Schema.String.check(Schema.isPattern(/^devin-[a-zA-Z0-9-]+$/))
+export const Mode = Schema.Literals([
+  "normal",
+  "fast",
+  "lite",
+  "ultra",
+  "fusion",
+  "fast-ultra",
+  "swe-2-medium",
+  "swe-2-high",
+  "swe-2-max",
+])
+export type Mode = typeof Mode.Type
 export const Resource = Schema.Literals(["sessions", "playbooks", "knowledge", "repositories", "automations", "usage"])
 export type Resource = typeof Resource.Type
 export const Request = Schema.Union([
@@ -15,9 +27,10 @@ export const Request = Schema.Union([
     after: Schema.optionalKey(Schema.String),
   }),
   Schema.Struct({
-    action: Schema.Literals(["session", "messages", "sleep", "archive", "unarchive"]),
+    action: Schema.Literals(["session", "sessionUsage", "messages", "sleep", "archive", "unarchive"]),
     org: Org,
     session: Session,
+    after: Schema.optionalKey(Schema.String),
   }),
   Schema.Struct({ action: Schema.Literal("message"), org: Org, session: Session, text: Schema.NonEmptyString }),
   Schema.Struct({
@@ -26,6 +39,9 @@ export const Request = Schema.Union([
     text: Schema.NonEmptyString,
     maxACU: Schema.Int.check(Schema.isGreaterThan(0)),
     playbook: Schema.optionalKey(Schema.String),
+    mode: Schema.optionalKey(Mode),
+    platform: Schema.optionalKey(Schema.NonEmptyString),
+    repos: Schema.optionalKey(Schema.Array(Schema.NonEmptyString)),
   }),
 ])
 export type Request = typeof Request.Type

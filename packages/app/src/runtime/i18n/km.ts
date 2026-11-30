@@ -143,7 +143,7 @@ export const dict = {
   "dialog.model.empty": "រកមិនឃើញម៉ូដែល",
   "dialog.model.manage": "គ្រប់គ្រងម៉ូដែល",
   "dialog.model.manage.description": "ប្ដូរម៉ូដែលដែលបង្ហាញក្នុងឧបករណ៍ជ្រើសរើសម៉ូដែលតាមបំណង។",
-  "dialog.model.unpaid.freeModels.title": "ម៉ូដែលឥតគិតថ្លៃដែលផ្តល់ដោយ OpenCode",
+  "dialog.model.unpaid.freeModels.title": "ម៉ូដែលឥតគិតថ្លៃដែលផ្តល់ដោយ AAi",
   "dialog.model.unpaid.addMore.title": "បន្ថែមម៉ូដែលជាច្រើនទៀតពីអ្នកផ្តល់សេវាពេញនិយម",
   "dialog.model.unpaid.viewMoreProviders": "មើលអ្នកផ្តល់សេវា 70+ ទៀត។",
   "dialog.provider.viewAll": "បង្ហាញអ្នកផ្តល់សេវាបន្ថែម",
@@ -827,22 +827,22 @@ export const dict = {
   "voice.captions.hide": "លាក់អក្សររត់",
   "voice.connecting": "កំពុងតភ្ជាប់…",
   "voice.you": "អ្នក៖",
-  "voice.assistant": "OpenCode៖",
+  "voice.assistant": "AAi៖",
   "voice.failure.unavailable": "ការហៅជាសំឡេងត្រូវការសោ API OpenAI នៅលើម៉ាស៊ីនមេនេះ។",
   "voice.failure.microphone": "ត្រូវការការចូលប្រើមីក្រូហ្វូនដើម្បីហៅ។",
   "voice.failure.dropped": "ការហៅត្រូវបានផ្តាច់។",
   "voice.failure.connection": "មិនអាចភ្ជាប់ការហៅបានទេ។",
-  "desktop.microphoneUsage": "OpenCode ប្រើមីក្រូហ្វូនរបស់អ្នកសម្រាប់ការហៅជាសំឡេង។",
+  "desktop.microphoneUsage": "AAi ប្រើមីក្រូហ្វូនរបស់អ្នកសម្រាប់ការហៅជាសំឡេង។",
   "desktop.documentsFolderUsage":
-    "OpenCode ប្រើឯកសារក្នុងថត Documents របស់អ្នកសម្រាប់គម្រោងដែលអ្នកបើក និងពាក្យបញ្ជាដែលអ្នកដំណើរការនៅទីនោះ។",
+    "AAi ប្រើឯកសារក្នុងថត Documents របស់អ្នកសម្រាប់គម្រោងដែលអ្នកបើក និងពាក្យបញ្ជាដែលអ្នកដំណើរការនៅទីនោះ។",
   "desktop.desktopFolderUsage":
-    "OpenCode ប្រើឯកសារនៅលើ Desktop របស់អ្នកសម្រាប់គម្រោងដែលអ្នកបើក និងពាក្យបញ្ជាដែលអ្នកដំណើរការនៅទីនោះ។",
+    "AAi ប្រើឯកសារនៅលើ Desktop របស់អ្នកសម្រាប់គម្រោងដែលអ្នកបើក និងពាក្យបញ្ជាដែលអ្នកដំណើរការនៅទីនោះ។",
   "desktop.downloadsFolderUsage":
-    "OpenCode ប្រើឯកសារក្នុងថត Downloads របស់អ្នកសម្រាប់គម្រោងដែលអ្នកបើក និងពាក្យបញ្ជាដែលអ្នកដំណើរការនៅទីនោះ។",
+    "AAi ប្រើឯកសារក្នុងថត Downloads របស់អ្នកសម្រាប់គម្រោងដែលអ្នកបើក និងពាក្យបញ្ជាដែលអ្នកដំណើរការនៅទីនោះ។",
   "desktop.networkVolumesUsage":
-    "OpenCode ប្រើឯកសារនៅលើឧបករណ៍ផ្ទុកបណ្តាញសម្រាប់គម្រោងដែលអ្នកបើក និងពាក្យបញ្ជាដែលអ្នកដំណើរការនៅទីនោះ។",
+    "AAi ប្រើឯកសារនៅលើឧបករណ៍ផ្ទុកបណ្តាញសម្រាប់គម្រោងដែលអ្នកបើក និងពាក្យបញ្ជាដែលអ្នកដំណើរការនៅទីនោះ។",
   "desktop.removableVolumesUsage":
-    "OpenCode ប្រើឯកសារនៅលើឧបករណ៍ផ្ទុកចល័តសម្រាប់គម្រោងដែលអ្នកបើក និងពាក្យបញ្ជាដែលអ្នកដំណើរការនៅទីនោះ។",
+    "AAi ប្រើឯកសារនៅលើឧបករណ៍ផ្ទុកចល័តសម្រាប់គម្រោងដែលអ្នកបើក និងពាក្យបញ្ជាដែលអ្នកដំណើរការនៅទីនោះ។",
   "desktop.contextMenu.spellcheck": "ពិនិត្យអក្ខរាវិរុទ្ធ",
   "desktop.contextMenu.spellcheckLanguages": "ភាសាពិនិត្យអក្ខរាវិរុទ្ធ",
   "session.location.unavailable": "ទីតាំងសម័យមិនអាចប្រើបាន",
@@ -854,7 +854,7 @@ export const dict = {
   "session.location.moving": "កំពុងផ្លាស់ទីសម័យ…",
   "session.location.moveFailed": "បរាជ័យក្នុងការផ្លាស់ទីសម័យ",
   "server.thisComputer": "កុំព្យូទ័រនេះ",
-  "command.provider.connect.description": "ចូលទៅ OpenCode Go, OpenCode Console ឬអ្នកផ្តល់សេវាម៉ូដែលផ្សេងទៀត",
+  "command.provider.connect.description": "ចូលទៅ AAi Go, AAi Console ឬអ្នកផ្តល់សេវាម៉ូដែលផ្សេងទៀត",
   "command.config.reload": "ផ្ទុកការកំណត់រចនាសម្ព័ន្ធឡើងវិញ",
   "command.config.reload.description":
     "ផ្ទុកភ្នាក់ងារ ពាក្យបញ្ជា ជំនាញ ម៉ាស៊ីនមេ MCP និងកម្មវិធីជំនួយពីការកំណត់របស់អ្នកឡើងវិញ",
@@ -862,7 +862,7 @@ export const dict = {
   "command.config.reload.done": "បានផ្ទុកការកំណត់រចនាសម្ព័ន្ធឡើងវិញ",
   "command.config.reload.failed": "មិនអាចផ្ទុកការកំណត់រចនាសម្ព័ន្ធឡើងវិញបានទេ",
   "command.usage.view": "មើលការប្រើប្រាស់",
-  "command.usage.view.description": "មើលកម្រិតប្រើប្រាស់ OpenCode Go និងថវិកា Console របស់អ្នក",
+  "command.usage.view.description": "មើលកម្រិតប្រើប្រាស់ AAi Go និងថវិកា Console របស់អ្នក",
   "command.session.branch.choose": "ជ្រើសសាខាមូលដ្ឋាន",
   "session.location.toggle": "បិទ/បើកទីតាំងសម័យ",
   "command.commands.search": "ស្វែងរកពាក្យបញ្ជា",
@@ -883,7 +883,7 @@ export const dict = {
   "palette.group.settings": "ការកំណត់",
   "palette.session.location": "{{project}} · {{server}}",
   "dialog.provider.title": "ការរួមបញ្ចូល",
-  "dialog.provider.description": "ភ្ជាប់សេវាកម្មដើម្បីឱ្យ OpenCode អាចប្រើវាបាន។",
+  "dialog.provider.description": "ភ្ជាប់សេវាកម្មដើម្បីឱ្យ AAi អាចប្រើវាបាន។",
   "dialog.provider.group.services": "សេវាកម្ម",
   "dialog.provider.environmentOnly": "តែបរិស្ថានប៉ុណ្ណោះ",
   "dialog.provider.signInRequired": "ត្រូវការចូលគណនី →",
@@ -910,10 +910,10 @@ export const dict = {
   "provider.connect.breadcrumb.root": "ភ្ជាប់",
   "provider.connect.breadcrumb.label": "ជំហានភ្ជាប់",
   "provider.connect.methods.description": "ជ្រើសរបៀបភ្ជាប់ {{provider}}។",
-  "provider.connect.opencode.name": "OpenCode",
-  "provider.connect.opencode.freeName": "OpenCode Free",
+  "provider.connect.opencode.name": "AAi",
+  "provider.connect.opencode.freeName": "AAi Free",
   "provider.connect.console.retry": "ព្យាយាមម្តងទៀត",
-  "provider.connect.console.serviceKeyDescription": "ភ្ជាប់ដោយប្រើសោ API គណនីសេវាកម្មពី OpenCode Console។",
+  "provider.connect.console.serviceKeyDescription": "ភ្ជាប់ដោយប្រើសោ API គណនីសេវាកម្មពី AAi Console។",
   "provider.connect.console.instructions":
     "បន្តនៅក្នុងកម្មវិធីរុករករបស់អ្នក។ បញ្ជាក់ថាលេខកូដដែលបង្ហាញនៅទីនោះត្រូវគ្នានឹងលេខកូដខាងក្រោម។",
   "provider.connect.console.deviceCode": "លេខកូដឧបករណ៍",
@@ -935,7 +935,7 @@ export const dict = {
   "provider.connect.models.description": "ជ្រើសម៉ូដែលដើម្បីចាប់ផ្តើម។ អ្នកអាចប្តូរម៉ូដែលបានគ្រប់ពេល។",
   "provider.connect.models.available": "ម៉ូដែលដែលអាចប្រើបាន",
   "provider.connect.chatgptWelcome.title": "បានភ្ជាប់ ChatGPT",
-  "provider.connect.chatgptWelcome.description": "សំណើដែលមានសិទ្ធិនៅក្នុង OpenCode អាចប្រើគម្រោង ChatGPT របស់អ្នក។",
+  "provider.connect.chatgptWelcome.description": "សំណើដែលមានសិទ្ធិនៅក្នុង AAi អាចប្រើគម្រោង ChatGPT របស់អ្នក។",
   "provider.connect.chatgptWelcome.usage": "គ្រប់គ្រងការប្រើប្រាស់ក្នុងការកំណត់ ChatGPT",
   "provider.connect.chatgptWelcome.confirm": "យល់ហើយ",
   "provider.connect.models.list": "ម៉ូដែលដែលមានពី {{provider}}",
@@ -945,7 +945,7 @@ export const dict = {
   "provider.connect.chatgptUsageLimit.close": "បិទ",
   "provider.connect.console.refreshFailed":
     "គណនីរបស់អ្នកបានភ្ជាប់ ប៉ុន្តែយើងមិនអាចផ្ទុកម៉ូដែលរបស់អ្នកបានទេ។ ព្យាយាមម្តងទៀតដើម្បីផ្ទុកវាឡើងវិញ។",
-  "provider.connect.console.connected": "បានភ្ជាប់ OpenCode",
+  "provider.connect.console.connected": "បានភ្ជាប់ AAi",
   "provider.connect.console.noModels":
     "គណនីរបស់អ្នកបានភ្ជាប់ ប៉ុន្តែកន្លែងធ្វើការ Console នេះមិនមានម៉ូដែលដែលអាចប្រើបានទេ។ ពិនិត្យការរៀបចំរបស់វានៅក្នុង Console រួចផ្ទុកឡើងវិញ។",
   "provider.connect.console.modelsLoading": "ម៉ូដែលរបស់អ្នកនៅតែកំពុងផ្ទុក។ ផ្ទុកឡើងវិញដើម្បីពិនិត្យម្តងទៀត។",
@@ -953,7 +953,7 @@ export const dict = {
   "provider.connect.console.openingBrowser": "កំពុងបើកកម្មវិធីរុករក",
   "provider.connect.remote.label": "នៅលើ {{server}}",
   "provider.connect.remote.description":
-    "អត្តសញ្ញាណ OpenCode របស់អ្នកនឹងត្រូវបានរក្សាទុកនៅលើម៉ាស៊ីនមេនេះ។ ម៉ូដែលនឹងអាចប្រើបានតាមរយៈម៉ាស៊ីនមេនេះ។",
+    "អត្តសញ្ញាណ AAi របស់អ្នកនឹងត្រូវបានរក្សាទុកនៅលើម៉ាស៊ីនមេនេះ។ ម៉ូដែលនឹងអាចប្រើបានតាមរយៈម៉ាស៊ីនមេនេះ។",
   "provider.connect.claudeAgent.description":
     "ប្រើគម្រោង Claude របស់អ្នក ឬការចូល Claude Code ផ្សេងទៀត។ ដំឡើង Claude Code ហើយចូលគណនីជាមុនសិន។",
   "provider.connect.claudeAgent.install": "ដំឡើង Claude Code",
@@ -987,7 +987,7 @@ export const dict = {
     "យើងមិនអាចបើកកម្មវិធីរុករករបស់អ្នកបានទេ។ ជ្រើស បើកកម្មវិធីរុករក ដើម្បីព្យាយាមម្តងទៀត។",
   "provider.connect.oauth.paste.toggle": "ចូលគណនីពីឧបករណ៍ផ្សេង?",
   "provider.connect.oauth.paste.description":
-    "ប្រសិនបើកម្មវិធីរុករករបស់អ្នកមិនអាចទៅដល់ម៉ាស៊ីនដែលកំពុងដំណើរការ OpenCode សូមបិទភ្ជាប់ URL ដែលវាត្រូវបានបញ្ជូនបន្តទៅ។",
+    "ប្រសិនបើកម្មវិធីរុករករបស់អ្នកមិនអាចទៅដល់ម៉ាស៊ីនដែលកំពុងដំណើរការ AAi សូមបិទភ្ជាប់ URL ដែលវាត្រូវបានបញ្ជូនបន្តទៅ។",
   "provider.connect.oauth.expired": "ការអនុញ្ញាតបានផុតកំណត់",
   "model.details.input.text": "អត្ថបទ",
   "model.details.input.image": "រូបភាព",
@@ -1024,7 +1024,7 @@ export const dict = {
   "dialog.mcp.signIn": "ចូលគណនី",
   "dialog.mcp.signIn.open": "ចូលទៅ {{name}}",
   "dialog.mcp.signIn.description":
-    "កម្មវិធីរុករករបស់អ្នកនឹងបើក ដើម្បីឱ្យអ្នកអាចចូល {{name}}។ ប្រសិនបើវាមិនអាចទៅដល់ម៉ាស៊ីនដែលកំពុងដំណើរការ OpenCode សូមបិទភ្ជាប់ URL ដែលវាត្រូវបានបញ្ជូនបន្តទៅនៅខាងក្រោម។",
+    "កម្មវិធីរុករករបស់អ្នកនឹងបើក ដើម្បីឱ្យអ្នកអាចចូល {{name}}។ ប្រសិនបើវាមិនអាចទៅដល់ម៉ាស៊ីនដែលកំពុងដំណើរការ AAi សូមបិទភ្ជាប់ URL ដែលវាត្រូវបានបញ្ជូនបន្តទៅនៅខាងក្រោម។",
   "dialog.mcp.signIn.syncFailed": "បានចូលគណនី ប៉ុន្តែមិនអាចផ្ទុក {{name}} ឡើងវិញបានទេ៖ {{error}}",
   "dialog.mcp.error.details":
     "ម៉ាស៊ីនមេ MCP៖ {{name}}\nស្ថានភាព៖ បរាជ័យ\nការកំណត់រចនាសម្ព័ន្ធ៖ mcp.servers.{{name}}\nកំហុស៖ {{error}}",
@@ -1065,7 +1065,7 @@ export const dict = {
   "server.connect.link.unreachable":
     "មិនអាចទៅដល់ {{url}} បានទេ។ ពិនិត្យថាឧបករណ៍នេះអាចទៅដល់ម៉ាស៊ីនមេ រួចព្យាយាមម្តងទៀត។",
   "server.connect.link.legacy":
-    "លេខកូដផ្គូផ្គងនេះមកពីកំណែចាស់របស់ OpenCode។ ធ្វើបច្ចុប្បន្នភាព OpenCode នៅលើម៉ាស៊ីនមេ រួចដំណើរការ opencode pair ម្តងទៀត។",
+    "លេខកូដផ្គូផ្គងនេះមកពីកំណែចាស់របស់ AAi។ ធ្វើបច្ចុប្បន្នភាព AAi នៅលើម៉ាស៊ីនមេ រួចដំណើរការ opencode pair ម្តងទៀត។",
   "server.connect.camera.native": "ទំព័រនេះមិនអាចប្រើកាមេរ៉ាតាម HTTP បានទេ។ បិទភ្ជាប់តំណផ្គូផ្គងខាងលើ។",
   "dialog.server.signedOut":
     "ការចូលគណនីរបស់អ្នកសម្រាប់ម៉ាស៊ីនមេនេះលែងមានសុពលភាពហើយ។ បិទភ្ជាប់តំណផ្គូផ្គងថ្មី ឬបញ្ចូលពាក្យសម្ងាត់ម៉ាស៊ីនមេ។",
@@ -1086,7 +1086,7 @@ export const dict = {
   "home.sessions.load.timeout": "ម៉ាស៊ីនមេចំណាយពេលយូរពេកក្នុងការឆ្លើយតប",
   "tips.browse.title": "គ្រប់គ្រងកម្មវិធីរុករករបស់អ្នក",
   "tips.browse.description":
-    "អនុញ្ញាតឱ្យ OpenCode ធ្វើការក្នុងកម្មវិធីរុករករបស់អ្នក ជាមួយផ្ទាំង ការចូលគណនី និងផ្នែកបន្ថែមរបស់អ្នក។",
+    "អនុញ្ញាតឱ្យ AAi ធ្វើការក្នុងកម្មវិធីរុករករបស់អ្នក ជាមួយផ្ទាំង ការចូលគណនី និងផ្នែកបន្ថែមរបស់អ្នក។",
   "tips.browse.install": "ដំឡើង",
   "tips.hex.title": "ប្រើសំឡេងរបស់អ្នក",
   "tips.hex.description":
@@ -1273,7 +1273,7 @@ export const dict = {
     'កុងតាក់បិទតែ UI ផ្ទៃតុរបស់កម្មវិធីជំនួយប៉ុណ្ណោះ។ បន្ថែម "-<id>" ទៅ plugins ក្នុង opencode.json សកលរបស់អ្នក ដើម្បីបិទផ្នែកម៉ាស៊ីនមេរបស់វា ឬបន្ថែម "-" និង ID កម្មវិធីជំនួយ TUI របស់វាទៅ plugins ក្នុង cli.json ដើម្បីបិទផ្នែក TUI របស់វា។',
   "settings.about.copyVersionFailed": "បរាជ័យក្នុងការចម្លងកំណែ",
   "settings.about.notices.title": "សេចក្តីជូនដំណឹងភាគីទីបី",
-  "settings.about.notices.description": "OpenCode រួមបញ្ចូលកម្មវិធីប្រភពបើកចំហដូចខាងក្រោម។",
+  "settings.about.notices.description": "AAi រួមបញ្ចូលកម្មវិធីប្រភពបើកចំហដូចខាងក្រោម។",
   "settings.about.notices.license": "អត្ថបទអាជ្ញាប័ណ្ណ",
   "settings.about.notices.fonts.title": "ពុម្ពអក្សរក្នុងការមើលជាមុន Office",
   "settings.about.notices.fonts.description":
@@ -1314,7 +1314,7 @@ export const dict = {
   "settings.extensions.sources.loadFailed": "មិនអាចផ្ទុកប្រភពផ្នែកបន្ថែមបានទេ",
   "settings.extensions.console.temporary":
     "កុងតាក់គ្រប់គ្រងការតភ្ជាប់ MCP ជាបណ្តោះអាសន្នសម្រាប់គម្រោងបច្ចុប្បន្ន មិនមែនចំណូលចិត្ត Console របស់អ្នកទេ។ ការផ្លាស់ប្តូរការកំណត់រចនាសម្ព័ន្ធម៉ាស៊ីនមេអាចភ្ជាប់វាឡើងវិញ។",
-  "settings.extensions.console.replaced": "ជំនួស OpenCode Console",
+  "settings.extensions.console.replaced": "ជំនួស AAi Console",
   "settings.extensions.console.connect": "ភ្ជាប់ {{name}} ក្នុង Console",
   "settings.extensions.console.manage": "គ្រប់គ្រង {{name}} ក្នុង Console",
   "project.settings.autoAccept.description": "អនុម័តសំណើការអនុញ្ញាតរបស់គម្រោងនេះដោយមិនសួរ",
@@ -1390,8 +1390,8 @@ export const dict = {
   "lab.noControls": "ទំព័រនេះគ្មានការគ្រប់គ្រងទេ",
   "lab.grid": "ក្រឡាចត្រង្គ",
   "usage.title": "ការប្រើប្រាស់",
-  "usage.section.go": "OpenCode Go",
-  "usage.section.console": "OpenCode Console",
+  "usage.section.go": "AAi Go",
+  "usage.section.console": "AAi Console",
   "usage.workspace.fallback": "កន្លែងធ្វើការរបស់អ្នក",
   "usage.time": "{{date}} នៅម៉ោង {{time}} ({{zone}})",
   "usage.go.rolling": "បន្តបន្ទាប់",
@@ -1454,8 +1454,8 @@ export const dict = {
   "usage.footer.budgetsReset": "ថវិកាកំណត់ឡើងវិញ {{time}}",
   "usage.footer.creditsOnly": "ការចំណាយត្រូវបានកំណត់តែដោយក្រេឌីតរបស់ {{workspace}} ប៉ុណ្ណោះ",
   "usage.footer.details": "មើលព័ត៌មានលម្អិត",
-  "usage.signedOut.title": "មិនបានចូល OpenCode Console ទេ",
-  "usage.signedOut.body": "ភ្ជាប់ OpenCode Console ដើម្បីមើលថវិកាកន្លែងធ្វើការ និងការប្រើប្រាស់ Go របស់អ្នក។",
+  "usage.signedOut.title": "មិនបានចូល AAi Console ទេ",
+  "usage.signedOut.body": "ភ្ជាប់ AAi Console ដើម្បីមើលថវិកាកន្លែងធ្វើការ និងការប្រើប្រាស់ Go របស់អ្នក។",
   "usage.error": "មិនអាចផ្ទុកដែនកំណត់ការប្រើប្រាស់បានទេ។",
   "usage.retry": "ព្យាយាមម្តងទៀត",
 }

@@ -40,7 +40,7 @@ export function useUsageLimits() {
     return value ? modelUsage(value, model, providers().get(model.providerID)) : undefined
   }
   return {
-    /** Undefined until loaded, and null when the location isn't signed in to OpenCode Console. */
+    /** Undefined until loaded, and null when the location isn't signed in to AAi Console. */
     info,
     load: (refresh = false) => {
       if (refresh) data.location.usage.invalidate(ref())
@@ -49,7 +49,7 @@ export function useUsageLimits() {
     models: () => data.location.model.list(ref()) ?? [],
     usage,
     served: (providerID: string) => servedByConsole(providers().get(providerID)),
-    /** A paid model OpenCode Console serves without any limit on it. */
+    /** A paid model AAi Console serves without any limit on it. */
     unlimited: (model: ModelInfo) =>
       Boolean(info()) &&
       servedByConsole(providers().get(model.providerID)) &&
@@ -122,7 +122,7 @@ export function DialogUsage() {
       <Match when={limits.info() === null}>
         <DialogLayout header={<DialogHeader title="Usage" />}>
           <text fg={theme.text.muted} wrapMode="word">
-            Sign in to OpenCode Console with /connect to see your workspace's usage limits.
+            Sign in to AAi Console with /connect to see your workspace's usage limits.
           </text>
         </DialogLayout>
       </Match>
@@ -266,7 +266,7 @@ export function useLimitNotice(message: () => SessionMessageAssistant) {
       value.model.id
     if (error.type === "provider.go-limit")
       return {
-        title: `OpenCode Go ${[goLimitName(error), "usage limit reached"].filter(Boolean).join(" ")}`,
+        title: `AAi Go ${[goLimitName(error), "usage limit reached"].filter(Boolean).join(" ")}`,
         body: `${resets}Switch to a free model with`,
         key: shortcut() ?? "/models",
         link: { label: "Or turn on Extra Usage on your Go page to keep going now:", href: goLimitLink(error) },
@@ -282,7 +282,7 @@ export function useLimitNotice(message: () => SessionMessageAssistant) {
     if (error.status === 402 && limits.served(value.model.providerID))
       return {
         title: `${limits.info()?.workspace.name ?? "Your workspace"} is out of credits`,
-        body: "Paid models are paused until an admin adds credits in OpenCode Console.",
+        body: "Paid models are paused until an admin adds credits in AAi Console.",
       }
     return undefined
   })

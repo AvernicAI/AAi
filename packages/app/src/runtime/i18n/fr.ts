@@ -364,7 +364,7 @@ export const dict = {
   "dialog.model.empty": "Aucun résultat de modèle",
   "dialog.model.manage": "Gérer les modèles",
   "dialog.model.manage.description": "Personnalisez les modèles qui apparaissent dans le sélecteur.",
-  "dialog.model.unpaid.freeModels.title": "Modèles gratuits fournis par OpenCode",
+  "dialog.model.unpaid.freeModels.title": "Modèles gratuits fournis par AAi",
   "dialog.model.unpaid.addMore.title": "Ajouter plus de modèles de fournisseurs populaires",
   "dialog.model.unpaid.viewMoreProviders": "Voir plus de 70 autres fournisseurs",
   "dialog.provider.viewAll": "Voir plus de fournisseurs",
@@ -874,22 +874,22 @@ export const dict = {
   "voice.captions.hide": "Masquer les sous-titres",
   "voice.connecting": "Connexion…",
   "voice.you": "Vous :",
-  "voice.assistant": "OpenCode :",
+  "voice.assistant": "AAi :",
   "voice.failure.unavailable": "Les appels vocaux nécessitent une clé API OpenAI sur ce serveur.",
   "voice.failure.microphone": "L’accès au microphone est nécessaire pour appeler.",
   "voice.failure.dropped": "L’appel a été interrompu.",
   "voice.failure.connection": "Impossible de connecter l’appel.",
-  "desktop.microphoneUsage": "OpenCode utilise votre microphone pour les appels vocaux.",
+  "desktop.microphoneUsage": "AAi utilise votre microphone pour les appels vocaux.",
   "desktop.documentsFolderUsage":
-    "OpenCode utilise les fichiers de votre dossier Documents pour les projets que vous y ouvrez et les commandes que vous y exécutez.",
+    "AAi utilise les fichiers de votre dossier Documents pour les projets que vous y ouvrez et les commandes que vous y exécutez.",
   "desktop.desktopFolderUsage":
-    "OpenCode utilise les fichiers de votre Bureau pour les projets que vous y ouvrez et les commandes que vous y exécutez.",
+    "AAi utilise les fichiers de votre Bureau pour les projets que vous y ouvrez et les commandes que vous y exécutez.",
   "desktop.downloadsFolderUsage":
-    "OpenCode utilise les fichiers de votre dossier Téléchargements pour les projets que vous y ouvrez et les commandes que vous y exécutez.",
+    "AAi utilise les fichiers de votre dossier Téléchargements pour les projets que vous y ouvrez et les commandes que vous y exécutez.",
   "desktop.networkVolumesUsage":
-    "OpenCode utilise les fichiers des volumes réseau pour les projets que vous y ouvrez et les commandes que vous y exécutez.",
+    "AAi utilise les fichiers des volumes réseau pour les projets que vous y ouvrez et les commandes que vous y exécutez.",
   "desktop.removableVolumesUsage":
-    "OpenCode utilise les fichiers des volumes amovibles pour les projets que vous y ouvrez et les commandes que vous y exécutez.",
+    "AAi utilise les fichiers des volumes amovibles pour les projets que vous y ouvrez et les commandes que vous y exécutez.",
   "desktop.contextMenu.spellcheck": "Vérification orthographique",
   "desktop.contextMenu.spellcheckLanguages": "Langues de vérification orthographique",
   "session.location.unavailable": "Emplacement de la session indisponible",
@@ -902,7 +902,7 @@ export const dict = {
   "session.location.moveFailed": "Échec du déplacement de la session",
   "server.thisComputer": "Cet ordinateur",
   "command.provider.connect.description":
-    "Connectez-vous à OpenCode Go, OpenCode Console ou à un autre fournisseur de modèles",
+    "Connectez-vous à AAi Go, AAi Console ou à un autre fournisseur de modèles",
   "command.config.reload": "Recharger la configuration",
   "command.config.reload.description":
     "Recharger les agents, commandes, compétences, serveurs MCP et plugins depuis votre configuration",
@@ -910,7 +910,7 @@ export const dict = {
   "command.config.reload.done": "Configuration rechargée",
   "command.config.reload.failed": "Impossible de recharger la configuration",
   "command.usage.view": "Voir l’utilisation",
-  "command.usage.view.description": "Consultez votre quota OpenCode Go et vos budgets Console",
+  "command.usage.view.description": "Consultez votre quota AAi Go et vos budgets Console",
   "command.session.branch.choose": "Choisir la branche de base",
   "session.location.toggle": "Afficher ou masquer l’emplacement de la session",
   "command.commands.search": "Rechercher des commandes",
@@ -931,7 +931,7 @@ export const dict = {
   "palette.group.settings": "Paramètres",
   "palette.session.location": "{{project}} · {{server}}",
   "dialog.provider.title": "Intégrations",
-  "dialog.provider.description": "Connectez des services pour qu’OpenCode puisse les utiliser.",
+  "dialog.provider.description": "Connectez des services pour qu’AAi puisse les utiliser.",
   "dialog.provider.group.services": "Services",
   "dialog.provider.environmentOnly": "Environnement uniquement",
   "dialog.provider.signInRequired": "Connexion requise →",
@@ -959,11 +959,11 @@ export const dict = {
   "provider.connect.breadcrumb.root": "Connexion",
   "provider.connect.breadcrumb.label": "Étapes de connexion",
   "provider.connect.methods.description": "Choisissez comment connecter {{provider}}.",
-  "provider.connect.opencode.name": "OpenCode",
-  "provider.connect.opencode.freeName": "OpenCode Free",
+  "provider.connect.opencode.name": "AAi",
+  "provider.connect.opencode.freeName": "AAi Free",
   "provider.connect.console.retry": "Réessayer",
   "provider.connect.console.serviceKeyDescription":
-    "Connectez-vous avec une clé API de compte de service d’OpenCode Console.",
+    "Connectez-vous avec une clé API de compte de service d’AAi Console.",
   "provider.connect.console.instructions":
     "Continuez dans votre navigateur. Vérifiez que le code affiché correspond à celui ci-dessous.",
   "provider.connect.console.deviceCode": "Code de l’appareil",
@@ -988,7 +988,7 @@ export const dict = {
   "provider.connect.models.available": "Modèles disponibles",
   "provider.connect.chatgptWelcome.title": "ChatGPT connecté",
   "provider.connect.chatgptWelcome.description":
-    "Les requêtes éligibles dans OpenCode peuvent utiliser votre forfait ChatGPT.",
+    "Les requêtes éligibles dans AAi peuvent utiliser votre forfait ChatGPT.",
   "provider.connect.chatgptWelcome.usage": "Gérer l’utilisation dans les paramètres ChatGPT",
   "provider.connect.chatgptWelcome.confirm": "Compris",
   "provider.connect.models.list": "Modèles disponibles chez {{provider}}",
@@ -999,7 +999,7 @@ export const dict = {
   "provider.connect.chatgptUsageLimit.close": "Fermer",
   "provider.connect.console.refreshFailed":
     "Votre compte est connecté, mais impossible de charger vos modèles. Réessayez pour les actualiser.",
-  "provider.connect.console.connected": "OpenCode connecté",
+  "provider.connect.console.connected": "AAi connecté",
   "provider.connect.console.noModels":
     "Votre compte est connecté, mais cet espace de travail Console n’a aucun modèle disponible. Vérifiez sa configuration dans Console, puis actualisez.",
   "provider.connect.console.modelsLoading":
@@ -1008,7 +1008,7 @@ export const dict = {
   "provider.connect.console.openingBrowser": "Ouverture du navigateur",
   "provider.connect.remote.label": "sur {{server}}",
   "provider.connect.remote.description":
-    "Vos identifiants OpenCode seront stockés sur ce serveur. Les modèles seront disponibles via ce serveur.",
+    "Vos identifiants AAi seront stockés sur ce serveur. Les modèles seront disponibles via ce serveur.",
   "provider.connect.claudeAgent.description":
     "Utilisez votre forfait Claude ou une autre connexion Claude Code. Installez d’abord Claude Code et connectez-vous.",
   "provider.connect.claudeAgent.install": "Installer Claude Code",
@@ -1042,7 +1042,7 @@ export const dict = {
     "Impossible d’ouvrir votre navigateur. Sélectionnez Ouvrir le navigateur pour réessayer.",
   "provider.connect.oauth.paste.toggle": "Connexion depuis un autre appareil ?",
   "provider.connect.oauth.paste.description":
-    "Si votre navigateur ne peut pas joindre la machine qui exécute OpenCode, collez l’URL vers laquelle il a été redirigé.",
+    "Si votre navigateur ne peut pas joindre la machine qui exécute AAi, collez l’URL vers laquelle il a été redirigé.",
   "provider.connect.oauth.expired": "Autorisation expirée",
   "model.details.input.text": "Texte",
   "model.details.input.image": "Image",
@@ -1079,7 +1079,7 @@ export const dict = {
   "dialog.mcp.signIn": "Se connecter",
   "dialog.mcp.signIn.open": "Se connecter à {{name}}",
   "dialog.mcp.signIn.description":
-    "Votre navigateur s’ouvre pour que vous puissiez vous connecter à {{name}}. S’il ne peut pas joindre la machine qui exécute OpenCode, collez ci-dessous l’URL vers laquelle il a été redirigé.",
+    "Votre navigateur s’ouvre pour que vous puissiez vous connecter à {{name}}. S’il ne peut pas joindre la machine qui exécute AAi, collez ci-dessous l’URL vers laquelle il a été redirigé.",
   "dialog.mcp.signIn.syncFailed": "Connecté, mais impossible d’actualiser {{name}} : {{error}}",
   "dialog.mcp.error.details":
     "Serveur MCP : {{name}}\nStatut : échec\nConfiguration : mcp.servers.{{name}}\nErreur : {{error}}",
@@ -1123,7 +1123,7 @@ export const dict = {
   "server.connect.link.unreachable":
     "Impossible de joindre {{url}}. Vérifiez que cet appareil peut accéder au serveur, puis réessayez.",
   "server.connect.link.legacy":
-    "Ce code d’appairage provient d’une ancienne version d’OpenCode. Mettez à jour OpenCode sur le serveur, puis exécutez à nouveau opencode pair.",
+    "Ce code d’appairage provient d’une ancienne version d’AAi. Mettez à jour AAi sur le serveur, puis exécutez à nouveau opencode pair.",
   "server.connect.camera.native":
     "Cette page ne peut pas utiliser la caméra via HTTP. Collez le lien d’appairage ci-dessus.",
   "dialog.server.signedOut":
@@ -1146,7 +1146,7 @@ export const dict = {
   "home.sessions.load.timeout": "Le serveur a mis trop de temps à répondre",
   "tips.browse.title": "Contrôlez votre navigateur",
   "tips.browse.description":
-    "Laissez OpenCode travailler dans votre navigateur, avec vos onglets, vos connexions et vos extensions.",
+    "Laissez AAi travailler dans votre navigateur, avec vos onglets, vos connexions et vos extensions.",
   "tips.browse.install": "Installer",
   "tips.hex.title": "Utilisez votre voix",
   "tips.hex.description":
@@ -1342,7 +1342,7 @@ export const dict = {
     'Les interrupteurs désactivent uniquement l’interface de bureau d’un plugin. Ajoutez "-<id>" à plugins dans votre opencode.json global pour désactiver sa partie serveur, ou "-" suivi de l’ID de son plugin TUI à plugins dans cli.json pour désactiver sa partie TUI.',
   "settings.about.copyVersionFailed": "Échec de la copie de la version",
   "settings.about.notices.title": "Mentions tierces",
-  "settings.about.notices.description": "OpenCode inclut les logiciels open source suivants.",
+  "settings.about.notices.description": "AAi inclut les logiciels open source suivants.",
   "settings.about.notices.license": "Texte de la licence",
   "settings.about.notices.fonts.title": "Polices des aperçus Office",
   "settings.about.notices.fonts.description":
@@ -1385,7 +1385,7 @@ export const dict = {
   "settings.extensions.sources.loadFailed": "Impossible de charger les sources d’extensions",
   "settings.extensions.console.temporary":
     "Les interrupteurs contrôlent temporairement les connexions MCP du projet actuel, pas vos préférences Console. Une modification de la configuration du serveur peut les reconnecter.",
-  "settings.extensions.console.replaced": "Remplace OpenCode Console",
+  "settings.extensions.console.replaced": "Remplace AAi Console",
   "settings.extensions.console.connect": "Connecter {{name}} dans Console",
   "settings.extensions.console.manage": "Gérer {{name}} dans Console",
   "project.settings.autoAccept.description": "Approuver les demandes de permission de ce projet sans confirmation",
@@ -1469,8 +1469,8 @@ export const dict = {
   "lab.noControls": "Cette page n’a aucun contrôle",
   "lab.grid": "Grille",
   "usage.title": "Utilisation",
-  "usage.section.go": "OpenCode Go",
-  "usage.section.console": "OpenCode Console",
+  "usage.section.go": "AAi Go",
+  "usage.section.console": "AAi Console",
   "usage.workspace.fallback": "votre espace de travail",
   "usage.time": "{{date}} à {{time}} ({{zone}})",
   "usage.go.rolling": "Glissant",
@@ -1535,9 +1535,9 @@ export const dict = {
   "usage.footer.budgetsReset": "Réinitialisation des budgets le {{time}}",
   "usage.footer.creditsOnly": "Les dépenses ne sont limitées que par les crédits de {{workspace}}",
   "usage.footer.details": "Voir les détails",
-  "usage.signedOut.title": "Non connecté à OpenCode Console",
+  "usage.signedOut.title": "Non connecté à AAi Console",
   "usage.signedOut.body":
-    "Connectez OpenCode Console pour voir les budgets de votre espace de travail et votre utilisation de Go.",
+    "Connectez AAi Console pour voir les budgets de votre espace de travail et votre utilisation de Go.",
   "usage.error": "Impossible de charger les limites d’utilisation.",
   "usage.retry": "Réessayer",
 }

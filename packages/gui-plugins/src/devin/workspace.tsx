@@ -15,6 +15,7 @@ const help = {
   automations: "automationsHelp",
   security: "securityHelp",
   wiki: "wikiHelp",
+  planUsage: "planUsageHelp",
 } as const
 
 export default function DevinWorkspacePanel(props: { visible: boolean; section: Section }) {

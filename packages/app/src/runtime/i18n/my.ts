@@ -144,7 +144,7 @@ export const dict = {
   "dialog.model.empty": "မော်ဒယ်ရလဒ်များ မရှိပါ။",
   "dialog.model.manage": "မော်ဒယ်များကို စီမံပါ။",
   "dialog.model.manage.description": "မော်ဒယ်ရွေးချယ်မှုတွင် မည်သည့်မော်ဒယ်များကို စိတ်ကြိုက်ပြင်ဆင်ပါ။",
-  "dialog.model.unpaid.freeModels.title": "OpenCode မှ ပံ့ပိုးပေးသော အခမဲ့မော်ဒယ်များ",
+  "dialog.model.unpaid.freeModels.title": "AAi မှ ပံ့ပိုးပေးသော အခမဲ့မော်ဒယ်များ",
   "dialog.model.unpaid.addMore.title": "လူကြိုက်များသော ဝန်ဆောင်မှုပေးသူများထံမှ နောက်ထပ်မော်ဒယ်များကို ထည့်ပါ။",
   "dialog.model.unpaid.viewMoreProviders": "နောက်ထပ်ပံ့ပိုးပေးသူ 70+ ကိုကြည့်ပါ။",
   "dialog.provider.viewAll": "နောက်ထပ်ဝန်ဆောင်မှုပေးသူများကို ပြပါ။",
@@ -844,22 +844,22 @@ export const dict = {
   "voice.captions.hide": "စာတန်းထိုး ဖျောက်ရန်",
   "voice.connecting": "ချိတ်ဆက်နေသည်…",
   "voice.you": "သင်:",
-  "voice.assistant": "OpenCode:",
+  "voice.assistant": "AAi:",
   "voice.failure.unavailable": "အသံခေါ်ဆိုမှုများအတွက် ဤဆာဗာတွင် OpenAI API သော့ လိုအပ်သည်။",
   "voice.failure.microphone": "ခေါ်ဆိုရန် မိုက်ခရိုဖုန်း အသုံးပြုခွင့် လိုအပ်သည်။",
   "voice.failure.dropped": "ခေါ်ဆိုမှု ပြတ်တောက်သွားသည်။",
   "voice.failure.connection": "ခေါ်ဆိုမှုကို ချိတ်ဆက်၍ မရပါ။",
-  "desktop.microphoneUsage": "OpenCode သည် အသံခေါ်ဆိုမှုများအတွက် သင့်မိုက်ခရိုဖုန်းကို အသုံးပြုသည်။",
+  "desktop.microphoneUsage": "AAi သည် အသံခေါ်ဆိုမှုများအတွက် သင့်မိုက်ခရိုဖုန်းကို အသုံးပြုသည်။",
   "desktop.documentsFolderUsage":
-    "OpenCode သည် သင်ဖွင့်သော ပရောဂျက်များနှင့် ထိုနေရာတွင် သင်လုပ်ဆောင်သော အမိန့်များအတွက် သင့် Documents ဖိုင်တွဲရှိ ဖိုင်များကို အသုံးပြုသည်။",
+    "AAi သည် သင်ဖွင့်သော ပရောဂျက်များနှင့် ထိုနေရာတွင် သင်လုပ်ဆောင်သော အမိန့်များအတွက် သင့် Documents ဖိုင်တွဲရှိ ဖိုင်များကို အသုံးပြုသည်။",
   "desktop.desktopFolderUsage":
-    "OpenCode သည် သင်ဖွင့်သော ပရောဂျက်များနှင့် ထိုနေရာတွင် သင်လုပ်ဆောင်သော အမိန့်များအတွက် သင့် Desktop ပေါ်ရှိ ဖိုင်များကို အသုံးပြုသည်။",
+    "AAi သည် သင်ဖွင့်သော ပရောဂျက်များနှင့် ထိုနေရာတွင် သင်လုပ်ဆောင်သော အမိန့်များအတွက် သင့် Desktop ပေါ်ရှိ ဖိုင်များကို အသုံးပြုသည်။",
   "desktop.downloadsFolderUsage":
-    "OpenCode သည် သင်ဖွင့်သော ပရောဂျက်များနှင့် ထိုနေရာတွင် သင်လုပ်ဆောင်သော အမိန့်များအတွက် သင့် Downloads ဖိုင်တွဲရှိ ဖိုင်များကို အသုံးပြုသည်။",
+    "AAi သည် သင်ဖွင့်သော ပရောဂျက်များနှင့် ထိုနေရာတွင် သင်လုပ်ဆောင်သော အမိန့်များအတွက် သင့် Downloads ဖိုင်တွဲရှိ ဖိုင်များကို အသုံးပြုသည်။",
   "desktop.networkVolumesUsage":
-    "OpenCode သည် သင်ဖွင့်သော ပရောဂျက်များနှင့် ထိုနေရာတွင် သင်လုပ်ဆောင်သော အမိန့်များအတွက် ကွန်ရက် သိုလှောင်ကိရိယာများပေါ်ရှိ ဖိုင်များကို အသုံးပြုသည်။",
+    "AAi သည် သင်ဖွင့်သော ပရောဂျက်များနှင့် ထိုနေရာတွင် သင်လုပ်ဆောင်သော အမိန့်များအတွက် ကွန်ရက် သိုလှောင်ကိရိယာများပေါ်ရှိ ဖိုင်များကို အသုံးပြုသည်။",
   "desktop.removableVolumesUsage":
-    "OpenCode သည် သင်ဖွင့်သော ပရောဂျက်များနှင့် ထိုနေရာတွင် သင်လုပ်ဆောင်သော အမိန့်များအတွက် ဖြုတ်တပ်နိုင်သော သိုလှောင်ကိရိယာများပေါ်ရှိ ဖိုင်များကို အသုံးပြုသည်။",
+    "AAi သည် သင်ဖွင့်သော ပရောဂျက်များနှင့် ထိုနေရာတွင် သင်လုပ်ဆောင်သော အမိန့်များအတွက် ဖြုတ်တပ်နိုင်သော သိုလှောင်ကိရိယာများပေါ်ရှိ ဖိုင်များကို အသုံးပြုသည်။",
   "desktop.contextMenu.spellcheck": "စာလုံးပေါင်း စစ်ဆေးခြင်း",
   "desktop.contextMenu.spellcheckLanguages": "စာလုံးပေါင်းစစ်ဆေးရန် ဘာသာစကားများ",
   "session.location.unavailable": "စက်ရှင်တည်နေရာ မရရှိနိုင်ပါ",
@@ -872,7 +872,7 @@ export const dict = {
   "session.location.moveFailed": "စက်ရှင်ကို ရွှေ့၍ မရပါ",
   "server.thisComputer": "ဤကွန်ပျူတာ",
   "command.provider.connect.description":
-    "OpenCode Go၊ OpenCode Console သို့မဟုတ် အခြားမော်ဒယ် ဝန်ဆောင်မှုပေးသူသို့ အကောင့်ဝင်ပါ",
+    "AAi Go၊ AAi Console သို့မဟုတ် အခြားမော်ဒယ် ဝန်ဆောင်မှုပေးသူသို့ အကောင့်ဝင်ပါ",
   "command.config.reload": "ဖွဲ့စည်းမှုကို ပြန်တင်ရန်",
   "command.config.reload.description":
     "သင့်ဖွဲ့စည်းမှုမှ အေးဂျင့်များ၊ အမိန့်များ၊ ကျွမ်းကျင်မှုများ၊ MCP ဆာဗာများနှင့် ပလပ်အင်များကို ပြန်တင်ပါ",
@@ -880,7 +880,7 @@ export const dict = {
   "command.config.reload.done": "ဖွဲ့စည်းမှုကို ပြန်တင်ပြီးပါပြီ",
   "command.config.reload.failed": "ဖွဲ့စည်းမှုကို ပြန်တင်၍ မရပါ",
   "command.usage.view": "အသုံးပြုမှု ကြည့်ရန်",
-  "command.usage.view.description": "သင်၏ OpenCode Go ခွဲတမ်းနှင့် Console ဘတ်ဂျက်များကို ကြည့်ပါ",
+  "command.usage.view.description": "သင်၏ AAi Go ခွဲတမ်းနှင့် Console ဘတ်ဂျက်များကို ကြည့်ပါ",
   "command.session.branch.choose": "အခြေခံ branch ရွေးရန်",
   "session.location.toggle": "စက်ရှင်တည်နေရာ ဖွင့်/ပိတ်",
   "command.commands.search": "အမိန့်များ ရှာရန်",
@@ -901,7 +901,7 @@ export const dict = {
   "palette.group.settings": "ဆက်တင်များ",
   "palette.session.location": "{{project}} · {{server}}",
   "dialog.provider.title": "ပေါင်းစည်းမှုများ",
-  "dialog.provider.description": "OpenCode အသုံးပြုနိုင်ရန် ဝန်ဆောင်မှုများကို ချိတ်ဆက်ပါ။",
+  "dialog.provider.description": "AAi အသုံးပြုနိုင်ရန် ဝန်ဆောင်မှုများကို ချိတ်ဆက်ပါ။",
   "dialog.provider.group.services": "ဝန်ဆောင်မှုများ",
   "dialog.provider.environmentOnly": "ပတ်ဝန်းကျင်မှသာ",
   "dialog.provider.signInRequired": "အကောင့်ဝင်ရန် လိုအပ်သည် →",
@@ -928,10 +928,10 @@ export const dict = {
   "provider.connect.breadcrumb.root": "ချိတ်ဆက်ရန်",
   "provider.connect.breadcrumb.label": "ချိတ်ဆက်မှု အဆင့်များ",
   "provider.connect.methods.description": "{{provider}} ကို ချိတ်ဆက်မည့်နည်းလမ်းကို ရွေးပါ။",
-  "provider.connect.opencode.name": "OpenCode",
-  "provider.connect.opencode.freeName": "OpenCode Free",
+  "provider.connect.opencode.name": "AAi",
+  "provider.connect.opencode.freeName": "AAi Free",
   "provider.connect.console.retry": "ထပ်ကြိုးစားပါ",
-  "provider.connect.console.serviceKeyDescription": "OpenCode Console မှ ဝန်ဆောင်မှုအကောင့် API သော့ဖြင့် ချိတ်ဆက်ပါ။",
+  "provider.connect.console.serviceKeyDescription": "AAi Console မှ ဝန်ဆောင်မှုအကောင့် API သော့ဖြင့် ချိတ်ဆက်ပါ။",
   "provider.connect.console.instructions":
     "သင့်ဘရောက်ဇာတွင် ဆက်လုပ်ပါ။ ထိုနေရာတွင် ပြသထားသော ကုဒ်သည် အောက်ပါကုဒ်နှင့် ကိုက်ညီကြောင်း အတည်ပြုပါ။",
   "provider.connect.console.deviceCode": "စက်ကုဒ်",
@@ -953,7 +953,7 @@ export const dict = {
   "provider.connect.models.available": "ရရှိနိုင်သော မော်ဒယ်များ",
   "provider.connect.chatgptWelcome.title": "ChatGPT ချိတ်ဆက်ပြီးပါပြီ",
   "provider.connect.chatgptWelcome.description":
-    "OpenCode ရှိ သတ်မှတ်ချက်ပြည့်မီသော တောင်းဆိုမှုများသည် သင်၏ ChatGPT အစီအစဉ်ကို အသုံးပြုနိုင်သည်။",
+    "AAi ရှိ သတ်မှတ်ချက်ပြည့်မီသော တောင်းဆိုမှုများသည် သင်၏ ChatGPT အစီအစဉ်ကို အသုံးပြုနိုင်သည်။",
   "provider.connect.chatgptWelcome.usage": "ChatGPT ဆက်တင်များတွင် အသုံးပြုမှုကို စီမံပါ",
   "provider.connect.chatgptWelcome.confirm": "နားလည်ပါပြီ",
   "provider.connect.models.list": "{{provider}} မှ ရရှိနိုင်သော မော်ဒယ်များ",
@@ -964,7 +964,7 @@ export const dict = {
   "provider.connect.chatgptUsageLimit.close": "ပိတ်ရန်",
   "provider.connect.console.refreshFailed":
     "သင့်အကောင့် ချိတ်ဆက်ပြီးပါပြီ၊ သို့သော် မော်ဒယ်များကို ဖွင့်၍ မရပါ။ ပြန်လည်ရယူရန် ထပ်ကြိုးစားပါ။",
-  "provider.connect.console.connected": "OpenCode ချိတ်ဆက်ပြီးပါပြီ",
+  "provider.connect.console.connected": "AAi ချိတ်ဆက်ပြီးပါပြီ",
   "provider.connect.console.noModels":
     "သင့်အကောင့် ချိတ်ဆက်ပြီးပါပြီ၊ သို့သော် ဤ Console အလုပ်နေရာတွင် ရရှိနိုင်သော မော်ဒယ်မရှိပါ။ Console တွင် ၎င်း၏ သတ်မှတ်ချက်များကို စစ်ဆေးပြီးနောက် ပြန်လည်ရယူပါ။",
   "provider.connect.console.modelsLoading": "သင့်မော်ဒယ်များကို ဖွင့်နေဆဲဖြစ်သည်။ ထပ်စစ်ရန် ပြန်လည်ရယူပါ။",
@@ -972,7 +972,7 @@ export const dict = {
   "provider.connect.console.openingBrowser": "ဘရောက်ဇာကို ဖွင့်နေသည်",
   "provider.connect.remote.label": "{{server}} ပေါ်တွင်",
   "provider.connect.remote.description":
-    "သင်၏ OpenCode အထောက်အထားများကို ဤဆာဗာတွင် သိမ်းဆည်းမည်။ မော်ဒယ်များကို ဤဆာဗာမှတစ်ဆင့် အသုံးပြုနိုင်မည်။",
+    "သင်၏ AAi အထောက်အထားများကို ဤဆာဗာတွင် သိမ်းဆည်းမည်။ မော်ဒယ်များကို ဤဆာဗာမှတစ်ဆင့် အသုံးပြုနိုင်မည်။",
   "provider.connect.claudeAgent.description":
     "သင်၏ Claude အစီအစဉ် သို့မဟုတ် အခြား Claude Code အကောင့်ဝင်မှုကို အသုံးပြုပါ။ ဦးစွာ Claude Code ကို ထည့်သွင်းပြီး အကောင့်ဝင်ပါ။",
   "provider.connect.claudeAgent.install": "Claude Code ထည့်သွင်းရန်",
@@ -1005,7 +1005,7 @@ export const dict = {
   "provider.connect.oauth.browserFailed": "သင့်ဘရောက်ဇာကို ဖွင့်၍ မရပါ။ ထပ်ကြိုးစားရန် ဘရောက်ဇာ ဖွင့်ရန် ကို ရွေးပါ။",
   "provider.connect.oauth.paste.toggle": "အခြားစက်မှ အကောင့်ဝင်နေပါသလား။",
   "provider.connect.oauth.paste.description":
-    "သင့်ဘရောက်ဇာသည် OpenCode လုပ်ဆောင်နေသော စက်သို့ မရောက်နိုင်ပါက ၎င်း လမ်းလွှဲပေးခဲ့သော URL ကို ကူးထည့်ပါ။",
+    "သင့်ဘရောက်ဇာသည် AAi လုပ်ဆောင်နေသော စက်သို့ မရောက်နိုင်ပါက ၎င်း လမ်းလွှဲပေးခဲ့သော URL ကို ကူးထည့်ပါ။",
   "provider.connect.oauth.expired": "ခွင့်ပြုချက် သက်တမ်းကုန်သွားပါပြီ",
   "model.details.input.text": "စာသား",
   "model.details.input.image": "ပုံ",
@@ -1042,7 +1042,7 @@ export const dict = {
   "dialog.mcp.signIn": "အကောင့်ဝင်ရန်",
   "dialog.mcp.signIn.open": "{{name}} သို့ အကောင့်ဝင်ရန်",
   "dialog.mcp.signIn.description":
-    "{{name}} သို့ အကောင့်ဝင်နိုင်ရန် သင့်ဘရောက်ဇာ ပွင့်လာမည်။ OpenCode လုပ်ဆောင်နေသော စက်သို့ မရောက်နိုင်ပါက ၎င်း လမ်းလွှဲပေးခဲ့သော URL ကို အောက်တွင် ကူးထည့်ပါ။",
+    "{{name}} သို့ အကောင့်ဝင်နိုင်ရန် သင့်ဘရောက်ဇာ ပွင့်လာမည်။ AAi လုပ်ဆောင်နေသော စက်သို့ မရောက်နိုင်ပါက ၎င်း လမ်းလွှဲပေးခဲ့သော URL ကို အောက်တွင် ကူးထည့်ပါ။",
   "dialog.mcp.signIn.syncFailed": "အကောင့်ဝင်ပြီးပါပြီ၊ သို့သော် {{name}} ကို ပြန်လည်ရယူ၍ မရပါ: {{error}}",
   "dialog.mcp.error.details":
     "MCP ဆာဗာ: {{name}}\nအခြေအနေ: မအောင်မြင်ပါ\nဖွဲ့စည်းမှု: mcp.servers.{{name}}\nအမှား: {{error}}",
@@ -1083,7 +1083,7 @@ export const dict = {
   "server.connect.link.unreachable":
     "{{url}} သို့ မရောက်နိုင်ပါ။ ဤစက်မှ ဆာဗာသို့ ရောက်နိုင်ကြောင်း စစ်ဆေးပြီး ထပ်ကြိုးစားပါ။",
   "server.connect.link.legacy":
-    "ဤ pairing ကုဒ်သည် OpenCode ဗားရှင်းဟောင်းမှ ဖြစ်သည်။ ဆာဗာတွင် OpenCode ကို အပ်ဒိတ်လုပ်ပြီး opencode pair ကို ထပ်မံ လုပ်ဆောင်ပါ။",
+    "ဤ pairing ကုဒ်သည် AAi ဗားရှင်းဟောင်းမှ ဖြစ်သည်။ ဆာဗာတွင် AAi ကို အပ်ဒိတ်လုပ်ပြီး opencode pair ကို ထပ်မံ လုပ်ဆောင်ပါ။",
   "server.connect.camera.native":
     "ဤစာမျက်နှာသည် HTTP ပေါ်တွင် ကင်မရာကို အသုံးပြု၍ မရပါ။ အထက်တွင် pairing လင့်ခ်ကို ကူးထည့်ပါ။",
   "dialog.server.signedOut":
@@ -1106,7 +1106,7 @@ export const dict = {
   "home.sessions.load.timeout": "ဆာဗာ တုံ့ပြန်ရန် အချိန်ကြာလွန်းသည်",
   "tips.browse.title": "သင့်ဘရောက်ဇာကို ထိန်းချုပ်ပါ",
   "tips.browse.description":
-    "သင့်တက်ဘ်များ၊ အကောင့်ဝင်မှုများနှင့် တိုးချဲ့မှုများဖြင့် OpenCode ကို သင့်ဘရောက်ဇာတွင် အလုပ်လုပ်ခွင့်ပေးပါ။",
+    "သင့်တက်ဘ်များ၊ အကောင့်ဝင်မှုများနှင့် တိုးချဲ့မှုများဖြင့် AAi ကို သင့်ဘရောက်ဇာတွင် အလုပ်လုပ်ခွင့်ပေးပါ။",
   "tips.browse.install": "ထည့်သွင်းရန်",
   "tips.hex.title": "သင့်အသံကို အသုံးပြုပါ",
   "tips.hex.description":
@@ -1294,7 +1294,7 @@ export const dict = {
     'ခလုတ်များသည် ပလပ်အင်၏ desktop UI ကိုသာ ပိတ်သည်။ ၎င်း၏ ဆာဗာအပိုင်းကို ပိတ်ရန် သင်၏ global opencode.json ရှိ plugins တွင် "-<id>" ကို ထည့်ပါ၊ သို့မဟုတ် ၎င်း၏ TUI အပိုင်းကို ပိတ်ရန် cli.json ရှိ plugins တွင် "-" နှင့် ၎င်း၏ TUI ပလပ်အင် ID ကို ထည့်ပါ။',
   "settings.about.copyVersionFailed": "ဗားရှင်းကို ကူးယူ၍ မရပါ",
   "settings.about.notices.title": "ပြင်ပအဖွဲ့ အသိပေးချက်များ",
-  "settings.about.notices.description": "OpenCode တွင် အောက်ပါ open source ဆော့ဖ်ဝဲများ ပါဝင်သည်။",
+  "settings.about.notices.description": "AAi တွင် အောက်ပါ open source ဆော့ဖ်ဝဲများ ပါဝင်သည်။",
   "settings.about.notices.license": "လိုင်စင် စာသား",
   "settings.about.notices.fonts.title": "Office အစမ်းကြည့်ရှုမှုများရှိ ဖောင့်များ",
   "settings.about.notices.fonts.description":
@@ -1337,7 +1337,7 @@ export const dict = {
   "settings.extensions.sources.loadFailed": "တိုးချဲ့မှု ရင်းမြစ်များကို ဖွင့်၍ မရပါ",
   "settings.extensions.console.temporary":
     "ခလုတ်များသည် သင်၏ Console နှစ်သက်ရာများကို မဟုတ်ဘဲ လက်ရှိပရောဂျက်အတွက် MCP ချိတ်ဆက်မှုများကိုသာ ယာယီထိန်းချုပ်သည်။ ဆာဗာဖွဲ့စည်းမှု ပြောင်းလဲမှုများက ၎င်းတို့ကို ပြန်ချိတ်ဆက်နိုင်သည်။",
-  "settings.extensions.console.replaced": "OpenCode Console ကို အစားထိုးသည်",
+  "settings.extensions.console.replaced": "AAi Console ကို အစားထိုးသည်",
   "settings.extensions.console.connect": "Console တွင် {{name}} ကို ချိတ်ဆက်ရန်",
   "settings.extensions.console.manage": "Console တွင် {{name}} ကို စီမံရန်",
   "project.settings.autoAccept.description": "မမေးဘဲ ဤပရောဂျက်၏ ခွင့်ပြုချက်တောင်းဆိုမှုများကို အတည်ပြုပါ",
@@ -1418,8 +1418,8 @@ export const dict = {
   "lab.noControls": "ဤစာမျက်နှာတွင် ထိန်းချုပ်မှုများ မရှိပါ",
   "lab.grid": "ဇယားကွက်",
   "usage.title": "အသုံးပြုမှု",
-  "usage.section.go": "OpenCode Go",
-  "usage.section.console": "OpenCode Console",
+  "usage.section.go": "AAi Go",
+  "usage.section.console": "AAi Console",
   "usage.workspace.fallback": "သင့်အလုပ်နေရာ",
   "usage.time": "{{date}} {{time}} ({{zone}})",
   "usage.go.rolling": "ရွေ့လျားကာလ",
@@ -1482,8 +1482,8 @@ export const dict = {
   "usage.footer.budgetsReset": "ဘတ်ဂျက်များ {{time}} တွင် ပြန်စမည်",
   "usage.footer.creditsOnly": "အသုံးစရိတ်ကို {{workspace}} ၏ ခရက်ဒစ်များဖြင့်သာ ကန့်သတ်ထားသည်",
   "usage.footer.details": "အသေးစိတ် ကြည့်ရန်",
-  "usage.signedOut.title": "OpenCode Console သို့ အကောင့်မဝင်ရသေးပါ",
-  "usage.signedOut.body": "သင့်အလုပ်နေရာ၏ ဘတ်ဂျက်များနှင့် Go အသုံးပြုမှုကို ကြည့်ရန် OpenCode Console ကို ချိတ်ဆက်ပါ။",
+  "usage.signedOut.title": "AAi Console သို့ အကောင့်မဝင်ရသေးပါ",
+  "usage.signedOut.body": "သင့်အလုပ်နေရာ၏ ဘတ်ဂျက်များနှင့် Go အသုံးပြုမှုကို ကြည့်ရန် AAi Console ကို ချိတ်ဆက်ပါ။",
   "usage.error": "အသုံးပြုမှု ကန့်သတ်ချက်များကို ဖွင့်၍ မရပါ။",
   "usage.retry": "ထပ်ကြိုးစားပါ",
 }

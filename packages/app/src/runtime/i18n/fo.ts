@@ -141,7 +141,7 @@ export const dict = {
   "dialog.model.empty": "Eingi modellúrslit",
   "dialog.model.manage": "Umsita modellir",
   "dialog.model.manage.description": "Tillaga hvørji modell síggjast í modellveljaranum.",
-  "dialog.model.unpaid.freeModels.title": "Ókeypis modellir veitt av OpenCode",
+  "dialog.model.unpaid.freeModels.title": "Ókeypis modellir veitt av AAi",
   "dialog.model.unpaid.addMore.title": "Legg fleiri modellir til frá vælumtóktum veitarum",
   "dialog.model.unpaid.viewMoreProviders": "Sí 70+ fleiri veitarar",
   "dialog.provider.viewAll": "Vís fleiri veitarar",
@@ -831,22 +831,22 @@ export const dict = {
   "voice.captions.hide": "Fjal undirtekstir",
   "voice.connecting": "Setir samband…",
   "voice.you": "Tú:",
-  "voice.assistant": "OpenCode:",
+  "voice.assistant": "AAi:",
   "voice.failure.unavailable": "Røddarsamrøður krevja ein OpenAI API-lykil á hesum ambætaranum.",
   "voice.failure.microphone": "Atgongd til mikrofonina krevst fyri at ringja.",
   "voice.failure.dropped": "Samrøðan slitnaði.",
   "voice.failure.connection": "Kundi ikki seta samrøðuna í samband.",
-  "desktop.microphoneUsage": "OpenCode brúkar mikrofonina til røddarsamrøður.",
+  "desktop.microphoneUsage": "AAi brúkar mikrofonina til røddarsamrøður.",
   "desktop.documentsFolderUsage":
-    "OpenCode brúkar fílur í Skjøl-mappuni til verkætlanir, tú letur upp, og skipanir, tú koyrir har.",
+    "AAi brúkar fílur í Skjøl-mappuni til verkætlanir, tú letur upp, og skipanir, tú koyrir har.",
   "desktop.desktopFolderUsage":
-    "OpenCode brúkar fílur á skriviborðinum til verkætlanir, tú letur upp, og skipanir, tú koyrir har.",
+    "AAi brúkar fílur á skriviborðinum til verkætlanir, tú letur upp, og skipanir, tú koyrir har.",
   "desktop.downloadsFolderUsage":
-    "OpenCode brúkar fílur í Niðurtøkur-mappuni til verkætlanir, tú letur upp, og skipanir, tú koyrir har.",
+    "AAi brúkar fílur í Niðurtøkur-mappuni til verkætlanir, tú letur upp, og skipanir, tú koyrir har.",
   "desktop.networkVolumesUsage":
-    "OpenCode brúkar fílur á netdrevum til verkætlanir, tú letur upp, og skipanir, tú koyrir har.",
+    "AAi brúkar fílur á netdrevum til verkætlanir, tú letur upp, og skipanir, tú koyrir har.",
   "desktop.removableVolumesUsage":
-    "OpenCode brúkar fílur á útskiftiligum drevum til verkætlanir, tú letur upp, og skipanir, tú koyrir har.",
+    "AAi brúkar fílur á útskiftiligum drevum til verkætlanir, tú letur upp, og skipanir, tú koyrir har.",
   "desktop.contextMenu.spellcheck": "Stavikanning",
   "desktop.contextMenu.spellcheckLanguages": "Mál til stavikanning",
   "session.location.unavailable": "Staðsetingin hjá setuni er ikki tøk",
@@ -858,7 +858,7 @@ export const dict = {
   "session.location.moving": "Flytur setu…",
   "session.location.moveFailed": "Tað eydnaðist ikki at flyta setuna",
   "server.thisComputer": "Hendan teldan",
-  "command.provider.connect.description": "Rita inn á OpenCode Go, OpenCode Console ella ein annan modellveitara",
+  "command.provider.connect.description": "Rita inn á AAi Go, AAi Console ella ein annan modellveitara",
   "command.config.reload": "Endurles uppseting",
   "command.config.reload.description":
     "Endurles agentar, skipanir, førleikar, MCP ambætarar og tilskot frá uppsetingini",
@@ -866,7 +866,7 @@ export const dict = {
   "command.config.reload.done": "Uppsetingin er endurlisin",
   "command.config.reload.failed": "Kundi ikki endurlesa uppsetingina",
   "command.usage.view": "Vís nýtslu",
-  "command.usage.view.description": "Sí OpenCode Go kvotuna og Console-fíggjarætlanirnar",
+  "command.usage.view.description": "Sí AAi Go kvotuna og Console-fíggjarætlanirnar",
   "command.session.branch.choose": "Vel grundgrein",
   "session.location.toggle": "Skift staðseting fyri setuna",
   "command.commands.search": "Leita eftir skipanum",
@@ -887,7 +887,7 @@ export const dict = {
   "palette.group.settings": "Innstillingar",
   "palette.session.location": "{{project}} · {{server}}",
   "dialog.provider.title": "Integratiónir",
-  "dialog.provider.description": "Knýt tænastur saman, so OpenCode kann brúka tær.",
+  "dialog.provider.description": "Knýt tænastur saman, so AAi kann brúka tær.",
   "dialog.provider.group.services": "Tænastur",
   "dialog.provider.environmentOnly": "Bert umhvørvi",
   "dialog.provider.signInRequired": "Innritan krevst →",
@@ -914,11 +914,11 @@ export const dict = {
   "provider.connect.breadcrumb.root": "Samband",
   "provider.connect.breadcrumb.label": "Sambandsstig",
   "provider.connect.methods.description": "Vel hvussu {{provider}} skal knýtast saman.",
-  "provider.connect.opencode.name": "OpenCode",
-  "provider.connect.opencode.freeName": "OpenCode Free",
+  "provider.connect.opencode.name": "AAi",
+  "provider.connect.opencode.freeName": "AAi Free",
   "provider.connect.console.retry": "Royn aftur",
   "provider.connect.console.serviceKeyDescription":
-    "Set samband við einum API-lykli til tænastukontu úr OpenCode Console.",
+    "Set samband við einum API-lykli til tænastukontu úr AAi Console.",
   "provider.connect.console.instructions":
     "Halt fram í kaganum. Vátta at kotan, sum víst verður har, samsvarar við ta niðanfyri.",
   "provider.connect.console.deviceCode": "Eindarkota",
@@ -941,7 +941,7 @@ export const dict = {
   "provider.connect.models.description": "Vel eitt modell at byrja við. Tú kanst skifta modell nær tú vilt.",
   "provider.connect.models.available": "Tøk modell",
   "provider.connect.chatgptWelcome.title": "ChatGPT tengt",
-  "provider.connect.chatgptWelcome.description": "Hóskandi umbønir í OpenCode kunnu brúka ChatGPT-ætlanina hjá tær.",
+  "provider.connect.chatgptWelcome.description": "Hóskandi umbønir í AAi kunnu brúka ChatGPT-ætlanina hjá tær.",
   "provider.connect.chatgptWelcome.usage": "Umsit nýtslu í ChatGPT-innstillingunum",
   "provider.connect.chatgptWelcome.confirm": "Skilt",
   "provider.connect.models.list": "Modell tøk frá {{provider}}",
@@ -951,7 +951,7 @@ export const dict = {
   "provider.connect.chatgptUsageLimit.close": "Lat aftur",
   "provider.connect.console.refreshFailed":
     "Kontan er tengd, men vit kundu ikki heinta modellini. Royn aftur fyri at dagføra tey.",
-  "provider.connect.console.connected": "OpenCode tengt",
+  "provider.connect.console.connected": "AAi tengt",
   "provider.connect.console.noModels":
     "Kontan er tengd, men hetta Console workspace hevur eingi tøk modell. Kanna uppsetingina í Console og dagfør síðani.",
   "provider.connect.console.modelsLoading": "Modellini verða enn heintað. Dagfør fyri at kanna aftur.",
@@ -959,7 +959,7 @@ export const dict = {
   "provider.connect.console.openingBrowser": "Letur kagan upp",
   "provider.connect.remote.label": "á {{server}}",
   "provider.connect.remote.description":
-    "OpenCode-trúnaðarupplýsingarnar verða goymdar á hesum ambætaranum. Modell verða tøk gjøgnum henda ambætaran.",
+    "AAi-trúnaðarupplýsingarnar verða goymdar á hesum ambætaranum. Modell verða tøk gjøgnum henda ambætaran.",
   "provider.connect.claudeAgent.description":
     "Brúka Claude-ætlanina ella eina aðra Claude Code innritan. Set Claude Code upp og rita inn fyrst.",
   "provider.connect.claudeAgent.install": "Set Claude Code upp",
@@ -992,7 +992,7 @@ export const dict = {
   "provider.connect.oauth.browserFailed": "Vit kundu ikki lata kagan upp. Vel Lat kagan upp fyri at royna aftur.",
   "provider.connect.oauth.paste.toggle": "Ritar tú inn frá aðrari eind?",
   "provider.connect.oauth.paste.description":
-    "Um kagin ikki røkkur telduna, sum koyrir OpenCode, so set URL-in inn, sum hann varð víðarisendur til.",
+    "Um kagin ikki røkkur telduna, sum koyrir AAi, so set URL-in inn, sum hann varð víðarisendur til.",
   "provider.connect.oauth.expired": "Heimildin er útgingin",
   "model.details.input.text": "Tekstur",
   "model.details.input.image": "Mynd",
@@ -1029,7 +1029,7 @@ export const dict = {
   "dialog.mcp.signIn": "Rita inn",
   "dialog.mcp.signIn.open": "Rita inn á {{name}}",
   "dialog.mcp.signIn.description":
-    "Kagin verður latin upp, so tú kanst rita inn á {{name}}. Um hann ikki røkkur telduna, sum koyrir OpenCode, so set URL-in, sum hann varð víðarisendur til, inn niðanfyri.",
+    "Kagin verður latin upp, so tú kanst rita inn á {{name}}. Um hann ikki røkkur telduna, sum koyrir AAi, so set URL-in, sum hann varð víðarisendur til, inn niðanfyri.",
   "dialog.mcp.signIn.syncFailed": "Innritað, men kundi ikki dagføra {{name}}: {{error}}",
   "dialog.mcp.error.details":
     "MCP ambætari: {{name}}\nStøða: miseydnaðist\nUppseting: mcp.servers.{{name}}\nFeilur: {{error}}",
@@ -1070,7 +1070,7 @@ export const dict = {
   "server.connect.link.unreachable":
     "Kundi ikki røkka {{url}}. Kanna at henda eindin røkkur ambætaran, og royn síðani aftur.",
   "server.connect.link.legacy":
-    "Henda paringarkotan er frá eini eldri útgávu av OpenCode. Dagfør OpenCode á ambætaranum, og koyr síðani opencode pair aftur.",
+    "Henda paringarkotan er frá eini eldri útgávu av AAi. Dagfør AAi á ambætaranum, og koyr síðani opencode pair aftur.",
   "server.connect.camera.native": "Henda síðan kann ikki brúka myndatólið yvir HTTP. Set paringarleinkið inn omanfyri.",
   "dialog.server.signedOut":
     "Innritanin á hesum ambætaranum er ikki gyldug longur. Set eitt nýtt paringarleinki inn, ella skriva loyniorðið hjá ambætaranum.",
@@ -1090,7 +1090,7 @@ export const dict = {
   "home.sessions.load.failed": "Kundi ikki heinta setur",
   "home.sessions.load.timeout": "Ambætarin var ov leingi um at svara",
   "tips.browse.title": "Stýr kaganum",
-  "tips.browse.description": "Lat OpenCode arbeiða í kaganum við tínum flipum, innritanum og víðkanum.",
+  "tips.browse.description": "Lat AAi arbeiða í kaganum við tínum flipum, innritanum og víðkanum.",
   "tips.browse.install": "Set upp",
   "tips.hex.title": "Brúka røddina",
   "tips.hex.description":
@@ -1278,7 +1278,7 @@ export const dict = {
     'Skiftini sløkkja bert skriviborðsviðmótið hjá einum tilskoti. Legg "-<id>" afturat plugins í tíni globalu opencode.json fyri at sløkkja ambætarapartin, ella "-" og ID-ið hjá TUI-tilskotinum afturat plugins í cli.json fyri at sløkkja TUI-partin.',
   "settings.about.copyVersionFailed": "Tað eydnaðist ikki at avrita útgávuna",
   "settings.about.notices.title": "Fráboðanir frá triðjapørtum",
-  "settings.about.notices.description": "OpenCode inniheldur fylgjandi ritbúnað við opnari keldukotu.",
+  "settings.about.notices.description": "AAi inniheldur fylgjandi ritbúnað við opnari keldukotu.",
   "settings.about.notices.license": "Loyvistekstur",
   "settings.about.notices.fonts.title": "Skriftsløg í Office-forskoðanunum",
   "settings.about.notices.fonts.description":
@@ -1319,7 +1319,7 @@ export const dict = {
   "settings.extensions.sources.loadFailed": "Kundi ikki heinta keldur til víðkanir",
   "settings.extensions.console.temporary":
     "Skiftini stýra MCP-sambondum fyri núverandi verkætlanina fyri eina tíð, ikki Console-sertokkunum hjá tær. Broytingar í ambætarauppsetingini kunnu knýta tey saman aftur.",
-  "settings.extensions.console.replaced": "Kemur í staðin fyri OpenCode Console",
+  "settings.extensions.console.replaced": "Kemur í staðin fyri AAi Console",
   "settings.extensions.console.connect": "Knýt {{name}} í Console",
   "settings.extensions.console.manage": "Umsit {{name}} í Console",
   "project.settings.autoAccept.description": "Góðkenn loyvisumbønir í hesi verkætlanini uttan at spyrja",
@@ -1397,8 +1397,8 @@ export const dict = {
   "lab.noControls": "Henda síðan hevur eingi stýritól",
   "lab.grid": "Rist",
   "usage.title": "Nýtsla",
-  "usage.section.go": "OpenCode Go",
-  "usage.section.console": "OpenCode Console",
+  "usage.section.go": "AAi Go",
+  "usage.section.console": "AAi Console",
   "usage.workspace.fallback": "títt workspace",
   "usage.time": "{{date}} kl. {{time}} ({{zone}})",
   "usage.go.rolling": "Rullandi",
@@ -1461,8 +1461,8 @@ export const dict = {
   "usage.footer.budgetsReset": "Fíggjarætlanir nullstillast {{time}}",
   "usage.footer.creditsOnly": "Kostnaður er bert avmarkaður av kreditunum hjá {{workspace}}",
   "usage.footer.details": "Vís smálutir",
-  "usage.signedOut.title": "Ikki ritað inn á OpenCode Console",
-  "usage.signedOut.body": "Knýt OpenCode Console fyri at síggja fíggjarætlanirnar hjá tínum workspace og Go-nýtslu.",
+  "usage.signedOut.title": "Ikki ritað inn á AAi Console",
+  "usage.signedOut.body": "Knýt AAi Console fyri at síggja fíggjarætlanirnar hjá tínum workspace og Go-nýtslu.",
   "usage.error": "Nýtslumørkini kundu ikki heintast.",
   "usage.retry": "Royn aftur",
 }

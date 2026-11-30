@@ -351,7 +351,7 @@ export const dict = {
   "dialog.model.manage": "Administrer modeller",
   "dialog.model.manage.description": "Tilpass hvilke modeller som vises i modellvelgeren.",
 
-  "dialog.model.unpaid.freeModels.title": "Gratis modeller levert av OpenCode",
+  "dialog.model.unpaid.freeModels.title": "Gratis modeller levert av AAi",
   "dialog.model.unpaid.addMore.title": "Legg til flere modeller fra populære leverandører",
   "dialog.model.unpaid.viewMoreProviders": "Se over 70 flere leverandører",
 
@@ -901,22 +901,22 @@ export const dict = {
   "voice.captions.hide": "Skjul teksting",
   "voice.connecting": "Kobler til …",
   "voice.you": "Du:",
-  "voice.assistant": "OpenCode:",
+  "voice.assistant": "AAi:",
   "voice.failure.unavailable": "Taleanrop krever en OpenAI API-nøkkel på denne serveren.",
   "voice.failure.microphone": "Mikrofontilgang kreves for å ringe.",
   "voice.failure.dropped": "Anropet ble frakoblet.",
   "voice.failure.connection": "Kunne ikke koble til anropet.",
-  "desktop.microphoneUsage": "OpenCode bruker mikrofonen din til taleanrop.",
+  "desktop.microphoneUsage": "AAi bruker mikrofonen din til taleanrop.",
   "desktop.documentsFolderUsage":
-    "OpenCode bruker filer i Dokumenter-mappen for prosjekter du åpner og kommandoer du kjører der.",
+    "AAi bruker filer i Dokumenter-mappen for prosjekter du åpner og kommandoer du kjører der.",
   "desktop.desktopFolderUsage":
-    "OpenCode bruker filer på skrivebordet for prosjekter du åpner og kommandoer du kjører der.",
+    "AAi bruker filer på skrivebordet for prosjekter du åpner og kommandoer du kjører der.",
   "desktop.downloadsFolderUsage":
-    "OpenCode bruker filer i Nedlastinger-mappen for prosjekter du åpner og kommandoer du kjører der.",
+    "AAi bruker filer i Nedlastinger-mappen for prosjekter du åpner og kommandoer du kjører der.",
   "desktop.networkVolumesUsage":
-    "OpenCode bruker filer på nettverksvolumer for prosjekter du åpner og kommandoer du kjører der.",
+    "AAi bruker filer på nettverksvolumer for prosjekter du åpner og kommandoer du kjører der.",
   "desktop.removableVolumesUsage":
-    "OpenCode bruker filer på flyttbare volumer for prosjekter du åpner og kommandoer du kjører der.",
+    "AAi bruker filer på flyttbare volumer for prosjekter du åpner og kommandoer du kjører der.",
   "desktop.contextMenu.spellcheck": "Stavekontroll",
   "desktop.contextMenu.spellcheckLanguages": "Språk for stavekontroll",
   "session.location.unavailable": "Øktens plassering er utilgjengelig",
@@ -928,7 +928,7 @@ export const dict = {
   "session.location.moving": "Flytter økt …",
   "session.location.moveFailed": "Kunne ikke flytte økten",
   "server.thisComputer": "Denne datamaskinen",
-  "command.provider.connect.description": "Logg på OpenCode Go, OpenCode Console eller en annen modelleverandør",
+  "command.provider.connect.description": "Logg på AAi Go, AAi Console eller en annen modelleverandør",
   "command.config.reload": "Last inn konfigurasjonen på nytt",
   "command.config.reload.description":
     "Last inn agenter, kommandoer, ferdigheter, MCP-servere og programtillegg fra konfigurasjonen på nytt",
@@ -936,7 +936,7 @@ export const dict = {
   "command.config.reload.done": "Konfigurasjonen er lastet inn på nytt",
   "command.config.reload.failed": "Kunne ikke laste inn konfigurasjonen på nytt",
   "command.usage.view": "Vis forbruk",
-  "command.usage.view.description": "Se OpenCode Go-kvoten og Console-budsjettene dine",
+  "command.usage.view.description": "Se AAi Go-kvoten og Console-budsjettene dine",
   "command.session.branch.choose": "Velg basisgren",
   "session.location.toggle": "Veksle øktens plassering",
   "command.commands.search": "Søk i kommandoer",
@@ -957,7 +957,7 @@ export const dict = {
   "palette.group.settings": "Innstillinger",
   "palette.session.location": "{{project}} · {{server}}",
   "dialog.provider.title": "Integrasjoner",
-  "dialog.provider.description": "Koble til tjenester slik at OpenCode kan bruke dem.",
+  "dialog.provider.description": "Koble til tjenester slik at AAi kan bruke dem.",
   "dialog.provider.group.services": "Tjenester",
   "dialog.provider.environmentOnly": "Kun miljø",
   "dialog.provider.signInRequired": "Pålogging kreves →",
@@ -984,11 +984,11 @@ export const dict = {
   "provider.connect.breadcrumb.root": "Koble til",
   "provider.connect.breadcrumb.label": "Tilkoblingstrinn",
   "provider.connect.methods.description": "Velg hvordan du vil koble til {{provider}}.",
-  "provider.connect.opencode.name": "OpenCode",
-  "provider.connect.opencode.freeName": "OpenCode Free",
+  "provider.connect.opencode.name": "AAi",
+  "provider.connect.opencode.freeName": "AAi Free",
   "provider.connect.console.retry": "Prøv igjen",
   "provider.connect.console.serviceKeyDescription":
-    "Koble til med en API-nøkkel for en tjenestekonto fra OpenCode Console.",
+    "Koble til med en API-nøkkel for en tjenestekonto fra AAi Console.",
   "provider.connect.console.instructions":
     "Fortsett i nettleseren. Bekreft at koden som vises der, stemmer med koden nedenfor.",
   "provider.connect.console.deviceCode": "Enhetskode",
@@ -1010,7 +1010,7 @@ export const dict = {
   "provider.connect.models.available": "Tilgjengelige modeller",
   "provider.connect.chatgptWelcome.title": "ChatGPT er tilkoblet",
   "provider.connect.chatgptWelcome.description":
-    "Kvalifiserte forespørsler i OpenCode kan bruke ChatGPT-abonnementet ditt.",
+    "Kvalifiserte forespørsler i AAi kan bruke ChatGPT-abonnementet ditt.",
   "provider.connect.chatgptWelcome.usage": "Administrer forbruk i ChatGPT-innstillingene",
   "provider.connect.chatgptWelcome.confirm": "Skjønner",
   "provider.connect.models.list": "Modeller tilgjengelig fra {{provider}}",
@@ -1020,7 +1020,7 @@ export const dict = {
   "provider.connect.chatgptUsageLimit.close": "Lukk",
   "provider.connect.console.refreshFailed":
     "Kontoen din er tilkoblet, men vi kunne ikke laste inn modellene dine. Prøv igjen for å oppdatere dem.",
-  "provider.connect.console.connected": "OpenCode er tilkoblet",
+  "provider.connect.console.connected": "AAi er tilkoblet",
   "provider.connect.console.noModels":
     "Kontoen din er tilkoblet, men dette Console-arbeidsområdet har ingen tilgjengelige modeller. Sjekk oppsettet i Console og oppdater deretter.",
   "provider.connect.console.modelsLoading": "Modellene dine lastes fortsatt inn. Oppdater for å sjekke igjen.",
@@ -1028,7 +1028,7 @@ export const dict = {
   "provider.connect.console.openingBrowser": "Åpner nettleseren",
   "provider.connect.remote.label": "på {{server}}",
   "provider.connect.remote.description":
-    "OpenCode-legitimasjonen din lagres på denne serveren. Modellene blir tilgjengelige via denne serveren.",
+    "AAi-legitimasjonen din lagres på denne serveren. Modellene blir tilgjengelige via denne serveren.",
   "provider.connect.claudeAgent.description":
     "Bruk Claude-abonnementet ditt eller en annen Claude Code-pålogging. Installer Claude Code og logg på først.",
   "provider.connect.claudeAgent.install": "Installer Claude Code",
@@ -1061,7 +1061,7 @@ export const dict = {
   "provider.connect.oauth.browserFailed": "Vi kunne ikke åpne nettleseren. Velg Åpne nettleser for å prøve igjen.",
   "provider.connect.oauth.paste.toggle": "Logger du på fra en annen enhet?",
   "provider.connect.oauth.paste.description":
-    "Hvis nettleseren ikke når maskinen som kjører OpenCode, lim inn URL-en den ble omdirigert til.",
+    "Hvis nettleseren ikke når maskinen som kjører AAi, lim inn URL-en den ble omdirigert til.",
   "provider.connect.oauth.expired": "Autoriseringen er utløpt",
   "model.details.input.text": "Tekst",
   "model.details.input.image": "Bilde",
@@ -1098,7 +1098,7 @@ export const dict = {
   "dialog.mcp.signIn": "Logg på",
   "dialog.mcp.signIn.open": "Logg på {{name}}",
   "dialog.mcp.signIn.description":
-    "Nettleseren åpnes slik at du kan logge på {{name}}. Hvis den ikke når maskinen som kjører OpenCode, lim inn URL-en den ble omdirigert til, nedenfor.",
+    "Nettleseren åpnes slik at du kan logge på {{name}}. Hvis den ikke når maskinen som kjører AAi, lim inn URL-en den ble omdirigert til, nedenfor.",
   "dialog.mcp.signIn.syncFailed": "Pålogget, men kunne ikke oppdatere {{name}}: {{error}}",
   "dialog.mcp.error.details":
     "MCP-server: {{name}}\nStatus: mislyktes\nKonfigurasjon: mcp.servers.{{name}}\nFeil: {{error}}",
@@ -1138,7 +1138,7 @@ export const dict = {
     "Denne paringslenken er utløpt eller allerede brukt. Kjør opencode pair for å få en ny.",
   "server.connect.link.unreachable": "Kunne ikke nå {{url}}. Sjekk at denne enheten kan nå serveren, og prøv igjen.",
   "server.connect.link.legacy":
-    "Denne paringskoden er fra en eldre versjon av OpenCode. Oppdater OpenCode på serveren, og kjør opencode pair på nytt.",
+    "Denne paringskoden er fra en eldre versjon av AAi. Oppdater AAi på serveren, og kjør opencode pair på nytt.",
   "server.connect.camera.native": "Denne siden kan ikke bruke kameraet over HTTP. Lim inn paringslenken ovenfor.",
   "dialog.server.signedOut":
     "Påloggingen din for denne serveren er ikke lenger gyldig. Lim inn en ny paringslenke, eller skriv inn serverpassordet.",
@@ -1159,7 +1159,7 @@ export const dict = {
   "home.sessions.load.failed": "Kunne ikke laste inn økter",
   "home.sessions.load.timeout": "Serveren brukte for lang tid på å svare",
   "tips.browse.title": "Styr nettleseren din",
-  "tips.browse.description": "La OpenCode jobbe i nettleseren din med fanene, påloggingene og utvidelsene dine.",
+  "tips.browse.description": "La AAi jobbe i nettleseren din med fanene, påloggingene og utvidelsene dine.",
   "tips.browse.install": "Installer",
   "tips.hex.title": "Bruk stemmen din",
   "tips.hex.description":
@@ -1347,7 +1347,7 @@ export const dict = {
     'Bryterne slår bare av et programtilleggs skrivebordsgrensesnitt. Legg til "-<id>" i plugins i den globale opencode.json for å slå av serverdelen, eller "-" og ID-en til TUI-programtillegget i plugins i cli.json for å slå av TUI-delen.',
   "settings.about.copyVersionFailed": "Kunne ikke kopiere versjonen",
   "settings.about.notices.title": "Tredjepartsmerknader",
-  "settings.about.notices.description": "OpenCode inneholder følgende programvare med åpen kildekode.",
+  "settings.about.notices.description": "AAi inneholder følgende programvare med åpen kildekode.",
   "settings.about.notices.license": "Lisenstekst",
   "settings.about.notices.fonts.title": "Skrifter i Office-forhåndsvisningene",
   "settings.about.notices.fonts.description":
@@ -1389,7 +1389,7 @@ export const dict = {
   "settings.extensions.sources.loadFailed": "Kunne ikke laste inn utvidelseskilder",
   "settings.extensions.console.temporary":
     "Bryterne styrer MCP-tilkoblinger midlertidig for gjeldende prosjekt, ikke Console-preferansene dine. Endringer i serverkonfigurasjonen kan koble dem til igjen.",
-  "settings.extensions.console.replaced": "Erstatter OpenCode Console",
+  "settings.extensions.console.replaced": "Erstatter AAi Console",
   "settings.extensions.console.connect": "Koble til {{name}} i Console",
   "settings.extensions.console.manage": "Administrer {{name}} i Console",
   "project.settings.autoAccept.description": "Godkjenn dette prosjektets forespørsler om tillatelse uten å spørre",
@@ -1465,8 +1465,8 @@ export const dict = {
   "lab.noControls": "Denne siden har ingen kontroller",
   "lab.grid": "Rutenett",
   "usage.title": "Forbruk",
-  "usage.section.go": "OpenCode Go",
-  "usage.section.console": "OpenCode Console",
+  "usage.section.go": "AAi Go",
+  "usage.section.console": "AAi Console",
   "usage.workspace.fallback": "arbeidsområdet ditt",
   "usage.time": "{{date}} kl. {{time}} ({{zone}})",
   "usage.go.rolling": "Løpende",
@@ -1529,8 +1529,8 @@ export const dict = {
   "usage.footer.budgetsReset": "Budsjettene tilbakestilles {{time}}",
   "usage.footer.creditsOnly": "Forbruket begrenses bare av kredittene til {{workspace}}",
   "usage.footer.details": "Vis detaljer",
-  "usage.signedOut.title": "Ikke pålogget OpenCode Console",
-  "usage.signedOut.body": "Koble til OpenCode Console for å se arbeidsområdets budsjetter og Go-forbruket ditt.",
+  "usage.signedOut.title": "Ikke pålogget AAi Console",
+  "usage.signedOut.body": "Koble til AAi Console for å se arbeidsområdets budsjetter og Go-forbruket ditt.",
   "usage.error": "Kunne ikke laste inn forbruksgrensene.",
   "usage.retry": "Prøv igjen",
 } satisfies Partial<Record<Keys, string>>

@@ -81,9 +81,9 @@ type ConsoleConfig = NonNullable<Effect.Success<ReturnType<typeof fetchConfig>>>
   readonly instructions: (typeof ConsoleInstructions.Type)["instructions"]
   readonly skills: (typeof ConsoleSkills.Type)["skills"]
 }
-const signedOutMessage = "Reconnect OpenCode Console to continue"
+const signedOutMessage = "Reconnect AAi Console to continue"
 const ssoMessage = (organization: string | undefined) =>
-  `Sign in with SSO again to use ${organization ?? "your OpenCode Console organization"}`
+  `Sign in with SSO again to use ${organization ?? "your AAi Console organization"}`
 
 class SsoRequiredError extends Schema.TaggedError<SsoRequiredError>()("OpencodeConsole.SsoRequired", {
   organization: Schema.optional(Schema.String),
@@ -107,7 +107,7 @@ function oauth(http: HttpClient.HttpClient) {
     method: {
       id: methodID,
       type: "oauth",
-      label: "OpenCode account",
+      label: "AAi account",
       form: [
         {
           key: "server",
@@ -297,7 +297,7 @@ export const OpencodePlugin = define<
             // Only well-formed Console errors change the connection status; anything else may be transient.
             const next = connectionStatus(cause)
             if (next) yield* status(next)
-            yield* Effect.logWarning("failed to load OpenCode provider config", { cause })
+            yield* Effect.logWarning("failed to load AAi provider config", { cause })
             // A load that fails for the connection already in place keeps its last config: dropping it
             // would lift organization policy while personal credentials keep working.
             return IntegrationConnection.key(connection) === IntegrationConnection.key(snapshot.connection)
@@ -354,7 +354,7 @@ export const OpencodePlugin = define<
               Effect.flatMap((current) =>
                 current && current.type !== "external"
                   ? Effect.succeed(ConsoleAccess.headers(current))
-                  : Effect.fail(new Error("OpenCode Console is not connected")),
+                  : Effect.fail(new Error("AAi Console is not connected")),
               ),
             ),
         })
@@ -365,7 +365,7 @@ export const OpencodePlugin = define<
       const remote = allowed ? next.remote : undefined
       instructions = (remote?.instructions ?? []).map(
         (item) =>
-          new InstructionDiscovery.File({ path: `OpenCode Console instruction ${item.id}`, content: item.content }),
+          new InstructionDiscovery.File({ path: `AAi Console instruction ${item.id}`, content: item.content }),
       )
       if (!allowed) consoleSkills = { owner: "", items: [] }
       // Skills download in the background, so startup and config changes never wait on them. The current ones stay
@@ -423,15 +423,15 @@ export const OpencodePlugin = define<
     )
     const search = (providerID: WebSearch.ID, connection: NonNullable<ActiveConnection>) => ({
       id: providerID,
-      name: "OpenCode Web Search",
+      name: "AAi Web Search",
       execute: (input: WebSearch.ProviderInput) =>
         Effect.gen(function* () {
           const active = yield* ctx.integration.connection.active("opencode")
           if (!active || IntegrationConnection.key(active) !== IntegrationConnection.key(connection))
-            return yield* Effect.fail(new Error("OpenCode Console connection changed"))
+            return yield* Effect.fail(new Error("AAi Console connection changed"))
           const credential = yield* ctx.integration.connection.resolve(active)
           if (!credential || credential.type === "external")
-            return yield* Effect.fail(new Error("OpenCode Console is not connected"))
+            return yield* Effect.fail(new Error("AAi Console is not connected"))
           const metadata = credential.metadata
           const orgID = typeof metadata?.orgID === "string" ? metadata.orgID : undefined
           const token = credential.type === "oauth" ? credential.access : credential.key
@@ -450,12 +450,12 @@ export const OpencodePlugin = define<
             Effect.scoped,
             Effect.timeoutOrElse({
               duration: Duration.seconds(25),
-              orElse: () => Effect.fail(new Error("OpenCode web search request timed out")),
+              orElse: () => Effect.fail(new Error("AAi web search request timed out")),
             }),
           )
           if (response.providerID !== providerID) {
             return yield* Effect.fail(
-              new Error(`OpenCode web search returned provider ${response.providerID} instead of ${providerID}`),
+              new Error(`AAi web search returned provider ${response.providerID} instead of ${providerID}`),
             )
           }
           return response.results
@@ -464,7 +464,7 @@ export const OpencodePlugin = define<
 
     yield* ctx.integration.transform((editor) => {
       editor.update("opencode", (integration) => {
-        integration.name = "OpenCode"
+        integration.name = "AAi"
       })
       editor.method.update(oauth(http))
       editor.method.update({ integrationID: "opencode", method: { type: "key", label: "API key (service account)" } })
@@ -588,42 +588,37 @@ export const OpencodePlugin = define<
 })
 
 function fetchConfig(http: HttpClient.HttpClient, value: Credential.Key | Credential.OAuth) {
-  // Scoped so responses whose body is never read (404, errors) are released here instead of by a GC-time abort.
-  return HttpClient.withScope(http)
-    .execute(
-      HttpClientRequest.get(`${ConsoleAccess.server(value)}/api/v2/config`).pipe(
-        HttpClientRequest.acceptJson,
-        HttpClientRequest.setHeaders(ConsoleAccess.headers(value)),
-      ),
-    )
-    .pipe(
-      Effect.flatMap((response) =>
-        Effect.gen(function* () {
-          if (response.status === 404) return undefined
-          if (response.status === 401) {
-            const body = yield* HttpClientResponse.schemaBodyJson(Unauthorized)(response).pipe(Effect.option)
-            if (Option.isSome(body)) return yield* new SignedOutError()
-          }
-          if (response.status === 403) {
-            const body = yield* HttpClientResponse.schemaBodyJson(SsoRequired)(response).pipe(Effect.option)
-            if (Option.isSome(body))
-              return yield* new SsoRequiredError({
-                organization: organizationName(value),
-                url: yield* ssoUrl(ConsoleAccess.server(value), body.value.connectionId),
-              })
-          }
-          const watches = response.headers[OpencodeWatches.header] !== undefined
-          const lists = response.headers[listsHeader] !== undefined
-          const artifacts = response.headers[OpencodeArtifacts.header] !== undefined
-          const body = yield* HttpClientResponse.filterStatusOk(response).pipe(Effect.flatMap((ok) => ok.json))
-          return { ...(yield* Schema.decodeUnknownEffect(ConfigIntegration.Remote)(body)), watches, lists, artifacts }
-        }),
-      ),
-      Effect.scoped,
-      // A Console that accepts the connection but never answers would otherwise hold the load, including the one at
-      // startup, indefinitely. A timeout is a transient failure, which `SharedCache` retries.
-      Effect.timeout(Duration.seconds(5)),
-    )
+  return ConsoleAccess.request(http, {
+    url: `${ConsoleAccess.server(value)}/api/v2/config`,
+    headers: ConsoleAccess.headers(value),
+  }).pipe(
+    Effect.flatMap((response) =>
+      Effect.gen(function* () {
+        if (response.status === 404) return undefined
+        if (response.status === 401) {
+          const body = yield* HttpClientResponse.schemaBodyJson(Unauthorized)(response).pipe(Effect.option)
+          if (Option.isSome(body)) return yield* new SignedOutError()
+        }
+        if (response.status === 403) {
+          const body = yield* HttpClientResponse.schemaBodyJson(SsoRequired)(response).pipe(Effect.option)
+          if (Option.isSome(body))
+            return yield* new SsoRequiredError({
+              organization: organizationName(value),
+              url: yield* ssoUrl(ConsoleAccess.server(value), body.value.connectionId),
+            })
+        }
+        const watches = response.headers[OpencodeWatches.header] !== undefined
+        const lists = response.headers[listsHeader] !== undefined
+        const artifacts = response.headers[OpencodeArtifacts.header] !== undefined
+        const body = yield* HttpClientResponse.filterStatusOk(response).pipe(Effect.flatMap((ok) => ok.json))
+        return { ...(yield* Schema.decodeUnknownEffect(ConfigIntegration.Remote)(body)), watches, lists, artifacts }
+      }),
+    ),
+    Effect.scoped,
+    // A Console that accepts the connection but never answers would otherwise hold the load, including the one at
+    // startup, indefinitely. A timeout is a transient failure, which `SharedCache` retries.
+    Effect.timeout(Duration.seconds(5)),
+  )
 }
 
 // A 404 (none in the workspace) or a 403 other than SSO (the sign-in may not read them) is an empty list. Any other
@@ -634,28 +629,24 @@ function fetchList<A>(
   path: string,
   schema: Schema.Decoder<A>,
 ) {
-  return HttpClient.withScope(http)
-    .execute(
-      HttpClientRequest.get(`${ConsoleAccess.server(value)}${path}`).pipe(
-        HttpClientRequest.acceptJson,
-        HttpClientRequest.setHeaders(ConsoleAccess.headers(value)),
-      ),
-    )
-    .pipe(
-      Effect.flatMap((response) =>
-        Effect.gen(function* () {
-          if (response.status === 404) return undefined
-          if (
-            response.status === 403 &&
-            Option.isNone(yield* HttpClientResponse.schemaBodyJson(SsoRequired)(response).pipe(Effect.option))
-          )
-            return undefined
-          return yield* HttpClientResponse.schemaBodyJson(schema)(yield* HttpClientResponse.filterStatusOk(response))
-        }),
-      ),
-      Effect.scoped,
-      Effect.timeout(Duration.seconds(5)),
-    )
+  return ConsoleAccess.request(http, {
+    url: `${ConsoleAccess.server(value)}${path}`,
+    headers: ConsoleAccess.headers(value),
+  }).pipe(
+    Effect.flatMap((response) =>
+      Effect.gen(function* () {
+        if (response.status === 404) return undefined
+        if (
+          response.status === 403 &&
+          Option.isNone(yield* HttpClientResponse.schemaBodyJson(SsoRequired)(response).pipe(Effect.option))
+        )
+          return undefined
+        return yield* HttpClientResponse.schemaBodyJson(schema)(yield* HttpClientResponse.filterStatusOk(response))
+      }),
+    ),
+    Effect.scoped,
+    Effect.timeout(Duration.seconds(5)),
+  )
 }
 
 function ssoUrl(server: string, connectionID: string) {
@@ -797,7 +788,7 @@ function normalizeServer(input: unknown) {
       return `${url.origin}${url.pathname.replace(/\/+$/, "")}`
     },
     catch: (cause) =>
-      new Error(`Invalid OpenCode server URL: ${cause instanceof Error ? cause.message : String(cause)}`),
+      new Error(`Invalid AAi server URL: ${cause instanceof Error ? cause.message : String(cause)}`),
   })
 }
 
@@ -840,7 +831,7 @@ function credential(http: HttpClient.HttpClient, server: string, token: typeof T
         ? orgs.toSorted((a, b) => a.name.localeCompare(b.name) || a.id.localeCompare(b.id))[0]
         : orgs.find((org) => org.id === token.org_id)
     if (token.org_id != null && !org) {
-      return yield* Effect.fail(new Error(`OpenCode organization not found: ${token.org_id}`))
+      return yield* Effect.fail(new Error(`AAi organization not found: ${token.org_id}`))
     }
     return Credential.OAuth.make({
       type: "oauth" as const,

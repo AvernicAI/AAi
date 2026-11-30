@@ -149,7 +149,7 @@ export const dict = {
   "dialog.model.empty": "کوئی ماڈل نہیں ملا",
   "dialog.model.manage": "ماڈلز کا نظم کریں۔",
   "dialog.model.manage.description": "اپنی مرضی کے مطابق بنائیں کہ کون سے ماڈل ماڈل سلیکٹر میں نظر آتے ہیں۔",
-  "dialog.model.unpaid.freeModels.title": "OpenCode کے ذریعہ فراہم کردہ مفت ماڈلز",
+  "dialog.model.unpaid.freeModels.title": "AAi کے ذریعہ فراہم کردہ مفت ماڈلز",
   "dialog.model.unpaid.addMore.title": "مشہور فراہم کنندگان سے مزید ماڈلز شامل کریں۔",
   "dialog.model.unpaid.viewMoreProviders": "مزید 70 فراہم کنندگان دیکھیں",
   "dialog.provider.viewAll": "مزید فراہم کنندگان دکھائیں۔",
@@ -851,22 +851,22 @@ export const dict = {
   "voice.captions.hide": "کیپشنز چھپائیں",
   "voice.connecting": "منسلک ہو رہا ہے…",
   "voice.you": "آپ:",
-  "voice.assistant": "OpenCode:",
+  "voice.assistant": "AAi:",
   "voice.failure.unavailable": "وائس کالز کے لیے اس سرور پر OpenAI API کلید درکار ہے۔",
   "voice.failure.microphone": "کال کرنے کے لیے مائیکروفون تک رسائی درکار ہے۔",
   "voice.failure.dropped": "کال منقطع ہو گئی۔",
   "voice.failure.connection": "کال منسلک نہیں ہو سکی۔",
-  "desktop.microphoneUsage": "OpenCode وائس کالز کے لیے آپ کا مائیکروفون استعمال کرتا ہے۔",
+  "desktop.microphoneUsage": "AAi وائس کالز کے لیے آپ کا مائیکروفون استعمال کرتا ہے۔",
   "desktop.documentsFolderUsage":
-    "OpenCode آپ کے Documents فولڈر میں موجود فائلیں ان پروجیکٹس کے لیے استعمال کرتا ہے جو آپ وہاں کھولتے ہیں اور ان کمانڈز کے لیے جو آپ وہاں چلاتے ہیں۔",
+    "AAi آپ کے Documents فولڈر میں موجود فائلیں ان پروجیکٹس کے لیے استعمال کرتا ہے جو آپ وہاں کھولتے ہیں اور ان کمانڈز کے لیے جو آپ وہاں چلاتے ہیں۔",
   "desktop.desktopFolderUsage":
-    "OpenCode آپ کے Desktop پر موجود فائلیں ان پروجیکٹس کے لیے استعمال کرتا ہے جو آپ وہاں کھولتے ہیں اور ان کمانڈز کے لیے جو آپ وہاں چلاتے ہیں۔",
+    "AAi آپ کے Desktop پر موجود فائلیں ان پروجیکٹس کے لیے استعمال کرتا ہے جو آپ وہاں کھولتے ہیں اور ان کمانڈز کے لیے جو آپ وہاں چلاتے ہیں۔",
   "desktop.downloadsFolderUsage":
-    "OpenCode آپ کے Downloads فولڈر میں موجود فائلیں ان پروجیکٹس کے لیے استعمال کرتا ہے جو آپ وہاں کھولتے ہیں اور ان کمانڈز کے لیے جو آپ وہاں چلاتے ہیں۔",
+    "AAi آپ کے Downloads فولڈر میں موجود فائلیں ان پروجیکٹس کے لیے استعمال کرتا ہے جو آپ وہاں کھولتے ہیں اور ان کمانڈز کے لیے جو آپ وہاں چلاتے ہیں۔",
   "desktop.networkVolumesUsage":
-    "OpenCode نیٹ ورک والیومز پر موجود فائلیں ان پروجیکٹس کے لیے استعمال کرتا ہے جو آپ وہاں کھولتے ہیں اور ان کمانڈز کے لیے جو آپ وہاں چلاتے ہیں۔",
+    "AAi نیٹ ورک والیومز پر موجود فائلیں ان پروجیکٹس کے لیے استعمال کرتا ہے جو آپ وہاں کھولتے ہیں اور ان کمانڈز کے لیے جو آپ وہاں چلاتے ہیں۔",
   "desktop.removableVolumesUsage":
-    "OpenCode قابلِ علیحدگی والیومز پر موجود فائلیں ان پروجیکٹس کے لیے استعمال کرتا ہے جو آپ وہاں کھولتے ہیں اور ان کمانڈز کے لیے جو آپ وہاں چلاتے ہیں۔",
+    "AAi قابلِ علیحدگی والیومز پر موجود فائلیں ان پروجیکٹس کے لیے استعمال کرتا ہے جو آپ وہاں کھولتے ہیں اور ان کمانڈز کے لیے جو آپ وہاں چلاتے ہیں۔",
   "desktop.contextMenu.spellcheck": "ہجے کی جانچ",
   "desktop.contextMenu.spellcheckLanguages": "ہجے کی جانچ کی زبانیں",
   "session.location.unavailable": "سیشن کا مقام دستیاب نہیں",
@@ -879,7 +879,7 @@ export const dict = {
   "session.location.moveFailed": "سیشن منتقل کرنے میں ناکام",
   "server.thisComputer": "یہ کمپیوٹر",
   "command.provider.connect.description":
-    "OpenCode Go، OpenCode Console یا کسی دوسرے ماڈل فراہم کنندہ میں سائن ان کریں",
+    "AAi Go، AAi Console یا کسی دوسرے ماڈل فراہم کنندہ میں سائن ان کریں",
   "command.config.reload": "کنفیگریشن دوبارہ لوڈ کریں",
   "command.config.reload.description":
     "اپنی کنفیگریشن سے ایجنٹس، کمانڈز، مہارتیں، MCP سرورز اور پلگ انز دوبارہ لوڈ کریں",
@@ -887,7 +887,7 @@ export const dict = {
   "command.config.reload.done": "کنفیگریشن دوبارہ لوڈ ہو گئی",
   "command.config.reload.failed": "کنفیگریشن دوبارہ لوڈ نہیں ہو سکی",
   "command.usage.view": "استعمال دیکھیں",
-  "command.usage.view.description": "اپنا OpenCode Go کوٹہ اور Console بجٹ دیکھیں",
+  "command.usage.view.description": "اپنا AAi Go کوٹہ اور Console بجٹ دیکھیں",
   "command.session.branch.choose": "بنیادی برانچ منتخب کریں",
   "session.location.toggle": "سیشن کا مقام تبدیل کریں",
   "command.commands.search": "کمانڈز تلاش کریں",
@@ -908,7 +908,7 @@ export const dict = {
   "palette.group.settings": "ترتیبات",
   "palette.session.location": "⁨{{project}}⁩ · ⁨{{server}}⁩",
   "dialog.provider.title": "انٹیگریشنز",
-  "dialog.provider.description": "سروسز منسلک کریں تاکہ OpenCode انہیں استعمال کر سکے۔",
+  "dialog.provider.description": "سروسز منسلک کریں تاکہ AAi انہیں استعمال کر سکے۔",
   "dialog.provider.group.services": "سروسز",
   "dialog.provider.environmentOnly": "صرف ماحول",
   "dialog.provider.signInRequired": "سائن ان درکار ہے ←",
@@ -935,10 +935,10 @@ export const dict = {
   "provider.connect.breadcrumb.root": "منسلک کریں",
   "provider.connect.breadcrumb.label": "منسلک کرنے کے مراحل",
   "provider.connect.methods.description": "منتخب کریں کہ ⁨{{provider}}⁩ کو کیسے منسلک کرنا ہے۔",
-  "provider.connect.opencode.name": "OpenCode",
-  "provider.connect.opencode.freeName": "OpenCode Free",
+  "provider.connect.opencode.name": "AAi",
+  "provider.connect.opencode.freeName": "AAi Free",
   "provider.connect.console.retry": "دوبارہ کوشش کریں",
-  "provider.connect.console.serviceKeyDescription": "OpenCode Console کی سروس اکاؤنٹ API کلید کے ذریعے منسلک کریں۔",
+  "provider.connect.console.serviceKeyDescription": "AAi Console کی سروس اکاؤنٹ API کلید کے ذریعے منسلک کریں۔",
   "provider.connect.console.instructions":
     "اپنے براؤزر میں جاری رکھیں۔ تصدیق کریں کہ وہاں دکھایا گیا کوڈ نیچے والے کوڈ سے میل کھاتا ہے۔",
   "provider.connect.console.deviceCode": "ڈیوائس کوڈ",
@@ -960,7 +960,7 @@ export const dict = {
   "provider.connect.models.description": "شروع کرنے کے لیے ایک ماڈل منتخب کریں۔ آپ کسی بھی وقت ماڈل تبدیل کر سکتے ہیں۔",
   "provider.connect.models.available": "دستیاب ماڈلز",
   "provider.connect.chatgptWelcome.title": "ChatGPT منسلک ہو گیا",
-  "provider.connect.chatgptWelcome.description": "OpenCode میں اہل درخواستیں آپ کا ChatGPT پلان استعمال کر سکتی ہیں۔",
+  "provider.connect.chatgptWelcome.description": "AAi میں اہل درخواستیں آپ کا ChatGPT پلان استعمال کر سکتی ہیں۔",
   "provider.connect.chatgptWelcome.usage": "ChatGPT کی ترتیبات میں استعمال کا نظم کریں",
   "provider.connect.chatgptWelcome.confirm": "سمجھ آ گیا",
   "provider.connect.models.list": "⁨{{provider}}⁩ سے دستیاب ماڈلز",
@@ -970,7 +970,7 @@ export const dict = {
   "provider.connect.chatgptUsageLimit.close": "بند کریں",
   "provider.connect.console.refreshFailed":
     "آپ کا اکاؤنٹ منسلک ہے، لیکن ہم آپ کے ماڈلز لوڈ نہیں کر سکے۔ انہیں تازہ کرنے کے لیے دوبارہ کوشش کریں۔",
-  "provider.connect.console.connected": "OpenCode منسلک ہو گیا",
+  "provider.connect.console.connected": "AAi منسلک ہو گیا",
   "provider.connect.console.noModels":
     "آپ کا اکاؤنٹ منسلک ہے، لیکن اس Console ورک اسپیس میں کوئی ماڈل دستیاب نہیں۔ Console میں اس کا سیٹ اپ چیک کریں، پھر تازہ کریں۔",
   "provider.connect.console.modelsLoading": "آپ کے ماڈلز ابھی لوڈ ہو رہے ہیں۔ دوبارہ چیک کرنے کے لیے تازہ کریں۔",
@@ -978,7 +978,7 @@ export const dict = {
   "provider.connect.console.openingBrowser": "براؤزر کھل رہا ہے",
   "provider.connect.remote.label": "⁨{{server}}⁩ پر",
   "provider.connect.remote.description":
-    "آپ کی OpenCode اسناد اس سرور پر محفوظ ہوں گی۔ ماڈلز اسی سرور کے ذریعے دستیاب ہوں گے۔",
+    "آپ کی AAi اسناد اس سرور پر محفوظ ہوں گی۔ ماڈلز اسی سرور کے ذریعے دستیاب ہوں گے۔",
   "provider.connect.claudeAgent.description":
     "اپنا Claude پلان یا کوئی دوسرا Claude Code لاگ ان استعمال کریں۔ پہلے Claude Code انسٹال کریں اور سائن ان کریں۔",
   "provider.connect.claudeAgent.install": "Claude Code انسٹال کریں",
@@ -1012,7 +1012,7 @@ export const dict = {
     'ہم آپ کا براؤزر نہیں کھول سکے۔ دوبارہ کوشش کرنے کے لیے "براؤزر کھولیں" منتخب کریں۔',
   "provider.connect.oauth.paste.toggle": "کسی دوسری ڈیوائس سے سائن ان کر رہے ہیں؟",
   "provider.connect.oauth.paste.description":
-    "اگر آپ کا براؤزر OpenCode چلانے والی مشین تک نہیں پہنچ سکتا تو وہ URL چسپاں کریں جس پر اسے ری ڈائریکٹ کیا گیا تھا۔",
+    "اگر آپ کا براؤزر AAi چلانے والی مشین تک نہیں پہنچ سکتا تو وہ URL چسپاں کریں جس پر اسے ری ڈائریکٹ کیا گیا تھا۔",
   "provider.connect.oauth.expired": "اجازت کی میعاد ختم ہو گئی",
   "model.details.input.text": "متن",
   "model.details.input.image": "تصویر",
@@ -1049,7 +1049,7 @@ export const dict = {
   "dialog.mcp.signIn": "سائن ان کریں",
   "dialog.mcp.signIn.open": "⁨{{name}}⁩ میں سائن ان کریں",
   "dialog.mcp.signIn.description":
-    "آپ کا براؤزر کھلے گا تاکہ آپ ⁨{{name}}⁩ میں سائن ان کر سکیں۔ اگر یہ OpenCode چلانے والی مشین تک نہیں پہنچ سکتا تو وہ URL نیچے چسپاں کریں جس پر اسے ری ڈائریکٹ کیا گیا تھا۔",
+    "آپ کا براؤزر کھلے گا تاکہ آپ ⁨{{name}}⁩ میں سائن ان کر سکیں۔ اگر یہ AAi چلانے والی مشین تک نہیں پہنچ سکتا تو وہ URL نیچے چسپاں کریں جس پر اسے ری ڈائریکٹ کیا گیا تھا۔",
   "dialog.mcp.signIn.syncFailed": "سائن ان ہو گیا، لیکن ⁨{{name}}⁩ تازہ نہیں ہو سکا: ⁨{{error}}⁩",
   "dialog.mcp.error.details": "MCP سرور: ⁨{{name}}⁩\nحالت: ناکام\nکنفیگریشن: mcp.servers.{{name}}\nخرابی: ⁨{{error}}⁩",
   "dialog.fork.search.empty": "کوئی پیغام نہیں ملا",
@@ -1089,7 +1089,7 @@ export const dict = {
   "server.connect.link.unreachable":
     "⁨{{url}}⁩ تک رسائی نہیں ہو سکی۔ چیک کریں کہ یہ ڈیوائس سرور تک پہنچ سکتی ہے، پھر دوبارہ کوشش کریں۔",
   "server.connect.link.legacy":
-    "جوڑنے کا یہ کوڈ OpenCode کے پرانے ورژن کا ہے۔ سرور پر OpenCode اپ ڈیٹ کریں، پھر دوبارہ opencode pair چلائیں۔",
+    "جوڑنے کا یہ کوڈ AAi کے پرانے ورژن کا ہے۔ سرور پر AAi اپ ڈیٹ کریں، پھر دوبارہ opencode pair چلائیں۔",
   "server.connect.camera.native": "یہ صفحہ HTTP پر کیمرہ استعمال نہیں کر سکتا۔ اوپر جوڑنے کا لنک چسپاں کریں۔",
   "dialog.server.signedOut":
     "اس سرور کے لیے آپ کا سائن ان اب درست نہیں رہا۔ جوڑنے کا نیا لنک چسپاں کریں، یا سرور کا پاس ورڈ درج کریں۔",
@@ -1109,7 +1109,7 @@ export const dict = {
   "home.sessions.load.failed": "سیشنز لوڈ نہیں ہو سکے",
   "home.sessions.load.timeout": "سرور نے جواب دینے میں بہت زیادہ وقت لیا",
   "tips.browse.title": "اپنے براؤزر کو کنٹرول کریں",
-  "tips.browse.description": "OpenCode کو اپنے ٹیبز، لاگ انز اور ایکسٹینشنز کے ساتھ اپنے براؤزر میں کام کرنے دیں۔",
+  "tips.browse.description": "AAi کو اپنے ٹیبز، لاگ انز اور ایکسٹینشنز کے ساتھ اپنے براؤزر میں کام کرنے دیں۔",
   "tips.browse.install": "انسٹال کریں",
   "tips.hex.title": "اپنی آواز استعمال کریں",
   "tips.hex.description":
@@ -1297,7 +1297,7 @@ export const dict = {
     'سوئچز صرف پلگ ان کا ڈیسک ٹاپ UI بند کرتے ہیں۔ اس کا سرور حصہ بند کرنے کے لیے اپنی عالمی opencode.json میں plugins میں "-<id>" شامل کریں، یا اس کا TUI حصہ بند کرنے کے لیے cli.json میں plugins میں "-" اور اس کے TUI پلگ ان کی ID شامل کریں۔',
   "settings.about.copyVersionFailed": "ورژن کاپی کرنے میں ناکام",
   "settings.about.notices.title": "فریق ثالث کے نوٹسز",
-  "settings.about.notices.description": "OpenCode میں درج ذیل اوپن سورس سافٹ ویئر شامل ہے۔",
+  "settings.about.notices.description": "AAi میں درج ذیل اوپن سورس سافٹ ویئر شامل ہے۔",
   "settings.about.notices.license": "لائسنس کا متن",
   "settings.about.notices.fonts.title": "Office پیش منظر میں فونٹس",
   "settings.about.notices.fonts.description":
@@ -1339,7 +1339,7 @@ export const dict = {
   "settings.extensions.sources.loadFailed": "ایکسٹینشن کے ماخذ لوڈ نہیں ہو سکے",
   "settings.extensions.console.temporary":
     "سوئچز موجودہ پروجیکٹ کے MCP کنکشنز کو عارضی طور پر کنٹرول کرتے ہیں، آپ کی Console ترجیحات کو نہیں۔ سرور کنفیگریشن میں تبدیلیاں انہیں دوبارہ منسلک کر سکتی ہیں۔",
-  "settings.extensions.console.replaced": "OpenCode Console کی جگہ لیتا ہے",
+  "settings.extensions.console.replaced": "AAi Console کی جگہ لیتا ہے",
   "settings.extensions.console.connect": "Console میں ⁨{{name}}⁩ منسلک کریں",
   "settings.extensions.console.manage": "Console میں ⁨{{name}}⁩ کا نظم کریں",
   "project.settings.autoAccept.description": "اس پروجیکٹ کی اجازت کی درخواستیں پوچھے بغیر منظور کریں",
@@ -1417,8 +1417,8 @@ export const dict = {
   "lab.noControls": "اس صفحے میں کوئی کنٹرولز نہیں",
   "lab.grid": "گرڈ",
   "usage.title": "استعمال",
-  "usage.section.go": "OpenCode Go",
-  "usage.section.console": "OpenCode Console",
+  "usage.section.go": "AAi Go",
+  "usage.section.console": "AAi Console",
   "usage.workspace.fallback": "آپ کی ورک اسپیس",
   "usage.time": "⁨{{date}}⁩ کو ⁨{{time}}⁩ (⁨{{zone}}⁩)",
   "usage.go.rolling": "مسلسل",
@@ -1481,8 +1481,8 @@ export const dict = {
   "usage.footer.budgetsReset": "بجٹ ⁨{{time}}⁩ ری سیٹ ہوں گے",
   "usage.footer.creditsOnly": "اخراجات صرف ⁨{{workspace}}⁩ کے کریڈٹس تک محدود ہیں",
   "usage.footer.details": "تفصیلات دیکھیں",
-  "usage.signedOut.title": "OpenCode Console میں سائن ان نہیں",
-  "usage.signedOut.body": "اپنی ورک اسپیس کے بجٹ اور Go کا استعمال دیکھنے کے لیے OpenCode Console منسلک کریں۔",
+  "usage.signedOut.title": "AAi Console میں سائن ان نہیں",
+  "usage.signedOut.body": "اپنی ورک اسپیس کے بجٹ اور Go کا استعمال دیکھنے کے لیے AAi Console منسلک کریں۔",
   "usage.error": "استعمال کی حدیں لوڈ نہیں ہو سکیں۔",
   "usage.retry": "دوبارہ کوشش کریں",
 }

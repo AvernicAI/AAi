@@ -33,7 +33,7 @@ export default {
   "action.reloading": "Ponovno učitavanje…",
   "web.ready.title": "Ažuriranje je spremno",
   "web.ready.message":
-    "Nova verzija OpenCode-a je spremna. Ponovo učitajte da je koristite u svim otvorenim prozorima.",
+    "Nova verzija AAi-a je spremna. Ponovo učitajte da je koristite u svim otvorenim prozorima.",
   "web.reload": "Ponovo učitaj",
   "web.reset.title": "Ponovo učitaj sa servera",
   "web.reset.description": "Obriši sačuvanu kopiju aplikacije i učitaj trenutnu verziju sa servera",

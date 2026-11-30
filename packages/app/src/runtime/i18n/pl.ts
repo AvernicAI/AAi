@@ -146,7 +146,7 @@ export const dict = {
   "dialog.model.empty": "Nie znaleziono modeli",
   "dialog.model.manage": "Zarządzaj modelami",
   "dialog.model.manage.description": "Dostosuj, które modele pojawiają się w wyborze modelu.",
-  "dialog.model.unpaid.freeModels.title": "Darmowe modele dostarczane przez OpenCode",
+  "dialog.model.unpaid.freeModels.title": "Darmowe modele dostarczane przez AAi",
   "dialog.model.unpaid.addMore.title": "Dodaj więcej modeli od popularnych dostawców",
   "dialog.model.unpaid.viewMoreProviders": "Zobacz ponad 70 innych dostawców",
   "dialog.provider.viewAll": "Zobacz więcej dostawców",
@@ -873,22 +873,22 @@ export const dict = {
   "voice.captions.hide": "Ukryj napisy",
   "voice.connecting": "Łączenie…",
   "voice.you": "Ty:",
-  "voice.assistant": "OpenCode:",
+  "voice.assistant": "AAi:",
   "voice.failure.unavailable": "Rozmowy głosowe wymagają klucza API OpenAI na tym serwerze.",
   "voice.failure.microphone": "Do rozmowy wymagany jest dostęp do mikrofonu.",
   "voice.failure.dropped": "Rozmowa została rozłączona.",
   "voice.failure.connection": "Nie udało się nawiązać połączenia.",
-  "desktop.microphoneUsage": "OpenCode używa mikrofonu do rozmów głosowych.",
+  "desktop.microphoneUsage": "AAi używa mikrofonu do rozmów głosowych.",
   "desktop.documentsFolderUsage":
-    "OpenCode używa plików z folderu Dokumenty dla otwieranych projektów i uruchamianych w nich poleceń.",
+    "AAi używa plików z folderu Dokumenty dla otwieranych projektów i uruchamianych w nich poleceń.",
   "desktop.desktopFolderUsage":
-    "OpenCode używa plików z Biurka dla otwieranych projektów i uruchamianych w nich poleceń.",
+    "AAi używa plików z Biurka dla otwieranych projektów i uruchamianych w nich poleceń.",
   "desktop.downloadsFolderUsage":
-    "OpenCode używa plików z folderu Pobrane dla otwieranych projektów i uruchamianych w nich poleceń.",
+    "AAi używa plików z folderu Pobrane dla otwieranych projektów i uruchamianych w nich poleceń.",
   "desktop.networkVolumesUsage":
-    "OpenCode używa plików z woluminów sieciowych dla otwieranych projektów i uruchamianych w nich poleceń.",
+    "AAi używa plików z woluminów sieciowych dla otwieranych projektów i uruchamianych w nich poleceń.",
   "desktop.removableVolumesUsage":
-    "OpenCode używa plików z woluminów wymiennych dla otwieranych projektów i uruchamianych w nich poleceń.",
+    "AAi używa plików z woluminów wymiennych dla otwieranych projektów i uruchamianych w nich poleceń.",
   "desktop.contextMenu.spellcheck": "Sprawdzanie pisowni",
   "desktop.contextMenu.spellcheckLanguages": "Języki sprawdzania pisowni",
   "session.location.unavailable": "Lokalizacja sesji jest niedostępna",
@@ -900,7 +900,7 @@ export const dict = {
   "session.location.moving": "Przenoszenie sesji…",
   "session.location.moveFailed": "Nie udało się przenieść sesji",
   "server.thisComputer": "Ten komputer",
-  "command.provider.connect.description": "Zaloguj się do OpenCode Go, OpenCode Console lub innego dostawcy modeli",
+  "command.provider.connect.description": "Zaloguj się do AAi Go, AAi Console lub innego dostawcy modeli",
   "command.config.reload": "Wczytaj ponownie konfigurację",
   "command.config.reload.description":
     "Wczytaj ponownie agentów, polecenia, umiejętności, serwery MCP i wtyczki z konfiguracji",
@@ -908,7 +908,7 @@ export const dict = {
   "command.config.reload.done": "Konfiguracja wczytana ponownie",
   "command.config.reload.failed": "Nie udało się ponownie wczytać konfiguracji",
   "command.usage.view": "Pokaż użycie",
-  "command.usage.view.description": "Sprawdź limit OpenCode Go i budżety Console",
+  "command.usage.view.description": "Sprawdź limit AAi Go i budżety Console",
   "command.session.branch.choose": "Wybierz gałąź bazową",
   "session.location.toggle": "Przełącz lokalizację sesji",
   "command.commands.search": "Szukaj poleceń",
@@ -929,7 +929,7 @@ export const dict = {
   "palette.group.settings": "Ustawienia",
   "palette.session.location": "{{project}} · {{server}}",
   "dialog.provider.title": "Integracje",
-  "dialog.provider.description": "Połącz usługi, aby OpenCode mógł z nich korzystać.",
+  "dialog.provider.description": "Połącz usługi, aby AAi mógł z nich korzystać.",
   "dialog.provider.group.services": "Usługi",
   "dialog.provider.environmentOnly": "Tylko środowisko",
   "dialog.provider.signInRequired": "Wymagane logowanie →",
@@ -958,10 +958,10 @@ export const dict = {
   "provider.connect.breadcrumb.root": "Połącz",
   "provider.connect.breadcrumb.label": "Kroki połączenia",
   "provider.connect.methods.description": "Wybierz sposób połączenia z {{provider}}.",
-  "provider.connect.opencode.name": "OpenCode",
-  "provider.connect.opencode.freeName": "OpenCode Free",
+  "provider.connect.opencode.name": "AAi",
+  "provider.connect.opencode.freeName": "AAi Free",
   "provider.connect.console.retry": "Spróbuj ponownie",
-  "provider.connect.console.serviceKeyDescription": "Połącz za pomocą klucza API konta usługi z OpenCode Console.",
+  "provider.connect.console.serviceKeyDescription": "Połącz za pomocą klucza API konta usługi z AAi Console.",
   "provider.connect.console.instructions":
     "Kontynuuj w przeglądarce. Sprawdź, czy wyświetlony tam kod zgadza się z kodem poniżej.",
   "provider.connect.console.deviceCode": "Kod urządzenia",
@@ -987,7 +987,7 @@ export const dict = {
   "provider.connect.models.available": "Dostępne modele",
   "provider.connect.chatgptWelcome.title": "Połączono ChatGPT",
   "provider.connect.chatgptWelcome.description":
-    "Kwalifikujące się żądania w OpenCode mogą korzystać z Twojego planu ChatGPT.",
+    "Kwalifikujące się żądania w AAi mogą korzystać z Twojego planu ChatGPT.",
   "provider.connect.chatgptWelcome.usage": "Zarządzaj użyciem w ustawieniach ChatGPT",
   "provider.connect.chatgptWelcome.confirm": "Rozumiem",
   "provider.connect.models.list": "Modele dostępne od {{provider}}",
@@ -997,7 +997,7 @@ export const dict = {
   "provider.connect.chatgptUsageLimit.close": "Zamknij",
   "provider.connect.console.refreshFailed":
     "Konto jest połączone, ale nie udało się wczytać modeli. Spróbuj ponownie, aby je odświeżyć.",
-  "provider.connect.console.connected": "Połączono OpenCode",
+  "provider.connect.console.connected": "Połączono AAi",
   "provider.connect.console.noModels":
     "Konto jest połączone, ale ten obszar roboczy Console nie ma dostępnych modeli. Sprawdź jego konfigurację w Console, a następnie odśwież.",
   "provider.connect.console.modelsLoading": "Modele wciąż się wczytują. Odśwież, aby sprawdzić ponownie.",
@@ -1005,7 +1005,7 @@ export const dict = {
   "provider.connect.console.openingBrowser": "Otwieranie przeglądarki",
   "provider.connect.remote.label": "na {{server}}",
   "provider.connect.remote.description":
-    "Twoje poświadczenia OpenCode zostaną zapisane na tym serwerze. Modele będą dostępne przez ten serwer.",
+    "Twoje poświadczenia AAi zostaną zapisane na tym serwerze. Modele będą dostępne przez ten serwer.",
   "provider.connect.claudeAgent.description":
     "Użyj planu Claude lub innego logowania Claude Code. Najpierw zainstaluj Claude Code i zaloguj się.",
   "provider.connect.claudeAgent.install": "Zainstaluj Claude Code",
@@ -1039,7 +1039,7 @@ export const dict = {
     "Nie udało się otworzyć przeglądarki. Wybierz Otwórz przeglądarkę, aby spróbować ponownie.",
   "provider.connect.oauth.paste.toggle": "Logujesz się z innego urządzenia?",
   "provider.connect.oauth.paste.description":
-    "Jeśli przeglądarka nie może połączyć się z maszyną, na której działa OpenCode, wklej adres URL, na który została przekierowana.",
+    "Jeśli przeglądarka nie może połączyć się z maszyną, na której działa AAi, wklej adres URL, na który została przekierowana.",
   "provider.connect.oauth.expired": "Autoryzacja wygasła",
   "model.details.input.text": "Tekst",
   "model.details.input.image": "Obraz",
@@ -1076,7 +1076,7 @@ export const dict = {
   "dialog.mcp.signIn": "Zaloguj się",
   "dialog.mcp.signIn.open": "Zaloguj się do {{name}}",
   "dialog.mcp.signIn.description":
-    "Otworzy się przeglądarka, w której zalogujesz się do {{name}}. Jeśli nie może połączyć się z maszyną, na której działa OpenCode, wklej poniżej adres URL, na który została przekierowana.",
+    "Otworzy się przeglądarka, w której zalogujesz się do {{name}}. Jeśli nie może połączyć się z maszyną, na której działa AAi, wklej poniżej adres URL, na który została przekierowana.",
   "dialog.mcp.signIn.syncFailed": "Zalogowano, ale nie udało się odświeżyć {{name}}: {{error}}",
   "dialog.mcp.error.details": "Serwer MCP: {{name}}\nStatus: błąd\nKonfiguracja: mcp.servers.{{name}}\nBłąd: {{error}}",
   "dialog.fork.search.empty": "Nie znaleziono wiadomości",
@@ -1116,7 +1116,7 @@ export const dict = {
   "server.connect.link.unreachable":
     "Nie można połączyć się z {{url}}. Sprawdź, czy to urządzenie ma dostęp do serwera, i spróbuj ponownie.",
   "server.connect.link.legacy":
-    "Ten kod parowania pochodzi ze starszej wersji OpenCode. Zaktualizuj OpenCode na serwerze, a następnie ponownie uruchom opencode pair.",
+    "Ten kod parowania pochodzi ze starszej wersji AAi. Zaktualizuj AAi na serwerze, a następnie ponownie uruchom opencode pair.",
   "server.connect.camera.native": "Ta strona nie może używać kamery przez HTTP. Wklej link parowania powyżej.",
   "dialog.server.signedOut":
     "Twoje logowanie do tego serwera jest już nieważne. Wklej nowy link parowania lub wprowadź hasło serwera.",
@@ -1138,7 +1138,7 @@ export const dict = {
   "home.sessions.load.timeout": "Serwer zbyt długo nie odpowiadał",
   "tips.browse.title": "Steruj przeglądarką",
   "tips.browse.description":
-    "Pozwól OpenCode pracować w Twojej przeglądarce z Twoimi kartami, logowaniami i rozszerzeniami.",
+    "Pozwól AAi pracować w Twojej przeglądarce z Twoimi kartami, logowaniami i rozszerzeniami.",
   "tips.browse.install": "Zainstaluj",
   "tips.hex.title": "Używaj głosu",
   "tips.hex.description":
@@ -1342,7 +1342,7 @@ export const dict = {
     'Przełączniki wyłączają tylko interfejs desktopowy wtyczki. Dodaj "-<id>" do plugins w globalnym opencode.json, aby wyłączyć jej część serwerową, lub "-" i ID jej wtyczki TUI do plugins w cli.json, aby wyłączyć część TUI.',
   "settings.about.copyVersionFailed": "Nie udało się skopiować wersji",
   "settings.about.notices.title": "Informacje o oprogramowaniu firm trzecich",
-  "settings.about.notices.description": "OpenCode zawiera następujące oprogramowanie open source.",
+  "settings.about.notices.description": "AAi zawiera następujące oprogramowanie open source.",
   "settings.about.notices.license": "Tekst licencji",
   "settings.about.notices.fonts.title": "Czcionki w podglądach Office",
   "settings.about.notices.fonts.description":
@@ -1386,7 +1386,7 @@ export const dict = {
   "settings.extensions.sources.loadFailed": "Nie udało się wczytać źródeł rozszerzeń",
   "settings.extensions.console.temporary":
     "Przełączniki tymczasowo sterują połączeniami MCP w bieżącym projekcie, a nie Twoimi preferencjami w Console. Zmiany konfiguracji serwera mogą je ponownie połączyć.",
-  "settings.extensions.console.replaced": "Zastępuje OpenCode Console",
+  "settings.extensions.console.replaced": "Zastępuje AAi Console",
   "settings.extensions.console.connect": "Połącz {{name}} w Console",
   "settings.extensions.console.manage": "Zarządzaj {{name}} w Console",
   "project.settings.autoAccept.description": "Zatwierdzaj żądania uprawnień tego projektu bez pytania",
@@ -1467,8 +1467,8 @@ export const dict = {
   "lab.noControls": "Ta strona nie ma kontrolek",
   "lab.grid": "Siatka",
   "usage.title": "Użycie",
-  "usage.section.go": "OpenCode Go",
-  "usage.section.console": "OpenCode Console",
+  "usage.section.go": "AAi Go",
+  "usage.section.console": "AAi Console",
   "usage.workspace.fallback": "Twoim obszarze roboczym",
   "usage.time": "{{date}} o {{time}} ({{zone}})",
   "usage.go.rolling": "Kroczący",
@@ -1533,8 +1533,8 @@ export const dict = {
   "usage.footer.budgetsReset": "Reset budżetów {{time}}",
   "usage.footer.creditsOnly": "Wydatki są ograniczone tylko środkami w {{workspace}}",
   "usage.footer.details": "Pokaż szczegóły",
-  "usage.signedOut.title": "Nie zalogowano do OpenCode Console",
-  "usage.signedOut.body": "Połącz OpenCode Console, aby zobaczyć budżety obszaru roboczego i użycie Go.",
+  "usage.signedOut.title": "Nie zalogowano do AAi Console",
+  "usage.signedOut.body": "Połącz AAi Console, aby zobaczyć budżety obszaru roboczego i użycie Go.",
   "usage.error": "Nie udało się wczytać limitów użycia.",
   "usage.retry": "Spróbuj ponownie",
 }

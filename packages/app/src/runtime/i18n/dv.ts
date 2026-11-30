@@ -145,7 +145,7 @@ export const dict = {
   "dialog.model.empty": "މޮޑެލް ނަތީޖާއެއް ނެތެވެ",
   "dialog.model.manage": "މޮޑެލްތައް މެނޭޖްކުރުން",
   "dialog.model.manage.description": "މޮޑެލް ސެލެކްޓަރގައި ފެންނަނީ ކޮން މޮޑެލްތަކެއްކަން ކަސްޓަމައިޒް ކުރުން.",
-  "dialog.model.unpaid.freeModels.title": "ހިލޭ މޮޑެލްތައް ފޯރުކޮށްދެނީ OpenCode އިންނެވެ",
+  "dialog.model.unpaid.freeModels.title": "ހިލޭ މޮޑެލްތައް ފޯރުކޮށްދެނީ AAi އިންނެވެ",
   "dialog.model.unpaid.addMore.title": "މަޝްހޫރު ޕްރޮވައިޑަރުންގެ އިތުރު މޮޑެލްތައް އިތުރުކުރުން",
   "dialog.model.unpaid.viewMoreProviders": "އިތުރު 70+ ޕްރޮވައިޑަރުން ބައްލަވާށެވެ",
   "dialog.provider.viewAll": "އިތުރު ޕްރޮވައިޑަރުން ދައްކާށެވެ",
@@ -863,22 +863,22 @@ export const dict = {
   "voice.captions.hide": "ކެޕްޝަންތައް ފޮރުވާ",
   "voice.connecting": "ގުޅުވަމުން…",
   "voice.you": "ތިބާ:",
-  "voice.assistant": "OpenCode:",
+  "voice.assistant": "AAi:",
   "voice.failure.unavailable": "އަޑު ކޯލްތަކަށް މި ސަރވަރގައި OpenAI API ކީއެއް ބޭނުންވެއެވެ.",
   "voice.failure.microphone": "ކޯލް ކުރުމަށް މައިކްރޮފޯނަށް އެކްސެސް ބޭނުންވެއެވެ.",
   "voice.failure.dropped": "ކޯލް ކެނޑިއްޖެއެވެ.",
   "voice.failure.connection": "ކޯލް ގުޅުވޭ ގޮތެއް ނުވިއެވެ.",
-  "desktop.microphoneUsage": "OpenCode އިން އަޑު ކޯލްތަކަށް ތިބާގެ މައިކްރޮފޯން ބޭނުންކުރެއެވެ.",
+  "desktop.microphoneUsage": "AAi އިން އަޑު ކޯލްތަކަށް ތިބާގެ މައިކްރޮފޯން ބޭނުންކުރެއެވެ.",
   "desktop.documentsFolderUsage":
-    "ތިބާ ހުޅުވާ ޕްރޮޖެކްޓްތަކާއި އެތަނުގައި ހިންގާ ކޮމާންޑްތަކަށް OpenCode އިން Documents ފޯލްޑަރުގެ ފައިލްތައް ބޭނުންކުރެއެވެ.",
+    "ތިބާ ހުޅުވާ ޕްރޮޖެކްޓްތަކާއި އެތަނުގައި ހިންގާ ކޮމާންޑްތަކަށް AAi އިން Documents ފޯލްޑަރުގެ ފައިލްތައް ބޭނުންކުރެއެވެ.",
   "desktop.desktopFolderUsage":
-    "ތިބާ ހުޅުވާ ޕްރޮޖެކްޓްތަކާއި އެތަނުގައި ހިންގާ ކޮމާންޑްތަކަށް OpenCode އިން Desktop ގައިވާ ފައިލްތައް ބޭނުންކުރެއެވެ.",
+    "ތިބާ ހުޅުވާ ޕްރޮޖެކްޓްތަކާއި އެތަނުގައި ހިންގާ ކޮމާންޑްތަކަށް AAi އިން Desktop ގައިވާ ފައިލްތައް ބޭނުންކުރެއެވެ.",
   "desktop.downloadsFolderUsage":
-    "ތިބާ ހުޅުވާ ޕްރޮޖެކްޓްތަކާއި އެތަނުގައި ހިންގާ ކޮމާންޑްތަކަށް OpenCode އިން Downloads ފޯލްޑަރުގެ ފައިލްތައް ބޭނުންކުރެއެވެ.",
+    "ތިބާ ހުޅުވާ ޕްރޮޖެކްޓްތަކާއި އެތަނުގައި ހިންގާ ކޮމާންޑްތަކަށް AAi އިން Downloads ފޯލްޑަރުގެ ފައިލްތައް ބޭނުންކުރެއެވެ.",
   "desktop.networkVolumesUsage":
-    "ތިބާ ހުޅުވާ ޕްރޮޖެކްޓްތަކާއި އެތަނުގައި ހިންގާ ކޮމާންޑްތަކަށް OpenCode އިން ނެޓްވޯކް ވޮލިއުމްތަކުގައިވާ ފައިލްތައް ބޭނުންކުރެއެވެ.",
+    "ތިބާ ހުޅުވާ ޕްރޮޖެކްޓްތަކާއި އެތަނުގައި ހިންގާ ކޮމާންޑްތަކަށް AAi އިން ނެޓްވޯކް ވޮލިއުމްތަކުގައިވާ ފައިލްތައް ބޭނުންކުރެއެވެ.",
   "desktop.removableVolumesUsage":
-    "ތިބާ ހުޅުވާ ޕްރޮޖެކްޓްތަކާއި އެތަނުގައި ހިންގާ ކޮމާންޑްތަކަށް OpenCode އިން ރިމޫވަބަލް ވޮލިއުމްތަކުގައިވާ ފައިލްތައް ބޭނުންކުރެއެވެ.",
+    "ތިބާ ހުޅުވާ ޕްރޮޖެކްޓްތަކާއި އެތަނުގައި ހިންގާ ކޮމާންޑްތަކަށް AAi އިން ރިމޫވަބަލް ވޮލިއުމްތަކުގައިވާ ފައިލްތައް ބޭނުންކުރެއެވެ.",
   "desktop.contextMenu.spellcheck": "ސްޕެލްޗެކް",
   "desktop.contextMenu.spellcheckLanguages": "ސްޕެލްޗެކް ބަސްތައް",
   "session.location.unavailable": "ސެޝަންގެ ލޮކޭޝަން ނުލިބެއެވެ",
@@ -891,7 +891,7 @@ export const dict = {
   "session.location.moveFailed": "ސެޝަން ބަދަލު ނުކުރެވުނެވެ",
   "server.thisComputer": "މި ކޮމްޕިއުޓަރު",
   "command.provider.connect.description":
-    "OpenCode Go، OpenCode Console، ނުވަތަ އެހެން މޮޑެލް ޕްރޮވައިޑަރަކަށް ސައިން އިން ވާ",
+    "AAi Go، AAi Console، ނުވަތަ އެހެން މޮޑެލް ޕްރޮވައިޑަރަކަށް ސައިން އިން ވާ",
   "command.config.reload": "ކޮންފިގްރޭޝަން ރީލޯޑް ކުރާ",
   "command.config.reload.description":
     "ތިބާގެ ކޮންފިގުން އޭޖެންޓުން، ކޮމާންޑްތައް، ހުނަރުތައް، MCP ސަރވަރތަކާއި ޕްލަގިންތައް ރީލޯޑް ކުރާ",
@@ -899,7 +899,7 @@ export const dict = {
   "command.config.reload.done": "ކޮންފިގްރޭޝަން ރީލޯޑް ކުރެވިއްޖެ",
   "command.config.reload.failed": "ކޮންފިގްރޭޝަން ރީލޯޑް ނުކުރެވުނެވެ",
   "command.usage.view": "ބޭނުންކުރި މިންވަރު ބަލާ",
-  "command.usage.view.description": "ތިބާގެ OpenCode Go ލިމިޓާއި Console ބަޖެޓްތައް ބަލާ",
+  "command.usage.view.description": "ތިބާގެ AAi Go ލިމިޓާއި Console ބަޖެޓްތައް ބަލާ",
   "command.session.branch.choose": "ބޭސް ބްރާންޗް ހޮވާ",
   "session.location.toggle": "ސެޝަން ލޮކޭޝަން ޓޮގްލް ކުރާ",
   "command.commands.search": "ކޮމާންޑްތައް ހޯދާ",
@@ -920,7 +920,7 @@ export const dict = {
   "palette.group.settings": "ސެޓިންގްސް",
   "palette.session.location": "⁨{{project}}⁩ · ⁨{{server}}⁩",
   "dialog.provider.title": "އިންޓަގްރޭޝަންތައް",
-  "dialog.provider.description": "OpenCode އަށް ބޭނުންކުރެވޭނެ ގޮތަށް ސާވިސްތައް ގުޅުވާށެވެ.",
+  "dialog.provider.description": "AAi އަށް ބޭނުންކުރެވޭނެ ގޮތަށް ސާވިސްތައް ގުޅުވާށެވެ.",
   "dialog.provider.group.services": "ސާވިސްތައް",
   "dialog.provider.environmentOnly": "މާޙައުލު އެކަނި",
   "dialog.provider.signInRequired": "ސައިން އިން ވާން ޖެހޭ ←",
@@ -947,11 +947,11 @@ export const dict = {
   "provider.connect.breadcrumb.root": "ގުޅުވާ",
   "provider.connect.breadcrumb.label": "ގުޅުވާ ފިޔަވަޅުތައް",
   "provider.connect.methods.description": "⁨{{provider}}⁩ ގުޅުވާނެ ގޮތް ހޮވާށެވެ.",
-  "provider.connect.opencode.name": "OpenCode",
-  "provider.connect.opencode.freeName": "OpenCode Free",
+  "provider.connect.opencode.name": "AAi",
+  "provider.connect.opencode.freeName": "AAi Free",
   "provider.connect.console.retry": "އަލުން ޖައްސަވާ",
   "provider.connect.console.serviceKeyDescription":
-    "OpenCode Console ގެ ސާވިސް އެކައުންޓް API ކީއެއް ބޭނުންކޮށްގެން ގުޅުވާ.",
+    "AAi Console ގެ ސާވިސް އެކައުންޓް API ކީއެއް ބޭނުންކޮށްގެން ގުޅުވާ.",
   "provider.connect.console.instructions":
     "ބްރައުޒަރުގައި ކުރިއަށް ގެންދާށެވެ. އެތަނުގައި ދައްކާ ކޯޑަކީ ތިރީގައިވާ ކޯޑާ އެއްގޮތް ކޯޑެއްކަން ޔަޤީންކުރާށެވެ.",
   "provider.connect.console.deviceCode": "ޑިވައިސް ކޯޑް",
@@ -977,7 +977,7 @@ export const dict = {
   "provider.connect.models.available": "ލިބެންހުރި މޮޑެލްތައް",
   "provider.connect.chatgptWelcome.title": "ChatGPT ގުޅިއްޖެ",
   "provider.connect.chatgptWelcome.description":
-    "OpenCode ގައި ޝަރުތު ހަމަވާ ރިކުއެސްޓްތަކަށް ތިބާގެ ChatGPT ޕްލޭން ބޭނުންކުރެވޭނެއެވެ.",
+    "AAi ގައި ޝަރުތު ހަމަވާ ރިކުއެސްޓްތަކަށް ތިބާގެ ChatGPT ޕްލޭން ބޭނުންކުރެވޭނެއެވެ.",
   "provider.connect.chatgptWelcome.usage": "ChatGPT ސެޓިންގްސްގައި ބޭނުންކުރުން މެނޭޖްކުރާ",
   "provider.connect.chatgptWelcome.confirm": "އެނގިއްޖެ",
   "provider.connect.models.list": "⁨{{provider}}⁩ އިން ލިބެންހުރި މޮޑެލްތައް",
@@ -988,7 +988,7 @@ export const dict = {
   "provider.connect.chatgptUsageLimit.close": "ބަންދުކުރާ",
   "provider.connect.console.refreshFailed":
     "ތިބާގެ އެކައުންޓް ގުޅިއްޖެ، ނަމަވެސް މޮޑެލްތައް ލޯޑް ނުކުރެވުނެވެ. ރިފްރެޝް ކުރުމަށް އަލުން ޖައްސަވާ.",
-  "provider.connect.console.connected": "OpenCode ގުޅިއްޖެ",
+  "provider.connect.console.connected": "AAi ގުޅިއްޖެ",
   "provider.connect.console.noModels":
     "ތިބާގެ އެކައުންޓް ގުޅިއްޖެ، ނަމަވެސް މި Console ވޯކްސްޕޭސްގައި ލިބެންހުރި މޮޑެލެއް ނެތެވެ. Console ގައި އޭގެ ސެޓަޕް ޗެކްކޮށް، ދެން ރިފްރެޝް ކުރާށެވެ.",
   "provider.connect.console.modelsLoading":
@@ -997,7 +997,7 @@ export const dict = {
   "provider.connect.console.openingBrowser": "ބްރައުޒަރ ހުޅުވަމުން",
   "provider.connect.remote.label": "⁨{{server}}⁩ ގައި",
   "provider.connect.remote.description":
-    "ތިބާގެ OpenCode ކްރެޑެންޝަލްތައް ރައްކާވާނީ މި ސަރވަރގައެވެ. މޮޑެލްތައް ލިބޭނީ މި ސަރވަރ މެދުވެރިކޮށެވެ.",
+    "ތިބާގެ AAi ކްރެޑެންޝަލްތައް ރައްކާވާނީ މި ސަރވަރގައެވެ. މޮޑެލްތައް ލިބޭނީ މި ސަރވަރ މެދުވެރިކޮށެވެ.",
   "provider.connect.claudeAgent.description":
     "ތިބާގެ Claude ޕްލޭން ނުވަތަ އެހެން Claude Code ލޮގިނެއް ބޭނުންކުރާ. ފުރަތަމަ Claude Code އިންސްޓޯލްކޮށް ސައިން އިން ވާށެވެ.",
   "provider.connect.claudeAgent.install": "Claude Code އިންސްޓޯލް ކުރާ",
@@ -1031,7 +1031,7 @@ export const dict = {
     "ތިބާގެ ބްރައުޒަރ ހުޅުވޭ ގޮތެއް ނުވިއެވެ. އަލުން ޖެއްސުމަށް ބްރައުޒަރ ހުޅުވާ ހޮވާށެވެ.",
   "provider.connect.oauth.paste.toggle": "އެހެން ޑިވައިސްއަކުން ސައިން އިން ވަނީތަ؟",
   "provider.connect.oauth.paste.description":
-    "OpenCode ހިނގާ މެޝިނަށް ތިބާގެ ބްރައުޒަރ ނުގުޅެން ނަމަ، ރީޑައިރެކްޓް ކުރެވުނު URL ޕޭސްޓް ކުރާށެވެ.",
+    "AAi ހިނގާ މެޝިނަށް ތިބާގެ ބްރައުޒަރ ނުގުޅެން ނަމަ، ރީޑައިރެކްޓް ކުރެވުނު URL ޕޭސްޓް ކުރާށެވެ.",
   "provider.connect.oauth.expired": "އޮތޯރިޒޭޝަންގެ މުއްދަތު ހަމަވެއްޖެ",
   "model.details.input.text": "ލިޔުން",
   "model.details.input.image": "ފޮޓޯ",
@@ -1068,7 +1068,7 @@ export const dict = {
   "dialog.mcp.signIn": "ސައިން އިން",
   "dialog.mcp.signIn.open": "⁨{{name}}⁩ އަށް ސައިން އިން ވާ",
   "dialog.mcp.signIn.description":
-    "⁨{{name}}⁩ އަށް ސައިން އިން ވުމަށް ތިބާގެ ބްރައުޒަރ ހުޅުވޭނެއެވެ. OpenCode ހިނގާ މެޝިނަށް އެ ބްރައުޒަރ ނުގުޅެން ނަމަ، ރީޑައިރެކްޓް ކުރެވުނު URL ތިރީގައި ޕޭސްޓް ކުރާށެވެ.",
+    "⁨{{name}}⁩ އަށް ސައިން އިން ވުމަށް ތިބާގެ ބްރައުޒަރ ހުޅުވޭނެއެވެ. AAi ހިނގާ މެޝިނަށް އެ ބްރައުޒަރ ނުގުޅެން ނަމަ، ރީޑައިރެކްޓް ކުރެވުނު URL ތިރީގައި ޕޭސްޓް ކުރާށެވެ.",
   "dialog.mcp.signIn.syncFailed": "ސައިން އިން ވެއްޖެ، ނަމަވެސް ⁨{{name}}⁩ ރިފްރެޝް ނުކުރެވުނެވެ: ⁨{{error}}⁩",
   "dialog.mcp.error.details":
     "MCP ސަރވަރ: ⁨{{name}}⁩\nސްޓޭޓަސް: ނާކާމިޔާބު\nކޮންފިގްރޭޝަން: mcp.servers.⁨{{name}}⁩\nއެރަރ: ⁨{{error}}⁩",
@@ -1112,7 +1112,7 @@ export const dict = {
   "server.connect.link.unreachable":
     "⁨{{url}}⁩ އާ ނުގުޅުނެވެ. މި ޑިވައިސްއަށް ސަރވަރާ ގުޅޭކަން ޗެކްކޮށް، އަލުން ޖައްސަވާ.",
   "server.connect.link.legacy":
-    "މި ޕެއަރިންގ ކޯޑަކީ OpenCode ގެ ކުރީގެ ވަރޝަނެއްގެ ކޯޑެކެވެ. ސަރވަރގައި OpenCode އަޕްޑޭޓްކޮށް، ދެން opencode pair އަލުން ހިންގާށެވެ.",
+    "މި ޕެއަރިންގ ކޯޑަކީ AAi ގެ ކުރީގެ ވަރޝަނެއްގެ ކޯޑެކެވެ. ސަރވަރގައި AAi އަޕްޑޭޓްކޮށް، ދެން opencode pair އަލުން ހިންގާށެވެ.",
   "server.connect.camera.native":
     "މި ޕޭޖަށް HTTP މެދުވެރިކޮށް ކެމެރާ ބޭނުން ނުކުރެވޭނެއެވެ. މަތީގައި ޕެއަރިންގ ލިންކް ޕޭސްޓް ކުރާށެވެ.",
   "dialog.server.signedOut":
@@ -1135,7 +1135,7 @@ export const dict = {
   "home.sessions.load.timeout": "ސަރވަރުން ޖަވާބުދިނުމަށް ވަރަށް ގިނަ ވަގުތު ނެގިއްޖެ",
   "tips.browse.title": "ތިބާގެ ބްރައުޒަރ ކޮންޓްރޯލް ކުރާ",
   "tips.browse.description":
-    "ތިބާގެ ޓެބްތަކާއި، ލޮގިންތަކާއި، އެކްސްޓެންޝަންތަކާއެކު ބްރައުޒަރުގައި OpenCode އަށް މަސައްކަތްކުރެވޭނެ ގޮތް ހައްދަވާ.",
+    "ތިބާގެ ޓެބްތަކާއި، ލޮގިންތަކާއި، އެކްސްޓެންޝަންތަކާއެކު ބްރައުޒަރުގައި AAi އަށް މަސައްކަތްކުރެވޭނެ ގޮތް ހައްދަވާ.",
   "tips.browse.install": "އިންސްޓޯލް ކުރާ",
   "tips.hex.title": "ތިބާގެ އަޑު ބޭނުންކުރާ",
   "tips.hex.description":
@@ -1324,7 +1324,7 @@ export const dict = {
     'ސްވިޗްތަކުން އޮފް ކުރަނީ ޕްލަގިނެއްގެ ޑެސްކްޓޮޕް UI އެކަންޏެވެ. އޭގެ ސަރވަރ ބައި އޮފް ކުރުމަށް ތިބާގެ ގްލޯބަލް opencode.json ގައި plugins އަށް "-<id>" އިތުރުކުރާށެވެ، ނުވަތަ TUI ބައި އޮފް ކުރުމަށް cli.json ގައި plugins އަށް "-" އާއި އޭގެ TUI ޕްލަގިންގެ ID އިތުރުކުރާށެވެ.',
   "settings.about.copyVersionFailed": "ވަރޝަން ކޮޕީ ނުކުރެވުނެވެ",
   "settings.about.notices.title": "ތިންވަނަ ފަރާތުގެ ނޯޓިސްތައް",
-  "settings.about.notices.description": "OpenCode ގައި ތިރީގައިވާ އޯޕަން ސޯސް ސޮފްޓްވެއަރ ހިމެނެއެވެ.",
+  "settings.about.notices.description": "AAi ގައި ތިރީގައިވާ އޯޕަން ސޯސް ސޮފްޓްވެއަރ ހިމެނެއެވެ.",
   "settings.about.notices.license": "ލައިސަންސްގެ ލިޔުން",
   "settings.about.notices.fonts.title": "Office ޕްރިވިއުތަކުގެ ފޮންޓްތައް",
   "settings.about.notices.fonts.description":
@@ -1366,7 +1366,7 @@ export const dict = {
   "settings.extensions.sources.loadFailed": "އެކްސްޓެންޝަން ސޯސްތައް ލޯޑް ނުކުރެވުނެވެ",
   "settings.extensions.console.temporary":
     "ސްވިޗްތަކުން ވަގުތީގޮތުން ކޮންޓްރޯލް ކުރަނީ މިހާރުގެ ޕްރޮޖެކްޓުގެ MCP ކަނެކްޝަންތަކެވެ، ތިބާގެ Console ޕްރެފަރެންސްތައް ނޫނެވެ. ސަރވަރ ކޮންފިގްރޭޝަން ބަދަލުވުމުން އެ ކަނެކްޝަންތައް އަލުން ގުޅިދާނެއެވެ.",
-  "settings.extensions.console.replaced": "OpenCode Console ގެ ބަދަލުގައި",
+  "settings.extensions.console.replaced": "AAi Console ގެ ބަދަލުގައި",
   "settings.extensions.console.connect": "Console ގައި ⁨{{name}}⁩ ގުޅުވާ",
   "settings.extensions.console.manage": "Console ގައި ⁨{{name}}⁩ މެނޭޖްކުރާ",
   "project.settings.autoAccept.description": "މި ޕްރޮޖެކްޓުގެ ހުއްދަ ރިކުއެސްޓްތައް ނުސުވާލުކޮށް ފާސްކުރާ",
@@ -1445,8 +1445,8 @@ export const dict = {
   "lab.noControls": "މި ޞަފްޙާގައި ކޮންޓްރޯލެއް ނެތެވެ",
   "lab.grid": "ގްރިޑް",
   "usage.title": "ބޭނުންކުރުން",
-  "usage.section.go": "OpenCode Go",
-  "usage.section.console": "OpenCode Console",
+  "usage.section.go": "AAi Go",
+  "usage.section.console": "AAi Console",
   "usage.workspace.fallback": "ތިބާގެ ވޯކްސްޕޭސް",
   "usage.time": "⁨{{date}}⁩ ⁨{{time}}⁩ ގައި (⁨{{zone}}⁩)",
   "usage.go.rolling": "ރޯލިންގ",
@@ -1511,9 +1511,9 @@ export const dict = {
   "usage.footer.budgetsReset": "ބަޖެޓްތައް ރީސެޓްވާނީ ⁨{{time}}⁩",
   "usage.footer.creditsOnly": "ޚަރަދު ލިމިޓްވަނީ ⁨{{workspace}}⁩ ގެ ކްރެޑިޓުން އެކަނިއެވެ",
   "usage.footer.details": "ތަފްޞީލު ބަލާ",
-  "usage.signedOut.title": "OpenCode Console އަށް ސައިން އިން ވެފައެއް ނުވޭ",
+  "usage.signedOut.title": "AAi Console އަށް ސައިން އިން ވެފައެއް ނުވޭ",
   "usage.signedOut.body":
-    "ތިބާގެ ވޯކްސްޕޭސްގެ ބަޖެޓްތަކާއި Go ބޭނުންކުރި މިންވަރު ބެލުމަށް OpenCode Console ގުޅުވާށެވެ.",
+    "ތިބާގެ ވޯކްސްޕޭސްގެ ބަޖެޓްތަކާއި Go ބޭނުންކުރި މިންވަރު ބެލުމަށް AAi Console ގުޅުވާށެވެ.",
   "usage.error": "ބޭނުންކުރުމުގެ ލިމިޓްތައް ލޯޑް ނުކުރެވުނެވެ.",
   "usage.retry": "އަލުން ޖައްސަވާ",
 }

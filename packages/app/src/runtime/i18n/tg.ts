@@ -142,7 +142,7 @@ export const dict = {
   "dialog.model.empty": "Натоиҷи модел нест",
   "dialog.model.manage": "Моделҳоро идора кунед",
   "dialog.model.manage.description": "Муайян кунед, ки кадом моделҳо дар интихоби модел пайдо мешаванд.",
-  "dialog.model.unpaid.freeModels.title": "Моделҳои ройгон аз ҷониби OpenCode пешниҳодшуда",
+  "dialog.model.unpaid.freeModels.title": "Моделҳои ройгон аз ҷониби AAi пешниҳодшуда",
   "dialog.model.unpaid.addMore.title": "Моделҳои бештар аз провайдерҳои маъмул илова кунед",
   "dialog.model.unpaid.viewMoreProviders": "Ба 70+ провайдерҳои дигар нигаред",
   "dialog.provider.viewAll": "Провайдерҳои бештарро нишон диҳед",
@@ -844,22 +844,22 @@ export const dict = {
   "voice.captions.hide": "Пинҳон кардани субтитрҳо",
   "voice.connecting": "Пайвастшавӣ…",
   "voice.you": "Шумо:",
-  "voice.assistant": "OpenCode:",
+  "voice.assistant": "AAi:",
   "voice.failure.unavailable": "Барои зангҳои овозӣ дар ин сервер калиди API-и OpenAI лозим аст.",
   "voice.failure.microphone": "Барои занг задан дастрасӣ ба микрофон лозим аст.",
   "voice.failure.dropped": "Занг қатъ шуд.",
   "voice.failure.connection": "Зангро пайваст карда натавонист.",
-  "desktop.microphoneUsage": "OpenCode микрофони шуморо барои зангҳои овозӣ истифода мебарад.",
+  "desktop.microphoneUsage": "AAi микрофони шуморо барои зангҳои овозӣ истифода мебарад.",
   "desktop.documentsFolderUsage":
-    "OpenCode файлҳои ҷузвдони Documents-и шуморо барои лоиҳаҳое, ки мекушоед, ва фармонҳое, ки дар он ҷо иҷро мекунед, истифода мебарад.",
+    "AAi файлҳои ҷузвдони Documents-и шуморо барои лоиҳаҳое, ки мекушоед, ва фармонҳое, ки дар он ҷо иҷро мекунед, истифода мебарад.",
   "desktop.desktopFolderUsage":
-    "OpenCode файлҳои мизи кории шуморо барои лоиҳаҳое, ки мекушоед, ва фармонҳое, ки дар он ҷо иҷро мекунед, истифода мебарад.",
+    "AAi файлҳои мизи кории шуморо барои лоиҳаҳое, ки мекушоед, ва фармонҳое, ки дар он ҷо иҷро мекунед, истифода мебарад.",
   "desktop.downloadsFolderUsage":
-    "OpenCode файлҳои ҷузвдони Downloads-и шуморо барои лоиҳаҳое, ки мекушоед, ва фармонҳое, ки дар он ҷо иҷро мекунед, истифода мебарад.",
+    "AAi файлҳои ҷузвдони Downloads-и шуморо барои лоиҳаҳое, ки мекушоед, ва фармонҳое, ки дар он ҷо иҷро мекунед, истифода мебарад.",
   "desktop.networkVolumesUsage":
-    "OpenCode файлҳои дискҳои шабакавиро барои лоиҳаҳое, ки мекушоед, ва фармонҳое, ки дар он ҷо иҷро мекунед, истифода мебарад.",
+    "AAi файлҳои дискҳои шабакавиро барои лоиҳаҳое, ки мекушоед, ва фармонҳое, ки дар он ҷо иҷро мекунед, истифода мебарад.",
   "desktop.removableVolumesUsage":
-    "OpenCode файлҳои дискҳои ҷудошавандаро барои лоиҳаҳое, ки мекушоед, ва фармонҳое, ки дар он ҷо иҷро мекунед, истифода мебарад.",
+    "AAi файлҳои дискҳои ҷудошавандаро барои лоиҳаҳое, ки мекушоед, ва фармонҳое, ки дар он ҷо иҷро мекунед, истифода мебарад.",
   "desktop.contextMenu.spellcheck": "Санҷиши имло",
   "desktop.contextMenu.spellcheckLanguages": "Забонҳои санҷиши имло",
   "session.location.unavailable": "Ҷойгиршавии сессия дастрас нест",
@@ -871,7 +871,7 @@ export const dict = {
   "session.location.moving": "Сессия гузаронида мешавад…",
   "session.location.moveFailed": "Гузаронидани сессия муяссар нашуд",
   "server.thisComputer": "Ин компютер",
-  "command.provider.connect.description": "Ба OpenCode Go, OpenCode Console ё провайдери дигари модел ворид шавед",
+  "command.provider.connect.description": "Ба AAi Go, AAi Console ё провайдери дигари модел ворид шавед",
   "command.config.reload": "Аз нав бор кардани конфигуратсия",
   "command.config.reload.description":
     "Агентҳо, фармонҳо, малакаҳо, серверҳои MCP ва плагинҳоро аз конфигуратсияи худ аз нав бор кунед",
@@ -879,7 +879,7 @@ export const dict = {
   "command.config.reload.done": "Конфигуратсия аз нав бор карда шуд",
   "command.config.reload.failed": "Конфигуратсияро аз нав бор карда натавонист",
   "command.usage.view": "Дидани истифода",
-  "command.usage.view.description": "Лимити OpenCode Go ва буҷаҳои Console-ро бинед",
+  "command.usage.view.description": "Лимити AAi Go ва буҷаҳои Console-ро бинед",
   "command.session.branch.choose": "Интихоби шохаи асосӣ",
   "session.location.toggle": "Иваз кардани ҷойгиршавии сессия",
   "command.commands.search": "Ҷустуҷӯи фармонҳо",
@@ -900,7 +900,7 @@ export const dict = {
   "palette.group.settings": "Танзимот",
   "palette.session.location": "{{project}} · {{server}}",
   "dialog.provider.title": "Интегратсияҳо",
-  "dialog.provider.description": "Хизматрасониҳоро пайваст кунед, то OpenCode онҳоро истифода барад.",
+  "dialog.provider.description": "Хизматрасониҳоро пайваст кунед, то AAi онҳоро истифода барад.",
   "dialog.provider.group.services": "Хизматрасониҳо",
   "dialog.provider.environmentOnly": "Танҳо аз муҳит",
   "dialog.provider.signInRequired": "Воридшавӣ лозим аст →",
@@ -927,11 +927,11 @@ export const dict = {
   "provider.connect.breadcrumb.root": "Пайвастшавӣ",
   "provider.connect.breadcrumb.label": "Қадамҳои пайвастшавӣ",
   "provider.connect.methods.description": "Тарзи пайваст кардани {{provider}}-ро интихоб кунед.",
-  "provider.connect.opencode.name": "OpenCode",
-  "provider.connect.opencode.freeName": "OpenCode Free",
+  "provider.connect.opencode.name": "AAi",
+  "provider.connect.opencode.freeName": "AAi Free",
   "provider.connect.console.retry": "Аз нав кӯшиш кунед",
   "provider.connect.console.serviceKeyDescription":
-    "Бо калиди API-и ҳисоби хизматрасонӣ аз OpenCode Console пайваст шавед.",
+    "Бо калиди API-и ҳисоби хизматрасонӣ аз AAi Console пайваст шавед.",
   "provider.connect.console.instructions":
     "Дар браузер идома диҳед. Тасдиқ кунед, ки рамзи дар он ҷо нишондодашуда бо рамзи поён мувофиқ аст.",
   "provider.connect.console.deviceCode": "Рамзи дастгоҳ",
@@ -957,7 +957,7 @@ export const dict = {
   "provider.connect.models.available": "Моделҳои дастрас",
   "provider.connect.chatgptWelcome.title": "ChatGPT пайваст шуд",
   "provider.connect.chatgptWelcome.description":
-    "Дархостҳои мувофиқ дар OpenCode метавонанд нақшаи ChatGPT-и шуморо истифода баранд.",
+    "Дархостҳои мувофиқ дар AAi метавонанд нақшаи ChatGPT-и шуморо истифода баранд.",
   "provider.connect.chatgptWelcome.usage": "Истифодаро дар танзимоти ChatGPT идора кунед",
   "provider.connect.chatgptWelcome.confirm": "Фаҳмидам",
   "provider.connect.models.list": "Моделҳои дастрас аз {{provider}}",
@@ -967,7 +967,7 @@ export const dict = {
   "provider.connect.chatgptUsageLimit.close": "Пӯшидан",
   "provider.connect.console.refreshFailed":
     "Ҳисоби шумо пайваст аст, аммо моделҳоятонро бор карда натавонистем. Барои навсозии онҳо аз нав кӯшиш кунед.",
-  "provider.connect.console.connected": "OpenCode пайваст шуд",
+  "provider.connect.console.connected": "AAi пайваст шуд",
   "provider.connect.console.noModels":
     "Ҳисоби шумо пайваст аст, аммо ин фазои кории Console моделҳои дастрас надорад. Танзимоти онро дар Console санҷед ва баъд навсозӣ кунед.",
   "provider.connect.console.modelsLoading":
@@ -976,7 +976,7 @@ export const dict = {
   "provider.connect.console.openingBrowser": "Браузер кушода мешавад",
   "provider.connect.remote.label": "дар {{server}}",
   "provider.connect.remote.description":
-    "Маълумоти воридшавии OpenCode-и шумо дар ин сервер нигоҳ дошта мешавад. Моделҳо тавассути ин сервер дастрас хоҳанд буд.",
+    "Маълумоти воридшавии AAi-и шумо дар ин сервер нигоҳ дошта мешавад. Моделҳо тавассути ин сервер дастрас хоҳанд буд.",
   "provider.connect.claudeAgent.description":
     "Нақшаи Claude ё воридшавии дигари Claude Code-ро истифода баред. Аввал Claude Code-ро насб кунед ва ворид шавед.",
   "provider.connect.claudeAgent.install": "Насб кардани Claude Code",
@@ -1010,7 +1010,7 @@ export const dict = {
     "Браузери шуморо кушода натавонистем. Барои кӯшиши дубора «Кушодани браузер»-ро интихоб кунед.",
   "provider.connect.oauth.paste.toggle": "Аз дастгоҳи дигар ворид мешавед?",
   "provider.connect.oauth.paste.description":
-    "Агар браузери шумо ба мошини иҷрокунандаи OpenCode расида натавонад, URL-еро, ки ба он равона карда шуд, гузоред.",
+    "Агар браузери шумо ба мошини иҷрокунандаи AAi расида натавонад, URL-еро, ки ба он равона карда шуд, гузоред.",
   "provider.connect.oauth.expired": "Мӯҳлати иҷозат гузашт",
   "model.details.input.text": "Матн",
   "model.details.input.image": "Тасвир",
@@ -1047,7 +1047,7 @@ export const dict = {
   "dialog.mcp.signIn": "Ворид шудан",
   "dialog.mcp.signIn.open": "Ворид шудан ба {{name}}",
   "dialog.mcp.signIn.description":
-    "Браузери шумо кушода мешавад, то ба {{name}} ворид шавед. Агар он ба мошини иҷрокунандаи OpenCode расида натавонад, URL-еро, ки ба он равона карда шуд, дар поён гузоред.",
+    "Браузери шумо кушода мешавад, то ба {{name}} ворид шавед. Агар он ба мошини иҷрокунандаи AAi расида натавонад, URL-еро, ки ба он равона карда шуд, дар поён гузоред.",
   "dialog.mcp.signIn.syncFailed": "Ворид шудед, аммо {{name}}-ро навсозӣ карда натавонист: {{error}}",
   "dialog.mcp.error.details":
     "Сервери MCP: {{name}}\nҲолат: ноком\nКонфигуратсия: mcp.servers.{{name}}\nХатогӣ: {{error}}",
@@ -1089,7 +1089,7 @@ export const dict = {
   "server.connect.link.unreachable":
     "Ба {{url}} расида натавонист. Санҷед, ки ин дастгоҳ ба сервер дастрасӣ дорад, баъд аз нав кӯшиш кунед.",
   "server.connect.link.legacy":
-    "Ин рамзи ҷуфткунӣ аз версияи кӯҳнаи OpenCode аст. OpenCode-ро дар сервер навсозӣ кунед, баъд opencode pair-ро аз нав иҷро кунед.",
+    "Ин рамзи ҷуфткунӣ аз версияи кӯҳнаи AAi аст. AAi-ро дар сервер навсозӣ кунед, баъд opencode pair-ро аз нав иҷро кунед.",
   "server.connect.camera.native":
     "Ин саҳифа камераро тавассути HTTP истифода бурда наметавонад. Пайванди ҷуфткуниро дар боло гузоред.",
   "dialog.server.signedOut":
@@ -1112,7 +1112,7 @@ export const dict = {
   "home.sessions.load.timeout": "Сервер хеле дер ҷавоб дод",
   "tips.browse.title": "Браузери худро идора кунед",
   "tips.browse.description":
-    "Ба OpenCode иҷозат диҳед, ки дар браузери шумо бо варақаҳо, воридшавиҳо ва васеъкуниҳоятон кор кунад.",
+    "Ба AAi иҷозат диҳед, ки дар браузери шумо бо варақаҳо, воридшавиҳо ва васеъкуниҳоятон кор кунад.",
   "tips.browse.install": "Насб кардан",
   "tips.hex.title": "Овози худро истифода баред",
   "tips.hex.description":
@@ -1300,7 +1300,7 @@ export const dict = {
     'Гузарандаҳо танҳо интерфейси мизи кории плагинро хомӯш мекунанд. Барои хомӯш кардани қисми сервери он "-<id>"-ро ба plugins дар opencode.json-и глобалии худ илова кунед, ё барои хомӯш кардани қисми TUI "-" ва ID-и плагини TUI-и онро ба plugins дар cli.json илова кунед.',
   "settings.about.copyVersionFailed": "Нусхабардории версия муяссар нашуд",
   "settings.about.notices.title": "Огоҳиномаҳои тарафи сеюм",
-  "settings.about.notices.description": "OpenCode нармафзори кушодаасоси зеринро дар бар мегирад.",
+  "settings.about.notices.description": "AAi нармафзори кушодаасоси зеринро дар бар мегирад.",
   "settings.about.notices.license": "Матни иҷозатнома",
   "settings.about.notices.fonts.title": "Ҳуруфҳо дар пешнамоишҳои Office",
   "settings.about.notices.fonts.description":
@@ -1342,7 +1342,7 @@ export const dict = {
   "settings.extensions.sources.loadFailed": "Манбаъҳои васеъкуниро бор карда натавонист",
   "settings.extensions.console.temporary":
     "Гузарандаҳо пайвастҳои MCP-ро барои лоиҳаи ҷорӣ муваққатан идора мекунанд, на афзалиятҳои Console-и шуморо. Тағйироти конфигуратсияи сервер метавонад онҳоро аз нав пайваст кунад.",
-  "settings.extensions.console.replaced": "Ҷойи OpenCode Console-ро мегирад",
+  "settings.extensions.console.replaced": "Ҷойи AAi Console-ро мегирад",
   "settings.extensions.console.connect": "Пайваст кардани {{name}} дар Console",
   "settings.extensions.console.manage": "Идораи {{name}} дар Console",
   "project.settings.autoAccept.description": "Дархостҳои иҷозати ин лоиҳаро бе пурсиш тасдиқ кунед",
@@ -1422,8 +1422,8 @@ export const dict = {
   "lab.noControls": "Ин саҳифа идоракунӣ надорад",
   "lab.grid": "Тӯр",
   "usage.title": "Истифода",
-  "usage.section.go": "OpenCode Go",
-  "usage.section.console": "OpenCode Console",
+  "usage.section.go": "AAi Go",
+  "usage.section.console": "AAi Console",
   "usage.workspace.fallback": "фазои кории шумо",
   "usage.time": "{{date}} соати {{time}} ({{zone}})",
   "usage.go.rolling": "Лағзанда",
@@ -1486,8 +1486,8 @@ export const dict = {
   "usage.footer.budgetsReset": "Буҷаҳо {{time}} барқарор мешаванд",
   "usage.footer.creditsOnly": "Хароҷот танҳо бо кредитҳои {{workspace}} маҳдуд аст",
   "usage.footer.details": "Дидани тафсилот",
-  "usage.signedOut.title": "Ба OpenCode Console ворид нашудаед",
-  "usage.signedOut.body": "Барои дидани буҷаҳои фазои корӣ ва истифодаи Go OpenCode Console-ро пайваст кунед.",
+  "usage.signedOut.title": "Ба AAi Console ворид нашудаед",
+  "usage.signedOut.body": "Барои дидани буҷаҳои фазои корӣ ва истифодаи Go AAi Console-ро пайваст кунед.",
   "usage.error": "Ҳадҳои истифодаро бор карда натавонист.",
   "usage.retry": "Аз нав кӯшиш кунед",
 }

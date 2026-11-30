@@ -226,6 +226,15 @@ const setup: Plugin.MainSetup = (ctx) => {
     },
     cli: (input) =>
       launchAgentTerminal(executable(), { local: [], cloud: ["--cloud"], signIn: ["auth", "login"] }[input.mode]),
+    vm: (input) =>
+      launchAgentTerminal(
+        executable(),
+        input.action === "resume"
+          ? ["--cloud", "--resume", input.session]
+          : input.action === "forward"
+            ? ["forward", input.session, String(input.port)]
+            : ["ssh", input.session],
+      ),
   })
 }
 

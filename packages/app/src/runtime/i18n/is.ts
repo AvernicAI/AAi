@@ -152,7 +152,7 @@ export const dict = {
   "dialog.model.empty": "Engar niðurstöður líkana",
   "dialog.model.manage": "Stjórna módelum",
   "dialog.model.manage.description": "Sérsníddu hvaða gerðir birtast í gerðavalinu.",
-  "dialog.model.unpaid.freeModels.title": "Ókeypis gerðir frá OpenCode",
+  "dialog.model.unpaid.freeModels.title": "Ókeypis gerðir frá AAi",
   "dialog.model.unpaid.addMore.title": "Bættu við fleiri gerðum frá vinsælum veitendum",
   "dialog.model.unpaid.viewMoreProviders": "Sjáðu 70+ þjónustuveitendur í viðbót",
   "dialog.provider.viewAll": "Sýna fleiri veitendur",
@@ -834,7 +834,7 @@ export const dict = {
   "voice.captions.hide": "Fela skjátexta",
   "voice.connecting": "Tengist…",
   "voice.you": "Þú:",
-  "voice.assistant": "OpenCode:",
+  "voice.assistant": "AAi:",
   "voice.failure.unavailable": "Raddsímtöl krefjast OpenAI API-lykils á þessum netþjóni.",
   "voice.failure.microphone": "Aðgangur að hljóðnema er nauðsynlegur til að hringja.",
   "voice.failure.dropped": "Símtalið rofnaði.",
@@ -855,7 +855,7 @@ export const dict = {
   "session.location.moving": "Færir setu…",
   "session.location.moveFailed": "Ekki tókst að færa setu",
   "server.thisComputer": "Þessi tölva",
-  "command.provider.connect.description": "Skráðu þig inn á OpenCode Go, OpenCode Console eða aðra líkanaþjónustu",
+  "command.provider.connect.description": "Skráðu þig inn á AAi Go, AAi Console eða aðra líkanaþjónustu",
   "command.config.reload": "Endurhlaða stillingum",
   "command.config.reload.description":
     "Endurhlaða fulltrúum, skipunum, færni, MCP-netþjónum og viðbótum úr stillingunum þínum",
@@ -863,7 +863,7 @@ export const dict = {
   "command.config.reload.done": "Stillingar endurhlaðnar",
   "command.config.reload.failed": "Ekki tókst að endurhlaða stillingum",
   "command.usage.view": "Skoða notkun",
-  "command.usage.view.description": "Sjáðu OpenCode Go-heimildina þína og Console-fjárhagsáætlanir",
+  "command.usage.view.description": "Sjáðu AAi Go-heimildina þína og Console-fjárhagsáætlanir",
   "command.session.branch.choose": "Velja grunngrein",
   "session.location.toggle": "Víxla staðsetningu setu",
   "command.commands.search": "Leita að skipunum",
@@ -884,7 +884,7 @@ export const dict = {
   "palette.group.settings": "Stillingar",
   "palette.session.location": "{{project}} · {{server}}",
   "dialog.provider.title": "Samþættingar",
-  "dialog.provider.description": "Tengdu þjónustur svo OpenCode geti notað þær.",
+  "dialog.provider.description": "Tengdu þjónustur svo AAi geti notað þær.",
   "dialog.provider.group.services": "Þjónustur",
   "dialog.provider.environmentOnly": "Aðeins umhverfi",
   "dialog.provider.signInRequired": "Innskráningar krafist →",
@@ -911,10 +911,10 @@ export const dict = {
   "provider.connect.breadcrumb.root": "Tengja",
   "provider.connect.breadcrumb.label": "Tengingarskref",
   "provider.connect.methods.description": "Veldu hvernig á að tengja {{provider}}.",
-  "provider.connect.opencode.name": "OpenCode",
-  "provider.connect.opencode.freeName": "OpenCode Free",
+  "provider.connect.opencode.name": "AAi",
+  "provider.connect.opencode.freeName": "AAi Free",
   "provider.connect.console.retry": "Reyna aftur",
-  "provider.connect.console.serviceKeyDescription": "Tengjast með API-lykli þjónustureiknings frá OpenCode Console.",
+  "provider.connect.console.serviceKeyDescription": "Tengjast með API-lykli þjónustureiknings frá AAi Console.",
   "provider.connect.console.instructions":
     "Haltu áfram í vafranum. Staðfestu að kóðinn sem birtist þar sé sá sami og hér fyrir neðan.",
   "provider.connect.console.deviceCode": "Tækjakóði",
@@ -937,7 +937,7 @@ export const dict = {
   "provider.connect.models.description": "Veldu líkan til að byrja með. Þú getur skipt um líkan hvenær sem er.",
   "provider.connect.models.available": "Tiltæk líkön",
   "provider.connect.chatgptWelcome.title": "ChatGPT tengt",
-  "provider.connect.chatgptWelcome.description": "Gjaldgengar beiðnir í OpenCode geta notað ChatGPT-áskriftina þína.",
+  "provider.connect.chatgptWelcome.description": "Gjaldgengar beiðnir í AAi geta notað ChatGPT-áskriftina þína.",
   "provider.connect.chatgptWelcome.usage": "Stjórnaðu notkun í stillingum ChatGPT",
   "provider.connect.chatgptWelcome.confirm": "Skilið",
   "provider.connect.models.list": "Líkön í boði frá {{provider}}",
@@ -947,7 +947,7 @@ export const dict = {
   "provider.connect.chatgptUsageLimit.close": "Loka",
   "provider.connect.console.refreshFailed":
     "Reikningurinn þinn er tengdur en ekki tókst að hlaða líkönunum. Reyndu aftur til að endurnýja þau.",
-  "provider.connect.console.connected": "OpenCode tengt",
+  "provider.connect.console.connected": "AAi tengt",
   "provider.connect.console.noModels":
     "Reikningurinn þinn er tengdur en þetta Console-vinnusvæði hefur engin tiltæk líkön. Athugaðu uppsetninguna í Console og endurnýjaðu svo.",
   "provider.connect.console.modelsLoading": "Líkönin eru enn að hlaðast. Endurnýjaðu til að athuga aftur.",
@@ -955,7 +955,7 @@ export const dict = {
   "provider.connect.console.openingBrowser": "Opnar vafra",
   "provider.connect.remote.label": "á {{server}}",
   "provider.connect.remote.description":
-    "OpenCode-skilríkin þín verða geymd á þessum netþjóni. Líkön verða tiltæk í gegnum þennan netþjón.",
+    "AAi-skilríkin þín verða geymd á þessum netþjóni. Líkön verða tiltæk í gegnum þennan netþjón.",
   "provider.connect.claudeAgent.description":
     "Notaðu Claude-áskriftina þína eða aðra Claude Code-innskráningu. Settu fyrst upp Claude Code og skráðu þig inn.",
   "provider.connect.claudeAgent.install": "Setja upp Claude Code",
@@ -988,7 +988,7 @@ export const dict = {
   "provider.connect.oauth.browserFailed": "Ekki tókst að opna vafrann. Veldu Opna vafra til að reyna aftur.",
   "provider.connect.oauth.paste.toggle": "Skráirðu þig inn úr öðru tæki?",
   "provider.connect.oauth.paste.description":
-    "Ef vafrinn nær ekki sambandi við vélina sem keyrir OpenCode skaltu líma slóðina sem honum var vísað á.",
+    "Ef vafrinn nær ekki sambandi við vélina sem keyrir AAi skaltu líma slóðina sem honum var vísað á.",
   "provider.connect.oauth.expired": "Heimild útrunnin",
   "model.details.input.text": "Texti",
   "model.details.input.image": "Mynd",
@@ -1025,7 +1025,7 @@ export const dict = {
   "dialog.mcp.signIn": "Skrá inn",
   "dialog.mcp.signIn.open": "Skrá inn á {{name}}",
   "dialog.mcp.signIn.description":
-    "Vafrinn opnast svo þú getir skráð þig inn á {{name}}. Ef hann nær ekki sambandi við vélina sem keyrir OpenCode skaltu líma slóðina sem honum var vísað á hér fyrir neðan.",
+    "Vafrinn opnast svo þú getir skráð þig inn á {{name}}. Ef hann nær ekki sambandi við vélina sem keyrir AAi skaltu líma slóðina sem honum var vísað á hér fyrir neðan.",
   "dialog.mcp.signIn.syncFailed": "Innskráð, en ekki tókst að endurnýja {{name}}: {{error}}",
   "dialog.mcp.error.details":
     "MCP-netþjónn: {{name}}\nStaða: mistókst\nStillingar: mcp.servers.{{name}}\nVilla: {{error}}",
@@ -1066,7 +1066,7 @@ export const dict = {
   "server.connect.link.unreachable":
     "Ekki náðist samband við {{url}}. Athugaðu að þetta tæki nái sambandi við netþjóninn og reyndu svo aftur.",
   "server.connect.link.legacy":
-    "Þessi pörunarkóði er úr eldri útgáfu af OpenCode. Uppfærðu OpenCode á netþjóninum og keyrðu svo opencode pair aftur.",
+    "Þessi pörunarkóði er úr eldri útgáfu af AAi. Uppfærðu AAi á netþjóninum og keyrðu svo opencode pair aftur.",
   "server.connect.camera.native":
     "Þessi síða getur ekki notað myndavélina yfir HTTP. Límdu pörunartengilinn hér fyrir ofan.",
   "dialog.server.signedOut":
@@ -1088,7 +1088,7 @@ export const dict = {
   "home.sessions.load.timeout": "Netþjónninn var of lengi að svara",
   "tips.browse.title": "Stjórnaðu vafranum þínum",
   "tips.browse.description":
-    "Leyfðu OpenCode að vinna í vafranum þínum með flipunum, innskráningunum og viðbótunum þínum.",
+    "Leyfðu AAi að vinna í vafranum þínum með flipunum, innskráningunum og viðbótunum þínum.",
   "tips.browse.install": "Setja upp",
   "tips.hex.title": "Notaðu röddina",
   "tips.hex.description":
@@ -1276,7 +1276,7 @@ export const dict = {
     'Rofarnir slökkva aðeins á skjáborðsviðmóti viðbótar. Bættu "-<id>" við plugins í víðværu opencode.json til að slökkva á netþjónshlutanum, eða "-" og auðkenni TUI-viðbótarinnar við plugins í cli.json til að slökkva á TUI-hlutanum.',
   "settings.about.copyVersionFailed": "Ekki tókst að afrita útgáfu",
   "settings.about.notices.title": "Tilkynningar þriðju aðila",
-  "settings.about.notices.description": "OpenCode inniheldur eftirfarandi opinn hugbúnað.",
+  "settings.about.notices.description": "AAi inniheldur eftirfarandi opinn hugbúnað.",
   "settings.about.notices.license": "Texti leyfis",
   "settings.about.notices.fonts.title": "Letur í Office-forskoðunum",
   "settings.about.notices.fonts.description":
@@ -1318,7 +1318,7 @@ export const dict = {
   "settings.extensions.sources.loadFailed": "Ekki tókst að hlaða uppruna viðbóta",
   "settings.extensions.console.temporary":
     "Rofarnir stjórna MCP-tengingum tímabundið fyrir núverandi verkefni, ekki Console-kjörstillingunum þínum. Breytingar á stillingum netþjóns geta tengt þær aftur.",
-  "settings.extensions.console.replaced": "Kemur í stað OpenCode Console",
+  "settings.extensions.console.replaced": "Kemur í stað AAi Console",
   "settings.extensions.console.connect": "Tengja {{name}} í Console",
   "settings.extensions.console.manage": "Stjórna {{name}} í Console",
   "project.settings.autoAccept.description": "Samþykkja heimildabeiðnir þessa verkefnis án þess að spyrja",
@@ -1396,8 +1396,8 @@ export const dict = {
   "lab.noControls": "Þessi síða hefur engar stýringar",
   "lab.grid": "Hnitanet",
   "usage.title": "Notkun",
-  "usage.section.go": "OpenCode Go",
-  "usage.section.console": "OpenCode Console",
+  "usage.section.go": "AAi Go",
+  "usage.section.console": "AAi Console",
   "usage.workspace.fallback": "vinnusvæðið þitt",
   "usage.time": "{{date}} kl. {{time}} ({{zone}})",
   "usage.go.rolling": "Samfellt",
@@ -1459,8 +1459,8 @@ export const dict = {
   "usage.footer.budgetsReset": "Fjárhagsáætlanir endurstillast {{time}}",
   "usage.footer.creditsOnly": "Eyðsla takmarkast aðeins af inneign {{workspace}}",
   "usage.footer.details": "Skoða upplýsingar",
-  "usage.signedOut.title": "Ekki innskráð á OpenCode Console",
-  "usage.signedOut.body": "Tengdu OpenCode Console til að sjá fjárhagsáætlanir vinnusvæðisins og Go-notkun.",
+  "usage.signedOut.title": "Ekki innskráð á AAi Console",
+  "usage.signedOut.body": "Tengdu AAi Console til að sjá fjárhagsáætlanir vinnusvæðisins og Go-notkun.",
   "usage.error": "Ekki tókst að hlaða notkunarmörkum.",
   "usage.retry": "Reyna aftur",
 }

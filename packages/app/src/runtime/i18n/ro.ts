@@ -141,7 +141,7 @@ export const dict = {
   "dialog.model.empty": "Niciun model găsit",
   "dialog.model.manage": "Gestionează modelele",
   "dialog.model.manage.description": "Personalizează ce modele apar în selectorul de modele.",
-  "dialog.model.unpaid.freeModels.title": "Modele gratuite oferite de OpenCode",
+  "dialog.model.unpaid.freeModels.title": "Modele gratuite oferite de AAi",
   "dialog.model.unpaid.addMore.title": "Adaugă mai multe modele de la furnizori populari",
   "dialog.model.unpaid.viewMoreProviders": "Vezi peste 70 de furnizori",
   "dialog.provider.viewAll": "Afișează mai mulți furnizori",
@@ -850,22 +850,22 @@ export const dict = {
   "voice.captions.hide": "Ascunde subtitrările",
   "voice.connecting": "Se conectează…",
   "voice.you": "Tu:",
-  "voice.assistant": "OpenCode:",
+  "voice.assistant": "AAi:",
   "voice.failure.unavailable": "Apelurile vocale necesită o cheie API OpenAI pe acest server.",
   "voice.failure.microphone": "Pentru a apela este necesar accesul la microfon.",
   "voice.failure.dropped": "Apelul s-a întrerupt.",
   "voice.failure.connection": "Apelul nu a putut fi conectat.",
-  "desktop.microphoneUsage": "OpenCode folosește microfonul pentru apeluri vocale.",
+  "desktop.microphoneUsage": "AAi folosește microfonul pentru apeluri vocale.",
   "desktop.documentsFolderUsage":
-    "OpenCode folosește fișiere din folderul Documente pentru proiectele pe care le deschizi și comenzile pe care le rulezi acolo.",
+    "AAi folosește fișiere din folderul Documente pentru proiectele pe care le deschizi și comenzile pe care le rulezi acolo.",
   "desktop.desktopFolderUsage":
-    "OpenCode folosește fișiere de pe Desktop pentru proiectele pe care le deschizi și comenzile pe care le rulezi acolo.",
+    "AAi folosește fișiere de pe Desktop pentru proiectele pe care le deschizi și comenzile pe care le rulezi acolo.",
   "desktop.downloadsFolderUsage":
-    "OpenCode folosește fișiere din folderul Descărcări pentru proiectele pe care le deschizi și comenzile pe care le rulezi acolo.",
+    "AAi folosește fișiere din folderul Descărcări pentru proiectele pe care le deschizi și comenzile pe care le rulezi acolo.",
   "desktop.networkVolumesUsage":
-    "OpenCode folosește fișiere de pe volume de rețea pentru proiectele pe care le deschizi și comenzile pe care le rulezi acolo.",
+    "AAi folosește fișiere de pe volume de rețea pentru proiectele pe care le deschizi și comenzile pe care le rulezi acolo.",
   "desktop.removableVolumesUsage":
-    "OpenCode folosește fișiere de pe volume amovibile pentru proiectele pe care le deschizi și comenzile pe care le rulezi acolo.",
+    "AAi folosește fișiere de pe volume amovibile pentru proiectele pe care le deschizi și comenzile pe care le rulezi acolo.",
   "desktop.contextMenu.spellcheck": "Verificare ortografică",
   "desktop.contextMenu.spellcheckLanguages": "Limbi pentru verificarea ortografică",
   "session.location.unavailable": "Locația sesiunii nu este disponibilă",
@@ -878,7 +878,7 @@ export const dict = {
   "session.location.moveFailed": "Nu s-a putut muta sesiunea",
   "server.thisComputer": "Acest computer",
   "command.provider.connect.description":
-    "Autentifică-te în OpenCode Go, OpenCode Console sau la alt furnizor de modele",
+    "Autentifică-te în AAi Go, AAi Console sau la alt furnizor de modele",
   "command.config.reload": "Reîncarcă configurația",
   "command.config.reload.description":
     "Reîncarcă agenții, comenzile, abilitățile, serverele MCP și pluginurile din configurație",
@@ -886,7 +886,7 @@ export const dict = {
   "command.config.reload.done": "Configurație reîncărcată",
   "command.config.reload.failed": "Nu s-a putut reîncărca configurația",
   "command.usage.view": "Vezi utilizarea",
-  "command.usage.view.description": "Vezi limita OpenCode Go și bugetele din Console",
+  "command.usage.view.description": "Vezi limita AAi Go și bugetele din Console",
   "command.session.branch.choose": "Alege ramura de bază",
   "session.location.toggle": "Comută locația sesiunii",
   "command.commands.search": "Caută comenzi",
@@ -907,7 +907,7 @@ export const dict = {
   "palette.group.settings": "Setări",
   "palette.session.location": "{{project}} · {{server}}",
   "dialog.provider.title": "Integrări",
-  "dialog.provider.description": "Conectează servicii pe care OpenCode să le poată folosi.",
+  "dialog.provider.description": "Conectează servicii pe care AAi să le poată folosi.",
   "dialog.provider.group.services": "Servicii",
   "dialog.provider.environmentOnly": "Doar din mediu",
   "dialog.provider.signInRequired": "Autentificare necesară →",
@@ -935,11 +935,11 @@ export const dict = {
   "provider.connect.breadcrumb.root": "Conectare",
   "provider.connect.breadcrumb.label": "Pașii conectării",
   "provider.connect.methods.description": "Alege cum să conectezi {{provider}}.",
-  "provider.connect.opencode.name": "OpenCode",
-  "provider.connect.opencode.freeName": "OpenCode Free",
+  "provider.connect.opencode.name": "AAi",
+  "provider.connect.opencode.freeName": "AAi Free",
   "provider.connect.console.retry": "Încearcă din nou",
   "provider.connect.console.serviceKeyDescription":
-    "Conectează-te folosind o cheie API de cont de serviciu din OpenCode Console.",
+    "Conectează-te folosind o cheie API de cont de serviciu din AAi Console.",
   "provider.connect.console.instructions":
     "Continuă în browser. Confirmă că acolo apare același cod ca cel de mai jos.",
   "provider.connect.console.deviceCode": "Cod dispozitiv",
@@ -964,7 +964,7 @@ export const dict = {
   "provider.connect.models.description": "Alege un model cu care să începi. Poți schimba modelul oricând.",
   "provider.connect.models.available": "Modele disponibile",
   "provider.connect.chatgptWelcome.title": "ChatGPT conectat",
-  "provider.connect.chatgptWelcome.description": "Cererile eligibile din OpenCode pot folosi abonamentul tău ChatGPT.",
+  "provider.connect.chatgptWelcome.description": "Cererile eligibile din AAi pot folosi abonamentul tău ChatGPT.",
   "provider.connect.chatgptWelcome.usage": "Gestionează utilizarea în setările ChatGPT",
   "provider.connect.chatgptWelcome.confirm": "Am înțeles",
   "provider.connect.models.list": "Modele disponibile de la {{provider}}",
@@ -974,7 +974,7 @@ export const dict = {
   "provider.connect.chatgptUsageLimit.close": "Închide",
   "provider.connect.console.refreshFailed":
     "Contul tău este conectat, dar nu am putut încărca modelele. Încearcă din nou pentru a le reîmprospăta.",
-  "provider.connect.console.connected": "OpenCode conectat",
+  "provider.connect.console.connected": "AAi conectat",
   "provider.connect.console.noModels":
     "Contul tău este conectat, dar acest spațiu de lucru Console nu are modele disponibile. Verifică configurarea în Console, apoi reîmprospătează.",
   "provider.connect.console.modelsLoading": "Modelele tale încă se încarcă. Reîmprospătează pentru a verifica din nou.",
@@ -982,7 +982,7 @@ export const dict = {
   "provider.connect.console.openingBrowser": "Se deschide browserul",
   "provider.connect.remote.label": "pe {{server}}",
   "provider.connect.remote.description":
-    "Datele tale de autentificare OpenCode vor fi stocate pe acest server. Modelele vor fi disponibile prin acest server.",
+    "Datele tale de autentificare AAi vor fi stocate pe acest server. Modelele vor fi disponibile prin acest server.",
   "provider.connect.claudeAgent.description":
     "Folosește abonamentul Claude sau altă autentificare Claude Code. Instalează Claude Code și autentifică-te mai întâi.",
   "provider.connect.claudeAgent.install": "Instalează Claude Code",
@@ -1016,7 +1016,7 @@ export const dict = {
     "Nu am putut deschide browserul. Selectează Deschide browserul pentru a încerca din nou.",
   "provider.connect.oauth.paste.toggle": "Te autentifici de pe alt dispozitiv?",
   "provider.connect.oauth.paste.description":
-    "Dacă browserul nu poate accesa mașina pe care rulează OpenCode, lipește URL-ul către care a fost redirecționat.",
+    "Dacă browserul nu poate accesa mașina pe care rulează AAi, lipește URL-ul către care a fost redirecționat.",
   "provider.connect.oauth.expired": "Autorizarea a expirat",
   "model.details.input.text": "Text",
   "model.details.input.image": "Imagine",
@@ -1053,7 +1053,7 @@ export const dict = {
   "dialog.mcp.signIn": "Autentifică-te",
   "dialog.mcp.signIn.open": "Autentifică-te la {{name}}",
   "dialog.mcp.signIn.description":
-    "Browserul se deschide ca să te autentifici la {{name}}. Dacă nu poate accesa mașina pe care rulează OpenCode, lipește mai jos URL-ul către care a fost redirecționat.",
+    "Browserul se deschide ca să te autentifici la {{name}}. Dacă nu poate accesa mașina pe care rulează AAi, lipește mai jos URL-ul către care a fost redirecționat.",
   "dialog.mcp.signIn.syncFailed": "Autentificat, dar {{name}} nu a putut fi reîmprospătat: {{error}}",
   "dialog.mcp.error.details":
     "Server MCP: {{name}}\nStare: eșuat\nConfigurație: mcp.servers.{{name}}\nEroare: {{error}}",
@@ -1095,7 +1095,7 @@ export const dict = {
   "server.connect.link.unreachable":
     "{{url}} nu a putut fi accesat. Verifică dacă acest dispozitiv poate accesa serverul, apoi încearcă din nou.",
   "server.connect.link.legacy":
-    "Acest cod de asociere provine dintr-o versiune mai veche de OpenCode. Actualizează OpenCode pe server, apoi rulează din nou opencode pair.",
+    "Acest cod de asociere provine dintr-o versiune mai veche de AAi. Actualizează AAi pe server, apoi rulează din nou opencode pair.",
   "server.connect.camera.native":
     "Această pagină nu poate folosi camera prin HTTP. Lipește linkul de asociere mai sus.",
   "dialog.server.signedOut":
@@ -1118,7 +1118,7 @@ export const dict = {
   "home.sessions.load.timeout": "Serverul nu a răspuns suficient de rapid",
   "tips.browse.title": "Controlează browserul",
   "tips.browse.description":
-    "Lasă OpenCode să lucreze în browserul tău, cu filele, autentificările și extensiile tale.",
+    "Lasă AAi să lucreze în browserul tău, cu filele, autentificările și extensiile tale.",
   "tips.browse.install": "Instalează",
   "tips.hex.title": "Folosește-ți vocea",
   "tips.hex.description":
@@ -1314,7 +1314,7 @@ export const dict = {
     'Comutatoarele dezactivează doar interfața desktop a unui plugin. Adaugă "-<id>" la plugins în opencode.json global pentru a-i dezactiva partea de server, sau "-" urmat de ID-ul pluginului TUI la plugins în cli.json pentru a-i dezactiva partea TUI.',
   "settings.about.copyVersionFailed": "Nu s-a putut copia versiunea",
   "settings.about.notices.title": "Notificări privind terțe părți",
-  "settings.about.notices.description": "OpenCode include următorul software open source.",
+  "settings.about.notices.description": "AAi include următorul software open source.",
   "settings.about.notices.license": "Textul licenței",
   "settings.about.notices.fonts.title": "Fonturi din previzualizările Office",
   "settings.about.notices.fonts.description":
@@ -1356,7 +1356,7 @@ export const dict = {
   "settings.extensions.sources.loadFailed": "Nu s-au putut încărca sursele extensiilor",
   "settings.extensions.console.temporary":
     "Comutatoarele controlează temporar conexiunile MCP pentru proiectul curent, nu preferințele tale din Console. Modificările configurației serverului le pot reconecta.",
-  "settings.extensions.console.replaced": "Înlocuiește OpenCode Console",
+  "settings.extensions.console.replaced": "Înlocuiește AAi Console",
   "settings.extensions.console.connect": "Conectează {{name}} în Console",
   "settings.extensions.console.manage": "Gestionează {{name}} în Console",
   "project.settings.autoAccept.description": "Aprobă solicitările de permisiune ale acestui proiect fără confirmare",
@@ -1438,8 +1438,8 @@ export const dict = {
   "lab.noControls": "Această pagină nu are controale",
   "lab.grid": "Grilă",
   "usage.title": "Utilizare",
-  "usage.section.go": "OpenCode Go",
-  "usage.section.console": "OpenCode Console",
+  "usage.section.go": "AAi Go",
+  "usage.section.console": "AAi Console",
   "usage.workspace.fallback": "spațiul tău de lucru",
   "usage.time": "{{date}} la {{time}} ({{zone}})",
   "usage.go.rolling": "Glisant",
@@ -1503,8 +1503,8 @@ export const dict = {
   "usage.footer.budgetsReset": "Bugetele se resetează {{time}}",
   "usage.footer.creditsOnly": "Cheltuielile sunt limitate doar de creditele {{workspace}}",
   "usage.footer.details": "Vezi detaliile",
-  "usage.signedOut.title": "Nu ești autentificat în OpenCode Console",
-  "usage.signedOut.body": "Conectează OpenCode Console pentru a vedea bugetele spațiului de lucru și utilizarea Go.",
+  "usage.signedOut.title": "Nu ești autentificat în AAi Console",
+  "usage.signedOut.body": "Conectează AAi Console pentru a vedea bugetele spațiului de lucru și utilizarea Go.",
   "usage.error": "Limitele de utilizare nu au putut fi încărcate.",
   "usage.retry": "Încearcă din nou",
 }

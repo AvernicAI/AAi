@@ -143,7 +143,7 @@ export const dict = {
   "dialog.model.empty": "Model nəticəsi yoxdur",
   "dialog.model.manage": "Modelləri idarə et",
   "dialog.model.manage.description": "Model seçicisində hansı modellərin görünəcəyini fərdiləşdir.",
-  "dialog.model.unpaid.freeModels.title": "OpenCode tərəfindən təqdim olunan pulsuz modellər",
+  "dialog.model.unpaid.freeModels.title": "AAi tərəfindən təqdim olunan pulsuz modellər",
   "dialog.model.unpaid.addMore.title": "Populyar provayderlərdən daha çox model əlavə edin",
   "dialog.model.unpaid.viewMoreProviders": "Daha 70+ provayderə baxın",
   "dialog.provider.viewAll": "Daha çox provayder göstər",
@@ -841,22 +841,22 @@ export const dict = {
   "voice.captions.hide": "Altyazıları gizlət",
   "voice.connecting": "Qoşulur…",
   "voice.you": "Siz:",
-  "voice.assistant": "OpenCode:",
+  "voice.assistant": "AAi:",
   "voice.failure.unavailable": "Səsli zənglər üçün bu serverdə OpenAI API açarı lazımdır.",
   "voice.failure.microphone": "Zəng etmək üçün mikrofona giriş tələb olunur.",
   "voice.failure.dropped": "Zəng kəsildi.",
   "voice.failure.connection": "Zəngi qoşmaq mümkün olmadı.",
-  "desktop.microphoneUsage": "OpenCode səsli zənglər üçün mikrofonunuzdan istifadə edir.",
+  "desktop.microphoneUsage": "AAi səsli zənglər üçün mikrofonunuzdan istifadə edir.",
   "desktop.documentsFolderUsage":
-    "OpenCode açdığınız layihələr və orada işlətdiyiniz əmrlər üçün Sənədlər qovluğunuzdakı fayllardan istifadə edir.",
+    "AAi açdığınız layihələr və orada işlətdiyiniz əmrlər üçün Sənədlər qovluğunuzdakı fayllardan istifadə edir.",
   "desktop.desktopFolderUsage":
-    "OpenCode açdığınız layihələr və orada işlətdiyiniz əmrlər üçün İş masanızdakı fayllardan istifadə edir.",
+    "AAi açdığınız layihələr və orada işlətdiyiniz əmrlər üçün İş masanızdakı fayllardan istifadə edir.",
   "desktop.downloadsFolderUsage":
-    "OpenCode açdığınız layihələr və orada işlətdiyiniz əmrlər üçün Endirmələr qovluğunuzdakı fayllardan istifadə edir.",
+    "AAi açdığınız layihələr və orada işlətdiyiniz əmrlər üçün Endirmələr qovluğunuzdakı fayllardan istifadə edir.",
   "desktop.networkVolumesUsage":
-    "OpenCode açdığınız layihələr və orada işlətdiyiniz əmrlər üçün şəbəkə disklərindəki fayllardan istifadə edir.",
+    "AAi açdığınız layihələr və orada işlətdiyiniz əmrlər üçün şəbəkə disklərindəki fayllardan istifadə edir.",
   "desktop.removableVolumesUsage":
-    "OpenCode açdığınız layihələr və orada işlətdiyiniz əmrlər üçün çıxarıla bilən disklərdəki fayllardan istifadə edir.",
+    "AAi açdığınız layihələr və orada işlətdiyiniz əmrlər üçün çıxarıla bilən disklərdəki fayllardan istifadə edir.",
   "desktop.contextMenu.spellcheck": "Orfoqrafiya yoxlanışı",
   "desktop.contextMenu.spellcheckLanguages": "Orfoqrafiya yoxlanışı dilləri",
   "session.location.unavailable": "Sessiyanın yeri əlçatan deyil",
@@ -868,7 +868,7 @@ export const dict = {
   "session.location.moving": "Sessiya köçürülür…",
   "session.location.moveFailed": "Sessiya köçürülə bilmədi",
   "server.thisComputer": "Bu kompüter",
-  "command.provider.connect.description": "OpenCode Go, OpenCode Console və ya başqa model provayderinə daxil olun",
+  "command.provider.connect.description": "AAi Go, AAi Console və ya başqa model provayderinə daxil olun",
   "command.config.reload": "Konfiqurasiyanı yenidən yüklə",
   "command.config.reload.description":
     "Agentləri, əmrləri, bacarıqları, MCP serverlərini və plaginləri konfiqurasiyanızdan yenidən yüklə",
@@ -876,7 +876,7 @@ export const dict = {
   "command.config.reload.done": "Konfiqurasiya yenidən yükləndi",
   "command.config.reload.failed": "Konfiqurasiyanı yenidən yükləmək mümkün olmadı",
   "command.usage.view": "İstifadəyə bax",
-  "command.usage.view.description": "OpenCode Go limitinizi və Console büdcələrinizi görün",
+  "command.usage.view.description": "AAi Go limitinizi və Console büdcələrinizi görün",
   "command.session.branch.choose": "Əsas branch-ı seç",
   "session.location.toggle": "Sessiyanın yerini aç/bağla",
   "command.commands.search": "Əmrləri axtar",
@@ -897,7 +897,7 @@ export const dict = {
   "palette.group.settings": "Tənzimləmələr",
   "palette.session.location": "{{project}} · {{server}}",
   "dialog.provider.title": "İnteqrasiyalar",
-  "dialog.provider.description": "OpenCode-un istifadə edə bilməsi üçün xidmətləri qoşun.",
+  "dialog.provider.description": "AAi-un istifadə edə bilməsi üçün xidmətləri qoşun.",
   "dialog.provider.group.services": "Xidmətlər",
   "dialog.provider.environmentOnly": "Yalnız mühit",
   "dialog.provider.signInRequired": "Daxil olmaq tələb olunur →",
@@ -924,10 +924,10 @@ export const dict = {
   "provider.connect.breadcrumb.root": "Qoş",
   "provider.connect.breadcrumb.label": "Qoşulma addımları",
   "provider.connect.methods.description": "{{provider}} provayderini necə qoşacağınızı seçin.",
-  "provider.connect.opencode.name": "OpenCode",
-  "provider.connect.opencode.freeName": "OpenCode Free",
+  "provider.connect.opencode.name": "AAi",
+  "provider.connect.opencode.freeName": "AAi Free",
   "provider.connect.console.retry": "Yenidən cəhd et",
-  "provider.connect.console.serviceKeyDescription": "OpenCode Console-dan xidmət hesabı API açarı ilə qoşulun.",
+  "provider.connect.console.serviceKeyDescription": "AAi Console-dan xidmət hesabı API açarı ilə qoşulun.",
   "provider.connect.console.instructions":
     "Brauzerinizdə davam edin. Orada göstərilən kodun aşağıdakı ilə eyni olduğunu təsdiqləyin.",
   "provider.connect.console.deviceCode": "Cihaz kodu",
@@ -950,7 +950,7 @@ export const dict = {
   "provider.connect.models.description": "Başlamaq üçün model seçin. Modeli istənilən vaxt dəyişə bilərsiniz.",
   "provider.connect.models.available": "Mövcud modellər",
   "provider.connect.chatgptWelcome.title": "ChatGPT qoşuldu",
-  "provider.connect.chatgptWelcome.description": "OpenCode-dakı uyğun sorğular ChatGPT planınızdan istifadə edə bilər.",
+  "provider.connect.chatgptWelcome.description": "AAi-dakı uyğun sorğular ChatGPT planınızdan istifadə edə bilər.",
   "provider.connect.chatgptWelcome.usage": "İstifadəni ChatGPT tənzimləmələrində idarə edin",
   "provider.connect.chatgptWelcome.confirm": "Aydındır",
   "provider.connect.models.list": "{{provider}} tərəfindən təqdim olunan modellər",
@@ -960,7 +960,7 @@ export const dict = {
   "provider.connect.chatgptUsageLimit.close": "Bağla",
   "provider.connect.console.refreshFailed":
     "Hesabınız qoşuldu, lakin modellərinizi yükləyə bilmədik. Yeniləmək üçün yenidən cəhd edin.",
-  "provider.connect.console.connected": "OpenCode qoşuldu",
+  "provider.connect.console.connected": "AAi qoşuldu",
   "provider.connect.console.noModels":
     "Hesabınız qoşuldu, lakin bu Console iş sahəsində mövcud model yoxdur. Onun quraşdırmasını Console-da yoxlayın, sonra yeniləyin.",
   "provider.connect.console.modelsLoading": "Modelləriniz hələ yüklənir. Yenidən yoxlamaq üçün yeniləyin.",
@@ -968,7 +968,7 @@ export const dict = {
   "provider.connect.console.openingBrowser": "Brauzer açılır",
   "provider.connect.remote.label": "{{server}} serverində",
   "provider.connect.remote.description":
-    "OpenCode giriş məlumatlarınız bu serverdə saxlanılacaq. Modellər bu server vasitəsilə əlçatan olacaq.",
+    "AAi giriş məlumatlarınız bu serverdə saxlanılacaq. Modellər bu server vasitəsilə əlçatan olacaq.",
   "provider.connect.claudeAgent.description":
     "Claude planınızdan və ya başqa Claude Code girişindən istifadə edin. Əvvəlcə Claude Code-u quraşdırıb daxil olun.",
   "provider.connect.claudeAgent.install": "Claude Code-u quraşdır",
@@ -1000,7 +1000,7 @@ export const dict = {
   "provider.connect.oauth.browserFailed": "Brauzerinizi aça bilmədik. Yenidən cəhd etmək üçün «Brauzeri aç» seçin.",
   "provider.connect.oauth.paste.toggle": "Başqa cihazdan daxil olursunuz?",
   "provider.connect.oauth.paste.description":
-    "Brauzeriniz OpenCode işləyən maşına çata bilmirsə, yönləndirildiyi URL-i yapışdırın.",
+    "Brauzeriniz AAi işləyən maşına çata bilmirsə, yönləndirildiyi URL-i yapışdırın.",
   "provider.connect.oauth.expired": "Avtorizasiyanın vaxtı bitdi",
   "model.details.input.text": "Mətn",
   "model.details.input.image": "Şəkil",
@@ -1037,7 +1037,7 @@ export const dict = {
   "dialog.mcp.signIn": "Daxil ol",
   "dialog.mcp.signIn.open": "{{name}} hesabına daxil ol",
   "dialog.mcp.signIn.description":
-    "{{name}} hesabınıza daxil olmaq üçün brauzeriniz açılır. Brauzer OpenCode işləyən maşına çata bilmirsə, yönləndirildiyi URL-i aşağıya yapışdırın.",
+    "{{name}} hesabınıza daxil olmaq üçün brauzeriniz açılır. Brauzer AAi işləyən maşına çata bilmirsə, yönləndirildiyi URL-i aşağıya yapışdırın.",
   "dialog.mcp.signIn.syncFailed": "Daxil olundu, lakin {{name}} yenilənə bilmədi: {{error}}",
   "dialog.mcp.error.details":
     "MCP server: {{name}}\nStatus: uğursuz\nKonfiqurasiya: mcp.servers.{{name}}\nXəta: {{error}}",
@@ -1078,7 +1078,7 @@ export const dict = {
   "server.connect.link.unreachable":
     "{{url}} ünvanına çatmaq mümkün olmadı. Bu cihazın serverə çata bildiyini yoxlayıb yenidən cəhd edin.",
   "server.connect.link.legacy":
-    "Bu cütləşdirmə kodu OpenCode-un köhnə versiyasındandır. Serverdə OpenCode-u yeniləyin, sonra opencode pair-i yenidən işlədin.",
+    "Bu cütləşdirmə kodu AAi-un köhnə versiyasındandır. Serverdə AAi-u yeniləyin, sonra opencode pair-i yenidən işlədin.",
   "server.connect.camera.native":
     "Bu səhifə HTTP üzərindən kameradan istifadə edə bilməz. Cütləşdirmə linkini yuxarıya yapışdırın.",
   "dialog.server.signedOut":
@@ -1100,7 +1100,7 @@ export const dict = {
   "home.sessions.load.timeout": "Server çox gec cavab verdi",
   "tips.browse.title": "Brauzerinizi idarə edin",
   "tips.browse.description":
-    "OpenCode-un tablarınız, girişləriniz və genişləndirmələrinizlə brauzerinizdə işləməsinə icazə verin.",
+    "AAi-un tablarınız, girişləriniz və genişləndirmələrinizlə brauzerinizdə işləməsinə icazə verin.",
   "tips.browse.install": "Quraşdır",
   "tips.hex.title": "Səsinizdən istifadə edin",
   "tips.hex.description":
@@ -1289,7 +1289,7 @@ export const dict = {
     'Açarlar yalnız plaginin masaüstü interfeysini söndürür. Server hissəsini söndürmək üçün qlobal opencode.json faylında plugins-ə "-<id>" əlavə edin, TUI hissəsini söndürmək üçün isə cli.json faylında plugins-ə "-" və onun TUI plagininin ID-sini əlavə edin.',
   "settings.about.copyVersionFailed": "Versiya kopyalana bilmədi",
   "settings.about.notices.title": "Üçüncü tərəf bildirişləri",
-  "settings.about.notices.description": "OpenCode aşağıdakı açıq mənbəli proqram təminatını ehtiva edir.",
+  "settings.about.notices.description": "AAi aşağıdakı açıq mənbəli proqram təminatını ehtiva edir.",
   "settings.about.notices.license": "Lisenziya mətni",
   "settings.about.notices.fonts.title": "Office önizləmələrindəki şriftlər",
   "settings.about.notices.fonts.description":
@@ -1331,7 +1331,7 @@ export const dict = {
   "settings.extensions.sources.loadFailed": "Genişləndirmə mənbələrini yükləmək mümkün olmadı",
   "settings.extensions.console.temporary":
     "Açarlar Console tərcihlərinizi deyil, cari layihə üçün MCP bağlantılarını müvəqqəti idarə edir. Server konfiqurasiyası dəyişiklikləri onları yenidən qoşa bilər.",
-  "settings.extensions.console.replaced": "OpenCode Console-u əvəz edir",
+  "settings.extensions.console.replaced": "AAi Console-u əvəz edir",
   "settings.extensions.console.connect": "{{name}} xidmətini Console-da qoş",
   "settings.extensions.console.manage": "{{name}} xidmətini Console-da idarə et",
   "project.settings.autoAccept.description": "Bu layihənin icazə sorğularını soruşmadan təsdiqlə",
@@ -1410,8 +1410,8 @@ export const dict = {
   "lab.noControls": "Bu səhifədə idarəetmə elementləri yoxdur",
   "lab.grid": "Şəbəkə",
   "usage.title": "İstifadə",
-  "usage.section.go": "OpenCode Go",
-  "usage.section.console": "OpenCode Console",
+  "usage.section.go": "AAi Go",
+  "usage.section.console": "AAi Console",
   "usage.workspace.fallback": "iş sahəniz",
   "usage.time": "{{date}}, {{time}} ({{zone}})",
   "usage.go.rolling": "Sürüşən",
@@ -1474,8 +1474,8 @@ export const dict = {
   "usage.footer.budgetsReset": "Büdcələr {{time}} sıfırlanır",
   "usage.footer.creditsOnly": "Xərclər yalnız {{workspace}} kreditləri ilə məhdudlaşır",
   "usage.footer.details": "Təfərrüatlara bax",
-  "usage.signedOut.title": "OpenCode Console-a daxil olunmayıb",
-  "usage.signedOut.body": "İş sahənizin büdcələrini və Go istifadəsini görmək üçün OpenCode Console-u qoşun.",
+  "usage.signedOut.title": "AAi Console-a daxil olunmayıb",
+  "usage.signedOut.body": "İş sahənizin büdcələrini və Go istifadəsini görmək üçün AAi Console-u qoşun.",
   "usage.error": "İstifadə limitlərini yükləmək mümkün olmadı.",
   "usage.retry": "Yenidən cəhd et",
 }

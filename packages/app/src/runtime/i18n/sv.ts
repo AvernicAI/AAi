@@ -341,7 +341,7 @@ export const dict = {
   "dialog.model.empty": "Inga modellresultat",
   "dialog.model.manage": "Hantera modeller",
   "dialog.model.manage.description": "Anpassa vilka modeller som visas i modellväljaren.",
-  "dialog.model.unpaid.freeModels.title": "Gratis modeller tillhandahålls av OpenCode",
+  "dialog.model.unpaid.freeModels.title": "Gratis modeller tillhandahålls av AAi",
   "dialog.model.unpaid.addMore.title": "Lägg till fler modeller från populära leverantörer",
   "dialog.model.unpaid.viewMoreProviders": "Se fler än 70 leverantörer",
   "dialog.provider.viewAll": "Visa fler leverantörer",
@@ -836,22 +836,22 @@ export const dict = {
   "voice.captions.hide": "Dölj textning",
   "voice.connecting": "Ansluter…",
   "voice.you": "Du:",
-  "voice.assistant": "OpenCode:",
+  "voice.assistant": "AAi:",
   "voice.failure.unavailable": "Röstsamtal kräver en OpenAI API-nyckel på den här servern.",
   "voice.failure.microphone": "Mikrofonåtkomst krävs för att ringa.",
   "voice.failure.dropped": "Samtalet kopplades bort.",
   "voice.failure.connection": "Det gick inte att koppla upp samtalet.",
-  "desktop.microphoneUsage": "OpenCode använder din mikrofon för röstsamtal.",
+  "desktop.microphoneUsage": "AAi använder din mikrofon för röstsamtal.",
   "desktop.documentsFolderUsage":
-    "OpenCode använder filer i mappen Dokument för projekt du öppnar och kommandon du kör där.",
+    "AAi använder filer i mappen Dokument för projekt du öppnar och kommandon du kör där.",
   "desktop.desktopFolderUsage":
-    "OpenCode använder filer på skrivbordet för projekt du öppnar och kommandon du kör där.",
+    "AAi använder filer på skrivbordet för projekt du öppnar och kommandon du kör där.",
   "desktop.downloadsFolderUsage":
-    "OpenCode använder filer i mappen Hämtade filer för projekt du öppnar och kommandon du kör där.",
+    "AAi använder filer i mappen Hämtade filer för projekt du öppnar och kommandon du kör där.",
   "desktop.networkVolumesUsage":
-    "OpenCode använder filer på nätverksvolymer för projekt du öppnar och kommandon du kör där.",
+    "AAi använder filer på nätverksvolymer för projekt du öppnar och kommandon du kör där.",
   "desktop.removableVolumesUsage":
-    "OpenCode använder filer på flyttbara volymer för projekt du öppnar och kommandon du kör där.",
+    "AAi använder filer på flyttbara volymer för projekt du öppnar och kommandon du kör där.",
   "desktop.contextMenu.spellcheck": "Stavningskontroll",
   "desktop.contextMenu.spellcheckLanguages": "Språk för stavningskontroll",
   "session.location.unavailable": "Sessionens plats är inte tillgänglig",
@@ -863,7 +863,7 @@ export const dict = {
   "session.location.moving": "Flyttar sessionen…",
   "session.location.moveFailed": "Det gick inte att flytta sessionen",
   "server.thisComputer": "Den här datorn",
-  "command.provider.connect.description": "Logga in på OpenCode Go, OpenCode Console eller en annan modelleverantör",
+  "command.provider.connect.description": "Logga in på AAi Go, AAi Console eller en annan modelleverantör",
   "command.config.reload": "Läs in konfigurationen igen",
   "command.config.reload.description":
     "Läs in agenter, kommandon, färdigheter, MCP-servrar och plugins från din konfiguration igen",
@@ -871,7 +871,7 @@ export const dict = {
   "command.config.reload.done": "Konfigurationen har lästs in igen",
   "command.config.reload.failed": "Det gick inte att läsa in konfigurationen igen",
   "command.usage.view": "Visa användning",
-  "command.usage.view.description": "Se din OpenCode Go-kvot och dina Console-budgetar",
+  "command.usage.view.description": "Se din AAi Go-kvot och dina Console-budgetar",
   "command.session.branch.choose": "Välj basgren",
   "session.location.toggle": "Växla sessionsplats",
   "command.commands.search": "Sök kommandon",
@@ -892,7 +892,7 @@ export const dict = {
   "palette.group.settings": "Inställningar",
   "palette.session.location": "{{project}} · {{server}}",
   "dialog.provider.title": "Integrationer",
-  "dialog.provider.description": "Anslut tjänster så att OpenCode kan använda dem.",
+  "dialog.provider.description": "Anslut tjänster så att AAi kan använda dem.",
   "dialog.provider.group.services": "Tjänster",
   "dialog.provider.environmentOnly": "Endast miljö",
   "dialog.provider.signInRequired": "Inloggning krävs →",
@@ -919,11 +919,11 @@ export const dict = {
   "provider.connect.breadcrumb.root": "Anslut",
   "provider.connect.breadcrumb.label": "Anslutningssteg",
   "provider.connect.methods.description": "Välj hur {{provider}} ska anslutas.",
-  "provider.connect.opencode.name": "OpenCode",
-  "provider.connect.opencode.freeName": "OpenCode Free",
+  "provider.connect.opencode.name": "AAi",
+  "provider.connect.opencode.freeName": "AAi Free",
   "provider.connect.console.retry": "Försök igen",
   "provider.connect.console.serviceKeyDescription":
-    "Anslut med en API-nyckel för ett tjänstkonto från OpenCode Console.",
+    "Anslut med en API-nyckel för ett tjänstkonto från AAi Console.",
   "provider.connect.console.instructions":
     "Fortsätt i webbläsaren. Bekräfta att koden som visas där stämmer med koden nedan.",
   "provider.connect.console.deviceCode": "Enhetskod",
@@ -946,7 +946,7 @@ export const dict = {
   "provider.connect.models.description": "Välj en modell att börja med. Du kan byta modell när som helst.",
   "provider.connect.models.available": "Tillgängliga modeller",
   "provider.connect.chatgptWelcome.title": "ChatGPT anslutet",
-  "provider.connect.chatgptWelcome.description": "Kvalificerade förfrågningar i OpenCode kan använda din ChatGPT-plan.",
+  "provider.connect.chatgptWelcome.description": "Kvalificerade förfrågningar i AAi kan använda din ChatGPT-plan.",
   "provider.connect.chatgptWelcome.usage": "Hantera användning i ChatGPT-inställningarna",
   "provider.connect.chatgptWelcome.confirm": "Uppfattat",
   "provider.connect.models.list": "Modeller tillgängliga från {{provider}}",
@@ -957,7 +957,7 @@ export const dict = {
   "provider.connect.chatgptUsageLimit.close": "Stäng",
   "provider.connect.console.refreshFailed":
     "Ditt konto är anslutet, men vi kunde inte läsa in dina modeller. Försök igen för att uppdatera dem.",
-  "provider.connect.console.connected": "OpenCode anslutet",
+  "provider.connect.console.connected": "AAi anslutet",
   "provider.connect.console.noModels":
     "Ditt konto är anslutet, men den här Console-arbetsytan har inga tillgängliga modeller. Kontrollera konfigurationen i Console och uppdatera sedan.",
   "provider.connect.console.modelsLoading": "Dina modeller läses fortfarande in. Uppdatera för att kontrollera igen.",
@@ -965,7 +965,7 @@ export const dict = {
   "provider.connect.console.openingBrowser": "Öppnar webbläsaren",
   "provider.connect.remote.label": "på {{server}}",
   "provider.connect.remote.description":
-    "Dina OpenCode-autentiseringsuppgifter lagras på den här servern. Modellerna blir tillgängliga via den här servern.",
+    "Dina AAi-autentiseringsuppgifter lagras på den här servern. Modellerna blir tillgängliga via den här servern.",
   "provider.connect.claudeAgent.description":
     "Använd din Claude-plan eller en annan Claude Code-inloggning. Installera Claude Code och logga in först.",
   "provider.connect.claudeAgent.install": "Installera Claude Code",
@@ -999,7 +999,7 @@ export const dict = {
     "Vi kunde inte öppna webbläsaren. Välj Öppna webbläsaren för att försöka igen.",
   "provider.connect.oauth.paste.toggle": "Loggar du in från en annan enhet?",
   "provider.connect.oauth.paste.description":
-    "Om webbläsaren inte når datorn som kör OpenCode klistrar du in URL:en den omdirigerades till.",
+    "Om webbläsaren inte når datorn som kör AAi klistrar du in URL:en den omdirigerades till.",
   "provider.connect.oauth.expired": "Auktoriseringen har gått ut",
   "model.details.input.text": "Text",
   "model.details.input.image": "Bild",
@@ -1036,7 +1036,7 @@ export const dict = {
   "dialog.mcp.signIn": "Logga in",
   "dialog.mcp.signIn.open": "Logga in på {{name}}",
   "dialog.mcp.signIn.description":
-    "Webbläsaren öppnas så att du kan logga in på {{name}}. Om den inte når datorn som kör OpenCode klistrar du in URL:en den omdirigerades till nedan.",
+    "Webbläsaren öppnas så att du kan logga in på {{name}}. Om den inte når datorn som kör AAi klistrar du in URL:en den omdirigerades till nedan.",
   "dialog.mcp.signIn.syncFailed": "Inloggad, men det gick inte att uppdatera {{name}}: {{error}}",
   "dialog.mcp.error.details":
     "MCP-server: {{name}}\nStatus: misslyckades\nKonfiguration: mcp.servers.{{name}}\nFel: {{error}}",
@@ -1078,7 +1078,7 @@ export const dict = {
   "server.connect.link.unreachable":
     "Det gick inte att nå {{url}}. Kontrollera att den här enheten når servern och försök sedan igen.",
   "server.connect.link.legacy":
-    "Den här parningskoden kommer från en äldre version av OpenCode. Uppdatera OpenCode på servern och kör sedan opencode pair igen.",
+    "Den här parningskoden kommer från en äldre version av AAi. Uppdatera AAi på servern och kör sedan opencode pair igen.",
   "server.connect.camera.native": "Den här sidan kan inte använda kameran över HTTP. Klistra in parningslänken ovan.",
   "dialog.server.signedOut":
     "Din inloggning för den här servern är inte längre giltig. Klistra in en ny parningslänk eller ange serverns lösenord.",
@@ -1099,7 +1099,7 @@ export const dict = {
   "home.sessions.load.failed": "Det gick inte att läsa in sessioner",
   "home.sessions.load.timeout": "Servern tog för lång tid att svara",
   "tips.browse.title": "Styr din webbläsare",
-  "tips.browse.description": "Låt OpenCode arbeta i din webbläsare med dina flikar, inloggningar och tillägg.",
+  "tips.browse.description": "Låt AAi arbeta i din webbläsare med dina flikar, inloggningar och tillägg.",
   "tips.browse.install": "Installera",
   "tips.hex.title": "Använd rösten",
   "tips.hex.description":
@@ -1287,7 +1287,7 @@ export const dict = {
     'Reglagen stänger bara av ett plugins skrivbordsgränssnitt. Lägg till "-<id>" i plugins i din globala opencode.json för att stänga av serverdelen, eller "-" följt av TUI-pluginets ID i plugins i cli.json för att stänga av TUI-delen.',
   "settings.about.copyVersionFailed": "Det gick inte att kopiera versionen",
   "settings.about.notices.title": "Meddelanden från tredje part",
-  "settings.about.notices.description": "OpenCode innehåller följande programvara med öppen källkod.",
+  "settings.about.notices.description": "AAi innehåller följande programvara med öppen källkod.",
   "settings.about.notices.license": "Licenstext",
   "settings.about.notices.fonts.title": "Teckensnitt i Office-förhandsvisningarna",
   "settings.about.notices.fonts.description":
@@ -1329,7 +1329,7 @@ export const dict = {
   "settings.extensions.sources.loadFailed": "Det gick inte att läsa in tilläggskällor",
   "settings.extensions.console.temporary":
     "Reglagen styr tillfälligt MCP-anslutningar för det aktuella projektet, inte dina Console-inställningar. Ändringar i serverkonfigurationen kan återansluta dem.",
-  "settings.extensions.console.replaced": "Ersätter OpenCode Console",
+  "settings.extensions.console.replaced": "Ersätter AAi Console",
   "settings.extensions.console.connect": "Anslut {{name}} i Console",
   "settings.extensions.console.manage": "Hantera {{name}} i Console",
   "project.settings.autoAccept.description": "Godkänn projektets behörighetsförfrågningar utan att fråga",
@@ -1407,8 +1407,8 @@ export const dict = {
   "lab.noControls": "Den här sidan har inga kontroller",
   "lab.grid": "Rutnät",
   "usage.title": "Användning",
-  "usage.section.go": "OpenCode Go",
-  "usage.section.console": "OpenCode Console",
+  "usage.section.go": "AAi Go",
+  "usage.section.console": "AAi Console",
   "usage.workspace.fallback": "din arbetsyta",
   "usage.time": "{{date}} kl. {{time}} ({{zone}})",
   "usage.go.rolling": "Löpande",
@@ -1471,8 +1471,8 @@ export const dict = {
   "usage.footer.budgetsReset": "Budgetarna återställs {{time}}",
   "usage.footer.creditsOnly": "Utgifterna begränsas endast av krediterna i {{workspace}}",
   "usage.footer.details": "Visa detaljer",
-  "usage.signedOut.title": "Inte inloggad på OpenCode Console",
-  "usage.signedOut.body": "Anslut OpenCode Console för att se arbetsytans budgetar och din Go-användning.",
+  "usage.signedOut.title": "Inte inloggad på AAi Console",
+  "usage.signedOut.body": "Anslut AAi Console för att se arbetsytans budgetar och din Go-användning.",
   "usage.error": "Det gick inte att läsa in användningsgränserna.",
   "usage.retry": "Försök igen",
 }

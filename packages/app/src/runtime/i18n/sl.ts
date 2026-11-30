@@ -167,7 +167,7 @@ export const dict = {
   "dialog.model.empty": "Ni rezultatov modela",
   "dialog.model.manage": "Upravljanje modelov",
   "dialog.model.manage.description": "Prilagodite, kateri modeli se prikažejo v izbirniku modelov.",
-  "dialog.model.unpaid.freeModels.title": "Brezplačne modele ponuja OpenCode",
+  "dialog.model.unpaid.freeModels.title": "Brezplačne modele ponuja AAi",
   "dialog.model.unpaid.addMore.title": "Dodajte več modelov priljubljenih ponudnikov",
   "dialog.model.unpaid.viewMoreProviders": "Oglejte si več kot 70 ponudnikov",
   "dialog.provider.viewAll": "Pokaži več ponudnikov",
@@ -859,22 +859,22 @@ export const dict = {
   "voice.captions.hide": "Skrij podnapise",
   "voice.connecting": "Povezovanje …",
   "voice.you": "Vi:",
-  "voice.assistant": "OpenCode:",
+  "voice.assistant": "AAi:",
   "voice.failure.unavailable": "Za glasovne klice potrebuje ta strežnik ključ API za OpenAI.",
   "voice.failure.microphone": "Za klic je potreben dostop do mikrofona.",
   "voice.failure.dropped": "Klic je bil prekinjen.",
   "voice.failure.connection": "Klica ni bilo mogoče vzpostaviti.",
-  "desktop.microphoneUsage": "OpenCode uporablja vaš mikrofon za glasovne klice.",
+  "desktop.microphoneUsage": "AAi uporablja vaš mikrofon za glasovne klice.",
   "desktop.documentsFolderUsage":
-    "OpenCode uporablja datoteke v mapi Dokumenti za projekte, ki jih odprete, in ukaze, ki jih tam izvajate.",
+    "AAi uporablja datoteke v mapi Dokumenti za projekte, ki jih odprete, in ukaze, ki jih tam izvajate.",
   "desktop.desktopFolderUsage":
-    "OpenCode uporablja datoteke na namizju za projekte, ki jih odprete, in ukaze, ki jih tam izvajate.",
+    "AAi uporablja datoteke na namizju za projekte, ki jih odprete, in ukaze, ki jih tam izvajate.",
   "desktop.downloadsFolderUsage":
-    "OpenCode uporablja datoteke v mapi Prenosi za projekte, ki jih odprete, in ukaze, ki jih tam izvajate.",
+    "AAi uporablja datoteke v mapi Prenosi za projekte, ki jih odprete, in ukaze, ki jih tam izvajate.",
   "desktop.networkVolumesUsage":
-    "OpenCode uporablja datoteke na omrežnih nosilcih za projekte, ki jih odprete, in ukaze, ki jih tam izvajate.",
+    "AAi uporablja datoteke na omrežnih nosilcih za projekte, ki jih odprete, in ukaze, ki jih tam izvajate.",
   "desktop.removableVolumesUsage":
-    "OpenCode uporablja datoteke na izmenljivih nosilcih za projekte, ki jih odprete, in ukaze, ki jih tam izvajate.",
+    "AAi uporablja datoteke na izmenljivih nosilcih za projekte, ki jih odprete, in ukaze, ki jih tam izvajate.",
   "desktop.contextMenu.spellcheck": "Črkovalnik",
   "desktop.contextMenu.spellcheckLanguages": "Jeziki črkovalnika",
   "session.location.unavailable": "Lokacija seje ni na voljo",
@@ -887,7 +887,7 @@ export const dict = {
   "session.location.moveFailed": "Seje ni bilo mogoče premakniti",
   "server.thisComputer": "Ta računalnik",
   "command.provider.connect.description":
-    "Prijavite se v OpenCode Go, OpenCode Console ali pri drugem ponudniku modelov",
+    "Prijavite se v AAi Go, AAi Console ali pri drugem ponudniku modelov",
   "command.config.reload": "Znova naloži konfiguracijo",
   "command.config.reload.description":
     "Znova naložite agente, ukaze, veščine, MCP strežnike in vtičnike iz svoje konfiguracije",
@@ -895,7 +895,7 @@ export const dict = {
   "command.config.reload.done": "Konfiguracija je znova naložena",
   "command.config.reload.failed": "Konfiguracije ni bilo mogoče znova naložiti",
   "command.usage.view": "Prikaži porabo",
-  "command.usage.view.description": "Oglejte si svojo kvoto OpenCode Go in proračune v Console",
+  "command.usage.view.description": "Oglejte si svojo kvoto AAi Go in proračune v Console",
   "command.session.branch.choose": "Izberite osnovno vejo",
   "session.location.toggle": "Preklopi lokacijo seje",
   "command.commands.search": "Iskanje ukazov",
@@ -916,7 +916,7 @@ export const dict = {
   "palette.group.settings": "Nastavitve",
   "palette.session.location": "{{project}} · {{server}}",
   "dialog.provider.title": "Integracije",
-  "dialog.provider.description": "Povežite storitve, da jih lahko OpenCode uporablja.",
+  "dialog.provider.description": "Povežite storitve, da jih lahko AAi uporablja.",
   "dialog.provider.group.services": "Storitve",
   "dialog.provider.environmentOnly": "Samo okolje",
   "dialog.provider.signInRequired": "Potrebna je prijava →",
@@ -945,11 +945,11 @@ export const dict = {
   "provider.connect.breadcrumb.root": "Poveži",
   "provider.connect.breadcrumb.label": "Koraki povezovanja",
   "provider.connect.methods.description": "Izberite, kako želite povezati {{provider}}.",
-  "provider.connect.opencode.name": "OpenCode",
-  "provider.connect.opencode.freeName": "OpenCode Free",
+  "provider.connect.opencode.name": "AAi",
+  "provider.connect.opencode.freeName": "AAi Free",
   "provider.connect.console.retry": "Poskusi znova",
   "provider.connect.console.serviceKeyDescription":
-    "Povežite se s ključem API storitvenega računa iz OpenCode Console.",
+    "Povežite se s ključem API storitvenega računa iz AAi Console.",
   "provider.connect.console.instructions":
     "Nadaljujte v brskalniku. Preverite, ali se tam prikazana koda ujema s spodnjo.",
   "provider.connect.console.deviceCode": "Koda naprave",
@@ -973,7 +973,7 @@ export const dict = {
   "provider.connect.models.description": "Izberite model za začetek. Modele lahko kadar koli zamenjate.",
   "provider.connect.models.available": "Razpoložljivi modeli",
   "provider.connect.chatgptWelcome.title": "ChatGPT je povezan",
-  "provider.connect.chatgptWelcome.description": "Ustrezne zahteve v OpenCode lahko uporabljajo vaš paket ChatGPT.",
+  "provider.connect.chatgptWelcome.description": "Ustrezne zahteve v AAi lahko uporabljajo vaš paket ChatGPT.",
   "provider.connect.chatgptWelcome.usage": "Porabo upravljajte v nastavitvah ChatGPT",
   "provider.connect.chatgptWelcome.confirm": "Razumem",
   "provider.connect.models.list": "Modeli, ki so na voljo pri {{provider}}",
@@ -983,7 +983,7 @@ export const dict = {
   "provider.connect.chatgptUsageLimit.close": "Zapri",
   "provider.connect.console.refreshFailed":
     "Vaš račun je povezan, vendar modelov ni bilo mogoče naložiti. Poskusite znova, da jih osvežite.",
-  "provider.connect.console.connected": "OpenCode je povezan",
+  "provider.connect.console.connected": "AAi je povezan",
   "provider.connect.console.noModels":
     "Vaš račun je povezan, vendar ta delovni prostor Console nima razpoložljivih modelov. Preverite njegove nastavitve v Console in nato osvežite.",
   "provider.connect.console.modelsLoading": "Vaši modeli se še nalagajo. Osvežite za ponovno preverjanje.",
@@ -991,7 +991,7 @@ export const dict = {
   "provider.connect.console.openingBrowser": "Odpiranje brskalnika",
   "provider.connect.remote.label": "na {{server}}",
   "provider.connect.remote.description":
-    "Vaše poverilnice OpenCode bodo shranjene na tem strežniku. Modeli bodo na voljo prek tega strežnika.",
+    "Vaše poverilnice AAi bodo shranjene na tem strežniku. Modeli bodo na voljo prek tega strežnika.",
   "provider.connect.claudeAgent.description":
     "Uporabite svoj paket Claude ali drugo prijavo v Claude Code. Najprej namestite Claude Code in se prijavite.",
   "provider.connect.claudeAgent.install": "Namesti Claude Code",
@@ -1025,7 +1025,7 @@ export const dict = {
     "Brskalnika ni bilo mogoče odpreti. Za ponovni poskus izberite Odpri brskalnik.",
   "provider.connect.oauth.paste.toggle": "Se prijavljate z druge naprave?",
   "provider.connect.oauth.paste.description":
-    "Če brskalnik ne more doseči računalnika, na katerem teče OpenCode, prilepite URL, na katerega je bil preusmerjen.",
+    "Če brskalnik ne more doseči računalnika, na katerem teče AAi, prilepite URL, na katerega je bil preusmerjen.",
   "provider.connect.oauth.expired": "Avtorizacija je potekla",
   "model.details.input.text": "Besedilo",
   "model.details.input.image": "Slika",
@@ -1062,7 +1062,7 @@ export const dict = {
   "dialog.mcp.signIn": "Prijava",
   "dialog.mcp.signIn.open": "Prijava v {{name}}",
   "dialog.mcp.signIn.description":
-    "Odprl se bo brskalnik, da se lahko prijavite v {{name}}. Če ne more doseči računalnika, na katerem teče OpenCode, spodaj prilepite URL, na katerega je bil preusmerjen.",
+    "Odprl se bo brskalnik, da se lahko prijavite v {{name}}. Če ne more doseči računalnika, na katerem teče AAi, spodaj prilepite URL, na katerega je bil preusmerjen.",
   "dialog.mcp.signIn.syncFailed": "Prijava je uspela, vendar {{name}} ni bilo mogoče osvežiti: {{error}}",
   "dialog.mcp.error.details":
     "MCP strežnik: {{name}}\nStanje: ni uspelo\nKonfiguracija: mcp.servers.{{name}}\nNapaka: {{error}}",
@@ -1104,7 +1104,7 @@ export const dict = {
   "server.connect.link.unreachable":
     "{{url}} ni dosegljiv. Preverite, ali ta naprava lahko doseže strežnik, in poskusite znova.",
   "server.connect.link.legacy":
-    "Ta koda za seznanjanje je iz starejše različice OpenCode. Posodobite OpenCode na strežniku in znova zaženite opencode pair.",
+    "Ta koda za seznanjanje je iz starejše različice AAi. Posodobite AAi na strežniku in znova zaženite opencode pair.",
   "server.connect.camera.native":
     "Ta stran prek HTTP ne more uporabljati kamere. Zgoraj prilepite povezavo za seznanjanje.",
   "dialog.server.signedOut":
@@ -1125,7 +1125,7 @@ export const dict = {
   "home.sessions.load.failed": "Sej ni bilo mogoče naložiti",
   "home.sessions.load.timeout": "Strežnik se je predolgo odzival",
   "tips.browse.title": "Upravljajte svoj brskalnik",
-  "tips.browse.description": "Naj OpenCode dela v vašem brskalniku z vašimi zavihki, prijavami in razširitvami.",
+  "tips.browse.description": "Naj AAi dela v vašem brskalniku z vašimi zavihki, prijavami in razširitvami.",
   "tips.browse.install": "Namesti",
   "tips.hex.title": "Uporabite svoj glas",
   "tips.hex.description":
@@ -1328,7 +1328,7 @@ export const dict = {
     "Stikala izklopijo samo namizni vmesnik vtičnika. Za izklop strežniškega dela dodajte „-<id>“ med plugins v globalni opencode.json, za izklop dela TUI pa med plugins v cli.json dodajte „-“ in ID njegovega vtičnika TUI.",
   "settings.about.copyVersionFailed": "Različice ni bilo mogoče kopirati",
   "settings.about.notices.title": "Obvestila tretjih oseb",
-  "settings.about.notices.description": "OpenCode vključuje naslednjo odprtokodno programsko opremo.",
+  "settings.about.notices.description": "AAi vključuje naslednjo odprtokodno programsko opremo.",
   "settings.about.notices.license": "Besedilo licence",
   "settings.about.notices.fonts.title": "Pisave v predogledih Office",
   "settings.about.notices.fonts.description":
@@ -1372,7 +1372,7 @@ export const dict = {
   "settings.extensions.sources.loadFailed": "Virov razširitev ni bilo mogoče naložiti",
   "settings.extensions.console.temporary":
     "Stikala začasno upravljajo povezave MCP za trenutni projekt, ne pa vaših nastavitev v Console. Spremembe konfiguracije strežnika jih lahko znova povežejo.",
-  "settings.extensions.console.replaced": "Nadomešča OpenCode Console",
+  "settings.extensions.console.replaced": "Nadomešča AAi Console",
   "settings.extensions.console.connect": "Poveži {{name}} v Console",
   "settings.extensions.console.manage": "Upravljaj {{name}} v Console",
   "project.settings.autoAccept.description": "Odobri zahteve za dovoljenja tega projekta brez vprašanja",
@@ -1453,8 +1453,8 @@ export const dict = {
   "lab.noControls": "Ta stran nima kontrolnikov",
   "lab.grid": "Mreža",
   "usage.title": "Poraba",
-  "usage.section.go": "OpenCode Go",
-  "usage.section.console": "OpenCode Console",
+  "usage.section.go": "AAi Go",
+  "usage.section.console": "AAi Console",
   "usage.workspace.fallback": "vaš delovni prostor",
   "usage.time": "{{date}} ob {{time}} ({{zone}})",
   "usage.go.rolling": "Drseče",
@@ -1519,8 +1519,8 @@ export const dict = {
   "usage.footer.budgetsReset": "Ponastavitev proračunov {{time}}",
   "usage.footer.creditsOnly": "Porabo omejujejo le krediti delovnega prostora {{workspace}}",
   "usage.footer.details": "Prikaži podrobnosti",
-  "usage.signedOut.title": "Niste prijavljeni v OpenCode Console",
-  "usage.signedOut.body": "Povežite OpenCode Console, da vidite proračune delovnega prostora in porabo Go.",
+  "usage.signedOut.title": "Niste prijavljeni v AAi Console",
+  "usage.signedOut.body": "Povežite AAi Console, da vidite proračune delovnega prostora in porabo Go.",
   "usage.error": "Omejitev porabe ni bilo mogoče naložiti.",
   "usage.retry": "Poskusi znova",
   "session.queue.first": "Na začetek vrste",
