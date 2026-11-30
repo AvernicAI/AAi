@@ -14,7 +14,7 @@ import {
   rmSync,
 } from "node:fs"
 import { constants, homedir, hostname, setPriority, tmpdir } from "node:os"
-import { join } from "node:path"
+import { delimiter, dirname, join } from "node:path"
 import { fileURLToPath } from "node:url"
 import { APP_IDS, APP_NAMES } from "../src/shared/app-identity"
 import { bundleJarvisVoice } from "./bundle-jarvis-voice"
@@ -26,6 +26,11 @@ type ServerSource = { type: "build" } | { type: "download"; version: string }
 type DevOptions = { server: ServerSource; electron: string[] }
 
 async function main() {
+  // Electron spawns the source CLI directly. On Windows the npm Bun shim is only available to a shell.
+  if (process.platform === "win32") {
+    process.env.PATH = [dirname(process.execPath), process.env.PATH].filter(Boolean).join(delimiter)
+  }
+
   process.env.OPENCODE_CHANNEL = "local"
   process.env.OPENCODE_VERSION ??= `2.0.0-local-${Date.now()}`
   process.env.OPENCODE_DISABLE_CHANNEL_DB = "0"
