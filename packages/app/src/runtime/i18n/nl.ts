@@ -929,8 +929,8 @@ export const dict = {
   "provider.connect.breadcrumb.root": "Verbinden",
   "provider.connect.breadcrumb.label": "Verbindingsstappen",
   "provider.connect.methods.description": "Kies hoe je {{provider}} wilt verbinden.",
-  "provider.connect.opencode.name": "OpenCode",
-  "provider.connect.opencode.freeName": "OpenCode Free",
+  "provider.connect.opencode.name": "AAi",
+  "provider.connect.opencode.freeName": "AAi Free",
   "provider.connect.console.retry": "Opnieuw proberen",
   "provider.connect.console.serviceKeyDescription":
     "Verbind met een API-sleutel van een serviceaccount uit AAi Console.",
@@ -1089,7 +1089,7 @@ export const dict = {
   "server.connect.link.unreachable":
     "Kan {{url}} niet bereiken. Controleer of dit apparaat de server kan bereiken en probeer het opnieuw.",
   "server.connect.link.legacy":
-    "Deze koppelingscode komt van een oudere versie van OpenCode. Werk OpenCode op de server bij en voer opencode pair opnieuw uit.",
+    "Deze koppelingscode komt van een oudere versie van AAi. Werk AAi op de server bij en voer opencode pair opnieuw uit.",
   "server.connect.camera.native":
     "Deze pagina kan de camera niet gebruiken via HTTP. Plak de koppelingslink hierboven.",
   "dialog.server.signedOut":

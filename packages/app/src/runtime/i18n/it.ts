@@ -942,8 +942,8 @@ export const dict = {
   "provider.connect.breadcrumb.root": "Connetti",
   "provider.connect.breadcrumb.label": "Passaggi di connessione",
   "provider.connect.methods.description": "Scegli come connettere {{provider}}.",
-  "provider.connect.opencode.name": "OpenCode",
-  "provider.connect.opencode.freeName": "OpenCode Free",
+  "provider.connect.opencode.name": "AAi",
+  "provider.connect.opencode.freeName": "AAi Free",
   "provider.connect.console.retry": "Riprova",
   "provider.connect.console.serviceKeyDescription":
     "Connettiti con una chiave API di un account di servizio di AAi Console.",
@@ -1100,7 +1100,7 @@ export const dict = {
   "server.connect.link.unreachable":
     "Impossibile raggiungere {{url}}. Verifica che questo dispositivo possa raggiungere il server, poi riprova.",
   "server.connect.link.legacy":
-    "Questo codice di abbinamento proviene da una versione precedente di OpenCode. Aggiorna OpenCode sul server, poi esegui di nuovo opencode pair.",
+    "Questo codice di abbinamento proviene da una versione precedente di AAi. Aggiorna AAi sul server, poi esegui di nuovo opencode pair.",
   "server.connect.camera.native":
     "Questa pagina non può usare la fotocamera tramite HTTP. Incolla il link di abbinamento qui sopra.",
   "dialog.server.signedOut":

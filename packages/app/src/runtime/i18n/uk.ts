@@ -1001,8 +1001,8 @@ export const dict = {
   "provider.connect.breadcrumb.root": "Підключення",
   "provider.connect.breadcrumb.label": "Кроки підключення",
   "provider.connect.methods.description": "Виберіть спосіб підключення {{provider}}.",
-  "provider.connect.opencode.name": "OpenCode",
-  "provider.connect.opencode.freeName": "OpenCode Free",
+  "provider.connect.opencode.name": "AAi",
+  "provider.connect.opencode.freeName": "AAi Free",
   "provider.connect.console.retry": "Спробувати ще раз",
   "provider.connect.console.serviceKeyDescription":
     "Підключіться за допомогою ключа API сервісного облікового запису з AAi Console.",
@@ -1161,7 +1161,7 @@ export const dict = {
   "server.connect.link.unreachable":
     "Не вдалося зв’язатися з {{url}}. Переконайтеся, що цей пристрій має доступ до сервера, і спробуйте ще раз.",
   "server.connect.link.legacy":
-    "Цей код сполучення зі старішої версії OpenCode. Оновіть OpenCode на сервері, потім знову виконайте opencode pair.",
+    "Цей код сполучення зі старішої версії AAi. Оновіть AAi на сервері, потім знову виконайте opencode pair.",
   "server.connect.camera.native":
     "Ця сторінка не може використовувати камеру через HTTP. Вставте посилання для сполучення вище.",
   "dialog.server.signedOut":

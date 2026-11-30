@@ -945,8 +945,8 @@ export const dict = {
   "provider.connect.breadcrumb.root": "Poveži",
   "provider.connect.breadcrumb.label": "Koraki povezovanja",
   "provider.connect.methods.description": "Izberite, kako želite povezati {{provider}}.",
-  "provider.connect.opencode.name": "OpenCode",
-  "provider.connect.opencode.freeName": "OpenCode Free",
+  "provider.connect.opencode.name": "AAi",
+  "provider.connect.opencode.freeName": "AAi Free",
   "provider.connect.console.retry": "Poskusi znova",
   "provider.connect.console.serviceKeyDescription":
     "Povežite se s ključem API storitvenega računa iz AAi Console.",
@@ -1104,7 +1104,7 @@ export const dict = {
   "server.connect.link.unreachable":
     "{{url}} ni dosegljiv. Preverite, ali ta naprava lahko doseže strežnik, in poskusite znova.",
   "server.connect.link.legacy":
-    "Ta koda za seznanjanje je iz starejše različice OpenCode. Posodobite OpenCode na strežniku in znova zaženite opencode pair.",
+    "Ta koda za seznanjanje je iz starejše različice AAi. Posodobite AAi na strežniku in znova zaženite opencode pair.",
   "server.connect.camera.native":
     "Ta stran prek HTTP ne more uporabljati kamere. Zgoraj prilepite povezavo za seznanjanje.",
   "dialog.server.signedOut":

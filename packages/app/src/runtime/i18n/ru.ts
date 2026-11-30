@@ -1010,8 +1010,8 @@ export const dict = {
   "provider.connect.breadcrumb.root": "Подключение",
   "provider.connect.breadcrumb.label": "Шаги подключения",
   "provider.connect.methods.description": "Выберите способ подключения {{provider}}.",
-  "provider.connect.opencode.name": "OpenCode",
-  "provider.connect.opencode.freeName": "OpenCode Free",
+  "provider.connect.opencode.name": "AAi",
+  "provider.connect.opencode.freeName": "AAi Free",
   "provider.connect.console.retry": "Повторить",
   "provider.connect.console.serviceKeyDescription":
     "Подключиться с помощью ключа API сервисного аккаунта из AAi Console.",
@@ -1169,7 +1169,7 @@ export const dict = {
   "server.connect.link.unreachable":
     "Не удалось подключиться к {{url}}. Проверьте, что это устройство может достучаться до сервера, и повторите попытку.",
   "server.connect.link.legacy":
-    "Этот код сопряжения из старой версии OpenCode. Обновите OpenCode на сервере, затем снова выполните opencode pair.",
+    "Этот код сопряжения из старой версии AAi. Обновите AAi на сервере, затем снова выполните opencode pair.",
   "server.connect.camera.native": "Эта страница не может использовать камеру по HTTP. Вставьте ссылку сопряжения выше.",
   "dialog.server.signedOut":
     "Ваш вход на этот сервер больше не действителен. Вставьте новую ссылку сопряжения или введите пароль сервера.",

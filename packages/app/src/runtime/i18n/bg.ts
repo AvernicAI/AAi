@@ -924,8 +924,8 @@ export const dict = {
   "provider.connect.breadcrumb.root": "Свързване",
   "provider.connect.breadcrumb.label": "Стъпки за свързване",
   "provider.connect.methods.description": "Изберете как да свържете {{provider}}.",
-  "provider.connect.opencode.name": "OpenCode",
-  "provider.connect.opencode.freeName": "OpenCode Free",
+  "provider.connect.opencode.name": "AAi",
+  "provider.connect.opencode.freeName": "AAi Free",
   "provider.connect.console.retry": "Опитайте отново",
   "provider.connect.console.serviceKeyDescription": "Свързване с API ключ на служебен акаунт от AAi Console.",
   "provider.connect.console.instructions":
@@ -1085,7 +1085,7 @@ export const dict = {
   "server.connect.link.unreachable":
     "Няма връзка с {{url}}. Проверете дали това устройство има достъп до сървъра и опитайте отново.",
   "server.connect.link.legacy":
-    "Този код за сдвояване е от по-стара версия на OpenCode. Актуализирайте OpenCode на сървъра и изпълнете opencode pair отново.",
+    "Този код за сдвояване е от по-стара версия на AAi. Актуализирайте AAi на сървъра и изпълнете opencode pair отново.",
   "server.connect.camera.native":
     "Тази страница не може да използва камерата през HTTP. Поставете връзката за сдвояване по-горе.",
   "dialog.server.signedOut":

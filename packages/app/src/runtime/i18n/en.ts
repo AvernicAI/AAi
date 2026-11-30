@@ -278,8 +278,8 @@ export const dict = {
   "provider.connect.breadcrumb.root": "Connect",
   "provider.connect.breadcrumb.label": "Connect steps",
   "provider.connect.methods.description": "Choose how to connect {{provider}}.",
-  "provider.connect.opencode.name": "OpenCode",
-  "provider.connect.opencode.freeName": "OpenCode Free",
+  "provider.connect.opencode.name": "AAi",
+  "provider.connect.opencode.freeName": "AAi Free",
   "provider.connect.console.retry": "Try again",
   "provider.connect.console.start.title": "Connect AAi",
   "provider.connect.console.start.description":

@@ -942,8 +942,8 @@ export const dict = {
   "provider.connect.breadcrumb.root": "Prijungti",
   "provider.connect.breadcrumb.label": "Prijungimo žingsniai",
   "provider.connect.methods.description": "Pasirinkite, kaip prijungti {{provider}}.",
-  "provider.connect.opencode.name": "OpenCode",
-  "provider.connect.opencode.freeName": "OpenCode Free",
+  "provider.connect.opencode.name": "AAi",
+  "provider.connect.opencode.freeName": "AAi Free",
   "provider.connect.console.retry": "Bandyti dar kartą",
   "provider.connect.console.serviceKeyDescription":
     "Prisijunkite naudodami paslaugos paskyros API raktą iš AAi Console.",

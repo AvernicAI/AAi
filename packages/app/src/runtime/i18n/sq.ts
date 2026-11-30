@@ -920,8 +920,8 @@ export const dict = {
   "provider.connect.breadcrumb.root": "Lidhu",
   "provider.connect.breadcrumb.label": "Hapat e lidhjes",
   "provider.connect.methods.description": "Zgjidhni si të lidhni {{provider}}.",
-  "provider.connect.opencode.name": "OpenCode",
-  "provider.connect.opencode.freeName": "OpenCode Free",
+  "provider.connect.opencode.name": "AAi",
+  "provider.connect.opencode.freeName": "AAi Free",
   "provider.connect.console.retry": "Provo sërish",
   "provider.connect.console.serviceKeyDescription":
     "Lidhuni me një çelës API të llogarisë së shërbimit nga AAi Console.",
@@ -1079,7 +1079,7 @@ export const dict = {
   "server.connect.link.unreachable":
     "{{url}} nuk u arrit. Kontrolloni që kjo pajisje mund të arrijë serverin, pastaj provoni sërish.",
   "server.connect.link.legacy":
-    "Ky kod çiftimi është nga një version më i vjetër i OpenCode. Përditësoni OpenCode në server, pastaj ekzekutoni sërish opencode pair.",
+    "Ky kod çiftimi është nga një version më i vjetër i AAi. Përditësoni AAi në server, pastaj ekzekutoni sërish opencode pair.",
   "server.connect.camera.native":
     "Kjo faqe nuk mund të përdorë kamerën përmes HTTP. Ngjitni lidhjen e çiftimit më lart.",
   "dialog.server.signedOut":

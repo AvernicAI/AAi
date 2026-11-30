@@ -975,8 +975,8 @@ export const dict = {
   "provider.connect.breadcrumb.root": "اتصال",
   "provider.connect.breadcrumb.label": "خطوات الاتصال",
   "provider.connect.methods.description": "اختر طريقة الاتصال بـ {{provider}}.",
-  "provider.connect.opencode.name": "OpenCode",
-  "provider.connect.opencode.freeName": "OpenCode Free",
+  "provider.connect.opencode.name": "AAi",
+  "provider.connect.opencode.freeName": "AAi Free",
   "provider.connect.console.retry": "حاول مرة أخرى",
   "provider.connect.console.serviceKeyDescription": "اتصل باستخدام مفتاح API لحساب خدمة من AAi Console.",
   "provider.connect.console.instructions": "تابع في المتصفح. تأكد من أن الرمز المعروض هناك يطابق الرمز أدناه.",
@@ -1121,7 +1121,7 @@ export const dict = {
   "server.connect.link.unreachable":
     "تعذر الوصول إلى {{url}}. تأكد من أن هذا الجهاز يمكنه الوصول إلى الخادم، ثم حاول مرة أخرى.",
   "server.connect.link.legacy":
-    "رمز الإقران هذا من إصدار أقدم من OpenCode. حدّث OpenCode على الخادم، ثم شغّل opencode pair مرة أخرى.",
+    "رمز الإقران هذا من إصدار أقدم من AAi. حدّث AAi على الخادم، ثم شغّل opencode pair مرة أخرى.",
   "server.connect.camera.native": "لا يمكن لهذه الصفحة استخدام الكاميرا عبر HTTP. الصق رابط الإقران أعلاه.",
   "dialog.server.signedOut":
     "لم يعد تسجيل دخولك إلى هذا الخادم صالحًا. الصق رابط إقران جديدًا، أو أدخل كلمة مرور الخادم.",

@@ -298,10 +298,10 @@ test("the free usage limit opens the Go dialog once, swaps the composer for the 
   // Subscribe -> OpenCode sign-in -> choosing the workspace's Go model switches the model in the current session
   // without opening a new draft tab.
   await upsell.getByRole("button", { name: "Subscribe", exact: true }).click()
-  const connect = page.getByRole("dialog", { name: "Connect OpenCode", exact: true })
-  await connect.getByRole("button", { name: "Sign in with OpenCode", exact: true }).click()
-  const connected = page.getByRole("dialog", { name: "Connected to OpenCode" })
-  await connected.getByRole("combobox", { name: "Search OpenCode models", exact: true }).fill("glm")
+  const connect = page.getByRole("dialog", { name: "Connect AAi", exact: true })
+  await connect.getByRole("button", { name: "Sign in with AAi", exact: true }).click()
+  const connected = page.getByRole("dialog", { name: "Connected to AAi" })
+  await connected.getByRole("combobox", { name: "Search AAi models", exact: true }).fill("glm")
   await connected.getByRole("option", { name: "GLM-5 Go", exact: true }).click()
   await expect(page.getByRole("dialog")).toHaveCount(0)
   await expectPath(page, sessionHref(sessionID))
@@ -346,7 +346,7 @@ test("the free usage limit opens the Go dialog once, swaps the composer for the 
     buffer: Buffer.from("png-bytes"),
   })
   await expect(
-    page.locator('[data-component="composer-attachments"]').getByRole("img", { name: "diagram.png", exact: true }),
+    page.locator('[data-component="composer-attachments"]').getByRole("button", { name: "diagram.png", exact: true }),
   ).toBeVisible()
 
   await view.push([
@@ -371,7 +371,7 @@ test("the free usage limit opens the Go dialog once, swaps the composer for the 
   await expect(page.getByRole("status").filter({ hasText: "You've used today's free messages." })).toBeVisible()
   await expect(page.getByRole("dialog")).toHaveCount(0)
   await expect(
-    page.locator('[data-component="composer-attachments"]').getByRole("img", { name: "diagram.png", exact: true }),
+    page.locator('[data-component="composer-attachments"]').getByRole("button", { name: "diagram.png", exact: true }),
   ).toBeVisible()
   await expect(view.editor).toHaveText("")
 })
@@ -464,7 +464,7 @@ for (const action of ["tray", "picker"] as const) {
     const tray = page.locator('[data-component="session-go-limit-tray"]')
     await expect(tray).toContainText(/Go 5 hour usage limit reached\. It resets at .+?\./)
     await expect(
-      page.getByRole("status").filter({ hasText: /^You've reached your OpenCode Go usage limit\. It resets at / }),
+      page.getByRole("status").filter({ hasText: /^You've reached your AAi Go usage limit\. It resets at / }),
     ).toBeVisible()
     await expect(view.editor).toHaveText("Refactor the parser")
     await expect(page.getByText("OpenCode Go 5 hour usage limit reached.")).toHaveCount(0)
@@ -1640,7 +1640,7 @@ test("marks a Console provider with its workspace only when it is also connected
   await expect(headings.filter({ hasText: /^Google$/ })).toHaveCount(1)
   await expect(headings.filter({ hasText: /^OpenAI$/ })).toHaveCount(1)
   // The OpenCode group's header names the workspace, which lists no account to switch to.
-  await expect(headings.filter({ hasText: /^OpenCodeAnomaly$/ })).toHaveCount(1)
+  await expect(headings.filter({ hasText: /^AAiAnomaly$/ })).toHaveCount(1)
   await expect(menu.getByText(/Anomaly \//)).toHaveCount(0)
 })
 

@@ -951,8 +951,8 @@ export const dict = {
   "provider.connect.breadcrumb.root": "Conectar",
   "provider.connect.breadcrumb.label": "Etapas de conexão",
   "provider.connect.methods.description": "Escolha como conectar {{provider}}.",
-  "provider.connect.opencode.name": "OpenCode",
-  "provider.connect.opencode.freeName": "OpenCode Free",
+  "provider.connect.opencode.name": "AAi",
+  "provider.connect.opencode.freeName": "AAi Free",
   "provider.connect.console.retry": "Tentar novamente",
   "provider.connect.console.serviceKeyDescription":
     "Conecte usando uma chave de API de conta de serviço do AAi Console.",
@@ -1112,7 +1112,7 @@ export const dict = {
   "server.connect.link.unreachable":
     "Não foi possível acessar {{url}}. Verifique se este dispositivo consegue alcançar o servidor e tente novamente.",
   "server.connect.link.legacy":
-    "Este código de emparelhamento é de uma versão mais antiga do OpenCode. Atualize o OpenCode no servidor e execute opencode pair novamente.",
+    "Este código de emparelhamento é de uma versão mais antiga do AAi. Atualize o AAi no servidor e execute opencode pair novamente.",
   "server.connect.camera.native": "Esta página não pode usar a câmera via HTTP. Cole o link de emparelhamento acima.",
   "dialog.server.signedOut":
     "Seu login neste servidor não é mais válido. Cole um novo link de emparelhamento ou insira a senha do servidor.",

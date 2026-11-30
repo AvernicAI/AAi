@@ -922,8 +922,8 @@ export const dict = {
   "provider.connect.breadcrumb.root": "সংযোগ",
   "provider.connect.breadcrumb.label": "সংযোগের ধাপ",
   "provider.connect.methods.description": "{{provider}} কীভাবে সংযুক্ত করবেন তা বেছে নিন।",
-  "provider.connect.opencode.name": "OpenCode",
-  "provider.connect.opencode.freeName": "OpenCode Free",
+  "provider.connect.opencode.name": "AAi",
+  "provider.connect.opencode.freeName": "AAi Free",
   "provider.connect.console.retry": "আবার চেষ্টা করুন",
   "provider.connect.console.serviceKeyDescription":
     "AAi Console-এর একটি সার্ভিস-অ্যাকাউন্ট API কী ব্যবহার করে সংযোগ করুন।",

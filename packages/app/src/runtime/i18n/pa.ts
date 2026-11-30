@@ -932,8 +932,8 @@ export const dict = {
   "provider.connect.breadcrumb.root": "جوڑو",
   "provider.connect.breadcrumb.label": "جوڑن دے قدم",
   "provider.connect.methods.description": "چنو کہ ⁨{{provider}}⁩ کیویں جوڑنا اے۔",
-  "provider.connect.opencode.name": "OpenCode",
-  "provider.connect.opencode.freeName": "OpenCode Free",
+  "provider.connect.opencode.name": "AAi",
+  "provider.connect.opencode.freeName": "AAi Free",
   "provider.connect.console.retry": "فیر کوشش کرو",
   "provider.connect.console.serviceKeyDescription": "AAi Console دی سروس اکاؤنٹ API کلید نال جوڑو۔",
   "provider.connect.console.instructions":

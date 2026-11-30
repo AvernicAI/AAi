@@ -945,8 +945,8 @@ export const dict = {
   "provider.connect.breadcrumb.root": "Verbinden",
   "provider.connect.breadcrumb.label": "Verbindungsschritte",
   "provider.connect.methods.description": "Wählen Sie, wie {{provider}} verbunden werden soll.",
-  "provider.connect.opencode.name": "OpenCode",
-  "provider.connect.opencode.freeName": "OpenCode Free",
+  "provider.connect.opencode.name": "AAi",
+  "provider.connect.opencode.freeName": "AAi Free",
   "provider.connect.console.retry": "Erneut versuchen",
   "provider.connect.console.serviceKeyDescription":
     "Mit einem API-Schlüssel eines Dienstkontos aus AAi Console verbinden.",

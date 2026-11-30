@@ -977,8 +977,8 @@ export const dict = {
   "provider.connect.breadcrumb.root": "Forbind",
   "provider.connect.breadcrumb.label": "Forbindelsestrin",
   "provider.connect.methods.description": "Vælg, hvordan {{provider}} skal forbindes.",
-  "provider.connect.opencode.name": "OpenCode",
-  "provider.connect.opencode.freeName": "OpenCode Free",
+  "provider.connect.opencode.name": "AAi",
+  "provider.connect.opencode.freeName": "AAi Free",
   "provider.connect.console.retry": "Prøv igen",
   "provider.connect.console.serviceKeyDescription":
     "Forbind med en API-nøgle til en tjenestekonto fra AAi Console.",
@@ -1130,7 +1130,7 @@ export const dict = {
     "Dette parringslink er udløbet eller allerede brugt. Kør opencode pair for at få et nyt.",
   "server.connect.link.unreachable": "Kunne ikke nå {{url}}. Tjek, at denne enhed kan nå serveren, og prøv igen.",
   "server.connect.link.legacy":
-    "Denne parringskode er fra en ældre version af OpenCode. Opdater OpenCode på serveren, og kør derefter opencode pair igen.",
+    "Denne parringskode er fra en ældre version af AAi. Opdater AAi på serveren, og kør derefter opencode pair igen.",
   "server.connect.camera.native": "Denne side kan ikke bruge kameraet over HTTP. Indsæt parringslinket ovenfor.",
   "dialog.server.signedOut":
     "Dit login til denne server er ikke længere gyldigt. Indsæt et nyt parringslink, eller indtast serverens adgangskode.",

@@ -922,8 +922,8 @@ export const dict = {
   "provider.connect.breadcrumb.root": "Поврзи",
   "provider.connect.breadcrumb.label": "Чекори за поврзување",
   "provider.connect.methods.description": "Изберете како да се поврзе {{provider}}.",
-  "provider.connect.opencode.name": "OpenCode",
-  "provider.connect.opencode.freeName": "OpenCode Free",
+  "provider.connect.opencode.name": "AAi",
+  "provider.connect.opencode.freeName": "AAi Free",
   "provider.connect.console.retry": "Обиди се повторно",
   "provider.connect.console.serviceKeyDescription": "Поврзете се со API клуч на сервисна сметка од AAi Console.",
   "provider.connect.console.instructions":
@@ -1083,7 +1083,7 @@ export const dict = {
   "server.connect.link.unreachable":
     "{{url}} не е достапен. Проверете дали овој уред може да го достигне серверот, а потоа обидете се повторно.",
   "server.connect.link.legacy":
-    "Овој код за спарување е од постара верзија на OpenCode. Ажурирајте го OpenCode на серверот, а потоа повторно извршете opencode pair.",
+    "Овој код за спарување е од постара верзија на AAi. Ажурирајте го AAi на серверот, а потоа повторно извршете opencode pair.",
   "server.connect.camera.native":
     "Оваа страница не може да ја користи камерата преку HTTP. Залепете ја врската за спарување погоре.",
   "dialog.server.signedOut":

@@ -916,8 +916,8 @@ export const dict = {
   "provider.connect.breadcrumb.root": "Sambung",
   "provider.connect.breadcrumb.label": "Langkah sambungan",
   "provider.connect.methods.description": "Pilih cara untuk menyambungkan {{provider}}.",
-  "provider.connect.opencode.name": "OpenCode",
-  "provider.connect.opencode.freeName": "OpenCode Free",
+  "provider.connect.opencode.name": "AAi",
+  "provider.connect.opencode.freeName": "AAi Free",
   "provider.connect.console.retry": "Cuba lagi",
   "provider.connect.console.serviceKeyDescription":
     "Sambung menggunakan kunci API akaun perkhidmatan daripada AAi Console.",

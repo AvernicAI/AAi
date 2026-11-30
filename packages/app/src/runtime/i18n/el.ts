@@ -911,7 +911,7 @@ export const dict = {
   "palette.group.settings": "Ρυθμίσεις",
   "palette.session.location": "{{project}} · {{server}}",
   "dialog.provider.title": "Ενσωματώσεις",
-  "dialog.provider.description": "Συνδέστε υπηρεσίες ώστε να μπορεί να τις χρησιμοποιεί το OpenCode.",
+  "dialog.provider.description": "Συνδέστε υπηρεσίες ώστε να μπορεί να τις χρησιμοποιεί το AAi.",
   "dialog.provider.group.services": "Υπηρεσίες",
   "dialog.provider.environmentOnly": "Μόνο από το περιβάλλον",
   "dialog.provider.signInRequired": "Απαιτείται σύνδεση →",
@@ -938,8 +938,8 @@ export const dict = {
   "provider.connect.breadcrumb.root": "Σύνδεση",
   "provider.connect.breadcrumb.label": "Βήματα σύνδεσης",
   "provider.connect.methods.description": "Επιλέξτε πώς θα συνδέσετε το {{provider}}.",
-  "provider.connect.opencode.name": "OpenCode",
-  "provider.connect.opencode.freeName": "OpenCode Free",
+  "provider.connect.opencode.name": "AAi",
+  "provider.connect.opencode.freeName": "AAi Free",
   "provider.connect.console.retry": "Δοκιμάστε ξανά",
   "provider.connect.console.serviceKeyDescription":
     "Σύνδεση με κλειδί API λογαριασμού υπηρεσίας από το AAi Console.",
@@ -1103,7 +1103,7 @@ export const dict = {
   "server.connect.link.unreachable":
     "Δεν ήταν δυνατή η πρόσβαση στο {{url}}. Βεβαιωθείτε ότι αυτή η συσκευή μπορεί να φτάσει στον διακομιστή και δοκιμάστε ξανά.",
   "server.connect.link.legacy":
-    "Αυτός ο κωδικός ζευγοποίησης είναι από παλαιότερη έκδοση του OpenCode. Ενημερώστε το OpenCode στον διακομιστή και εκτελέστε ξανά opencode pair.",
+    "Αυτός ο κωδικός ζευγοποίησης είναι από παλαιότερη έκδοση του AAi. Ενημερώστε το AAi στον διακομιστή και εκτελέστε ξανά opencode pair.",
   "server.connect.camera.native":
     "Αυτή η σελίδα δεν μπορεί να χρησιμοποιήσει την κάμερα μέσω HTTP. Επικολλήστε τον σύνδεσμο ζευγοποίησης παραπάνω.",
   "dialog.server.signedOut":

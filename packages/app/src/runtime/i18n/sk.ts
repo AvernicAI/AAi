@@ -945,8 +945,8 @@ export const dict = {
   "provider.connect.breadcrumb.root": "Pripojiť",
   "provider.connect.breadcrumb.label": "Kroky pripojenia",
   "provider.connect.methods.description": "Vyberte, ako pripojiť {{provider}}.",
-  "provider.connect.opencode.name": "OpenCode",
-  "provider.connect.opencode.freeName": "OpenCode Free",
+  "provider.connect.opencode.name": "AAi",
+  "provider.connect.opencode.freeName": "AAi Free",
   "provider.connect.console.retry": "Skúsiť znova",
   "provider.connect.console.serviceKeyDescription": "Pripojte sa pomocou API kľúča servisného účtu z AAi Console.",
   "provider.connect.console.instructions":
@@ -1104,7 +1104,7 @@ export const dict = {
   "server.connect.link.unreachable":
     "Adresa {{url}} nie je dostupná. Skontrolujte, či sa toto zariadenie dostane k serveru, a skúste to znova.",
   "server.connect.link.legacy":
-    "Tento párovací kód pochádza zo staršej verzie OpenCode. Aktualizujte OpenCode na serveri a potom znova spustite opencode pair.",
+    "Tento párovací kód pochádza zo staršej verzie AAi. Aktualizujte AAi na serveri a potom znova spustite opencode pair.",
   "server.connect.camera.native": "Táto stránka nemôže cez HTTP používať kameru. Vložte párovací odkaz vyššie.",
   "dialog.server.signedOut":
     "Vaše prihlásenie k tomuto serveru už nie je platné. Vložte nový párovací odkaz alebo zadajte heslo servera.",

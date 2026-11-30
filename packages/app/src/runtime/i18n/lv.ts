@@ -935,8 +935,8 @@ export const dict = {
   "provider.connect.breadcrumb.root": "Savienot",
   "provider.connect.breadcrumb.label": "Savienošanas soļi",
   "provider.connect.methods.description": "Izvēlieties, kā savienot {{provider}}.",
-  "provider.connect.opencode.name": "OpenCode",
-  "provider.connect.opencode.freeName": "OpenCode Free",
+  "provider.connect.opencode.name": "AAi",
+  "provider.connect.opencode.freeName": "AAi Free",
   "provider.connect.console.retry": "Mēģināt vēlreiz",
   "provider.connect.console.serviceKeyDescription":
     "Savienot, izmantojot pakalpojuma konta API atslēgu no AAi Console.",

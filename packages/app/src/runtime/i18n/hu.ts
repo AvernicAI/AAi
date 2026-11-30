@@ -923,8 +923,8 @@ export const dict = {
   "provider.connect.breadcrumb.root": "Csatlakozás",
   "provider.connect.breadcrumb.label": "Csatlakozás lépései",
   "provider.connect.methods.description": "Válassza ki a(z) {{provider}} csatlakoztatásának módját.",
-  "provider.connect.opencode.name": "OpenCode",
-  "provider.connect.opencode.freeName": "OpenCode Free",
+  "provider.connect.opencode.name": "AAi",
+  "provider.connect.opencode.freeName": "AAi Free",
   "provider.connect.console.retry": "Próbálja újra",
   "provider.connect.console.serviceKeyDescription":
     "Csatlakozás az AAi Console-ból származó szolgáltatásfiók API-kulccsal.",

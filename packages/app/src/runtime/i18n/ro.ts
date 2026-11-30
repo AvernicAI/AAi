@@ -935,8 +935,8 @@ export const dict = {
   "provider.connect.breadcrumb.root": "Conectare",
   "provider.connect.breadcrumb.label": "Pașii conectării",
   "provider.connect.methods.description": "Alege cum să conectezi {{provider}}.",
-  "provider.connect.opencode.name": "OpenCode",
-  "provider.connect.opencode.freeName": "OpenCode Free",
+  "provider.connect.opencode.name": "AAi",
+  "provider.connect.opencode.freeName": "AAi Free",
   "provider.connect.console.retry": "Încearcă din nou",
   "provider.connect.console.serviceKeyDescription":
     "Conectează-te folosind o cheie API de cont de serviciu din AAi Console.",
@@ -1095,7 +1095,7 @@ export const dict = {
   "server.connect.link.unreachable":
     "{{url}} nu a putut fi accesat. Verifică dacă acest dispozitiv poate accesa serverul, apoi încearcă din nou.",
   "server.connect.link.legacy":
-    "Acest cod de asociere provine dintr-o versiune mai veche de OpenCode. Actualizează OpenCode pe server, apoi rulează din nou opencode pair.",
+    "Acest cod de asociere provine dintr-o versiune mai veche de AAi. Actualizează AAi pe server, apoi rulează din nou opencode pair.",
   "server.connect.camera.native":
     "Această pagină nu poate folosi camera prin HTTP. Lipește linkul de asociere mai sus.",
   "dialog.server.signedOut":

@@ -889,7 +889,7 @@ for (const delivery of ["steer", "queue"] as const) {
 
     await view.rows.getByText("second queued prompt", { exact: true }).click()
     await expect(view.input).toHaveText("second queued prompt")
-    await expect(view.composer.getByRole("img", { name: "shot.png" })).toBeVisible()
+    await expect(view.composer.getByRole("button", { name: "shot.png" })).toBeVisible()
     await expect(view.input).toBeFocused()
     await view.input.press("End")
     await view.input.pressSequentially(", edited")
@@ -1037,7 +1037,7 @@ test("Undo appends to an existing draft and restores inline attachments", async 
   await expect(view.rows).toHaveCount(0)
   await expect(view.input).toHaveText("my draft\n\nqueued with image")
   await expect(view.input).toBeFocused()
-  await expect(view.composer.getByRole("img", { name: "shot.png" })).toBeVisible()
+  await expect(view.composer.getByRole("button", { name: "shot.png" })).toBeVisible()
   expect(mock.changes).toEqual([{ inboxID: "inb_seed_1", action: "cancel" }])
 })
 

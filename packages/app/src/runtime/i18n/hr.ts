@@ -929,8 +929,8 @@ export const dict = {
   "provider.connect.breadcrumb.root": "Poveži",
   "provider.connect.breadcrumb.label": "Koraci povezivanja",
   "provider.connect.methods.description": "Odaberite način povezivanja za {{provider}}.",
-  "provider.connect.opencode.name": "OpenCode",
-  "provider.connect.opencode.freeName": "OpenCode Free",
+  "provider.connect.opencode.name": "AAi",
+  "provider.connect.opencode.freeName": "AAi Free",
   "provider.connect.console.retry": "Pokušaj ponovno",
   "provider.connect.console.serviceKeyDescription": "Povežite se API ključem servisnog računa iz AAi Consolea.",
   "provider.connect.console.instructions":
@@ -957,7 +957,7 @@ export const dict = {
   "provider.connect.models.description": "Odaberite model za početak. Model možete promijeniti u bilo kojem trenutku.",
   "provider.connect.models.available": "Dostupni modeli",
   "provider.connect.chatgptWelcome.title": "ChatGPT je povezan",
-  "provider.connect.chatgptWelcome.description": "Prihvatljivi zahtjevi u OpenCodeu mogu koristiti vaš ChatGPT plan.",
+  "provider.connect.chatgptWelcome.description": "Prihvatljivi zahtjevi u AAiu mogu koristiti vaš ChatGPT plan.",
   "provider.connect.chatgptWelcome.usage": "Upravljajte potrošnjom u postavkama ChatGPT-a",
   "provider.connect.chatgptWelcome.confirm": "Razumijem",
   "provider.connect.models.list": "Modeli dostupni od pružatelja {{provider}}",
@@ -1090,7 +1090,7 @@ export const dict = {
   "server.connect.link.unreachable":
     "Nije moguće pristupiti {{url}}. Provjerite može li ovaj uređaj pristupiti poslužitelju, a zatim pokušajte ponovno.",
   "server.connect.link.legacy":
-    "Ovaj kod za uparivanje potječe iz starije verzije OpenCodea. Ažurirajte AAi na poslužitelju, a zatim ponovno pokrenite opencode pair.",
+    "Ovaj kod za uparivanje potječe iz starije verzije AAia. Ažurirajte AAi na poslužitelju, a zatim ponovno pokrenite opencode pair.",
   "server.connect.camera.native":
     "Ova stranica ne može koristiti kameru preko HTTP-a. Zalijepite poveznicu za uparivanje iznad.",
   "dialog.server.signedOut":

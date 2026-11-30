@@ -943,8 +943,8 @@ export const dict = {
   "provider.connect.breadcrumb.root": "Connecta",
   "provider.connect.breadcrumb.label": "Passos de connexió",
   "provider.connect.methods.description": "Trieu com voleu connectar {{provider}}.",
-  "provider.connect.opencode.name": "OpenCode",
-  "provider.connect.opencode.freeName": "OpenCode Free",
+  "provider.connect.opencode.name": "AAi",
+  "provider.connect.opencode.freeName": "AAi Free",
   "provider.connect.console.retry": "Torna-ho a provar",
   "provider.connect.console.serviceKeyDescription":
     "Connecteu-vos amb una clau d'API d'un compte de servei d'AAi Console.",
@@ -1106,7 +1106,7 @@ export const dict = {
   "server.connect.link.unreachable":
     "No s'ha pogut accedir a {{url}}. Comproveu que aquest dispositiu pot accedir al servidor i torneu-ho a provar.",
   "server.connect.link.legacy":
-    "Aquest codi d'aparellament és d'una versió antiga d'OpenCode. Actualitzeu OpenCode al servidor i torneu a executar opencode pair.",
+    "Aquest codi d'aparellament és d'una versió antiga d'AAi. Actualitzeu AAi al servidor i torneu a executar opencode pair.",
   "server.connect.camera.native":
     "Aquesta pàgina no pot utilitzar la càmera per HTTP. Enganxeu l'enllaç d'aparellament a dalt.",
   "dialog.server.signedOut":

@@ -911,8 +911,8 @@ export const dict = {
   "provider.connect.breadcrumb.root": "Tengja",
   "provider.connect.breadcrumb.label": "Tengingarskref",
   "provider.connect.methods.description": "Veldu hvernig á að tengja {{provider}}.",
-  "provider.connect.opencode.name": "OpenCode",
-  "provider.connect.opencode.freeName": "OpenCode Free",
+  "provider.connect.opencode.name": "AAi",
+  "provider.connect.opencode.freeName": "AAi Free",
   "provider.connect.console.retry": "Reyna aftur",
   "provider.connect.console.serviceKeyDescription": "Tengjast með API-lykli þjónustureiknings frá AAi Console.",
   "provider.connect.console.instructions":
@@ -1066,7 +1066,7 @@ export const dict = {
   "server.connect.link.unreachable":
     "Ekki náðist samband við {{url}}. Athugaðu að þetta tæki nái sambandi við netþjóninn og reyndu svo aftur.",
   "server.connect.link.legacy":
-    "Þessi pörunarkóði er úr eldri útgáfu af OpenCode. Uppfærðu OpenCode á netþjóninum og keyrðu svo opencode pair aftur.",
+    "Þessi pörunarkóði er úr eldri útgáfu af AAi. Uppfærðu AAi á netþjóninum og keyrðu svo opencode pair aftur.",
   "server.connect.camera.native":
     "Þessi síða getur ekki notað myndavélina yfir HTTP. Límdu pörunartengilinn hér fyrir ofan.",
   "dialog.server.signedOut":

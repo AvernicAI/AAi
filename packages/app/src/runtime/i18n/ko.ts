@@ -81,7 +81,7 @@ export const dict = {
   "dialog.model.empty": "모델 결과 없음",
   "dialog.model.manage": "모델 관리",
   "dialog.model.manage.description": "모델 선택기에 표시할 모델 사용자 지정",
-  "dialog.model.unpaid.freeModels.title": "OpenCode에서 제공하는 무료 모델",
+  "dialog.model.unpaid.freeModels.title": "AAi에서 제공하는 무료 모델",
   "dialog.model.unpaid.addMore.title": "인기 공급자의 모델 추가",
   "dialog.model.unpaid.viewMoreProviders": "70개 이상의 공급자 더 보기",
   "dialog.provider.viewAll": "더 많은 공급자 보기",
@@ -847,17 +847,17 @@ export const dict = {
   "voice.failure.microphone": "통화하려면 마이크 접근 권한이 필요합니다.",
   "voice.failure.dropped": "통화 연결이 끊어졌습니다.",
   "voice.failure.connection": "통화를 연결할 수 없습니다.",
-  "desktop.microphoneUsage": "OpenCode는 음성 통화에 마이크를 사용합니다.",
+  "desktop.microphoneUsage": "AAi는 음성 통화에 마이크를 사용합니다.",
   "desktop.documentsFolderUsage":
-    "OpenCode는 사용자가 연 프로젝트와 그곳에서 실행한 명령을 위해 문서 폴더의 파일을 사용합니다.",
+    "AAi는 사용자가 연 프로젝트와 그곳에서 실행한 명령을 위해 문서 폴더의 파일을 사용합니다.",
   "desktop.desktopFolderUsage":
-    "OpenCode는 사용자가 연 프로젝트와 그곳에서 실행한 명령을 위해 데스크탑의 파일을 사용합니다.",
+    "AAi는 사용자가 연 프로젝트와 그곳에서 실행한 명령을 위해 데스크탑의 파일을 사용합니다.",
   "desktop.downloadsFolderUsage":
-    "OpenCode는 사용자가 연 프로젝트와 그곳에서 실행한 명령을 위해 다운로드 폴더의 파일을 사용합니다.",
+    "AAi는 사용자가 연 프로젝트와 그곳에서 실행한 명령을 위해 다운로드 폴더의 파일을 사용합니다.",
   "desktop.networkVolumesUsage":
-    "OpenCode는 사용자가 연 프로젝트와 그곳에서 실행한 명령을 위해 네트워크 볼륨의 파일을 사용합니다.",
+    "AAi는 사용자가 연 프로젝트와 그곳에서 실행한 명령을 위해 네트워크 볼륨의 파일을 사용합니다.",
   "desktop.removableVolumesUsage":
-    "OpenCode는 사용자가 연 프로젝트와 그곳에서 실행한 명령을 위해 이동식 볼륨의 파일을 사용합니다.",
+    "AAi는 사용자가 연 프로젝트와 그곳에서 실행한 명령을 위해 이동식 볼륨의 파일을 사용합니다.",
   "desktop.contextMenu.spellcheck": "맞춤법 검사",
   "desktop.contextMenu.spellcheckLanguages": "맞춤법 검사 언어",
   "session.location.unavailable": "세션 위치를 사용할 수 없음",
@@ -897,7 +897,7 @@ export const dict = {
   "palette.group.settings": "설정",
   "palette.session.location": "{{project}} · {{server}}",
   "dialog.provider.title": "통합",
-  "dialog.provider.description": "OpenCode가 사용할 수 있도록 서비스를 연결하세요.",
+  "dialog.provider.description": "AAi가 사용할 수 있도록 서비스를 연결하세요.",
   "dialog.provider.group.services": "서비스",
   "dialog.provider.environmentOnly": "환경 변수 전용",
   "dialog.provider.signInRequired": "로그인 필요 →",
@@ -924,8 +924,8 @@ export const dict = {
   "provider.connect.breadcrumb.root": "연결",
   "provider.connect.breadcrumb.label": "연결 단계",
   "provider.connect.methods.description": "{{provider}} 연결 방법을 선택하세요.",
-  "provider.connect.opencode.name": "OpenCode",
-  "provider.connect.opencode.freeName": "OpenCode Free",
+  "provider.connect.opencode.name": "AAi",
+  "provider.connect.opencode.freeName": "AAi Free",
   "provider.connect.console.retry": "다시 시도",
   "provider.connect.console.serviceKeyDescription": "AAi Console의 서비스 계정 API 키로 연결합니다.",
   "provider.connect.console.instructions":
@@ -947,7 +947,7 @@ export const dict = {
   "provider.connect.models.description": "시작할 모델을 선택하세요. 모델은 언제든지 바꿀 수 있습니다.",
   "provider.connect.models.available": "사용 가능한 모델",
   "provider.connect.chatgptWelcome.title": "ChatGPT 연결됨",
-  "provider.connect.chatgptWelcome.description": "OpenCode의 해당 요청에 ChatGPT 플랜을 사용할 수 있습니다.",
+  "provider.connect.chatgptWelcome.description": "AAi의 해당 요청에 ChatGPT 플랜을 사용할 수 있습니다.",
   "provider.connect.chatgptWelcome.usage": "ChatGPT 설정에서 사용량 관리",
   "provider.connect.chatgptWelcome.confirm": "확인",
   "provider.connect.models.list": "{{provider}}에서 사용 가능한 모델",
@@ -997,7 +997,7 @@ export const dict = {
   "provider.connect.oauth.browserFailed": "브라우저를 열 수 없습니다. 다시 시도하려면 “브라우저 열기”를 선택하세요.",
   "provider.connect.oauth.paste.toggle": "다른 기기에서 로그인하시나요?",
   "provider.connect.oauth.paste.description":
-    "브라우저가 OpenCode를 실행 중인 컴퓨터에 접근할 수 없다면 리디렉션된 URL을 붙여넣으세요.",
+    "브라우저가 AAi를 실행 중인 컴퓨터에 접근할 수 없다면 리디렉션된 URL을 붙여넣으세요.",
   "provider.connect.oauth.expired": "인증이 만료되었습니다",
   "model.details.input.text": "텍스트",
   "model.details.input.image": "이미지",
@@ -1034,7 +1034,7 @@ export const dict = {
   "dialog.mcp.signIn": "로그인",
   "dialog.mcp.signIn.open": "{{name}}에 로그인",
   "dialog.mcp.signIn.description":
-    "{{name}}에 로그인할 수 있도록 브라우저가 열립니다. 브라우저가 OpenCode를 실행 중인 컴퓨터에 접근할 수 없다면 리디렉션된 URL을 아래에 붙여넣으세요.",
+    "{{name}}에 로그인할 수 있도록 브라우저가 열립니다. 브라우저가 AAi를 실행 중인 컴퓨터에 접근할 수 없다면 리디렉션된 URL을 아래에 붙여넣으세요.",
   "dialog.mcp.signIn.syncFailed": "로그인했지만 {{name}}을(를) 새로 고칠 수 없습니다: {{error}}",
   "dialog.mcp.error.details": "MCP 서버: {{name}}\n상태: 실패\n구성: mcp.servers.{{name}}\n오류: {{error}}",
   "dialog.fork.search.empty": "메시지를 찾을 수 없습니다",
@@ -1074,7 +1074,7 @@ export const dict = {
   "server.connect.link.unreachable":
     "{{url}}에 연결할 수 없습니다. 이 기기에서 서버에 접근할 수 있는지 확인한 후 다시 시도하세요.",
   "server.connect.link.legacy":
-    "이 페어링 코드는 이전 버전의 OpenCode에서 생성되었습니다. 서버의 OpenCode를 업데이트한 후 opencode pair를 다시 실행하세요.",
+    "이 페어링 코드는 이전 버전의 AAi에서 생성되었습니다. 서버의 AAi를 업데이트한 후 opencode pair를 다시 실행하세요.",
   "server.connect.camera.native": "이 페이지는 HTTP에서 카메라를 사용할 수 없습니다. 위에 페어링 링크를 붙여넣으세요.",
   "dialog.server.signedOut":
     "이 서버의 로그인이 더 이상 유효하지 않습니다. 새 페어링 링크를 붙여넣거나 서버 비밀번호를 입력하세요.",
@@ -1095,7 +1095,7 @@ export const dict = {
   "home.sessions.load.timeout": "서버 응답 시간이 너무 오래 걸렸습니다",
   "tips.browse.title": "브라우저 제어",
   "tips.browse.description":
-    "OpenCode가 사용자의 탭, 로그인, 확장 프로그램을 그대로 사용해 브라우저에서 작업하게 하세요.",
+    "AAi가 사용자의 탭, 로그인, 확장 프로그램을 그대로 사용해 브라우저에서 작업하게 하세요.",
   "tips.browse.install": "설치",
   "tips.hex.title": "음성으로 입력하기",
   "tips.hex.description":
@@ -1282,7 +1282,7 @@ export const dict = {
     '스위치는 플러그인의 데스크톱 UI만 끕니다. 서버 부분을 끄려면 전역 opencode.json의 plugins에 "-<id>"를 추가하고, TUI 부분을 끄려면 cli.json의 plugins에 "-"와 해당 TUI 플러그인의 ID를 추가하세요.',
   "settings.about.copyVersionFailed": "버전을 복사하지 못했습니다",
   "settings.about.notices.title": "타사 고지",
-  "settings.about.notices.description": "OpenCode에는 다음 오픈 소스 소프트웨어가 포함되어 있습니다.",
+  "settings.about.notices.description": "AAi에는 다음 오픈 소스 소프트웨어가 포함되어 있습니다.",
   "settings.about.notices.license": "라이선스 전문",
   "settings.about.notices.fonts.title": "Office 미리보기의 글꼴",
   "settings.about.notices.fonts.description":
