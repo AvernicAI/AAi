@@ -2305,16 +2305,16 @@ test("providers: OpenCode Console signs in from its method list", async ({ page,
     .filter({ has: page.locator(".settings-provider-name", { hasText: /^OpenCode$/ }) })
     .getByRole("button", { name: "Connect", exact: true })
     .click()
-  const methods = page.getByRole("dialog", { name: "Connect OpenCode", exact: true })
+  const methods = page.getByRole("dialog", { name: "Connect AAi", exact: true })
   // The account sign-in leads, with the API key as the way out.
-  await expect(methods.locator('[data-action="console-sign-in"]')).toHaveText("Sign in with OpenCode")
+  await expect(methods.locator('[data-action="console-sign-in"]')).toHaveText("Sign in with AAi")
   await expect(methods.locator('[data-action="console-api-key"]')).toHaveText("Use an API key instead")
 
   const popup = page.waitForEvent("popup")
-  await methods.getByRole("button", { name: "Sign in with OpenCode", exact: true }).click()
+  await methods.getByRole("button", { name: "Sign in with AAi", exact: true }).click()
   await expect(await popup).toHaveURL(url)
 
-  const signIn = page.getByRole("dialog", { name: "Connect OpenCode", exact: true })
+  const signIn = page.getByRole("dialog", { name: "Connect AAi", exact: true })
   await expect(signIn.getByRole("group", { name: "Device code: ABCD-EFGH", exact: true })).toBeVisible()
   await expect(signIn.getByRole("button", { name: "Copy sign-in link", exact: true })).toBeVisible()
 })
@@ -2452,9 +2452,9 @@ test("providers: the free tier upsell opens OpenCode on its own, sized to its co
     .click()
 
   // Go connects through the OpenCode connection, so the upsell opens its sign-in.
-  const dialog = page.getByRole("dialog", { name: "Connect OpenCode", exact: true })
+  const dialog = page.getByRole("dialog", { name: "Connect AAi", exact: true })
   const container = page.locator('[data-slot="dialog-container"]')
-  await expect(dialog.locator('[data-action="console-sign-in"]')).toHaveText("Sign in with OpenCode")
+  await expect(dialog.locator('[data-action="console-sign-in"]')).toHaveText("Sign in with AAi")
   await expect(dialog.locator('[data-action="console-api-key"]')).toHaveText("Use an API key instead")
   // Nothing to go back to: the upsell opened the dialog straight on OpenCode.
   await expect(dialog.getByRole("navigation").getByRole("button")).toHaveCount(0)
@@ -2709,12 +2709,12 @@ test("providers: Back from a Console connection without models returns to its si
     .click()
   const dialog = connectDialog(page)
   const popup = page.waitForEvent("popup")
-  await dialog.getByRole("button", { name: "Sign in with OpenCode", exact: true }).click()
+  await dialog.getByRole("button", { name: "Sign in with AAi", exact: true }).click()
   await popup
-  await expect(page.getByRole("dialog").getByText("OpenCode connected", { exact: true })).toBeVisible()
+  await expect(page.getByRole("dialog").getByText("AAi connected", { exact: true })).toBeVisible()
 
-  await dialog.getByRole("navigation").getByRole("button", { name: "OpenCode", exact: true }).click()
-  await expect(dialog.locator('[data-action="console-sign-in"]')).toHaveText("Sign in with OpenCode")
+  await dialog.getByRole("navigation").getByRole("button", { name: "AAi", exact: true }).click()
+  await expect(dialog.locator('[data-action="console-sign-in"]')).toHaveText("Sign in with AAi")
 })
 
 test("providers: the account options rename and remove the active account", async ({ page }) => {
@@ -3049,7 +3049,7 @@ test("models: a Console provider picked on Providers opens its collapsed group, 
 
   const group = settings
     .locator('[data-component="settings-models-console"]')
-    .getByRole("button", { name: "OpenCode Anomaly", exact: true })
+    .getByRole("button", { name: "AAi Anomaly", exact: true })
 
   await settings.getByRole("tab", { name: "Models", exact: true }).click()
   await group.click()

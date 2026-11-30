@@ -148,7 +148,7 @@ export const dict = {
   "dialog.model.empty": "モデルが見つかりません",
   "dialog.model.manage": "モデルを管理",
   "dialog.model.manage.description": "モデルセレクターに表示するモデルをカスタマイズします。",
-  "dialog.model.unpaid.freeModels.title": "OpenCodeが提供する無料モデル",
+  "dialog.model.unpaid.freeModels.title": "AAiが提供する無料モデル",
   "dialog.model.unpaid.addMore.title": "人気のプロバイダーからモデルを追加",
   "dialog.model.unpaid.viewMoreProviders": "その他70以上のプロバイダーを見る",
   "dialog.provider.viewAll": "さらにプロバイダーを表示",
@@ -850,17 +850,17 @@ export const dict = {
   "voice.failure.microphone": "通話するにはマイクへのアクセスが必要です。",
   "voice.failure.dropped": "通話が切断されました。",
   "voice.failure.connection": "通話に接続できませんでした。",
-  "desktop.microphoneUsage": "OpenCodeは音声通話にマイクを使用します。",
+  "desktop.microphoneUsage": "AAiは音声通話にマイクを使用します。",
   "desktop.documentsFolderUsage":
-    "OpenCodeは、書類フォルダで開いたプロジェクトや実行したコマンドのために、そのフォルダ内のファイルを使用します。",
+    "AAiは、書類フォルダで開いたプロジェクトや実行したコマンドのために、そのフォルダ内のファイルを使用します。",
   "desktop.desktopFolderUsage":
-    "OpenCodeは、デスクトップで開いたプロジェクトや実行したコマンドのために、デスクトップ上のファイルを使用します。",
+    "AAiは、デスクトップで開いたプロジェクトや実行したコマンドのために、デスクトップ上のファイルを使用します。",
   "desktop.downloadsFolderUsage":
-    "OpenCodeは、ダウンロードフォルダで開いたプロジェクトや実行したコマンドのために、そのフォルダ内のファイルを使用します。",
+    "AAiは、ダウンロードフォルダで開いたプロジェクトや実行したコマンドのために、そのフォルダ内のファイルを使用します。",
   "desktop.networkVolumesUsage":
-    "OpenCodeは、ネットワークボリュームで開いたプロジェクトや実行したコマンドのために、そのボリューム上のファイルを使用します。",
+    "AAiは、ネットワークボリュームで開いたプロジェクトや実行したコマンドのために、そのボリューム上のファイルを使用します。",
   "desktop.removableVolumesUsage":
-    "OpenCodeは、リムーバブルボリュームで開いたプロジェクトや実行したコマンドのために、そのボリューム上のファイルを使用します。",
+    "AAiは、リムーバブルボリュームで開いたプロジェクトや実行したコマンドのために、そのボリューム上のファイルを使用します。",
   "desktop.contextMenu.spellcheck": "スペルチェック",
   "desktop.contextMenu.spellcheckLanguages": "スペルチェックの言語",
   "session.location.unavailable": "セッションの場所を利用できません",
@@ -900,7 +900,7 @@ export const dict = {
   "palette.group.settings": "設定",
   "palette.session.location": "{{project}} · {{server}}",
   "dialog.provider.title": "連携",
-  "dialog.provider.description": "OpenCodeが利用できるようにサービスを接続します。",
+  "dialog.provider.description": "AAiが利用できるようにサービスを接続します。",
   "dialog.provider.group.services": "サービス",
   "dialog.provider.environmentOnly": "環境変数のみ",
   "dialog.provider.signInRequired": "サインインが必要です →",
@@ -955,7 +955,7 @@ export const dict = {
   "provider.connect.models.description": "最初に使用するモデルを選択してください。モデルはいつでも切り替えられます。",
   "provider.connect.models.available": "利用可能なモデル",
   "provider.connect.chatgptWelcome.title": "ChatGPTが接続されました",
-  "provider.connect.chatgptWelcome.description": "OpenCodeの対象リクエストでChatGPTプランを利用できます。",
+  "provider.connect.chatgptWelcome.description": "AAiの対象リクエストでChatGPTプランを利用できます。",
   "provider.connect.chatgptWelcome.usage": "ChatGPTの設定で使用量を管理",
   "provider.connect.chatgptWelcome.confirm": "OK",
   "provider.connect.models.list": "{{provider}}で利用可能なモデル",
@@ -965,7 +965,7 @@ export const dict = {
   "provider.connect.chatgptUsageLimit.close": "閉じる",
   "provider.connect.console.refreshFailed":
     "アカウントは接続されましたが、モデルを読み込めませんでした。再試行してモデルを更新してください。",
-  "provider.connect.console.connected": "OpenCodeが接続されました",
+  "provider.connect.console.connected": "AAiが接続されました",
   "provider.connect.console.noModels":
     "アカウントは接続されましたが、このConsoleワークスペースには利用可能なモデルがありません。Consoleで設定を確認してから更新してください。",
   "provider.connect.console.modelsLoading": "モデルはまだ読み込み中です。更新してもう一度確認してください。",
@@ -973,7 +973,7 @@ export const dict = {
   "provider.connect.console.openingBrowser": "ブラウザーを開いています",
   "provider.connect.remote.label": "{{server}}上",
   "provider.connect.remote.description":
-    "OpenCodeの認証情報はこのサーバーに保存されます。モデルはこのサーバーを通じて利用可能になります。",
+    "AAiの認証情報はこのサーバーに保存されます。モデルはこのサーバーを通じて利用可能になります。",
   "provider.connect.claudeAgent.description":
     "Claudeプランまたは他のClaude Codeログインを使用します。先にClaude Codeをインストールしてサインインしてください。",
   "provider.connect.claudeAgent.install": "Claude Codeをインストール",
@@ -1007,7 +1007,7 @@ export const dict = {
     "ブラウザーを開けませんでした。「ブラウザーを開く」を選択して再試行してください。",
   "provider.connect.oauth.paste.toggle": "別のデバイスからサインインしますか？",
   "provider.connect.oauth.paste.description":
-    "ブラウザーからOpenCodeを実行しているマシンにアクセスできない場合は、リダイレクト先のURLを貼り付けてください。",
+    "ブラウザーからAAiを実行しているマシンにアクセスできない場合は、リダイレクト先のURLを貼り付けてください。",
   "provider.connect.oauth.expired": "認証の有効期限が切れました",
   "model.details.input.text": "テキスト",
   "model.details.input.image": "画像",
@@ -1044,7 +1044,7 @@ export const dict = {
   "dialog.mcp.signIn": "サインイン",
   "dialog.mcp.signIn.open": "{{name}}にサインイン",
   "dialog.mcp.signIn.description":
-    "ブラウザーが開き、{{name}}にサインインできます。ブラウザーからOpenCodeを実行しているマシンにアクセスできない場合は、リダイレクト先のURLを下に貼り付けてください。",
+    "ブラウザーが開き、{{name}}にサインインできます。ブラウザーからAAiを実行しているマシンにアクセスできない場合は、リダイレクト先のURLを下に貼り付けてください。",
   "dialog.mcp.signIn.syncFailed": "サインインしましたが、{{name}}を更新できませんでした: {{error}}",
   "dialog.mcp.error.details": "MCPサーバー: {{name}}\nステータス: 失敗\n設定: mcp.servers.{{name}}\nエラー: {{error}}",
   "dialog.fork.search.empty": "メッセージが見つかりません",
@@ -1086,7 +1086,7 @@ export const dict = {
   "server.connect.link.unreachable":
     "{{url}}にアクセスできませんでした。このデバイスからサーバーにアクセスできることを確認して、再試行してください。",
   "server.connect.link.legacy":
-    "このペアリングコードは古いバージョンのOpenCodeのものです。サーバーのOpenCodeを更新してから、もう一度 opencode pair を実行してください。",
+    "このペアリングコードは古いバージョンのAAiのものです。サーバーのAAiを更新してから、もう一度 opencode pair を実行してください。",
   "server.connect.camera.native":
     "このページではHTTP経由でカメラを使用できません。上にペアリングリンクを貼り付けてください。",
   "dialog.server.signedOut":
@@ -1107,7 +1107,7 @@ export const dict = {
   "home.sessions.load.failed": "セッションを読み込めませんでした",
   "home.sessions.load.timeout": "サーバーの応答に時間がかかりすぎました",
   "tips.browse.title": "ブラウザーを操作",
-  "tips.browse.description": "タブ、ログイン、拡張機能をそのまま使って、OpenCodeにブラウザーで作業させましょう。",
+  "tips.browse.description": "タブ、ログイン、拡張機能をそのまま使って、AAiにブラウザーで作業させましょう。",
   "tips.browse.install": "インストール",
   "tips.hex.title": "声で入力",
   "tips.hex.description":
@@ -1295,7 +1295,7 @@ export const dict = {
     'スイッチでオフになるのはプラグインのデスクトップUIのみです。サーバー部分をオフにするには、グローバルの opencode.json の plugins に "-<id>" を追加します。TUI部分をオフにするには、cli.json の plugins に "-" とそのTUIプラグインのIDを追加します。',
   "settings.about.copyVersionFailed": "バージョンをコピーできませんでした",
   "settings.about.notices.title": "サードパーティに関する通知",
-  "settings.about.notices.description": "OpenCodeには次のオープンソースソフトウェアが含まれています。",
+  "settings.about.notices.description": "AAiには次のオープンソースソフトウェアが含まれています。",
   "settings.about.notices.license": "ライセンス本文",
   "settings.about.notices.fonts.title": "Officeプレビューのフォント",
   "settings.about.notices.fonts.description":

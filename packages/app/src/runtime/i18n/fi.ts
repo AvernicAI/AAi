@@ -275,7 +275,7 @@ export const dict = {
   "dialog.model.empty": "Ei mallituloksia",
   "dialog.model.manage": "Hallitse malleja",
   "dialog.model.manage.description": "Mukauta, mitkä mallit näkyvät mallivalitsimessa.",
-  "dialog.model.unpaid.freeModels.title": "OpenCoden tarjoamat ilmaiset mallit",
+  "dialog.model.unpaid.freeModels.title": "AAin tarjoamat ilmaiset mallit",
   "dialog.model.unpaid.addMore.title": "Lisää malleja suosituilta palveluntarjoajilta",
   "dialog.model.unpaid.viewMoreProviders": "Katso yli 70 muuta palveluntarjoajaa",
   "dialog.provider.viewAll": "Näytä lisää palveluntarjoajia",
@@ -945,7 +945,7 @@ export const dict = {
   "provider.connect.models.description": "Valitse malli, jolla aloitat. Voit vaihtaa mallia milloin tahansa.",
   "provider.connect.models.available": "Saatavilla olevat mallit",
   "provider.connect.chatgptWelcome.title": "ChatGPT yhdistetty",
-  "provider.connect.chatgptWelcome.description": "Kelpoiset OpenCoden pyynnöt voivat käyttää ChatGPT-tilaustasi.",
+  "provider.connect.chatgptWelcome.description": "Kelpoiset AAin pyynnöt voivat käyttää ChatGPT-tilaustasi.",
   "provider.connect.chatgptWelcome.usage": "Hallitse käyttöä ChatGPT:n asetuksissa",
   "provider.connect.chatgptWelcome.confirm": "Selvä",
   "provider.connect.models.list": "Palveluntarjoajan {{provider}} mallit",
@@ -1073,7 +1073,7 @@ export const dict = {
   "server.connect.link.unreachable":
     "Osoitteeseen {{url}} ei saatu yhteyttä. Varmista, että tämä laite tavoittaa palvelimen, ja yritä uudelleen.",
   "server.connect.link.legacy":
-    "Tämä pariliitoskoodi on OpenCoden vanhemmasta versiosta. Päivitä AAi palvelimella ja suorita sitten opencode pair uudelleen.",
+    "Tämä pariliitoskoodi on AAin vanhemmasta versiosta. Päivitä AAi palvelimella ja suorita sitten opencode pair uudelleen.",
   "server.connect.camera.native":
     "Tämä sivu ei voi käyttää kameraa HTTP:n kautta. Liitä pariliitoslinkki yllä olevaan kenttään.",
   "dialog.server.signedOut":
@@ -1095,7 +1095,7 @@ export const dict = {
   "home.sessions.load.timeout": "Palvelin ei vastannut ajoissa",
   "tips.browse.title": "Ohjaa selaintasi",
   "tips.browse.description":
-    "Anna OpenCoden työskennellä selaimessasi välilehtiesi, kirjautumistesi ja laajennustesi kanssa.",
+    "Anna AAin työskennellä selaimessasi välilehtiesi, kirjautumistesi ja laajennustesi kanssa.",
   "tips.browse.install": "Asenna",
   "tips.hex.title": "Käytä ääntäsi",
   "tips.hex.description":
