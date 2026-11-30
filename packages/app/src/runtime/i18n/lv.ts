@@ -141,7 +141,7 @@ export const dict = {
   "dialog.model.empty": "Modeļi nav atrasti",
   "dialog.model.manage": "Pārvaldīt modeļus",
   "dialog.model.manage.description": "Pielāgojiet, kuri modeļi tiek rādīti modeļu atlasītājā.",
-  "dialog.model.unpaid.freeModels.title": "Bezmaksas modeļi no OpenCode",
+  "dialog.model.unpaid.freeModels.title": "Bezmaksas modeļi no AAi",
   "dialog.model.unpaid.addMore.title": "Pievienot vairāk modeļu no populāriem nodrošinātājiem",
   "dialog.model.unpaid.viewMoreProviders": "Skatīt vēl 70+ nodrošinātājus",
   "dialog.provider.viewAll": "Rādīt vairāk nodrošinātāju",
@@ -850,22 +850,22 @@ export const dict = {
   "voice.captions.hide": "Slēpt subtitrus",
   "voice.connecting": "Savienojas…",
   "voice.you": "Jūs:",
-  "voice.assistant": "OpenCode:",
+  "voice.assistant": "AAi:",
   "voice.failure.unavailable": "Balss zvaniem šajā serverī nepieciešama OpenAI API atslēga.",
   "voice.failure.microphone": "Lai zvanītu, nepieciešama piekļuve mikrofonam.",
   "voice.failure.dropped": "Zvans tika pārtraukts.",
   "voice.failure.connection": "Neizdevās savienot zvanu.",
-  "desktop.microphoneUsage": "OpenCode izmanto jūsu mikrofonu balss zvaniem.",
+  "desktop.microphoneUsage": "AAi izmanto jūsu mikrofonu balss zvaniem.",
   "desktop.documentsFolderUsage":
-    "OpenCode izmanto failus jūsu mapē Dokumenti projektiem, ko tur atverat, un komandām, ko tur izpildāt.",
+    "AAi izmanto failus jūsu mapē Dokumenti projektiem, ko tur atverat, un komandām, ko tur izpildāt.",
   "desktop.desktopFolderUsage":
-    "OpenCode izmanto failus jūsu darbvirsmā projektiem, ko tur atverat, un komandām, ko tur izpildāt.",
+    "AAi izmanto failus jūsu darbvirsmā projektiem, ko tur atverat, un komandām, ko tur izpildāt.",
   "desktop.downloadsFolderUsage":
-    "OpenCode izmanto failus jūsu mapē Lejupielādes projektiem, ko tur atverat, un komandām, ko tur izpildāt.",
+    "AAi izmanto failus jūsu mapē Lejupielādes projektiem, ko tur atverat, un komandām, ko tur izpildāt.",
   "desktop.networkVolumesUsage":
-    "OpenCode izmanto failus tīkla sējumos projektiem, ko tur atverat, un komandām, ko tur izpildāt.",
+    "AAi izmanto failus tīkla sējumos projektiem, ko tur atverat, un komandām, ko tur izpildāt.",
   "desktop.removableVolumesUsage":
-    "OpenCode izmanto failus noņemamos sējumos projektiem, ko tur atverat, un komandām, ko tur izpildāt.",
+    "AAi izmanto failus noņemamos sējumos projektiem, ko tur atverat, un komandām, ko tur izpildāt.",
   "desktop.contextMenu.spellcheck": "Pareizrakstības pārbaude",
   "desktop.contextMenu.spellcheckLanguages": "Pareizrakstības pārbaudes valodas",
   "session.location.unavailable": "Sesijas atrašanās vieta nav pieejama",
@@ -878,7 +878,7 @@ export const dict = {
   "session.location.moveFailed": "Neizdevās pārvietot sesiju",
   "server.thisComputer": "Šis dators",
   "command.provider.connect.description":
-    "Pierakstieties pakalpojumā OpenCode Go, OpenCode Console vai pie cita modeļu nodrošinātāja",
+    "Pierakstieties pakalpojumā AAi Go, AAi Console vai pie cita modeļu nodrošinātāja",
   "command.config.reload": "Pārlādēt konfigurāciju",
   "command.config.reload.description":
     "Pārlādēt aģentus, komandas, prasmes, MCP serverus un spraudņus no jūsu konfigurācijas",
@@ -886,7 +886,7 @@ export const dict = {
   "command.config.reload.done": "Konfigurācija pārlādēta",
   "command.config.reload.failed": "Neizdevās pārlādēt konfigurāciju",
   "command.usage.view": "Skatīt lietojumu",
-  "command.usage.view.description": "Skatiet savu OpenCode Go limitu un Console budžetus",
+  "command.usage.view.description": "Skatiet savu AAi Go limitu un Console budžetus",
   "command.session.branch.choose": "Izvēlēties bāzes zaru",
   "session.location.toggle": "Pārslēgt sesijas atrašanās vietu",
   "command.commands.search": "Meklēt komandas",
@@ -907,7 +907,7 @@ export const dict = {
   "palette.group.settings": "Iestatījumi",
   "palette.session.location": "{{project}} · {{server}}",
   "dialog.provider.title": "Integrācijas",
-  "dialog.provider.description": "Pievienojiet pakalpojumus, lai OpenCode varētu tos izmantot.",
+  "dialog.provider.description": "Pievienojiet pakalpojumus, lai AAi varētu tos izmantot.",
   "dialog.provider.group.services": "Pakalpojumi",
   "dialog.provider.environmentOnly": "Tikai no vides",
   "dialog.provider.signInRequired": "Nepieciešama pierakstīšanās →",
@@ -939,7 +939,7 @@ export const dict = {
   "provider.connect.opencode.freeName": "OpenCode Free",
   "provider.connect.console.retry": "Mēģināt vēlreiz",
   "provider.connect.console.serviceKeyDescription":
-    "Savienot, izmantojot pakalpojuma konta API atslēgu no OpenCode Console.",
+    "Savienot, izmantojot pakalpojuma konta API atslēgu no AAi Console.",
   "provider.connect.console.instructions":
     "Turpiniet pārlūkprogrammā. Pārliecinieties, ka tur redzamais kods sakrīt ar zemāk redzamo.",
   "provider.connect.console.deviceCode": "Ierīces kods",
@@ -964,7 +964,7 @@ export const dict = {
   "provider.connect.models.description": "Izvēlieties modeli, ar ko sākt. Modeļus varat mainīt jebkurā laikā.",
   "provider.connect.models.available": "Pieejamie modeļi",
   "provider.connect.chatgptWelcome.title": "ChatGPT savienots",
-  "provider.connect.chatgptWelcome.description": "Atbilstoši pieprasījumi OpenCode var izmantot jūsu ChatGPT plānu.",
+  "provider.connect.chatgptWelcome.description": "Atbilstoši pieprasījumi AAi var izmantot jūsu ChatGPT plānu.",
   "provider.connect.chatgptWelcome.usage": "Pārvaldiet lietojumu ChatGPT iestatījumos",
   "provider.connect.chatgptWelcome.confirm": "Sapratu",
   "provider.connect.models.list": "{{provider}} pieejamie modeļi",
@@ -974,7 +974,7 @@ export const dict = {
   "provider.connect.chatgptUsageLimit.close": "Aizvērt",
   "provider.connect.console.refreshFailed":
     "Jūsu konts ir savienots, bet neizdevās ielādēt modeļus. Mēģiniet vēlreiz, lai tos atsvaidzinātu.",
-  "provider.connect.console.connected": "OpenCode savienots",
+  "provider.connect.console.connected": "AAi savienots",
   "provider.connect.console.noModels":
     "Jūsu konts ir savienots, bet šajā Console darbvietā nav pieejamu modeļu. Pārbaudiet tās iestatījumus pakalpojumā Console un pēc tam atsvaidziniet.",
   "provider.connect.console.modelsLoading":
@@ -983,7 +983,7 @@ export const dict = {
   "provider.connect.console.openingBrowser": "Atver pārlūkprogrammu",
   "provider.connect.remote.label": "serverī {{server}}",
   "provider.connect.remote.description":
-    "Jūsu OpenCode akreditācijas dati tiks glabāti šajā serverī. Modeļi būs pieejami caur šo serveri.",
+    "Jūsu AAi akreditācijas dati tiks glabāti šajā serverī. Modeļi būs pieejami caur šo serveri.",
   "provider.connect.claudeAgent.description":
     "Izmantojiet savu Claude plānu vai citu Claude Code pierakstīšanos. Vispirms instalējiet Claude Code un pierakstieties.",
   "provider.connect.claudeAgent.install": "Instalēt Claude Code",
@@ -1017,7 +1017,7 @@ export const dict = {
     "Neizdevās atvērt pārlūkprogrammu. Izvēlieties “Atvērt pārlūkprogrammu”, lai mēģinātu vēlreiz.",
   "provider.connect.oauth.paste.toggle": "Pierakstāties no citas ierīces?",
   "provider.connect.oauth.paste.description":
-    "Ja pārlūkprogramma nevar sasniegt datoru, kurā darbojas OpenCode, ielīmējiet URL, uz kuru tā tika novirzīta.",
+    "Ja pārlūkprogramma nevar sasniegt datoru, kurā darbojas AAi, ielīmējiet URL, uz kuru tā tika novirzīta.",
   "provider.connect.oauth.expired": "Autorizācijas termiņš beidzies",
   "model.details.input.text": "Teksts",
   "model.details.input.image": "Attēls",
@@ -1054,7 +1054,7 @@ export const dict = {
   "dialog.mcp.signIn": "Pierakstīties",
   "dialog.mcp.signIn.open": "Pierakstīties pakalpojumā {{name}}",
   "dialog.mcp.signIn.description":
-    "Tiks atvērta pārlūkprogramma, lai jūs varētu pierakstīties pakalpojumā {{name}}. Ja tā nevar sasniegt datoru, kurā darbojas OpenCode, ielīmējiet zemāk URL, uz kuru tā tika novirzīta.",
+    "Tiks atvērta pārlūkprogramma, lai jūs varētu pierakstīties pakalpojumā {{name}}. Ja tā nevar sasniegt datoru, kurā darbojas AAi, ielīmējiet zemāk URL, uz kuru tā tika novirzīta.",
   "dialog.mcp.signIn.syncFailed": "Pierakstīšanās izdevās, bet neizdevās atsvaidzināt {{name}}: {{error}}",
   "dialog.mcp.error.details":
     "MCP serveris: {{name}}\nStatuss: neizdevās\nKonfigurācija: mcp.servers.{{name}}\nKļūda: {{error}}",
@@ -1096,7 +1096,7 @@ export const dict = {
   "server.connect.link.unreachable":
     "Nevarēja sasniegt {{url}}. Pārbaudiet, vai šī ierīce var sasniegt serveri, un mēģiniet vēlreiz.",
   "server.connect.link.legacy":
-    "Šis kods savienošanai pārī ir no vecākas OpenCode versijas. Atjauniniet OpenCode serverī un vēlreiz izpildiet opencode pair.",
+    "Šis kods savienošanai pārī ir no vecākas AAi versijas. Atjauniniet AAi serverī un vēlreiz izpildiet opencode pair.",
   "server.connect.camera.native":
     "Šī lapa nevar izmantot kameru caur HTTP. Ielīmējiet saiti savienošanai pārī augstāk.",
   "dialog.server.signedOut":
@@ -1119,7 +1119,7 @@ export const dict = {
   "home.sessions.load.timeout": "Serveris pārāk ilgi neatbildēja",
   "tips.browse.title": "Vadiet savu pārlūkprogrammu",
   "tips.browse.description":
-    "Ļaujiet OpenCode strādāt jūsu pārlūkprogrammā ar jūsu cilnēm, pierakstīšanās datiem un paplašinājumiem.",
+    "Ļaujiet AAi strādāt jūsu pārlūkprogrammā ar jūsu cilnēm, pierakstīšanās datiem un paplašinājumiem.",
   "tips.browse.install": "Instalēt",
   "tips.hex.title": "Izmantojiet savu balsi",
   "tips.hex.description":
@@ -1315,7 +1315,7 @@ export const dict = {
     'Slēdži izslēdz tikai spraudņa darbvirsmas saskarni. Pievienojiet "-<id>" sadaļai plugins savā globālajā opencode.json, lai izslēgtu tā servera daļu, vai "-" un tā TUI spraudņa ID sadaļai plugins failā cli.json, lai izslēgtu tā TUI daļu.',
   "settings.about.copyVersionFailed": "Neizdevās kopēt versiju",
   "settings.about.notices.title": "Trešo pušu paziņojumi",
-  "settings.about.notices.description": "OpenCode ietver šādu atvērtā koda programmatūru.",
+  "settings.about.notices.description": "AAi ietver šādu atvērtā koda programmatūru.",
   "settings.about.notices.license": "Licences teksts",
   "settings.about.notices.fonts.title": "Fonti Office priekšskatījumos",
   "settings.about.notices.fonts.description":
@@ -1358,7 +1358,7 @@ export const dict = {
   "settings.extensions.sources.loadFailed": "Neizdevās ielādēt paplašinājumu avotus",
   "settings.extensions.console.temporary":
     "Slēdži īslaicīgi kontrolē MCP savienojumus pašreizējam projektam, nevis jūsu Console preferences. Servera konfigurācijas izmaiņas var tos atkal savienot.",
-  "settings.extensions.console.replaced": "Aizstāj OpenCode Console",
+  "settings.extensions.console.replaced": "Aizstāj AAi Console",
   "settings.extensions.console.connect": "Savienot {{name}} pakalpojumā Console",
   "settings.extensions.console.manage": "Pārvaldīt {{name}} pakalpojumā Console",
   "project.settings.autoAccept.description": "Apstiprināt šī projekta atļauju pieprasījumus, nejautājot",
@@ -1437,8 +1437,8 @@ export const dict = {
   "lab.noControls": "Šai lapai nav vadīklu",
   "lab.grid": "Režģis",
   "usage.title": "Lietojums",
-  "usage.section.go": "OpenCode Go",
-  "usage.section.console": "OpenCode Console",
+  "usage.section.go": "AAi Go",
+  "usage.section.console": "AAi Console",
   "usage.workspace.fallback": "jūsu darbvieta",
   "usage.time": "{{date}} plkst. {{time}} ({{zone}})",
   "usage.go.rolling": "Slīdošais",
@@ -1502,8 +1502,8 @@ export const dict = {
   "usage.footer.budgetsReset": "Budžeti atiestatās {{time}}",
   "usage.footer.creditsOnly": "Izdevumus ierobežo tikai {{workspace}} kredīti",
   "usage.footer.details": "Skatīt detaļas",
-  "usage.signedOut.title": "Neesat pierakstījies pakalpojumā OpenCode Console",
-  "usage.signedOut.body": "Savienojiet OpenCode Console, lai redzētu savas darbvietas budžetus un Go lietojumu.",
+  "usage.signedOut.title": "Neesat pierakstījies pakalpojumā AAi Console",
+  "usage.signedOut.body": "Savienojiet AAi Console, lai redzētu savas darbvietas budžetus un Go lietojumu.",
   "usage.error": "Neizdevās ielādēt lietojuma limitus.",
   "usage.retry": "Mēģināt vēlreiz",
 }

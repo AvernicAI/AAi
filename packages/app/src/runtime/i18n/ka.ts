@@ -141,7 +141,7 @@ export const dict = {
   "dialog.model.empty": "მოდელის შედეგები არ არის",
   "dialog.model.manage": "მოდელების მართვა",
   "dialog.model.manage.description": "მოარგეთ რომელი მოდელები გამოჩნდება მოდელის ამომრჩეველში.",
-  "dialog.model.unpaid.freeModels.title": "უფასო მოდელები მოწოდებულია OpenCode",
+  "dialog.model.unpaid.freeModels.title": "უფასო მოდელები მოწოდებულია AAi",
   "dialog.model.unpaid.addMore.title": "დაამატე მეტი მოდელები პოპულარული პროვაიდერებისგან",
   "dialog.model.unpaid.viewMoreProviders": "იხილეთ 70+ სხვა პროვაიდერი",
   "dialog.provider.viewAll": "აჩვენე მეტი პროვაიდერი",
@@ -835,22 +835,22 @@ export const dict = {
   "voice.captions.hide": "სუბტიტრების დამალვა",
   "voice.connecting": "დაკავშირება…",
   "voice.you": "თქვენ:",
-  "voice.assistant": "OpenCode:",
+  "voice.assistant": "AAi:",
   "voice.failure.unavailable": "ხმოვან ზარებს ამ სერვერზე OpenAI API გასაღები სჭირდება.",
   "voice.failure.microphone": "ზარისთვის საჭიროა მიკროფონზე წვდომა.",
   "voice.failure.dropped": "ზარი გაითიშა.",
   "voice.failure.connection": "ზარის დაკავშირება ვერ მოხერხდა.",
-  "desktop.microphoneUsage": "OpenCode თქვენს მიკროფონს ხმოვანი ზარებისთვის იყენებს.",
+  "desktop.microphoneUsage": "AAi თქვენს მიკროფონს ხმოვანი ზარებისთვის იყენებს.",
   "desktop.documentsFolderUsage":
-    "OpenCode იყენებს ფაილებს თქვენს Documents საქაღალდეში იმ პროექტებისთვის, რომლებსაც ხსნით, და იქ გაშვებული ბრძანებებისთვის.",
+    "AAi იყენებს ფაილებს თქვენს Documents საქაღალდეში იმ პროექტებისთვის, რომლებსაც ხსნით, და იქ გაშვებული ბრძანებებისთვის.",
   "desktop.desktopFolderUsage":
-    "OpenCode იყენებს ფაილებს თქვენს სამუშაო მაგიდაზე იმ პროექტებისთვის, რომლებსაც ხსნით, და იქ გაშვებული ბრძანებებისთვის.",
+    "AAi იყენებს ფაილებს თქვენს სამუშაო მაგიდაზე იმ პროექტებისთვის, რომლებსაც ხსნით, და იქ გაშვებული ბრძანებებისთვის.",
   "desktop.downloadsFolderUsage":
-    "OpenCode იყენებს ფაილებს თქვენს Downloads საქაღალდეში იმ პროექტებისთვის, რომლებსაც ხსნით, და იქ გაშვებული ბრძანებებისთვის.",
+    "AAi იყენებს ფაილებს თქვენს Downloads საქაღალდეში იმ პროექტებისთვის, რომლებსაც ხსნით, და იქ გაშვებული ბრძანებებისთვის.",
   "desktop.networkVolumesUsage":
-    "OpenCode იყენებს ფაილებს ქსელურ დისკებზე იმ პროექტებისთვის, რომლებსაც ხსნით, და იქ გაშვებული ბრძანებებისთვის.",
+    "AAi იყენებს ფაილებს ქსელურ დისკებზე იმ პროექტებისთვის, რომლებსაც ხსნით, და იქ გაშვებული ბრძანებებისთვის.",
   "desktop.removableVolumesUsage":
-    "OpenCode იყენებს ფაილებს მოსახსნელ დისკებზე იმ პროექტებისთვის, რომლებსაც ხსნით, და იქ გაშვებული ბრძანებებისთვის.",
+    "AAi იყენებს ფაილებს მოსახსნელ დისკებზე იმ პროექტებისთვის, რომლებსაც ხსნით, და იქ გაშვებული ბრძანებებისთვის.",
   "desktop.contextMenu.spellcheck": "მართლწერის შემოწმება",
   "desktop.contextMenu.spellcheckLanguages": "მართლწერის შემოწმების ენები",
   "session.location.unavailable": "სესიის მდებარეობა მიუწვდომელია",
@@ -862,7 +862,7 @@ export const dict = {
   "session.location.moving": "სესია გადაიტანება…",
   "session.location.moveFailed": "სესიის გადატანა ვერ მოხერხდა",
   "server.thisComputer": "ეს კომპიუტერი",
-  "command.provider.connect.description": "შედით OpenCode Go-ში, OpenCode Console-ში ან სხვა მოდელის პროვაიდერთან",
+  "command.provider.connect.description": "შედით AAi Go-ში, AAi Console-ში ან სხვა მოდელის პროვაიდერთან",
   "command.config.reload": "კონფიგურაციის ხელახლა ჩატვირთვა",
   "command.config.reload.description":
     "აგენტების, ბრძანებების, უნარების, MCP სერვერებისა და დანამატების ხელახლა ჩატვირთვა კონფიგურაციიდან",
@@ -870,7 +870,7 @@ export const dict = {
   "command.config.reload.done": "კონფიგურაცია ხელახლა ჩაიტვირთა",
   "command.config.reload.failed": "კონფიგურაციის ხელახლა ჩატვირთვა ვერ მოხერხდა",
   "command.usage.view": "გამოყენების ნახვა",
-  "command.usage.view.description": "იხილეთ OpenCode Go-ს ლიმიტი და Console-ის ბიუჯეტები",
+  "command.usage.view.description": "იხილეთ AAi Go-ს ლიმიტი და Console-ის ბიუჯეტები",
   "command.session.branch.choose": "საბაზისო ბრენჩის არჩევა",
   "session.location.toggle": "სესიის მდებარეობის გადართვა",
   "command.commands.search": "ბრძანებების ძიება",
@@ -891,7 +891,7 @@ export const dict = {
   "palette.group.settings": "პარამეტრები",
   "palette.session.location": "{{project}} · {{server}}",
   "dialog.provider.title": "ინტეგრაციები",
-  "dialog.provider.description": "დააკავშირეთ სერვისები, რომ OpenCode-მა შეძლოს მათი გამოყენება.",
+  "dialog.provider.description": "დააკავშირეთ სერვისები, რომ AAi-მა შეძლოს მათი გამოყენება.",
   "dialog.provider.group.services": "სერვისები",
   "dialog.provider.environmentOnly": "მხოლოდ გარემო",
   "dialog.provider.signInRequired": "საჭიროა შესვლა →",
@@ -922,7 +922,7 @@ export const dict = {
   "provider.connect.opencode.freeName": "OpenCode Free",
   "provider.connect.console.retry": "ხელახლა ცდა",
   "provider.connect.console.serviceKeyDescription":
-    "დაკავშირება OpenCode Console-ის სერვისული ანგარიშის API გასაღებით.",
+    "დაკავშირება AAi Console-ის სერვისული ანგარიშის API გასაღებით.",
   "provider.connect.console.instructions":
     "გააგრძელეთ ბრაუზერში. დარწმუნდით, რომ იქ ნაჩვენები კოდი ემთხვევა ქვემოთ მოცემულს.",
   "provider.connect.console.deviceCode": "მოწყობილობის კოდი",
@@ -948,7 +948,7 @@ export const dict = {
   "provider.connect.models.available": "ხელმისაწვდომი მოდელები",
   "provider.connect.chatgptWelcome.title": "ChatGPT დაკავშირებულია",
   "provider.connect.chatgptWelcome.description":
-    "OpenCode-ში შესაბამის მოთხოვნებს შეუძლია თქვენი ChatGPT-ის გეგმის გამოყენება.",
+    "AAi-ში შესაბამის მოთხოვნებს შეუძლია თქვენი ChatGPT-ის გეგმის გამოყენება.",
   "provider.connect.chatgptWelcome.usage": "გამოყენების მართვა ChatGPT-ის პარამეტრებში",
   "provider.connect.chatgptWelcome.confirm": "გასაგებია",
   "provider.connect.models.list": "{{provider}}-ის ხელმისაწვდომი მოდელები",
@@ -958,7 +958,7 @@ export const dict = {
   "provider.connect.chatgptUsageLimit.close": "დახურვა",
   "provider.connect.console.refreshFailed":
     "თქვენი ანგარიში დაკავშირებულია, მაგრამ მოდელების ჩატვირთვა ვერ მოხერხდა. განსაახლებლად სცადეთ ხელახლა.",
-  "provider.connect.console.connected": "OpenCode დაკავშირებულია",
+  "provider.connect.console.connected": "AAi დაკავშირებულია",
   "provider.connect.console.noModels":
     "თქვენი ანგარიში დაკავშირებულია, მაგრამ Console-ის ამ სამუშაო სივრცეში ხელმისაწვდომი მოდელები არ არის. შეამოწმეთ მისი პარამეტრები Console-ში და განაახლეთ.",
   "provider.connect.console.modelsLoading": "თქვენი მოდელები ჯერ კიდევ იტვირთება. ხელახლა შესამოწმებლად განაახლეთ.",
@@ -966,7 +966,7 @@ export const dict = {
   "provider.connect.console.openingBrowser": "ბრაუზერი იხსნება",
   "provider.connect.remote.label": "{{server}}-ზე",
   "provider.connect.remote.description":
-    "თქვენი OpenCode-ის მონაცემები ამ სერვერზე შეინახება. მოდელები ხელმისაწვდომი იქნება ამ სერვერის მეშვეობით.",
+    "თქვენი AAi-ის მონაცემები ამ სერვერზე შეინახება. მოდელები ხელმისაწვდომი იქნება ამ სერვერის მეშვეობით.",
   "provider.connect.claudeAgent.description":
     "გამოიყენეთ თქვენი Claude-ის გეგმა ან სხვა Claude Code ანგარიში. ჯერ დააყენეთ Claude Code და შედით სისტემაში.",
   "provider.connect.claudeAgent.install": "Claude Code-ის დაყენება",
@@ -999,7 +999,7 @@ export const dict = {
   "provider.connect.oauth.browserFailed": "ბრაუზერის გახსნა ვერ მოხერხდა. ხელახლა საცდელად აირჩიეთ „ბრაუზერის გახსნა“.",
   "provider.connect.oauth.paste.toggle": "სხვა მოწყობილობიდან შედიხართ?",
   "provider.connect.oauth.paste.description":
-    "თუ ბრაუზერი ვერ უკავშირდება OpenCode-ის გამშვებ კომპიუტერს, ჩასვით URL, რომელზეც გადამისამართდა.",
+    "თუ ბრაუზერი ვერ უკავშირდება AAi-ის გამშვებ კომპიუტერს, ჩასვით URL, რომელზეც გადამისამართდა.",
   "provider.connect.oauth.expired": "ავტორიზაციას ვადა გაუვიდა",
   "model.details.input.text": "ტექსტი",
   "model.details.input.image": "სურათი",
@@ -1036,7 +1036,7 @@ export const dict = {
   "dialog.mcp.signIn": "შესვლა",
   "dialog.mcp.signIn.open": "შესვლა {{name}}-ში",
   "dialog.mcp.signIn.description":
-    "გაიხსნება ბრაუზერი, რომ შეხვიდეთ {{name}}-ში. თუ ის ვერ უკავშირდება OpenCode-ის გამშვებ კომპიუტერს, ქვემოთ ჩასვით URL, რომელზეც გადამისამართდა.",
+    "გაიხსნება ბრაუზერი, რომ შეხვიდეთ {{name}}-ში. თუ ის ვერ უკავშირდება AAi-ის გამშვებ კომპიუტერს, ქვემოთ ჩასვით URL, რომელზეც გადამისამართდა.",
   "dialog.mcp.signIn.syncFailed": "შესვლა შესრულდა, მაგრამ {{name}}-ის განახლება ვერ მოხერხდა: {{error}}",
   "dialog.mcp.error.details":
     "MCP სერვერი: {{name}}\nსტატუსი: ვერ შესრულდა\nკონფიგურაცია: mcp.servers.{{name}}\nშეცდომა: {{error}}",
@@ -1077,7 +1077,7 @@ export const dict = {
   "server.connect.link.unreachable":
     "{{url}}-თან დაკავშირება ვერ მოხერხდა. შეამოწმეთ, აქვს თუ არა ამ მოწყობილობას სერვერთან წვდომა, და სცადეთ ხელახლა.",
   "server.connect.link.legacy":
-    "ეს დაწყვილების კოდი OpenCode-ის ძველი ვერსიიდანაა. განაახლეთ OpenCode სერვერზე, შემდეგ ხელახლა გაუშვით opencode pair.",
+    "ეს დაწყვილების კოდი AAi-ის ძველი ვერსიიდანაა. განაახლეთ AAi სერვერზე, შემდეგ ხელახლა გაუშვით opencode pair.",
   "server.connect.camera.native": "ეს გვერდი HTTP-ით კამერას ვერ გამოიყენებს. ჩასვით დაწყვილების ბმული ზემოთ.",
   "dialog.server.signedOut":
     "ამ სერვერზე თქვენი შესვლა აღარ მოქმედებს. ჩასვით ახალი დაწყვილების ბმული ან შეიყვანეთ სერვერის პაროლი.",
@@ -1098,7 +1098,7 @@ export const dict = {
   "home.sessions.load.timeout": "სერვერმა პასუხს ძალიან დიდხანს მოანდომა",
   "tips.browse.title": "მართეთ თქვენი ბრაუზერი",
   "tips.browse.description":
-    "მიეცით OpenCode-ს საშუალება, იმუშაოს თქვენს ბრაუზერში თქვენი ჩანართებით, ანგარიშებითა და გაფართოებებით.",
+    "მიეცით AAi-ს საშუალება, იმუშაოს თქვენს ბრაუზერში თქვენი ჩანართებით, ანგარიშებითა და გაფართოებებით.",
   "tips.browse.install": "დაყენება",
   "tips.hex.title": "გამოიყენეთ ხმა",
   "tips.hex.description":
@@ -1285,7 +1285,7 @@ export const dict = {
     'გადამრთველები მხოლოდ დანამატის დესკტოპის ინტერფეისს გამორთავს. მისი სერვერული ნაწილის გამოსართავად დაამატეთ "-<id>" plugins-ში თქვენს გლობალურ opencode.json-ში, ხოლო TUI ნაწილის გამოსართავად დაამატეთ "-" და მისი TUI დანამატის ID plugins-ში cli.json-ში.',
   "settings.about.copyVersionFailed": "ვერსიის კოპირება ვერ მოხერხდა",
   "settings.about.notices.title": "მესამე მხარის შეტყობინებები",
-  "settings.about.notices.description": "OpenCode შეიცავს შემდეგ ღია კოდის პროგრამულ უზრუნველყოფას.",
+  "settings.about.notices.description": "AAi შეიცავს შემდეგ ღია კოდის პროგრამულ უზრუნველყოფას.",
   "settings.about.notices.license": "ლიცენზიის ტექსტი",
   "settings.about.notices.fonts.title": "შრიფტები Office-ის გადახედვებში",
   "settings.about.notices.fonts.description":
@@ -1327,7 +1327,7 @@ export const dict = {
   "settings.extensions.sources.loadFailed": "გაფართოებების წყაროების ჩატვირთვა ვერ მოხერხდა",
   "settings.extensions.console.temporary":
     "გადამრთველები დროებით მართავს MCP კავშირებს მიმდინარე პროექტისთვის და არა თქვენს Console-ის პარამეტრებს. სერვერის კონფიგურაციის ცვლილებებმა შეიძლება ისინი ხელახლა დააკავშიროს.",
-  "settings.extensions.console.replaced": "ანაცვლებს OpenCode Console-ს",
+  "settings.extensions.console.replaced": "ანაცვლებს AAi Console-ს",
   "settings.extensions.console.connect": "{{name}}-ის დაკავშირება Console-ში",
   "settings.extensions.console.manage": "{{name}}-ის მართვა Console-ში",
   "project.settings.autoAccept.description": "ამ პროექტის ნებართვის მოთხოვნების დამტკიცება შეკითხვის გარეშე",
@@ -1405,8 +1405,8 @@ export const dict = {
   "lab.noControls": "ამ გვერდს არ აქვს მართვის ელემენტები",
   "lab.grid": "ბადე",
   "usage.title": "გამოყენება",
-  "usage.section.go": "OpenCode Go",
-  "usage.section.console": "OpenCode Console",
+  "usage.section.go": "AAi Go",
+  "usage.section.console": "AAi Console",
   "usage.workspace.fallback": "თქვენი სამუშაო სივრცე",
   "usage.time": "{{date}}, {{time}} ({{zone}})",
   "usage.go.rolling": "მოძრავი",
@@ -1469,8 +1469,8 @@ export const dict = {
   "usage.footer.budgetsReset": "ბიუჯეტები განახლდება {{time}}",
   "usage.footer.creditsOnly": "ხარჯი შეზღუდულია მხოლოდ {{workspace}}-ის კრედიტებით",
   "usage.footer.details": "დეტალების ნახვა",
-  "usage.signedOut.title": "OpenCode Console-ში შესული არ ხართ",
-  "usage.signedOut.body": "დააკავშირეთ OpenCode Console, რომ ნახოთ სამუშაო სივრცის ბიუჯეტები და Go-ს გამოყენება.",
+  "usage.signedOut.title": "AAi Console-ში შესული არ ხართ",
+  "usage.signedOut.body": "დააკავშირეთ AAi Console, რომ ნახოთ სამუშაო სივრცის ბიუჯეტები და Go-ს გამოყენება.",
   "usage.error": "გამოყენების ლიმიტების ჩატვირთვა ვერ მოხერხდა.",
   "usage.retry": "ხელახლა ცდა",
 }

@@ -173,7 +173,7 @@ export const dict = {
   "dialog.model.manage": "Керувати моделями",
   "dialog.model.manage.description": "Налаштуйте, які моделі відображатимуться у виборі моделей.",
 
-  "dialog.model.unpaid.freeModels.title": "Безкоштовні моделі від OpenCode",
+  "dialog.model.unpaid.freeModels.title": "Безкоштовні моделі від AAi",
   "dialog.model.unpaid.addMore.title": "Додати більше моделей від популярних провайдерів",
   "dialog.model.unpaid.viewMoreProviders": "Переглянути ще понад 70 провайдерів",
 
@@ -916,22 +916,22 @@ export const dict = {
   "voice.captions.hide": "Приховати субтитри",
   "voice.connecting": "Підключення…",
   "voice.you": "Ви:",
-  "voice.assistant": "OpenCode:",
+  "voice.assistant": "AAi:",
   "voice.failure.unavailable": "Для голосових викликів на цьому сервері потрібен ключ API OpenAI.",
   "voice.failure.microphone": "Для виклику потрібен доступ до мікрофона.",
   "voice.failure.dropped": "Виклик перервано.",
   "voice.failure.connection": "Не вдалося встановити виклик.",
-  "desktop.microphoneUsage": "OpenCode використовує ваш мікрофон для голосових викликів.",
+  "desktop.microphoneUsage": "AAi використовує ваш мікрофон для голосових викликів.",
   "desktop.documentsFolderUsage":
-    "OpenCode використовує файли з папки «Документи» для проєктів, які ви відкриваєте, і команд, які ви там запускаєте.",
+    "AAi використовує файли з папки «Документи» для проєктів, які ви відкриваєте, і команд, які ви там запускаєте.",
   "desktop.desktopFolderUsage":
-    "OpenCode використовує файли на робочому столі для проєктів, які ви відкриваєте, і команд, які ви там запускаєте.",
+    "AAi використовує файли на робочому столі для проєктів, які ви відкриваєте, і команд, які ви там запускаєте.",
   "desktop.downloadsFolderUsage":
-    "OpenCode використовує файли з папки «Завантаження» для проєктів, які ви відкриваєте, і команд, які ви там запускаєте.",
+    "AAi використовує файли з папки «Завантаження» для проєктів, які ви відкриваєте, і команд, які ви там запускаєте.",
   "desktop.networkVolumesUsage":
-    "OpenCode використовує файли на мережевих томах для проєктів, які ви відкриваєте, і команд, які ви там запускаєте.",
+    "AAi використовує файли на мережевих томах для проєктів, які ви відкриваєте, і команд, які ви там запускаєте.",
   "desktop.removableVolumesUsage":
-    "OpenCode використовує файли на знімних томах для проєктів, які ви відкриваєте, і команд, які ви там запускаєте.",
+    "AAi використовує файли на знімних томах для проєктів, які ви відкриваєте, і команд, які ви там запускаєте.",
   "desktop.contextMenu.spellcheck": "Перевірка правопису",
   "desktop.contextMenu.spellcheckLanguages": "Мови перевірки правопису",
   "session.location.unavailable": "Розташування сесії недоступне",
@@ -943,7 +943,7 @@ export const dict = {
   "session.location.moving": "Переміщення сесії…",
   "session.location.moveFailed": "Не вдалося перемістити сесію",
   "server.thisComputer": "Цей комп’ютер",
-  "command.provider.connect.description": "Увійдіть в OpenCode Go, OpenCode Console або до іншого провайдера моделей",
+  "command.provider.connect.description": "Увійдіть в AAi Go, AAi Console або до іншого провайдера моделей",
   "command.config.reload": "Перезавантажити конфігурацію",
   "command.config.reload.description":
     "Перезавантажити агентів, команди, навички, сервери MCP і плагіни з вашої конфігурації",
@@ -951,7 +951,7 @@ export const dict = {
   "command.config.reload.done": "Конфігурацію перезавантажено",
   "command.config.reload.failed": "Не вдалося перезавантажити конфігурацію",
   "command.usage.view": "Переглянути використання",
-  "command.usage.view.description": "Переглянути ліміт OpenCode Go і бюджети Console",
+  "command.usage.view.description": "Переглянути ліміт AAi Go і бюджети Console",
   "command.session.branch.choose": "Вибрати базову гілку",
   "session.location.toggle": "Перемкнути розташування сесії",
   "command.commands.search": "Пошук команд",
@@ -972,7 +972,7 @@ export const dict = {
   "palette.group.settings": "Налаштування",
   "palette.session.location": "{{project}} · {{server}}",
   "dialog.provider.title": "Інтеграції",
-  "dialog.provider.description": "Підключіть сервіси, щоб OpenCode міг їх використовувати.",
+  "dialog.provider.description": "Підключіть сервіси, щоб AAi міг їх використовувати.",
   "dialog.provider.group.services": "Сервіси",
   "dialog.provider.environmentOnly": "Лише середовище",
   "dialog.provider.signInRequired": "Потрібно увійти →",
@@ -1005,7 +1005,7 @@ export const dict = {
   "provider.connect.opencode.freeName": "OpenCode Free",
   "provider.connect.console.retry": "Спробувати ще раз",
   "provider.connect.console.serviceKeyDescription":
-    "Підключіться за допомогою ключа API сервісного облікового запису з OpenCode Console.",
+    "Підключіться за допомогою ключа API сервісного облікового запису з AAi Console.",
   "provider.connect.console.instructions":
     "Продовжте у браузері. Переконайтеся, що показаний там код збігається з кодом нижче.",
   "provider.connect.console.deviceCode": "Код пристрою",
@@ -1030,7 +1030,7 @@ export const dict = {
   "provider.connect.models.available": "Доступні моделі",
   "provider.connect.chatgptWelcome.title": "ChatGPT підключено",
   "provider.connect.chatgptWelcome.description":
-    "Відповідні запити в OpenCode можуть використовувати ваш план ChatGPT.",
+    "Відповідні запити в AAi можуть використовувати ваш план ChatGPT.",
   "provider.connect.chatgptWelcome.usage": "Керуйте використанням у налаштуваннях ChatGPT",
   "provider.connect.chatgptWelcome.confirm": "Зрозуміло",
   "provider.connect.models.list": "Моделі, доступні від {{provider}}",
@@ -1040,7 +1040,7 @@ export const dict = {
   "provider.connect.chatgptUsageLimit.close": "Закрити",
   "provider.connect.console.refreshFailed":
     "Обліковий запис підключено, але не вдалося завантажити ваші моделі. Спробуйте оновити їх ще раз.",
-  "provider.connect.console.connected": "OpenCode підключено",
+  "provider.connect.console.connected": "AAi підключено",
   "provider.connect.console.noModels":
     "Обліковий запис підключено, але в цьому робочому просторі Console немає доступних моделей. Перевірте його налаштування в Console, потім оновіть.",
   "provider.connect.console.modelsLoading": "Ваші моделі ще завантажуються. Оновіть, щоб перевірити знову.",
@@ -1048,7 +1048,7 @@ export const dict = {
   "provider.connect.console.openingBrowser": "Відкриття браузера",
   "provider.connect.remote.label": "на {{server}}",
   "provider.connect.remote.description":
-    "Ваші облікові дані OpenCode зберігатимуться на цьому сервері. Моделі будуть доступні через цей сервер.",
+    "Ваші облікові дані AAi зберігатимуться на цьому сервері. Моделі будуть доступні через цей сервер.",
   "provider.connect.claudeAgent.description":
     "Використовуйте свій план Claude або інший вхід у Claude Code. Спершу встановіть Claude Code і увійдіть.",
   "provider.connect.claudeAgent.install": "Встановити Claude Code",
@@ -1082,7 +1082,7 @@ export const dict = {
     "Не вдалося відкрити браузер. Виберіть «Відкрити браузер», щоб спробувати ще раз.",
   "provider.connect.oauth.paste.toggle": "Входите з іншого пристрою?",
   "provider.connect.oauth.paste.description":
-    "Якщо браузер не може зв’язатися з машиною, на якій працює OpenCode, вставте URL, на який вас перенаправило.",
+    "Якщо браузер не може зв’язатися з машиною, на якій працює AAi, вставте URL, на який вас перенаправило.",
   "provider.connect.oauth.expired": "Термін дії авторизації минув",
   "model.details.input.text": "Текст",
   "model.details.input.image": "Зображення",
@@ -1119,7 +1119,7 @@ export const dict = {
   "dialog.mcp.signIn": "Увійти",
   "dialog.mcp.signIn.open": "Увійти в {{name}}",
   "dialog.mcp.signIn.description":
-    "Відкриється браузер, щоб ви могли увійти в {{name}}. Якщо він не може зв’язатися з машиною, на якій працює OpenCode, вставте нижче URL, на який вас перенаправило.",
+    "Відкриється браузер, щоб ви могли увійти в {{name}}. Якщо він не може зв’язатися з машиною, на якій працює AAi, вставте нижче URL, на який вас перенаправило.",
   "dialog.mcp.signIn.syncFailed": "Вхід виконано, але не вдалося оновити {{name}}: {{error}}",
   "dialog.mcp.error.details":
     "Сервер MCP: {{name}}\nСтатус: помилка\nКонфігурація: mcp.servers.{{name}}\nПомилка: {{error}}",
@@ -1183,7 +1183,7 @@ export const dict = {
   "home.sessions.load.timeout": "Сервер не відповідав занадто довго",
   "tips.browse.title": "Керуйте своїм браузером",
   "tips.browse.description":
-    "Дозвольте OpenCode працювати у вашому браузері з вашими вкладками, входами та розширеннями.",
+    "Дозвольте AAi працювати у вашому браузері з вашими вкладками, входами та розширеннями.",
   "tips.browse.install": "Встановити",
   "tips.hex.title": "Використовуйте голос",
   "tips.hex.description":
@@ -1387,7 +1387,7 @@ export const dict = {
     'Перемикачі вимикають лише інтерфейс плагіна в настільному застосунку. Щоб вимкнути його серверну частину, додайте "-<id>" до plugins у глобальному opencode.json, а щоб вимкнути частину TUI — додайте "-" та ID його TUI-плагіна до plugins у cli.json.',
   "settings.about.copyVersionFailed": "Не вдалося скопіювати версію",
   "settings.about.notices.title": "Ліцензії сторонніх компонентів",
-  "settings.about.notices.description": "OpenCode містить таке програмне забезпечення з відкритим кодом.",
+  "settings.about.notices.description": "AAi містить таке програмне забезпечення з відкритим кодом.",
   "settings.about.notices.license": "Текст ліцензії",
   "settings.about.notices.fonts.title": "Шрифти в попередньому перегляді Office",
   "settings.about.notices.fonts.description":
@@ -1431,7 +1431,7 @@ export const dict = {
   "settings.extensions.sources.loadFailed": "Не вдалося завантажити джерела розширень",
   "settings.extensions.console.temporary":
     "Перемикачі тимчасово керують підключеннями MCP для поточного проєкту, а не вашими налаштуваннями Console. Зміни конфігурації сервера можуть знову їх підключити.",
-  "settings.extensions.console.replaced": "Замінює OpenCode Console",
+  "settings.extensions.console.replaced": "Замінює AAi Console",
   "settings.extensions.console.connect": "Підключити {{name}} у Console",
   "settings.extensions.console.manage": "Керувати {{name}} у Console",
   "project.settings.autoAccept.description": "Схвалювати запити дозволів цього проєкту без запитання",
@@ -1515,8 +1515,8 @@ export const dict = {
   "lab.noControls": "Ця сторінка не має елементів керування",
   "lab.grid": "Сітка",
   "usage.title": "Використання",
-  "usage.section.go": "OpenCode Go",
-  "usage.section.console": "OpenCode Console",
+  "usage.section.go": "AAi Go",
+  "usage.section.console": "AAi Console",
   "usage.workspace.fallback": "ваш робочий простір",
   "usage.time": "{{date}} о {{time}} ({{zone}})",
   "usage.go.rolling": "Ковзний",
@@ -1581,8 +1581,8 @@ export const dict = {
   "usage.footer.budgetsReset": "Скидання бюджетів {{time}}",
   "usage.footer.creditsOnly": "Витрати обмежені лише кредитами {{workspace}}",
   "usage.footer.details": "Переглянути деталі",
-  "usage.signedOut.title": "Ви не увійшли в OpenCode Console",
-  "usage.signedOut.body": "Підключіть OpenCode Console, щоб бачити бюджети робочого простору та використання Go.",
+  "usage.signedOut.title": "Ви не увійшли в AAi Console",
+  "usage.signedOut.body": "Підключіть AAi Console, щоб бачити бюджети робочого простору та використання Go.",
   "usage.error": "Не вдалося завантажити ліміти використання.",
   "usage.retry": "Спробувати ще раз",
 }

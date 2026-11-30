@@ -24,8 +24,9 @@ import {
 import { OAuthMetadataSchema, OpenIdProviderDiscoveryMetadataSchema } from "@modelcontextprotocol/core"
 import { Cause, Clock, Data, Deferred, Duration, Effect, Exit, Option, Schema } from "effect"
 import { FetchHttpClient } from "effect/http"
-import type { RequestListener, Server, ServerResponse } from "node:http"
+import type { IncomingMessage, ServerResponse } from "node:http"
 import { Credential } from "../credential.js"
+import { OauthLoopback } from "../oauth/loopback.js"
 import { OauthCallbackPage } from "../oauth/page.js"
 import { OauthRedirect } from "../oauth/redirect.js"
 import type { Integration } from "../integration.js"
@@ -503,9 +504,7 @@ export const authorize = (input: {
     const redirectPath = redirect?.pathname ?? "/callback"
     const state = Buffer.from(crypto.getRandomValues(new Uint8Array(32))).toString("base64url")
 
-    // Lazy so runtimes without a loopback listener (workerd) never evaluate node:http.
-    const { createServer } = yield* Effect.promise(() => import("node:http"))
-    const receive: RequestListener = (request, response) => {
+    const handler = (request: IncomingMessage, response: ServerResponse) => {
       const url = new URL(request.url ?? "/", "http://127.0.0.1")
       if (url.pathname !== redirectPath) {
         response.writeHead(404).end("Not found")
@@ -550,29 +549,18 @@ export const authorize = (input: {
     // callback_port, else the port pinned by redirect_uri, else the port the earlier login's client was registered
     // with, else ephemeral; a mismatch strands the browser.
     const redirectPort = Number(redirect?.port) || undefined
-    const listen = (host: string, requestedPort: number) =>
-      Effect.acquireRelease(
-        Effect.callback<Server, Error>((resume) => {
-          const server = createServer(receive)
-          server.once("error", (error) => resume(Effect.fail(error)))
-          server.listen(requestedPort, host, () => resume(Effect.succeed(server)))
-        }),
-        (server) => Effect.sync(() => server.close()),
-      )
-    const host = redirect?.hostname === "[::1]" ? "::1" : "127.0.0.1"
     const pinned = oauth?.callback_port ?? redirectPort
     const reusable = pinned === undefined ? registeredPort(registeredClient, redirectPath) : undefined
-    // A port claimed by another process needs a fresh registration.
-    const server = yield* listen(host, pinned ?? reusable ?? 0).pipe(
-      Effect.catch((error) => (reusable === undefined ? Effect.fail(error) : listen(host, 0))),
-    )
-    const address = server.address()
-
-    if (!address || typeof address === "string") return yield* Effect.fail(new Error("No TCP address for OAuth callback"))
-    const port = address.port
-
-    // A localhost redirect can reach either loopback family, even when the server advertised IPv4.
-    if (!redirect || redirect.hostname === "localhost") yield* listen("::1", port).pipe(Effect.ignore)
+    // A reused port another process holds now falls back to an ephemeral one and a new registration.
+    const host = redirect?.hostname === "[::1]" ? "::1" : "127.0.0.1"
+    const { port } = yield* OauthLoopback.listenLoopback({
+      port: pinned ?? reusable ?? 0,
+      fallbackPort: pinned === undefined && reusable !== undefined ? 0 : undefined,
+      handler,
+      host,
+    })
+    if (!redirect || redirect.hostname === "localhost")
+      yield* OauthLoopback.listenLoopback({ port, host: "::1", handler }).pipe(Effect.ignore)
 
     // The server's 401 names where its resource metadata lives and which scopes it wants; without it
     // discovery can only guess the well-known path, which not every server layout answers.
@@ -679,16 +667,7 @@ export const authorize = (input: {
     yield* Deferred.await(code).pipe(
       Effect.flatMap((value) => {
         if (value.host === `localhost:${port}`) reached = "localhost"
-        const respond = (error?: string) =>
-          Effect.sync(() =>
-            value.response
-              ?.writeHead(error ? 400 : 200, { "Content-Type": "text/html" })
-              .end(
-                error
-                  ? OauthCallbackPage.error(error, { provider: input.name })
-                  : OauthCallbackPage.success({ provider: input.name }),
-              ),
-          )
+        const respond = (error?: string) => OauthLoopback.answer(value.response, input.name, error)
         return Effect.tryPromise({
           try: () =>
             auth(oauthProvider, {

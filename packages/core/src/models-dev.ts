@@ -1,4 +1,4 @@
-import { Cause, Context, Duration, Effect, Layer, Option, Result, Schedule, Schema, Semaphore } from "effect"
+import { Cause, Clock, Context, Duration, Effect, Layer, Option, Result, Schedule, Schema, Semaphore } from "effect"
 import { HttpClient, HttpClientError, HttpClientRequest, HttpClientResponse } from "effect/http"
 import { ConfigProvider } from "@opencode/schema/config/provider"
 import { MaxTokensField, MediaInput } from "@opencode/schema/model-compatibility"
@@ -217,7 +217,7 @@ const BUILDS_OWN_URL = new Set([
   "aisdk:watsonx-ai-provider",
 ])
 
-const normalize = Effect.fnUntraced(function* (catalog: Record<string, unknown>, recommended: boolean) {
+const normalize = Effect.fnUntraced(function* (catalog: Record<string, unknown>, speeds: boolean) {
   const failed: { readonly model: string; readonly issue: unknown }[] = []
   const unknown = new Set<string>()
   const source = isV1(catalog) ? toV2(catalog) : catalog
@@ -237,7 +237,7 @@ const normalize = Effect.fnUntraced(function* (catalog: Record<string, unknown>,
     if (!item || OPENAI_SUBSCRIPTIONS.includes(item.id)) return []
     const providerID = Provider.ID.make(item.id)
     // Vertex needs separate handling for location and Express Mode.
-    const prefer = recommended && providerID !== Provider.ID.googleVertex
+    const prefer = providerID !== Provider.ID.googleVertex
     const voices: VoiceModel[] = []
     const sources = Object.entries(item.models).flatMap(([key, value]) => {
       const decoded = decodeModel(value)
@@ -280,13 +280,14 @@ const normalize = Effect.fnUntraced(function* (catalog: Record<string, unknown>,
       const modes = entries(source.model.experimental?.modes, decodeMode)
       // Each service tier is a model of its own ("gpt-5.5-fast"), marked as a speed of this one. Only the request
       // code of an @opencode/ai package knows where a tier goes in the request.
-      const tiers = Provider.isAISDK(source.route.package)
-        ? []
-        : [...(source.model.capabilities.service_tier ?? [])].sort((a, b) => tierRank(a) - tierRank(b))
+      const tiers =
+        speeds && !Provider.isAISDK(source.route.package)
+          ? [...(source.model.capabilities.service_tier ?? [])].sort((a, b) => tierRank(a) - tierRank(b))
+          : []
       const speed = (name: string, tier: string) => ({
         name: `${source.model.name} ${name.charAt(0).toUpperCase()}${name.slice(1)}`,
         variants,
-        speed: { base: id, id: name, faster: !SLOWER.has(tier) },
+        ...(speeds ? { speed: { base: id, id: name, faster: !SLOWER.has(tier) } } : {}),
       })
       return [
         { ...base, variants },
@@ -675,7 +676,8 @@ function modelInfo(
 export { Event } from "@opencode/schema/models-dev"
 
 export interface Interface {
-  readonly get: (recommended?: boolean) => Effect.Effect<readonly Snapshot[]>
+  /** `speeds` also lists each of a model's service tiers as a model of its own, marked as a speed of it. */
+  readonly get: (speeds?: boolean) => Effect.Effect<readonly Snapshot[]>
   readonly refresh: (force?: boolean) => Effect.Effect<void>
 }
 
@@ -689,27 +691,22 @@ export type Options = typeof Options.Type
 
 export class Service extends Context.Service<Service, Interface>()("@opencode/ModelsDev") {}
 
-const CatalogJson = Schema.fromJsonString(Schema.Record(Schema.String, Schema.Unknown))
+const Catalog = Schema.Record(Schema.String, Schema.Unknown)
+const CatalogJson = Schema.fromJsonString(Catalog)
 const decodeCatalog = (text: string) => Schema.decodeUnknownEffect(CatalogJson)(text)
-const Cache = Schema.Struct({
-  updatedAt: Schema.Number,
-  // Digest of the raw body, persisted so refresh() can skip republishing a
-  // byte-identical catalog. Optional for entries written before it existed.
-  digest: Schema.optional(Schema.String),
-  body: CatalogJson,
-})
 const CacheMeta = Schema.Struct({
   updatedAt: Schema.Number,
   digest: Schema.optional(Schema.String),
   etag: Schema.optional(Schema.String),
 })
+const Cache = Schema.Struct({ ...CacheMeta.fields, body: CatalogJson })
 const defaultSource = "https://models.opencode.ai"
 
 // The experimental v2 API, limited to the model types opencode keeps, with the hidden OpenAI subscription lists included.
 export const catalogPath = `/experimental/v2.0/api.json?type=${TYPES.join(",")}&include=${OPENAI_SUBSCRIPTIONS.join(",")}`
 
-export const decodeSnapshot = (text: string, recommended = false) =>
-  decodeCatalog(text).pipe(Effect.flatMap((catalog) => normalize(catalog, recommended)))
+export const decodeSnapshot = (text: string, speeds = false) =>
+  decodeCatalog(text).pipe(Effect.flatMap((catalog) => normalize(catalog, speeds)))
 
 // Bundled snapshot of the catalog at `catalogPath`, committed at
 // packages/core/src/models-dev/snapshot.txt and refreshed via
@@ -719,26 +716,28 @@ export const decodeSnapshot = (text: string, recommended = false) =>
 // host many runtimes (Cloudflare colocates Durable Object instances), so
 // per-runtime decoding would multiply the cost.
 const bundledCache = new Map<boolean, readonly Snapshot[]>()
-const bundledSnapshot = (recommended: boolean) =>
+const bundledSnapshot = (speeds: boolean) =>
   Effect.suspend(() => {
-    const cached = bundledCache.get(recommended)
+    const cached = bundledCache.get(speeds)
     return cached
       ? Effect.succeed(cached)
-      : decodeSnapshot(snapshotText, recommended).pipe(
-          Effect.tap((snapshot) => Effect.sync(() => bundledCache.set(recommended, snapshot))),
+      : decodeSnapshot(snapshotText, speeds).pipe(
+          Effect.tap((snapshot) => Effect.sync(() => bundledCache.set(speeds, snapshot))),
         )
   })
 
 // Versioned so an entry cached for another catalog query is never read: v1 was the v1 API, v2 had no realtime models,
 // v3 no embedding or transcription models.
-function cacheKey(source: string) {
-  if (source === defaultSource) return "models-dev:v4:catalog"
-  return `models-dev:v4:catalog:${Hash.fast(source)}`
-}
+const cacheKey = (source: string) =>
+  source === defaultSource ? "models-dev:v4:catalog" : `models-dev:v4:catalog:${Hash.fast(source)}`
 
-export function bodyDigest(text: string) {
-  return Hash.sha256(text)
-}
+export const bodyDigest = (text: string) => Hash.sha256(text)
+
+const metaEntry = (updatedAt: number, digest?: string, etag?: string): typeof CacheMeta.Type => ({
+  updatedAt,
+  ...(digest ? { digest } : {}),
+  ...(etag ? { etag } : {}),
+})
 
 export const layer = (options?: Options) =>
   Layer.effect(
@@ -758,11 +757,13 @@ export const layer = (options?: Options) =>
 
       const source = options?.url || defaultSource
       const fetch = options?.fetch ?? true
+      const useKV = !options?.file
       const userAgent = App.useragent(app)
       const key = cacheKey(source)
       const metaKey = `${key}:meta`
       const ttl = Duration.minutes(5)
       const lock = Semaphore.makeUnsafe(1)
+
       // Free the multi-MB rows cached under earlier keys.
       yield* Effect.forEach(
         ["models-dev:", "models-dev:v2:", "models-dev:v3:"].map((prefix) => key.replace("models-dev:v4:", prefix)),
@@ -770,141 +771,155 @@ export const layer = (options?: Options) =>
         { discard: true },
       )
 
+      // Hand a refreshed catalog straight to populate() without rereading KV, and
+      // keep working when KV rejects the payload (e.g. DO SQLite row limits).
+      // `populated` resets each refresh so retired flag slots don't retain `pending`.
+      const populated = new Set<boolean>()
+      const memory: {
+        pending?: { catalog: Record<string, unknown>; remaining: Set<boolean> }
+        meta?: typeof CacheMeta.Type
+      } = {}
+
       const loadFromCache = Effect.fnUntraced(function* () {
+        if (!useKV) return
         const value = yield* kv.get(key)
         const cached = Schema.decodeUnknownOption(Cache)(value)
-        if (Option.isSome(cached))
-          return {
-            catalog: cached.value.body,
-            updatedAt: cached.value.updatedAt,
-            digest: cached.value.digest,
-          }
+        if (Option.isSome(cached)) return cached.value.body
         if (value === undefined) return
         yield* kv.remove(key)
         yield* kv.remove(metaKey)
       })
 
-      const fetchPath = (path: string, etag?: string) =>
-        HttpClientRequest.get(`${source}${path}`).pipe(
-          HttpClientRequest.setHeader("User-Agent", userAgent),
-          HttpClientRequest.setHeaders(etag ? { "If-None-Match": etag } : {}),
-          http.execute,
-          Effect.flatMap((res) =>
-            etag && res.status === 304
-              ? Effect.undefined
-              : HttpClientResponse.filterStatusOk(res).pipe(
-                  Effect.flatMap((ok) => Effect.map(ok.text, (text) => ({ text, etag: ok.headers.etag }))),
-                ),
-          ),
-          Effect.timeout("10 seconds"),
-        )
-
       const fetchApi = Effect.fn("ModelsDev.fetchApi")(function* (etag?: string) {
-        return yield* fetchPath(catalogPath, etag).pipe(
+        const request = (path: string) =>
+          HttpClientRequest.get(`${source}${path}`).pipe(
+            HttpClientRequest.setHeader("User-Agent", userAgent),
+            HttpClientRequest.setHeaders(etag ? { "If-None-Match": etag } : {}),
+            http.execute,
+            Effect.flatMap((res) =>
+              etag && res.status === 304
+                ? Effect.undefined
+                : HttpClientResponse.filterStatusOk(res).pipe(
+                    Effect.flatMap((ok) => Effect.map(ok.text, (text) => ({ text, etag: ok.headers.etag }))),
+                  ),
+            ),
+            Effect.timeout("10 seconds"),
+          )
+        return yield* request(catalogPath).pipe(
           // A custom mirror may only serve the v1 catalog, which is converted when decoded.
           Effect.catchIf(
             (error) =>
               source !== defaultSource && HttpClientError.isHttpClientError(error) && error.response?.status === 404,
-            () => fetchPath("/api.json", etag),
+            () => request("/api.json"),
           ),
         )
       })
 
-      const loadFromFile = options?.file
-        ? fs.readJson(options.file).pipe(
-            Effect.flatMap((input) => Schema.decodeUnknownEffect(Schema.Record(Schema.String, Schema.Unknown))(input)),
-            Effect.orElseSucceed(() => undefined),
-          )
-        : Effect.undefined
+      const tryKV = <A>(message: string, effect: Effect.Effect<A>) =>
+        effect.pipe(
+          Effect.as(true),
+          Effect.catchCauseIf(
+            (cause) => !Cause.hasInterruptsOnly(cause),
+            (cause) => Effect.logWarning(message, { cause }).pipe(Effect.as(false)),
+          ),
+        )
 
-      const writeMeta = (updatedAt: number, digest: string | undefined, etag: string | undefined) =>
-        kv.set(metaKey, { updatedAt, ...(digest ? { digest } : {}), ...(etag ? { etag } : {}) })
-
-      // Best-effort: a cache-write failure must never kill catalog
-      // population. The payload has outgrown some KV backends' per-value
-      // limits (Durable Object SQLite caps values at 2 MB and the catalog
-      // passed it in Aug 2026); a boot without a cache hit just refetches.
+      // Best-effort: a cache-write failure must never kill catalog population
+      // (Durable Object SQLite caps values below the full catalog size); a boot
+      // without a cache hit just refetches.
       const writeCache = Effect.fn("ModelsDev.writeCache")(function* (
         text: string,
         etag: string | undefined,
         digest = bodyDigest(text),
       ) {
-        const updatedAt = Date.now()
-        yield* kv.set(key, { updatedAt, digest, body: text }).pipe(
-          Effect.andThen(writeMeta(updatedAt, digest, etag)),
-          Effect.catchCauseIf(
-            (cause) => !Cause.hasInterruptsOnly(cause),
-            (cause) => Effect.logWarning("Failed to cache models.dev catalog", { cause }),
-          ),
+        const entry = metaEntry(yield* Clock.currentTimeMillis, digest, etag)
+        const ok = yield* tryKV(
+          "Failed to cache models.dev catalog",
+          kv.set(key, { updatedAt: entry.updatedAt, digest, body: text }).pipe(Effect.andThen(kv.set(metaKey, entry))),
         )
+        memory.meta = ok ? undefined : entry
       })
 
-      const fetchAndWrite = Effect.fn("ModelsDev.fetchAndWrite")(function* () {
-        const response = yield* fetchApi()
-        if (!response) return {}
-        const catalog = yield* decodeCatalog(response.text)
-        yield* writeCache(response.text, response.etag)
-        return catalog
-      })
-
-      const populate = Effect.fn("ModelsDev.populate")(function* (recommended: boolean) {
-        const fromFile = yield* loadFromFile
-        if (fromFile) return yield* normalize(fromFile, recommended)
-        const cached = options?.file ? undefined : yield* loadFromCache()
-        if (cached) return yield* normalize(cached.catalog, recommended)
-        // The bundled snapshot is the boot-time floor until the periodic fetch refreshes it.
-        const bundled = options?.snapshot === false ? undefined : yield* bundledSnapshot(recommended)
+      const populate = Effect.fn("ModelsDev.populate")(function* (speeds: boolean) {
+        populated.add(speeds)
+        const fromFile = options?.file
+          ? yield* fs.readJson(options.file).pipe(
+              Effect.flatMap(Schema.decodeUnknownEffect(Catalog)),
+              Effect.orElseSucceed(() => undefined),
+            )
+          : undefined
+        if (fromFile) return yield* normalize(fromFile, speeds)
+        if (useKV && memory.pending) {
+          const pending = memory.pending
+          pending.remaining.delete(speeds)
+          if (pending.remaining.size === 0) memory.pending = undefined
+          return yield* normalize(pending.catalog, speeds)
+        }
+        const cached = yield* loadFromCache()
+        if (cached) return yield* normalize(cached, speeds)
+        const bundled = options?.snapshot === false ? undefined : yield* bundledSnapshot(speeds)
         if (bundled) return bundled
         if (!fetch) return []
         const catalog = yield* lock.withPermit(
           Effect.gen(function* () {
-            const stored = options?.file ? undefined : yield* loadFromCache()
-            if (stored) return stored.catalog
-            return yield* fetchAndWrite()
+            const stored = (useKV ? memory.pending?.catalog : undefined) ?? (yield* loadFromCache())
+            if (stored) return stored
+            const response = yield* fetchApi()
+            if (!response) return {}
+            const decoded = yield* decodeCatalog(response.text)
+            yield* writeCache(response.text, response.etag)
+            return decoded
           }),
         )
-        return yield* normalize(catalog, recommended)
+        return yield* normalize(catalog, speeds)
       }, Effect.orDie)
 
-      const caches = yield* Effect.forEach([false, true], (recommended) =>
-        Effect.cachedInvalidateWithTTL(populate(recommended), Duration.infinity),
+      const caches = yield* Effect.forEach([false, true], (speeds) =>
+        Effect.cachedInvalidateWithTTL(populate(speeds), Duration.infinity),
       )
-      const get = (recommended = false) => caches[Number(recommended)][0]
+      const get = (speeds = false) => caches[Number(speeds)][0]
 
       const refresh = Effect.fn("ModelsDev.refresh")(function* (force = false) {
         yield* lock
           .withPermit(
             Effect.gen(function* () {
-              const stored = Option.getOrUndefined(
-                Schema.decodeUnknownOption(CacheMeta)((yield* kv.get(metaKey)) ?? (yield* kv.get(key))),
-              )
-              if (!force && stored && Date.now() - stored.updatedAt < Duration.toMillis(ttl)) return
+              const stored =
+                memory.meta ??
+                Option.getOrUndefined(
+                  Schema.decodeUnknownOption(CacheMeta)((yield* kv.get(metaKey)) ?? (yield* kv.get(key))),
+                )
+              if (!force && stored && (yield* Clock.currentTimeMillis) - stored.updatedAt < Duration.toMillis(ttl))
+                return
               const response = yield* fetchApi(force ? undefined : stored?.etag)
               const digest = response && bodyDigest(response.text)
-              // models.dev rarely changes between polls; skip invalidation and
-              // the Refreshed event for a byte-identical body so downstream
-              // provider/model update listeners stay quiet.
+              // Skip invalidation and Refreshed for a byte-identical or 304 response.
               if (!force && stored && (!response || stored.digest === digest)) {
-                yield* writeMeta(Date.now(), stored.digest, response?.etag ?? stored.etag)
+                memory.pending = undefined
+                const entry = metaEntry(yield* Clock.currentTimeMillis, stored.digest, response?.etag ?? stored.etag)
+                if (memory.meta) {
+                  memory.meta = entry
+                  return
+                }
+                yield* tryKV("Failed to cache models.dev metadata", kv.set(metaKey, entry))
                 return
               }
               if (!response) return
-              yield* decodeCatalog(response.text)
+              const catalog = yield* decodeCatalog(response.text)
               yield* writeCache(response.text, response.etag, digest)
+              memory.pending = { catalog, remaining: new Set(populated) }
+              populated.clear()
               yield* Effect.forEach(caches, ([, invalidate]) => invalidate, { discard: true })
               yield* bus.publish(ModelsDev.Event.Refreshed, {}, { global: true })
             }),
           )
           .pipe(
-            Effect.tapCause((cause) => Effect.logError("Failed to fetch models.dev", { cause: cause })),
+            Effect.tapCause((cause) => Effect.logError("Failed to fetch models.dev", { cause })),
             Effect.ignore,
           )
       })
 
-      if (fetch && !process.argv.includes("--get-yargs-completions")) {
-        // Schedule.spaced runs the effect once, then waits between completions.
+      if (fetch && !process.argv.includes("--get-yargs-completions"))
         yield* Effect.forkScoped(refresh().pipe(Effect.repeat(Schedule.spaced(ttl)), Effect.ignore))
-      }
 
       return Service.of({ get, refresh })
     }),

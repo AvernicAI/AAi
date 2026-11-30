@@ -143,7 +143,7 @@ export const dict = {
   "dialog.model.empty": "ບໍ່ພົບຕົວແບບ",
   "dialog.model.manage": "ຈັດການຕົວແບບ",
   "dialog.model.manage.description": "ປັບແຕ່ງຕົວແບບທີ່ປາກົດຢູ່ໃນຕົວເລືອກຕົວແບບ.",
-  "dialog.model.unpaid.freeModels.title": "ແບບຟຣີສະໜອງໃຫ້ໂດຍ OpenCode",
+  "dialog.model.unpaid.freeModels.title": "ແບບຟຣີສະໜອງໃຫ້ໂດຍ AAi",
   "dialog.model.unpaid.addMore.title": "ເພີ່ມຮູບແບບເພີ່ມເຕີມຈາກຜູ້ໃຫ້ບໍລິການທີ່ນິຍົມ",
   "dialog.model.unpaid.viewMoreProviders": "ເບິ່ງ 70+ ຜູ້ໃຫ້ບໍລິການເພີ່ມເຕີມ",
   "dialog.provider.viewAll": "ສະແດງຜູ້ໃຫ້ບໍລິການເພີ່ມເຕີມ",
@@ -824,22 +824,22 @@ export const dict = {
   "voice.captions.hide": "ເຊື່ອງຄຳບັນຍາຍ",
   "voice.connecting": "ກຳລັງເຊື່ອມຕໍ່…",
   "voice.you": "ທ່ານ:",
-  "voice.assistant": "OpenCode:",
+  "voice.assistant": "AAi:",
   "voice.failure.unavailable": "ການໂທດ້ວຍສຽງຕ້ອງມີລະຫັດ API ຂອງ OpenAI ໃນເຊີບເວີນີ້.",
   "voice.failure.microphone": "ຕ້ອງອະນຸຍາດໃຫ້ເຂົ້າເຖິງໄມໂຄຣໂຟນເພື່ອໂທ.",
   "voice.failure.dropped": "ການໂທຖືກຕັດການເຊື່ອມຕໍ່.",
   "voice.failure.connection": "ບໍ່ສາມາດເຊື່ອມຕໍ່ການໂທໄດ້.",
-  "desktop.microphoneUsage": "OpenCode ໃຊ້ໄມໂຄຣໂຟນຂອງທ່ານສຳລັບການໂທດ້ວຍສຽງ.",
+  "desktop.microphoneUsage": "AAi ໃຊ້ໄມໂຄຣໂຟນຂອງທ່ານສຳລັບການໂທດ້ວຍສຽງ.",
   "desktop.documentsFolderUsage":
-    "OpenCode ໃຊ້ໄຟລ໌ໃນໂຟນເດີ Documents ຂອງທ່ານສຳລັບໂຄງການທີ່ທ່ານເປີດ ແລະຄຳສັ່ງທີ່ທ່ານແລ່ນຢູ່ບ່ອນນັ້ນ.",
+    "AAi ໃຊ້ໄຟລ໌ໃນໂຟນເດີ Documents ຂອງທ່ານສຳລັບໂຄງການທີ່ທ່ານເປີດ ແລະຄຳສັ່ງທີ່ທ່ານແລ່ນຢູ່ບ່ອນນັ້ນ.",
   "desktop.desktopFolderUsage":
-    "OpenCode ໃຊ້ໄຟລ໌ໃນ Desktop ຂອງທ່ານສຳລັບໂຄງການທີ່ທ່ານເປີດ ແລະຄຳສັ່ງທີ່ທ່ານແລ່ນຢູ່ບ່ອນນັ້ນ.",
+    "AAi ໃຊ້ໄຟລ໌ໃນ Desktop ຂອງທ່ານສຳລັບໂຄງການທີ່ທ່ານເປີດ ແລະຄຳສັ່ງທີ່ທ່ານແລ່ນຢູ່ບ່ອນນັ້ນ.",
   "desktop.downloadsFolderUsage":
-    "OpenCode ໃຊ້ໄຟລ໌ໃນໂຟນເດີ Downloads ຂອງທ່ານສຳລັບໂຄງການທີ່ທ່ານເປີດ ແລະຄຳສັ່ງທີ່ທ່ານແລ່ນຢູ່ບ່ອນນັ້ນ.",
+    "AAi ໃຊ້ໄຟລ໌ໃນໂຟນເດີ Downloads ຂອງທ່ານສຳລັບໂຄງການທີ່ທ່ານເປີດ ແລະຄຳສັ່ງທີ່ທ່ານແລ່ນຢູ່ບ່ອນນັ້ນ.",
   "desktop.networkVolumesUsage":
-    "OpenCode ໃຊ້ໄຟລ໌ໃນໄດຣຟ໌ເຄືອຂ່າຍສຳລັບໂຄງການທີ່ທ່ານເປີດ ແລະຄຳສັ່ງທີ່ທ່ານແລ່ນຢູ່ບ່ອນນັ້ນ.",
+    "AAi ໃຊ້ໄຟລ໌ໃນໄດຣຟ໌ເຄືອຂ່າຍສຳລັບໂຄງການທີ່ທ່ານເປີດ ແລະຄຳສັ່ງທີ່ທ່ານແລ່ນຢູ່ບ່ອນນັ້ນ.",
   "desktop.removableVolumesUsage":
-    "OpenCode ໃຊ້ໄຟລ໌ໃນໄດຣຟ໌ແບບຖອດໄດ້ສຳລັບໂຄງການທີ່ທ່ານເປີດ ແລະຄຳສັ່ງທີ່ທ່ານແລ່ນຢູ່ບ່ອນນັ້ນ.",
+    "AAi ໃຊ້ໄຟລ໌ໃນໄດຣຟ໌ແບບຖອດໄດ້ສຳລັບໂຄງການທີ່ທ່ານເປີດ ແລະຄຳສັ່ງທີ່ທ່ານແລ່ນຢູ່ບ່ອນນັ້ນ.",
   "desktop.contextMenu.spellcheck": "ກວດການສະກົດຄຳ",
   "desktop.contextMenu.spellcheckLanguages": "ພາສາກວດການສະກົດຄຳ",
   "session.location.unavailable": "ບໍ່ມີສະຖານທີ່ຂອງເຊດຊັນ",
@@ -851,14 +851,14 @@ export const dict = {
   "session.location.moving": "ກຳລັງຍ້າຍເຊດຊັນ…",
   "session.location.moveFailed": "ຍ້າຍເຊດຊັນບໍ່ສຳເລັດ",
   "server.thisComputer": "ຄອມພິວເຕີນີ້",
-  "command.provider.connect.description": "ເຂົ້າສູ່ລະບົບ OpenCode Go, OpenCode Console ຫຼືຜູ້ໃຫ້ບໍລິການຕົວແບບອື່ນ",
+  "command.provider.connect.description": "ເຂົ້າສູ່ລະບົບ AAi Go, AAi Console ຫຼືຜູ້ໃຫ້ບໍລິການຕົວແບບອື່ນ",
   "command.config.reload": "ໂຫຼດການຕັ້ງຄ່າຄືນໃໝ່",
   "command.config.reload.description": "ໂຫຼດຕົວແທນ, ຄຳສັ່ງ, ທັກສະ, ເຊີບເວີ MCP ແລະປລັກອິນຈາກການຕັ້ງຄ່າຂອງທ່ານຄືນໃໝ່",
   "command.config.reload.pending": "ກຳລັງໂຫຼດການຕັ້ງຄ່າຄືນໃໝ່…",
   "command.config.reload.done": "ໂຫຼດການຕັ້ງຄ່າຄືນໃໝ່ແລ້ວ",
   "command.config.reload.failed": "ບໍ່ສາມາດໂຫຼດການຕັ້ງຄ່າຄືນໃໝ່ໄດ້",
   "command.usage.view": "ເບິ່ງການນຳໃຊ້",
-  "command.usage.view.description": "ເບິ່ງໂຄຕ້າ OpenCode Go ແລະງົບປະມານ Console ຂອງທ່ານ",
+  "command.usage.view.description": "ເບິ່ງໂຄຕ້າ AAi Go ແລະງົບປະມານ Console ຂອງທ່ານ",
   "command.session.branch.choose": "ເລືອກສາຂາພື້ນຖານ",
   "session.location.toggle": "ສະຫຼັບສະຖານທີ່ເຊດຊັນ",
   "command.commands.search": "ຄົ້ນຫາຄຳສັ່ງ",
@@ -879,7 +879,7 @@ export const dict = {
   "palette.group.settings": "ການຕັ້ງຄ່າ",
   "palette.session.location": "{{project}} · {{server}}",
   "dialog.provider.title": "ການເຊື່ອມໂຍງ",
-  "dialog.provider.description": "ເຊື່ອມຕໍ່ບໍລິການເພື່ອໃຫ້ OpenCode ສາມາດໃຊ້ພວກມັນໄດ້.",
+  "dialog.provider.description": "ເຊື່ອມຕໍ່ບໍລິການເພື່ອໃຫ້ AAi ສາມາດໃຊ້ພວກມັນໄດ້.",
   "dialog.provider.group.services": "ບໍລິການ",
   "dialog.provider.environmentOnly": "ສະພາບແວດລ້ອມເທົ່ານັ້ນ",
   "dialog.provider.signInRequired": "ຕ້ອງເຂົ້າສູ່ລະບົບ →",
@@ -909,7 +909,7 @@ export const dict = {
   "provider.connect.opencode.name": "OpenCode",
   "provider.connect.opencode.freeName": "OpenCode Free",
   "provider.connect.console.retry": "ລອງອີກຄັ້ງ",
-  "provider.connect.console.serviceKeyDescription": "ເຊື່ອມຕໍ່ໂດຍໃຊ້ລະຫັດ API ຂອງບັນຊີບໍລິການຈາກ OpenCode Console.",
+  "provider.connect.console.serviceKeyDescription": "ເຊື່ອມຕໍ່ໂດຍໃຊ້ລະຫັດ API ຂອງບັນຊີບໍລິການຈາກ AAi Console.",
   "provider.connect.console.instructions":
     "ສືບຕໍ່ໃນເບຣາວເຊີຂອງທ່ານ. ຢືນຢັນວ່າລະຫັດທີ່ສະແດງຢູ່ນັ້ນກົງກັບລະຫັດຂ້າງລຸ່ມນີ້.",
   "provider.connect.console.deviceCode": "ລະຫັດອຸປະກອນ",
@@ -931,7 +931,7 @@ export const dict = {
   "provider.connect.models.description": "ເລືອກຕົວແບບເພື່ອເລີ່ມຕົ້ນ. ທ່ານສາມາດປ່ຽນຕົວແບບໄດ້ທຸກເວລາ.",
   "provider.connect.models.available": "ຕົວແບບທີ່ມີໃຫ້ໃຊ້",
   "provider.connect.chatgptWelcome.title": "ເຊື່ອມຕໍ່ ChatGPT ແລ້ວ",
-  "provider.connect.chatgptWelcome.description": "ຄຳຂໍທີ່ມີສິດໃນ OpenCode ສາມາດໃຊ້ແພັກເກດ ChatGPT ຂອງທ່ານໄດ້.",
+  "provider.connect.chatgptWelcome.description": "ຄຳຂໍທີ່ມີສິດໃນ AAi ສາມາດໃຊ້ແພັກເກດ ChatGPT ຂອງທ່ານໄດ້.",
   "provider.connect.chatgptWelcome.usage": "ຈັດການການນຳໃຊ້ໃນການຕັ້ງຄ່າ ChatGPT",
   "provider.connect.chatgptWelcome.confirm": "ເຂົ້າໃຈແລ້ວ",
   "provider.connect.models.list": "ຕົວແບບທີ່ມີໃຫ້ຈາກ {{provider}}",
@@ -941,7 +941,7 @@ export const dict = {
   "provider.connect.chatgptUsageLimit.close": "ປິດ",
   "provider.connect.console.refreshFailed":
     "ບັນຊີຂອງທ່ານເຊື່ອມຕໍ່ແລ້ວ, ແຕ່ບໍ່ສາມາດໂຫຼດຕົວແບບຂອງທ່ານໄດ້. ລອງອີກຄັ້ງເພື່ອໂຫຼດໃໝ່.",
-  "provider.connect.console.connected": "ເຊື່ອມຕໍ່ OpenCode ແລ້ວ",
+  "provider.connect.console.connected": "ເຊື່ອມຕໍ່ AAi ແລ້ວ",
   "provider.connect.console.noModels":
     "ບັນຊີຂອງທ່ານເຊື່ອມຕໍ່ແລ້ວ, ແຕ່ພື້ນທີ່ເຮັດວຽກ Console ນີ້ບໍ່ມີຕົວແບບທີ່ໃຊ້ໄດ້. ກວດສອບການຕັ້ງຄ່າໃນ Console ແລ້ວໂຫຼດໃໝ່.",
   "provider.connect.console.modelsLoading": "ຕົວແບບຂອງທ່ານຍັງກຳລັງໂຫຼດຢູ່. ໂຫຼດໃໝ່ເພື່ອກວດສອບອີກຄັ້ງ.",
@@ -949,7 +949,7 @@ export const dict = {
   "provider.connect.console.openingBrowser": "ກຳລັງເປີດເບຣາວເຊີ",
   "provider.connect.remote.label": "ໃນ {{server}}",
   "provider.connect.remote.description":
-    "ຂໍ້ມູນປະຈຳຕົວ OpenCode ຂອງທ່ານຈະຖືກເກັບໄວ້ໃນເຊີບເວີນີ້. ຕົວແບບຈະໃຊ້ໄດ້ຜ່ານເຊີບເວີນີ້.",
+    "ຂໍ້ມູນປະຈຳຕົວ AAi ຂອງທ່ານຈະຖືກເກັບໄວ້ໃນເຊີບເວີນີ້. ຕົວແບບຈະໃຊ້ໄດ້ຜ່ານເຊີບເວີນີ້.",
   "provider.connect.claudeAgent.description":
     "ໃຊ້ແພັກເກດ Claude ຂອງທ່ານ ຫຼືການເຂົ້າສູ່ລະບົບ Claude Code ອື່ນ. ຕິດຕັ້ງ Claude Code ແລະເຂົ້າສູ່ລະບົບກ່ອນ.",
   "provider.connect.claudeAgent.install": "ຕິດຕັ້ງ Claude Code",
@@ -982,7 +982,7 @@ export const dict = {
   "provider.connect.oauth.browserFailed": "ບໍ່ສາມາດເປີດເບຣາວເຊີຂອງທ່ານໄດ້. ເລືອກ ເປີດເບຣາວເຊີ ເພື່ອລອງອີກຄັ້ງ.",
   "provider.connect.oauth.paste.toggle": "ກຳລັງເຂົ້າສູ່ລະບົບຈາກອຸປະກອນອື່ນບໍ?",
   "provider.connect.oauth.paste.description":
-    "ຖ້າເບຣາວເຊີຂອງທ່ານບໍ່ສາມາດເຂົ້າເຖິງເຄື່ອງທີ່ແລ່ນ OpenCode ໄດ້, ໃຫ້ວາງ URL ທີ່ມັນຖືກປ່ຽນເສັ້ນທາງໄປ.",
+    "ຖ້າເບຣາວເຊີຂອງທ່ານບໍ່ສາມາດເຂົ້າເຖິງເຄື່ອງທີ່ແລ່ນ AAi ໄດ້, ໃຫ້ວາງ URL ທີ່ມັນຖືກປ່ຽນເສັ້ນທາງໄປ.",
   "provider.connect.oauth.expired": "ການອະນຸຍາດໝົດອາຍຸແລ້ວ",
   "model.details.input.text": "ຂໍ້ຄວາມ",
   "model.details.input.image": "ຮູບພາບ",
@@ -1019,7 +1019,7 @@ export const dict = {
   "dialog.mcp.signIn": "ເຂົ້າສູ່ລະບົບ",
   "dialog.mcp.signIn.open": "ເຂົ້າສູ່ລະບົບ {{name}}",
   "dialog.mcp.signIn.description":
-    "ເບຣາວເຊີຂອງທ່ານຈະເປີດຂຶ້ນເພື່ອໃຫ້ທ່ານເຂົ້າສູ່ລະບົບ {{name}}. ຖ້າມັນບໍ່ສາມາດເຂົ້າເຖິງເຄື່ອງທີ່ແລ່ນ OpenCode ໄດ້, ໃຫ້ວາງ URL ທີ່ມັນຖືກປ່ຽນເສັ້ນທາງໄປໄວ້ຂ້າງລຸ່ມນີ້.",
+    "ເບຣາວເຊີຂອງທ່ານຈະເປີດຂຶ້ນເພື່ອໃຫ້ທ່ານເຂົ້າສູ່ລະບົບ {{name}}. ຖ້າມັນບໍ່ສາມາດເຂົ້າເຖິງເຄື່ອງທີ່ແລ່ນ AAi ໄດ້, ໃຫ້ວາງ URL ທີ່ມັນຖືກປ່ຽນເສັ້ນທາງໄປໄວ້ຂ້າງລຸ່ມນີ້.",
   "dialog.mcp.signIn.syncFailed": "ເຂົ້າສູ່ລະບົບແລ້ວ, ແຕ່ບໍ່ສາມາດໂຫຼດ {{name}} ໃໝ່ໄດ້: {{error}}",
   "dialog.mcp.error.details":
     "ເຊີບເວີ MCP: {{name}}\nສະຖານະ: ລົ້ມເຫລວ\nການຕັ້ງຄ່າ: mcp.servers.{{name}}\nຂໍ້ຜິດພາດ: {{error}}",
@@ -1059,7 +1059,7 @@ export const dict = {
   "server.connect.link.unreachable":
     "ບໍ່ສາມາດເຂົ້າເຖິງ {{url}} ໄດ້. ກວດສອບວ່າອຸປະກອນນີ້ສາມາດເຂົ້າເຖິງເຊີບເວີໄດ້, ແລ້ວລອງອີກຄັ້ງ.",
   "server.connect.link.legacy":
-    "ລະຫັດຈັບຄູ່ນີ້ມາຈາກ OpenCode ລຸ້ນເກົ່າ. ອັບເດດ OpenCode ໃນເຊີບເວີ, ແລ້ວແລ່ນ opencode pair ອີກຄັ້ງ.",
+    "ລະຫັດຈັບຄູ່ນີ້ມາຈາກ AAi ລຸ້ນເກົ່າ. ອັບເດດ AAi ໃນເຊີບເວີ, ແລ້ວແລ່ນ opencode pair ອີກຄັ້ງ.",
   "server.connect.camera.native": "ໜ້ານີ້ບໍ່ສາມາດໃຊ້ກ້ອງຜ່ານ HTTP ໄດ້. ວາງລິ້ງຈັບຄູ່ຂ້າງເທິງ.",
   "dialog.server.signedOut":
     "ການເຂົ້າສູ່ລະບົບຂອງທ່ານສຳລັບເຊີບເວີນີ້ບໍ່ຖືກຕ້ອງອີກຕໍ່ໄປ. ວາງລິ້ງຈັບຄູ່ໃໝ່, ຫຼືໃສ່ລະຫັດຜ່ານເຊີບເວີ.",
@@ -1079,7 +1079,7 @@ export const dict = {
   "home.sessions.load.failed": "ບໍ່ສາມາດໂຫຼດເຊດຊັນໄດ້",
   "home.sessions.load.timeout": "ເຊີບເວີໃຊ້ເວລາຕອບດົນເກີນໄປ",
   "tips.browse.title": "ຄວບຄຸມເບຣາວເຊີຂອງທ່ານ",
-  "tips.browse.description": "ໃຫ້ OpenCode ເຮັດວຽກໃນເບຣາວເຊີຂອງທ່ານດ້ວຍແຖບ, ການເຂົ້າສູ່ລະບົບ ແລະສ່ວນຂະຫຍາຍຂອງທ່ານ.",
+  "tips.browse.description": "ໃຫ້ AAi ເຮັດວຽກໃນເບຣາວເຊີຂອງທ່ານດ້ວຍແຖບ, ການເຂົ້າສູ່ລະບົບ ແລະສ່ວນຂະຫຍາຍຂອງທ່ານ.",
   "tips.browse.install": "ຕິດຕັ້ງ",
   "tips.hex.title": "ໃຊ້ສຽງຂອງທ່ານ",
   "tips.hex.description":
@@ -1266,7 +1266,7 @@ export const dict = {
     'ສະວິດຈະປິດສະເພາະ UI ເດສທັອບຂອງປລັກອິນເທົ່ານັ້ນ. ເພີ່ມ "-<id>" ໃສ່ plugins ໃນ opencode.json ສ່ວນກາງຂອງທ່ານເພື່ອປິດສ່ວນເຊີບເວີ, ຫຼືເພີ່ມ "-" ພ້ອມ ID ຂອງປລັກອິນ TUI ໃສ່ plugins ໃນ cli.json ເພື່ອປິດສ່ວນ TUI.',
   "settings.about.copyVersionFailed": "ສຳເນົາລຸ້ນບໍ່ສຳເລັດ",
   "settings.about.notices.title": "ແຈ້ງການຂອງບຸກຄົນທີສາມ",
-  "settings.about.notices.description": "OpenCode ປະກອບມີຊອບແວໂອເພນຊອດຕໍ່ໄປນີ້.",
+  "settings.about.notices.description": "AAi ປະກອບມີຊອບແວໂອເພນຊອດຕໍ່ໄປນີ້.",
   "settings.about.notices.license": "ຂໍ້ຄວາມໃບອະນຸຍາດ",
   "settings.about.notices.fonts.title": "ຟອນໃນຕົວຢ່າງ Office",
   "settings.about.notices.fonts.description":
@@ -1307,7 +1307,7 @@ export const dict = {
   "settings.extensions.sources.loadFailed": "ບໍ່ສາມາດໂຫຼດແຫຼ່ງສ່ວນຂະຫຍາຍໄດ້",
   "settings.extensions.console.temporary":
     "ສະວິດຈະຄວບຄຸມການເຊື່ອມຕໍ່ MCP ຊົ່ວຄາວສຳລັບໂຄງການປັດຈຸບັນ, ບໍ່ແມ່ນຄ່າກຳນົດ Console ຂອງທ່ານ. ການປ່ຽນແປງການຕັ້ງຄ່າເຊີບເວີອາດເຊື່ອມຕໍ່ພວກມັນຄືນໃໝ່.",
-  "settings.extensions.console.replaced": "ແທນທີ່ OpenCode Console",
+  "settings.extensions.console.replaced": "ແທນທີ່ AAi Console",
   "settings.extensions.console.connect": "ເຊື່ອມຕໍ່ {{name}} ໃນ Console",
   "settings.extensions.console.manage": "ຈັດການ {{name}} ໃນ Console",
   "project.settings.autoAccept.description": "ອະນຸມັດຄຳຂໍການອະນຸຍາດຂອງໂຄງການນີ້ໂດຍບໍ່ຕ້ອງຖາມ",
@@ -1383,8 +1383,8 @@ export const dict = {
   "lab.noControls": "ໜ້ານີ້ບໍ່ມີປຸ່ມຄວບຄຸມ",
   "lab.grid": "ຕາຕະລາງ",
   "usage.title": "ການນຳໃຊ້",
-  "usage.section.go": "OpenCode Go",
-  "usage.section.console": "OpenCode Console",
+  "usage.section.go": "AAi Go",
+  "usage.section.console": "AAi Console",
   "usage.workspace.fallback": "ພື້ນທີ່ເຮັດວຽກຂອງທ່ານ",
   "usage.time": "{{date}} ເວລາ {{time}} ({{zone}})",
   "usage.go.rolling": "ຕໍ່ເນື່ອງ",
@@ -1447,8 +1447,8 @@ export const dict = {
   "usage.footer.budgetsReset": "ງົບປະມານຣີເຊັດ {{time}}",
   "usage.footer.creditsOnly": "ການໃຊ້ຈ່າຍຖືກຈຳກັດໂດຍເຄຣດິດຂອງ {{workspace}} ເທົ່ານັ້ນ",
   "usage.footer.details": "ເບິ່ງລາຍລະອຽດ",
-  "usage.signedOut.title": "ຍັງບໍ່ໄດ້ເຂົ້າສູ່ລະບົບ OpenCode Console",
-  "usage.signedOut.body": "ເຊື່ອມຕໍ່ OpenCode Console ເພື່ອເບິ່ງງົບປະມານຂອງພື້ນທີ່ເຮັດວຽກ ແລະການນຳໃຊ້ Go ຂອງທ່ານ.",
+  "usage.signedOut.title": "ຍັງບໍ່ໄດ້ເຂົ້າສູ່ລະບົບ AAi Console",
+  "usage.signedOut.body": "ເຊື່ອມຕໍ່ AAi Console ເພື່ອເບິ່ງງົບປະມານຂອງພື້ນທີ່ເຮັດວຽກ ແລະການນຳໃຊ້ Go ຂອງທ່ານ.",
   "usage.error": "ບໍ່ສາມາດໂຫຼດຂີດຈຳກັດການນຳໃຊ້ໄດ້.",
   "usage.retry": "ລອງອີກຄັ້ງ",
 }

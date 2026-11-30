@@ -156,7 +156,7 @@ export const dict = {
   "dialog.model.manage": "Kelola model",
   "dialog.model.manage.description": "Sesuaikan model mana yang muncul di pemilih model.",
 
-  "dialog.model.unpaid.freeModels.title": "Model gratis disediakan oleh OpenCode",
+  "dialog.model.unpaid.freeModels.title": "Model gratis disediakan oleh AAi",
   "dialog.model.unpaid.addMore.title": "Tambahkan lebih banyak model dari penyedia populer",
   "dialog.model.unpaid.viewMoreProviders": "Lihat 70+ penyedia lainnya",
 
@@ -898,22 +898,22 @@ export const dict = {
   "voice.captions.hide": "Sembunyikan teks",
   "voice.connecting": "Menghubungkan…",
   "voice.you": "Anda:",
-  "voice.assistant": "OpenCode:",
+  "voice.assistant": "AAi:",
   "voice.failure.unavailable": "Panggilan suara memerlukan kunci API OpenAI di server ini.",
   "voice.failure.microphone": "Akses mikrofon diperlukan untuk melakukan panggilan.",
   "voice.failure.dropped": "Panggilan terputus.",
   "voice.failure.connection": "Tidak dapat menghubungkan panggilan.",
-  "desktop.microphoneUsage": "OpenCode menggunakan mikrofon Anda untuk panggilan suara.",
+  "desktop.microphoneUsage": "AAi menggunakan mikrofon Anda untuk panggilan suara.",
   "desktop.documentsFolderUsage":
-    "OpenCode menggunakan berkas di folder Dokumen Anda untuk proyek yang Anda buka dan perintah yang Anda jalankan di sana.",
+    "AAi menggunakan berkas di folder Dokumen Anda untuk proyek yang Anda buka dan perintah yang Anda jalankan di sana.",
   "desktop.desktopFolderUsage":
-    "OpenCode menggunakan berkas di Desktop Anda untuk proyek yang Anda buka dan perintah yang Anda jalankan di sana.",
+    "AAi menggunakan berkas di Desktop Anda untuk proyek yang Anda buka dan perintah yang Anda jalankan di sana.",
   "desktop.downloadsFolderUsage":
-    "OpenCode menggunakan berkas di folder Unduhan Anda untuk proyek yang Anda buka dan perintah yang Anda jalankan di sana.",
+    "AAi menggunakan berkas di folder Unduhan Anda untuk proyek yang Anda buka dan perintah yang Anda jalankan di sana.",
   "desktop.networkVolumesUsage":
-    "OpenCode menggunakan berkas di volume jaringan untuk proyek yang Anda buka dan perintah yang Anda jalankan di sana.",
+    "AAi menggunakan berkas di volume jaringan untuk proyek yang Anda buka dan perintah yang Anda jalankan di sana.",
   "desktop.removableVolumesUsage":
-    "OpenCode menggunakan berkas di volume yang dapat dilepas untuk proyek yang Anda buka dan perintah yang Anda jalankan di sana.",
+    "AAi menggunakan berkas di volume yang dapat dilepas untuk proyek yang Anda buka dan perintah yang Anda jalankan di sana.",
   "desktop.contextMenu.spellcheck": "Pemeriksa ejaan",
   "desktop.contextMenu.spellcheckLanguages": "Bahasa Pemeriksa Ejaan",
   "session.location.unavailable": "Lokasi sesi tidak tersedia",
@@ -925,7 +925,7 @@ export const dict = {
   "session.location.moving": "Memindahkan sesi…",
   "session.location.moveFailed": "Gagal memindahkan sesi",
   "server.thisComputer": "Komputer ini",
-  "command.provider.connect.description": "Masuk ke OpenCode Go, OpenCode Console, atau penyedia model lain",
+  "command.provider.connect.description": "Masuk ke AAi Go, AAi Console, atau penyedia model lain",
   "command.config.reload": "Muat ulang konfigurasi",
   "command.config.reload.description":
     "Muat ulang agen, perintah, keahlian, server MCP, dan plugin dari konfigurasi Anda",
@@ -933,7 +933,7 @@ export const dict = {
   "command.config.reload.done": "Konfigurasi dimuat ulang",
   "command.config.reload.failed": "Tidak dapat memuat ulang konfigurasi",
   "command.usage.view": "Lihat penggunaan",
-  "command.usage.view.description": "Lihat kuota OpenCode Go dan anggaran Console Anda",
+  "command.usage.view.description": "Lihat kuota AAi Go dan anggaran Console Anda",
   "command.session.branch.choose": "Pilih cabang dasar",
   "session.location.toggle": "Alihkan lokasi sesi",
   "command.commands.search": "Cari perintah",
@@ -954,7 +954,7 @@ export const dict = {
   "palette.group.settings": "Pengaturan",
   "palette.session.location": "{{project}} · {{server}}",
   "dialog.provider.title": "Integrasi",
-  "dialog.provider.description": "Hubungkan layanan agar OpenCode dapat menggunakannya.",
+  "dialog.provider.description": "Hubungkan layanan agar AAi dapat menggunakannya.",
   "dialog.provider.group.services": "Layanan",
   "dialog.provider.environmentOnly": "Hanya variabel lingkungan",
   "dialog.provider.signInRequired": "Perlu masuk →",
@@ -985,7 +985,7 @@ export const dict = {
   "provider.connect.opencode.freeName": "OpenCode Free",
   "provider.connect.console.retry": "Coba lagi",
   "provider.connect.console.serviceKeyDescription":
-    "Hubungkan menggunakan kunci API akun layanan dari OpenCode Console.",
+    "Hubungkan menggunakan kunci API akun layanan dari AAi Console.",
   "provider.connect.console.instructions":
     "Lanjutkan di peramban Anda. Pastikan kode yang ditampilkan di sana sama dengan kode di bawah.",
   "provider.connect.console.deviceCode": "Kode perangkat",
@@ -1009,7 +1009,7 @@ export const dict = {
   "provider.connect.models.available": "Model yang tersedia",
   "provider.connect.chatgptWelcome.title": "ChatGPT terhubung",
   "provider.connect.chatgptWelcome.description":
-    "Permintaan yang memenuhi syarat di OpenCode dapat menggunakan paket ChatGPT Anda.",
+    "Permintaan yang memenuhi syarat di AAi dapat menggunakan paket ChatGPT Anda.",
   "provider.connect.chatgptWelcome.usage": "Kelola penggunaan di pengaturan ChatGPT",
   "provider.connect.chatgptWelcome.confirm": "Mengerti",
   "provider.connect.models.list": "Model yang tersedia dari {{provider}}",
@@ -1019,7 +1019,7 @@ export const dict = {
   "provider.connect.chatgptUsageLimit.close": "Tutup",
   "provider.connect.console.refreshFailed":
     "Akun Anda terhubung, tetapi kami tidak dapat memuat model Anda. Coba lagi untuk menyegarkannya.",
-  "provider.connect.console.connected": "OpenCode terhubung",
+  "provider.connect.console.connected": "AAi terhubung",
   "provider.connect.console.noModels":
     "Akun Anda terhubung, tetapi ruang kerja Console ini tidak memiliki model yang tersedia. Periksa pengaturannya di Console, lalu segarkan.",
   "provider.connect.console.modelsLoading": "Model Anda masih dimuat. Segarkan untuk memeriksa lagi.",
@@ -1027,7 +1027,7 @@ export const dict = {
   "provider.connect.console.openingBrowser": "Membuka peramban",
   "provider.connect.remote.label": "di {{server}}",
   "provider.connect.remote.description":
-    "Kredensial OpenCode Anda akan disimpan di server ini. Model akan tersedia melalui server ini.",
+    "Kredensial AAi Anda akan disimpan di server ini. Model akan tersedia melalui server ini.",
   "provider.connect.claudeAgent.description":
     "Gunakan paket Claude Anda atau login Claude Code lain. Instal Claude Code dan masuk terlebih dahulu.",
   "provider.connect.claudeAgent.install": "Instal Claude Code",
@@ -1061,7 +1061,7 @@ export const dict = {
     "Kami tidak dapat membuka peramban Anda. Pilih Buka peramban untuk mencoba lagi.",
   "provider.connect.oauth.paste.toggle": "Masuk dari perangkat lain?",
   "provider.connect.oauth.paste.description":
-    "Jika peramban Anda tidak dapat menjangkau mesin yang menjalankan OpenCode, tempel URL tujuan pengalihannya.",
+    "Jika peramban Anda tidak dapat menjangkau mesin yang menjalankan AAi, tempel URL tujuan pengalihannya.",
   "provider.connect.oauth.expired": "Otorisasi kedaluwarsa",
   "model.details.input.text": "Teks",
   "model.details.input.image": "Gambar",
@@ -1098,7 +1098,7 @@ export const dict = {
   "dialog.mcp.signIn": "Masuk",
   "dialog.mcp.signIn.open": "Masuk ke {{name}}",
   "dialog.mcp.signIn.description":
-    "Peramban Anda akan terbuka agar Anda dapat masuk ke {{name}}. Jika peramban tidak dapat menjangkau mesin yang menjalankan OpenCode, tempel URL tujuan pengalihannya di bawah.",
+    "Peramban Anda akan terbuka agar Anda dapat masuk ke {{name}}. Jika peramban tidak dapat menjangkau mesin yang menjalankan AAi, tempel URL tujuan pengalihannya di bawah.",
   "dialog.mcp.signIn.syncFailed": "Berhasil masuk, tetapi tidak dapat menyegarkan {{name}}: {{error}}",
   "dialog.mcp.error.details":
     "Server MCP: {{name}}\nStatus: gagal\nKonfigurasi: mcp.servers.{{name}}\nKesalahan: {{error}}",
@@ -1140,7 +1140,7 @@ export const dict = {
   "server.connect.link.unreachable":
     "Tidak dapat menjangkau {{url}}. Pastikan perangkat ini dapat menjangkau server, lalu coba lagi.",
   "server.connect.link.legacy":
-    "Kode pemasangan ini berasal dari versi OpenCode yang lebih lama. Perbarui OpenCode di server, lalu jalankan opencode pair lagi.",
+    "Kode pemasangan ini berasal dari versi AAi yang lebih lama. Perbarui AAi di server, lalu jalankan opencode pair lagi.",
   "server.connect.camera.native":
     "Halaman ini tidak dapat menggunakan kamera melalui HTTP. Tempel tautan pemasangan di atas.",
   "dialog.server.signedOut":
@@ -1161,7 +1161,7 @@ export const dict = {
   "home.sessions.load.failed": "Tidak dapat memuat sesi",
   "home.sessions.load.timeout": "Server terlalu lama menjawab",
   "tips.browse.title": "Kendalikan peramban Anda",
-  "tips.browse.description": "Biarkan OpenCode bekerja di peramban Anda dengan tab, login, dan ekstensi Anda.",
+  "tips.browse.description": "Biarkan AAi bekerja di peramban Anda dengan tab, login, dan ekstensi Anda.",
   "tips.browse.install": "Instal",
   "tips.hex.title": "Gunakan suara Anda",
   "tips.hex.description":
@@ -1349,7 +1349,7 @@ export const dict = {
     'Sakelar hanya menonaktifkan UI desktop plugin. Tambahkan "-<id>" ke plugins di opencode.json global Anda untuk menonaktifkan bagian servernya, atau "-" beserta ID plugin TUI-nya ke plugins di cli.json untuk menonaktifkan bagian TUI-nya.',
   "settings.about.copyVersionFailed": "Gagal menyalin versi",
   "settings.about.notices.title": "Pemberitahuan pihak ketiga",
-  "settings.about.notices.description": "OpenCode menyertakan perangkat lunak sumber terbuka berikut.",
+  "settings.about.notices.description": "AAi menyertakan perangkat lunak sumber terbuka berikut.",
   "settings.about.notices.license": "Teks lisensi",
   "settings.about.notices.fonts.title": "Font di pratinjau Office",
   "settings.about.notices.fonts.description":
@@ -1391,7 +1391,7 @@ export const dict = {
   "settings.extensions.sources.loadFailed": "Tidak dapat memuat sumber ekstensi",
   "settings.extensions.console.temporary":
     "Sakelar mengendalikan koneksi MCP untuk proyek saat ini secara sementara, bukan preferensi Console Anda. Perubahan konfigurasi server dapat menghubungkannya kembali.",
-  "settings.extensions.console.replaced": "Menggantikan OpenCode Console",
+  "settings.extensions.console.replaced": "Menggantikan AAi Console",
   "settings.extensions.console.connect": "Hubungkan {{name}} di Console",
   "settings.extensions.console.manage": "Kelola {{name}} di Console",
   "project.settings.autoAccept.description": "Setujui permintaan izin proyek ini tanpa bertanya",
@@ -1470,8 +1470,8 @@ export const dict = {
   "lab.noControls": "Halaman ini tidak memiliki kontrol",
   "lab.grid": "Kisi",
   "usage.title": "Penggunaan",
-  "usage.section.go": "OpenCode Go",
-  "usage.section.console": "OpenCode Console",
+  "usage.section.go": "AAi Go",
+  "usage.section.console": "AAi Console",
   "usage.workspace.fallback": "ruang kerja Anda",
   "usage.time": "{{date}} pukul {{time}} ({{zone}})",
   "usage.go.rolling": "Bergulir",
@@ -1534,8 +1534,8 @@ export const dict = {
   "usage.footer.budgetsReset": "Anggaran diatur ulang {{time}}",
   "usage.footer.creditsOnly": "Pengeluaran hanya dibatasi oleh kredit {{workspace}}",
   "usage.footer.details": "Lihat detail",
-  "usage.signedOut.title": "Belum masuk ke OpenCode Console",
-  "usage.signedOut.body": "Hubungkan OpenCode Console untuk melihat anggaran ruang kerja dan penggunaan Go Anda.",
+  "usage.signedOut.title": "Belum masuk ke AAi Console",
+  "usage.signedOut.body": "Hubungkan AAi Console untuk melihat anggaran ruang kerja dan penggunaan Go Anda.",
   "usage.error": "Batas penggunaan tidak dapat dimuat.",
   "usage.retry": "Coba lagi",
 }

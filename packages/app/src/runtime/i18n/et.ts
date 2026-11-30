@@ -141,7 +141,7 @@ export const dict = {
   "dialog.model.empty": "Mudelitulemusi pole",
   "dialog.model.manage": "Hallake mudeleid",
   "dialog.model.manage.description": "Kohandage, millised mudelid mudelivalijas kuvatakse.",
-  "dialog.model.unpaid.freeModels.title": "Tasuta mudeleid pakub OpenCode",
+  "dialog.model.unpaid.freeModels.title": "Tasuta mudeleid pakub AAi",
   "dialog.model.unpaid.addMore.title": "Lisage populaarsete pakkujate mudeleid",
   "dialog.model.unpaid.viewMoreProviders": "Vaadake veel 70+ pakkujat",
   "dialog.provider.viewAll": "Kuva rohkem teenusepakkujaid",
@@ -827,22 +827,22 @@ export const dict = {
   "voice.captions.hide": "Peida subtiitrid",
   "voice.connecting": "Ühendamine…",
   "voice.you": "Sina:",
-  "voice.assistant": "OpenCode:",
+  "voice.assistant": "AAi:",
   "voice.failure.unavailable": "Häälkõnede jaoks on selles serveris vaja OpenAI API-võtit.",
   "voice.failure.microphone": "Helistamiseks on vaja juurdepääsu mikrofonile.",
   "voice.failure.dropped": "Kõne katkes.",
   "voice.failure.connection": "Kõnet ei õnnestunud ühendada.",
-  "desktop.microphoneUsage": "OpenCode kasutab häälkõnede jaoks sinu mikrofoni.",
+  "desktop.microphoneUsage": "AAi kasutab häälkõnede jaoks sinu mikrofoni.",
   "desktop.documentsFolderUsage":
-    "OpenCode kasutab sinu kausta Dokumendid faile projektide jaoks, mida seal avad, ja käskude jaoks, mida seal käivitad.",
+    "AAi kasutab sinu kausta Dokumendid faile projektide jaoks, mida seal avad, ja käskude jaoks, mida seal käivitad.",
   "desktop.desktopFolderUsage":
-    "OpenCode kasutab sinu töölaual olevaid faile projektide jaoks, mida seal avad, ja käskude jaoks, mida seal käivitad.",
+    "AAi kasutab sinu töölaual olevaid faile projektide jaoks, mida seal avad, ja käskude jaoks, mida seal käivitad.",
   "desktop.downloadsFolderUsage":
-    "OpenCode kasutab sinu kausta Allalaadimised faile projektide jaoks, mida seal avad, ja käskude jaoks, mida seal käivitad.",
+    "AAi kasutab sinu kausta Allalaadimised faile projektide jaoks, mida seal avad, ja käskude jaoks, mida seal käivitad.",
   "desktop.networkVolumesUsage":
-    "OpenCode kasutab võrgukettal olevaid faile projektide jaoks, mida seal avad, ja käskude jaoks, mida seal käivitad.",
+    "AAi kasutab võrgukettal olevaid faile projektide jaoks, mida seal avad, ja käskude jaoks, mida seal käivitad.",
   "desktop.removableVolumesUsage":
-    "OpenCode kasutab eemaldatavatel ketastel olevaid faile projektide jaoks, mida seal avad, ja käskude jaoks, mida seal käivitad.",
+    "AAi kasutab eemaldatavatel ketastel olevaid faile projektide jaoks, mida seal avad, ja käskude jaoks, mida seal käivitad.",
   "desktop.contextMenu.spellcheck": "Õigekirjakontroll",
   "desktop.contextMenu.spellcheckLanguages": "Õigekirjakontrolli keeled",
   "session.location.unavailable": "Seansi asukoht pole saadaval",
@@ -855,7 +855,7 @@ export const dict = {
   "session.location.moveFailed": "Seansi teisaldamine ebaõnnestus",
   "server.thisComputer": "See arvuti",
   "command.provider.connect.description":
-    "Logi sisse teenusesse OpenCode Go, OpenCode Console või mõne muu mudelipakkuja teenusesse",
+    "Logi sisse teenusesse AAi Go, AAi Console või mõne muu mudelipakkuja teenusesse",
   "command.config.reload": "Laadi konfiguratsioon uuesti",
   "command.config.reload.description":
     "Laadi agendid, käsud, oskused, MCP-serverid ja pluginad konfiguratsioonist uuesti",
@@ -863,7 +863,7 @@ export const dict = {
   "command.config.reload.done": "Konfiguratsioon laaditi uuesti",
   "command.config.reload.failed": "Konfiguratsiooni ei õnnestunud uuesti laadida",
   "command.usage.view": "Vaata kasutust",
-  "command.usage.view.description": "Vaata oma OpenCode Go limiiti ja Console'i eelarveid",
+  "command.usage.view.description": "Vaata oma AAi Go limiiti ja Console'i eelarveid",
   "command.session.branch.choose": "Vali baasharu",
   "session.location.toggle": "Lülita seansi asukoht",
   "command.commands.search": "Otsi käske",
@@ -884,7 +884,7 @@ export const dict = {
   "palette.group.settings": "Seaded",
   "palette.session.location": "{{project}} · {{server}}",
   "dialog.provider.title": "Integratsioonid",
-  "dialog.provider.description": "Ühenda teenused, et OpenCode saaks neid kasutada.",
+  "dialog.provider.description": "Ühenda teenused, et AAi saaks neid kasutada.",
   "dialog.provider.group.services": "Teenused",
   "dialog.provider.environmentOnly": "Ainult keskkond",
   "dialog.provider.signInRequired": "Vajalik sisselogimine →",
@@ -914,7 +914,7 @@ export const dict = {
   "provider.connect.opencode.name": "OpenCode",
   "provider.connect.opencode.freeName": "OpenCode Free",
   "provider.connect.console.retry": "Proovi uuesti",
-  "provider.connect.console.serviceKeyDescription": "Ühenda OpenCode Console'i teenusekonto API-võtmega.",
+  "provider.connect.console.serviceKeyDescription": "Ühenda AAi Console'i teenusekonto API-võtmega.",
   "provider.connect.console.instructions": "Jätka brauseris. Veendu, et seal näidatud kood ühtib allolevaga.",
   "provider.connect.console.deviceCode": "Seadme kood",
   "provider.connect.console.deviceCode.label": "Seadme kood: {{code}}",
@@ -935,7 +935,7 @@ export const dict = {
   "provider.connect.models.description": "Vali mudel, millega alustada. Mudelit saad igal ajal vahetada.",
   "provider.connect.models.available": "Saadaolevad mudelid",
   "provider.connect.chatgptWelcome.title": "ChatGPT ühendatud",
-  "provider.connect.chatgptWelcome.description": "Sobivad OpenCode'i päringud saavad kasutada sinu ChatGPT paketti.",
+  "provider.connect.chatgptWelcome.description": "Sobivad AAi'i päringud saavad kasutada sinu ChatGPT paketti.",
   "provider.connect.chatgptWelcome.usage": "Halda kasutust ChatGPT seadetes",
   "provider.connect.chatgptWelcome.confirm": "Selge",
   "provider.connect.models.list": "Pakkuja {{provider}} saadaolevad mudelid",
@@ -945,7 +945,7 @@ export const dict = {
   "provider.connect.chatgptUsageLimit.close": "Sule",
   "provider.connect.console.refreshFailed":
     "Sinu konto on ühendatud, kuid mudeleid ei õnnestunud laadida. Värskendamiseks proovi uuesti.",
-  "provider.connect.console.connected": "OpenCode ühendatud",
+  "provider.connect.console.connected": "AAi ühendatud",
   "provider.connect.console.noModels":
     "Sinu konto on ühendatud, kuid selles Console'i tööruumis pole saadaolevaid mudeleid. Kontrolli selle seadistust Console'is ja seejärel värskenda.",
   "provider.connect.console.modelsLoading": "Mudelid alles laadivad. Uuesti kontrollimiseks värskenda.",
@@ -953,7 +953,7 @@ export const dict = {
   "provider.connect.console.openingBrowser": "Brauseri avamine",
   "provider.connect.remote.label": "serveris {{server}}",
   "provider.connect.remote.description":
-    "Sinu OpenCode'i mandaadid salvestatakse sellesse serverisse. Mudelid on saadaval selle serveri kaudu.",
+    "Sinu AAi'i mandaadid salvestatakse sellesse serverisse. Mudelid on saadaval selle serveri kaudu.",
   "provider.connect.claudeAgent.description":
     "Kasuta oma Claude'i paketti või muud Claude Code'i sisselogimist. Paigalda esmalt Claude Code ja logi sisse.",
   "provider.connect.claudeAgent.install": "Paigalda Claude Code",
@@ -985,7 +985,7 @@ export const dict = {
   "provider.connect.oauth.browserFailed": "Brauserit ei õnnestunud avada. Uuesti proovimiseks vali Ava brauser.",
   "provider.connect.oauth.paste.toggle": "Logid sisse teisest seadmest?",
   "provider.connect.oauth.paste.description":
-    "Kui sinu brauser ei pääse OpenCode'i käitavasse masinasse, kleebi URL, kuhu sind suunati.",
+    "Kui sinu brauser ei pääse AAi'i käitavasse masinasse, kleebi URL, kuhu sind suunati.",
   "provider.connect.oauth.expired": "Autoriseerimine aegus",
   "model.details.input.text": "Tekst",
   "model.details.input.image": "Pilt",
@@ -1022,7 +1022,7 @@ export const dict = {
   "dialog.mcp.signIn": "Logi sisse",
   "dialog.mcp.signIn.open": "Logi sisse: {{name}}",
   "dialog.mcp.signIn.description":
-    "Avaneb brauser, et saaksid teenusesse {{name}} sisse logida. Kui see ei pääse OpenCode'i käitavasse masinasse, kleebi allpool URL, kuhu sind suunati.",
+    "Avaneb brauser, et saaksid teenusesse {{name}} sisse logida. Kui see ei pääse AAi'i käitavasse masinasse, kleebi allpool URL, kuhu sind suunati.",
   "dialog.mcp.signIn.syncFailed": "Sisse logitud, kuid serverit {{name}} ei õnnestunud värskendada: {{error}}",
   "dialog.mcp.error.details":
     "MCP-server: {{name}}\nOlek: ebaõnnestus\nKonfiguratsioon: mcp.servers.{{name}}\nViga: {{error}}",
@@ -1062,7 +1062,7 @@ export const dict = {
   "server.connect.link.unreachable":
     "Aadressiga {{url}} ei õnnestunud ühendust saada. Kontrolli, et see seade pääseb serverini, ja proovi uuesti.",
   "server.connect.link.legacy":
-    "See sidumiskood on OpenCode'i vanemast versioonist. Uuenda serveris OpenCode ja käivita uuesti opencode pair.",
+    "See sidumiskood on AAi'i vanemast versioonist. Uuenda serveris AAi ja käivita uuesti opencode pair.",
   "server.connect.camera.native":
     "See leht ei saa HTTP kaudu kaamerat kasutada. Kleebi sidumislink ülalolevale väljale.",
   "dialog.server.signedOut":
@@ -1084,7 +1084,7 @@ export const dict = {
   "home.sessions.load.timeout": "Server ei vastanud piisavalt kiiresti",
   "tips.browse.title": "Juhi oma brauserit",
   "tips.browse.description":
-    "Lase OpenCode'il töötada sinu brauseris sinu vahekaartide, sisselogimiste ja laiendustega.",
+    "Lase AAi'il töötada sinu brauseris sinu vahekaartide, sisselogimiste ja laiendustega.",
   "tips.browse.install": "Paigalda",
   "tips.hex.title": "Kasuta oma häält",
   "tips.hex.description":
@@ -1271,7 +1271,7 @@ export const dict = {
     'Lülitid lülitavad välja ainult plugina töölaua kasutajaliidese. Serveriosa väljalülitamiseks lisa globaalse opencode.json-i jaotisesse plugins "-<id>"; TUI-osa väljalülitamiseks lisa cli.json-i jaotisesse plugins "-" koos selle TUI-plugina ID-ga.',
   "settings.about.copyVersionFailed": "Versiooni kopeerimine ebaõnnestus",
   "settings.about.notices.title": "Kolmandate osapoolte teatised",
-  "settings.about.notices.description": "OpenCode sisaldab järgmist avatud lähtekoodiga tarkvara.",
+  "settings.about.notices.description": "AAi sisaldab järgmist avatud lähtekoodiga tarkvara.",
   "settings.about.notices.license": "Litsentsi tekst",
   "settings.about.notices.fonts.title": "Office'i eelvaadete fondid",
   "settings.about.notices.fonts.description":
@@ -1311,7 +1311,7 @@ export const dict = {
   "settings.extensions.sources.loadFailed": "Laienduste allikaid ei õnnestunud laadida",
   "settings.extensions.console.temporary":
     "Lülitid juhivad ajutiselt praeguse projekti MCP-ühendusi, mitte sinu Console'i eelistusi. Serveri konfiguratsiooni muudatused võivad need uuesti ühendada.",
-  "settings.extensions.console.replaced": "Asendab OpenCode Console'i",
+  "settings.extensions.console.replaced": "Asendab AAi Console'i",
   "settings.extensions.console.connect": "Ühenda teenus {{name}} Console'is",
   "settings.extensions.console.manage": "Halda teenust {{name}} Console'is",
   "project.settings.autoAccept.description": "Kinnita selle projekti loataotlused ilma küsimata",
@@ -1385,8 +1385,8 @@ export const dict = {
   "lab.noControls": "Sellel lehel pole juhtelemente",
   "lab.grid": "Ruudustik",
   "usage.title": "Kasutus",
-  "usage.section.go": "OpenCode Go",
-  "usage.section.console": "OpenCode Console",
+  "usage.section.go": "AAi Go",
+  "usage.section.console": "AAi Console",
   "usage.workspace.fallback": "sinu tööruum",
   "usage.time": "{{date}} kell {{time}} ({{zone}})",
   "usage.go.rolling": "Liikuv",
@@ -1449,8 +1449,8 @@ export const dict = {
   "usage.footer.budgetsReset": "Eelarved lähtestuvad {{time}}",
   "usage.footer.creditsOnly": "Kulusid piirab ainult tööruumi {{workspace}} krediit",
   "usage.footer.details": "Vaata üksikasju",
-  "usage.signedOut.title": "Sa pole OpenCode Console'i sisse logitud",
-  "usage.signedOut.body": "Ühenda OpenCode Console, et näha oma tööruumi eelarveid ja Go kasutust.",
+  "usage.signedOut.title": "Sa pole AAi Console'i sisse logitud",
+  "usage.signedOut.body": "Ühenda AAi Console, et näha oma tööruumi eelarveid ja Go kasutust.",
   "usage.error": "Kasutuslimiite ei õnnestunud laadida.",
   "usage.retry": "Proovi uuesti",
 }

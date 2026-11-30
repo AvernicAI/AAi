@@ -146,7 +146,7 @@ export const dict = {
   "dialog.model.empty": "কোন মডেল ফলাফল নেই",
   "dialog.model.manage": "মডেল পরিচালনা করুন",
   "dialog.model.manage.description": "মডেল নির্বাচকের মধ্যে কোন মডেলগুলি উপস্থিত হবে তা কাস্টমাইজ করুন৷",
-  "dialog.model.unpaid.freeModels.title": "বিনামূল্যের মডেলগুলি OpenCode দ্বারা প্রদত্ত",
+  "dialog.model.unpaid.freeModels.title": "বিনামূল্যের মডেলগুলি AAi দ্বারা প্রদত্ত",
   "dialog.model.unpaid.addMore.title": "জনপ্রিয় প্রদানকারীদের থেকে আরো মডেল যোগ করুন",
   "dialog.model.unpaid.viewMoreProviders": "আরও 70+ প্রদানকারী দেখুন",
   "dialog.provider.viewAll": "আরো প্রদানকারী দেখান",
@@ -839,22 +839,22 @@ export const dict = {
   "voice.captions.hide": "ক্যাপশন লুকান",
   "voice.connecting": "সংযোগ করা হচ্ছে…",
   "voice.you": "আপনি:",
-  "voice.assistant": "OpenCode:",
+  "voice.assistant": "AAi:",
   "voice.failure.unavailable": "ভয়েস কলের জন্য এই সার্ভারে একটি OpenAI API কী প্রয়োজন।",
   "voice.failure.microphone": "কল করতে মাইক্রোফোন অ্যাক্সেস প্রয়োজন।",
   "voice.failure.dropped": "কলের সংযোগ বিচ্ছিন্ন হয়েছে।",
   "voice.failure.connection": "কলটি সংযোগ করা যায়নি।",
-  "desktop.microphoneUsage": "OpenCode ভয়েস কলের জন্য আপনার মাইক্রোফোন ব্যবহার করে।",
+  "desktop.microphoneUsage": "AAi ভয়েস কলের জন্য আপনার মাইক্রোফোন ব্যবহার করে।",
   "desktop.documentsFolderUsage":
-    "আপনি যে প্রকল্পগুলি খোলেন এবং সেখানে যে কমান্ডগুলি চালান তার জন্য OpenCode আপনার Documents ফোল্ডারের ফাইল ব্যবহার করে।",
+    "আপনি যে প্রকল্পগুলি খোলেন এবং সেখানে যে কমান্ডগুলি চালান তার জন্য AAi আপনার Documents ফোল্ডারের ফাইল ব্যবহার করে।",
   "desktop.desktopFolderUsage":
-    "আপনি যে প্রকল্পগুলি খোলেন এবং সেখানে যে কমান্ডগুলি চালান তার জন্য OpenCode আপনার Desktop-এর ফাইল ব্যবহার করে।",
+    "আপনি যে প্রকল্পগুলি খোলেন এবং সেখানে যে কমান্ডগুলি চালান তার জন্য AAi আপনার Desktop-এর ফাইল ব্যবহার করে।",
   "desktop.downloadsFolderUsage":
-    "আপনি যে প্রকল্পগুলি খোলেন এবং সেখানে যে কমান্ডগুলি চালান তার জন্য OpenCode আপনার Downloads ফোল্ডারের ফাইল ব্যবহার করে।",
+    "আপনি যে প্রকল্পগুলি খোলেন এবং সেখানে যে কমান্ডগুলি চালান তার জন্য AAi আপনার Downloads ফোল্ডারের ফাইল ব্যবহার করে।",
   "desktop.networkVolumesUsage":
-    "আপনি যে প্রকল্পগুলি খোলেন এবং সেখানে যে কমান্ডগুলি চালান তার জন্য OpenCode নেটওয়ার্ক ভলিউমের ফাইল ব্যবহার করে।",
+    "আপনি যে প্রকল্পগুলি খোলেন এবং সেখানে যে কমান্ডগুলি চালান তার জন্য AAi নেটওয়ার্ক ভলিউমের ফাইল ব্যবহার করে।",
   "desktop.removableVolumesUsage":
-    "আপনি যে প্রকল্পগুলি খোলেন এবং সেখানে যে কমান্ডগুলি চালান তার জন্য OpenCode অপসারণযোগ্য ভলিউমের ফাইল ব্যবহার করে।",
+    "আপনি যে প্রকল্পগুলি খোলেন এবং সেখানে যে কমান্ডগুলি চালান তার জন্য AAi অপসারণযোগ্য ভলিউমের ফাইল ব্যবহার করে।",
   "desktop.contextMenu.spellcheck": "বানান পরীক্ষা",
   "desktop.contextMenu.spellcheckLanguages": "বানান পরীক্ষার ভাষা",
   "session.location.unavailable": "সেশনের অবস্থান উপলব্ধ নয়",
@@ -866,7 +866,7 @@ export const dict = {
   "session.location.moving": "সেশন সরানো হচ্ছে…",
   "session.location.moveFailed": "সেশন সরানো যায়নি",
   "server.thisComputer": "এই কম্পিউটার",
-  "command.provider.connect.description": "OpenCode Go, OpenCode Console বা অন্য কোনো মডেল প্রদানকারীতে সাইন ইন করুন",
+  "command.provider.connect.description": "AAi Go, AAi Console বা অন্য কোনো মডেল প্রদানকারীতে সাইন ইন করুন",
   "command.config.reload": "কনফিগারেশন পুনরায় লোড করুন",
   "command.config.reload.description":
     "আপনার কনফিগ থেকে এজেন্ট, কমান্ড, দক্ষতা, MCP সার্ভার এবং প্লাগইন পুনরায় লোড করুন",
@@ -874,7 +874,7 @@ export const dict = {
   "command.config.reload.done": "কনফিগারেশন পুনরায় লোড হয়েছে",
   "command.config.reload.failed": "কনফিগারেশন পুনরায় লোড করা যায়নি",
   "command.usage.view": "ব্যবহার দেখুন",
-  "command.usage.view.description": "আপনার OpenCode Go বরাদ্দ এবং Console বাজেট দেখুন",
+  "command.usage.view.description": "আপনার AAi Go বরাদ্দ এবং Console বাজেট দেখুন",
   "command.session.branch.choose": "বেস ব্রাঞ্চ বেছে নিন",
   "session.location.toggle": "সেশনের অবস্থান টগল করুন",
   "command.commands.search": "কমান্ড অনুসন্ধান করুন",
@@ -895,7 +895,7 @@ export const dict = {
   "palette.group.settings": "সেটিংস",
   "palette.session.location": "{{project}} · {{server}}",
   "dialog.provider.title": "ইন্টিগ্রেশন",
-  "dialog.provider.description": "পরিষেবাগুলি সংযুক্ত করুন যাতে OpenCode সেগুলি ব্যবহার করতে পারে।",
+  "dialog.provider.description": "পরিষেবাগুলি সংযুক্ত করুন যাতে AAi সেগুলি ব্যবহার করতে পারে।",
   "dialog.provider.group.services": "পরিষেবা",
   "dialog.provider.environmentOnly": "শুধুমাত্র পরিবেশ",
   "dialog.provider.signInRequired": "সাইন ইন প্রয়োজন →",
@@ -926,7 +926,7 @@ export const dict = {
   "provider.connect.opencode.freeName": "OpenCode Free",
   "provider.connect.console.retry": "আবার চেষ্টা করুন",
   "provider.connect.console.serviceKeyDescription":
-    "OpenCode Console-এর একটি সার্ভিস-অ্যাকাউন্ট API কী ব্যবহার করে সংযোগ করুন।",
+    "AAi Console-এর একটি সার্ভিস-অ্যাকাউন্ট API কী ব্যবহার করে সংযোগ করুন।",
   "provider.connect.console.instructions":
     "আপনার ব্রাউজারে চালিয়ে যান। সেখানে দেখানো কোডটি নিচের কোডের সঙ্গে মেলে কিনা নিশ্চিত করুন।",
   "provider.connect.console.deviceCode": "ডিভাইস কোড",
@@ -949,7 +949,7 @@ export const dict = {
   "provider.connect.models.available": "উপলব্ধ মডেল",
   "provider.connect.chatgptWelcome.title": "ChatGPT সংযুক্ত",
   "provider.connect.chatgptWelcome.description":
-    "OpenCode-এর যোগ্য অনুরোধগুলি আপনার ChatGPT প্ল্যান ব্যবহার করতে পারে।",
+    "AAi-এর যোগ্য অনুরোধগুলি আপনার ChatGPT প্ল্যান ব্যবহার করতে পারে।",
   "provider.connect.chatgptWelcome.usage": "ChatGPT সেটিংসে ব্যবহার পরিচালনা করুন",
   "provider.connect.chatgptWelcome.confirm": "বুঝেছি",
   "provider.connect.models.list": "{{provider}} থেকে উপলব্ধ মডেল",
@@ -959,7 +959,7 @@ export const dict = {
   "provider.connect.chatgptUsageLimit.close": "বন্ধ",
   "provider.connect.console.refreshFailed":
     "আপনার অ্যাকাউন্ট সংযুক্ত হয়েছে, কিন্তু আপনার মডেল লোড করা যায়নি। রিফ্রেশ করতে আবার চেষ্টা করুন।",
-  "provider.connect.console.connected": "OpenCode সংযুক্ত",
+  "provider.connect.console.connected": "AAi সংযুক্ত",
   "provider.connect.console.noModels":
     "আপনার অ্যাকাউন্ট সংযুক্ত হয়েছে, কিন্তু এই Console ওয়ার্কস্পেসে কোনো মডেল উপলব্ধ নেই। Console-এ এর সেটআপ পরীক্ষা করুন, তারপর রিফ্রেশ করুন।",
   "provider.connect.console.modelsLoading": "আপনার মডেল এখনও লোড হচ্ছে। আবার পরীক্ষা করতে রিফ্রেশ করুন।",
@@ -967,7 +967,7 @@ export const dict = {
   "provider.connect.console.openingBrowser": "ব্রাউজার খোলা হচ্ছে",
   "provider.connect.remote.label": "{{server}}-এ",
   "provider.connect.remote.description":
-    "আপনার OpenCode শংসাপত্র এই সার্ভারে সংরক্ষিত হবে। মডেলগুলি এই সার্ভারের মাধ্যমে উপলব্ধ হবে।",
+    "আপনার AAi শংসাপত্র এই সার্ভারে সংরক্ষিত হবে। মডেলগুলি এই সার্ভারের মাধ্যমে উপলব্ধ হবে।",
   "provider.connect.claudeAgent.description":
     "আপনার Claude প্ল্যান বা অন্য কোনো Claude Code লগইন ব্যবহার করুন। প্রথমে Claude Code ইনস্টল করে সাইন ইন করুন।",
   "provider.connect.claudeAgent.install": "Claude Code ইনস্টল করুন",
@@ -1000,7 +1000,7 @@ export const dict = {
   "provider.connect.oauth.browserFailed": "আপনার ব্রাউজার খোলা যায়নি। আবার চেষ্টা করতে ব্রাউজার খুলুন নির্বাচন করুন।",
   "provider.connect.oauth.paste.toggle": "অন্য ডিভাইস থেকে সাইন ইন করছেন?",
   "provider.connect.oauth.paste.description":
-    "আপনার ব্রাউজার যদি OpenCode চালানো মেশিনে পৌঁছাতে না পারে, তবে যে URL-এ রিডাইরেক্ট করা হয়েছে সেটি পেস্ট করুন।",
+    "আপনার ব্রাউজার যদি AAi চালানো মেশিনে পৌঁছাতে না পারে, তবে যে URL-এ রিডাইরেক্ট করা হয়েছে সেটি পেস্ট করুন।",
   "provider.connect.oauth.expired": "অনুমোদনের মেয়াদ শেষ হয়েছে",
   "model.details.input.text": "টেক্সট",
   "model.details.input.image": "ছবি",
@@ -1037,7 +1037,7 @@ export const dict = {
   "dialog.mcp.signIn": "সাইন ইন",
   "dialog.mcp.signIn.open": "{{name}}-এ সাইন ইন করুন",
   "dialog.mcp.signIn.description":
-    "{{name}}-এ সাইন ইন করার জন্য আপনার ব্রাউজার খুলবে। এটি যদি OpenCode চালানো মেশিনে পৌঁছাতে না পারে, তবে যে URL-এ রিডাইরেক্ট করা হয়েছে সেটি নিচে পেস্ট করুন।",
+    "{{name}}-এ সাইন ইন করার জন্য আপনার ব্রাউজার খুলবে। এটি যদি AAi চালানো মেশিনে পৌঁছাতে না পারে, তবে যে URL-এ রিডাইরেক্ট করা হয়েছে সেটি নিচে পেস্ট করুন।",
   "dialog.mcp.signIn.syncFailed": "সাইন ইন হয়েছে, কিন্তু {{name}} রিফ্রেশ করা যায়নি: {{error}}",
   "dialog.mcp.error.details":
     "MCP সার্ভার: {{name}}\nস্থিতি: ব্যর্থ\nকনফিগারেশন: mcp.servers.{{name}}\nত্রুটি: {{error}}",
@@ -1078,7 +1078,7 @@ export const dict = {
   "server.connect.link.unreachable":
     "{{url}}-এ পৌঁছানো যায়নি। এই ডিভাইস সার্ভারে পৌঁছাতে পারে কিনা পরীক্ষা করুন, তারপর আবার চেষ্টা করুন।",
   "server.connect.link.legacy":
-    "এই পেয়ারিং কোডটি OpenCode-এর একটি পুরোনো সংস্করণের। সার্ভারে OpenCode আপডেট করুন, তারপর আবার opencode pair চালান।",
+    "এই পেয়ারিং কোডটি AAi-এর একটি পুরোনো সংস্করণের। সার্ভারে AAi আপডেট করুন, তারপর আবার opencode pair চালান।",
   "server.connect.camera.native": "এই পৃষ্ঠা HTTP-তে ক্যামেরা ব্যবহার করতে পারে না। উপরে পেয়ারিং লিঙ্কটি পেস্ট করুন।",
   "dialog.server.signedOut":
     "এই সার্ভারের জন্য আপনার সাইন-ইন আর বৈধ নয়। একটি নতুন পেয়ারিং লিঙ্ক পেস্ট করুন, অথবা সার্ভারের পাসওয়ার্ড লিখুন।",
@@ -1098,7 +1098,7 @@ export const dict = {
   "home.sessions.load.failed": "সেশন লোড করা যায়নি",
   "home.sessions.load.timeout": "সার্ভার উত্তর দিতে অনেক বেশি সময় নিয়েছে",
   "tips.browse.title": "আপনার ব্রাউজার নিয়ন্ত্রণ করুন",
-  "tips.browse.description": "আপনার ট্যাব, লগইন ও এক্সটেনশন সহ OpenCode-কে আপনার ব্রাউজারে কাজ করতে দিন।",
+  "tips.browse.description": "আপনার ট্যাব, লগইন ও এক্সটেনশন সহ AAi-কে আপনার ব্রাউজারে কাজ করতে দিন।",
   "tips.browse.install": "ইনস্টল করুন",
   "tips.hex.title": "আপনার কণ্ঠস্বর ব্যবহার করুন",
   "tips.hex.description":
@@ -1286,7 +1286,7 @@ export const dict = {
     'সুইচগুলো শুধুমাত্র একটি প্লাগইনের ডেস্কটপ UI বন্ধ করে। এর সার্ভার অংশ বন্ধ করতে আপনার গ্লোবাল opencode.json-এর plugins-এ "-<id>" যোগ করুন, অথবা এর TUI অংশ বন্ধ করতে cli.json-এর plugins-এ "-" এবং এর TUI প্লাগইনের ID যোগ করুন।',
   "settings.about.copyVersionFailed": "সংস্করণ কপি করা যায়নি",
   "settings.about.notices.title": "তৃতীয়-পক্ষের বিজ্ঞপ্তি",
-  "settings.about.notices.description": "OpenCode-এ নিম্নলিখিত ওপেন সোর্স সফটওয়্যার অন্তর্ভুক্ত রয়েছে।",
+  "settings.about.notices.description": "AAi-এ নিম্নলিখিত ওপেন সোর্স সফটওয়্যার অন্তর্ভুক্ত রয়েছে।",
   "settings.about.notices.license": "লাইসেন্সের পাঠ্য",
   "settings.about.notices.fonts.title": "Office পূর্বরূপে ব্যবহৃত ফন্ট",
   "settings.about.notices.fonts.description":
@@ -1328,7 +1328,7 @@ export const dict = {
   "settings.extensions.sources.loadFailed": "এক্সটেনশনের উৎস লোড করা যায়নি",
   "settings.extensions.console.temporary":
     "সুইচগুলো বর্তমান প্রকল্পের MCP সংযোগ সাময়িকভাবে নিয়ন্ত্রণ করে, আপনার Console পছন্দ নয়। সার্ভার কনফিগারেশনের পরিবর্তন এগুলোকে পুনরায় সংযুক্ত করতে পারে।",
-  "settings.extensions.console.replaced": "OpenCode Console-কে প্রতিস্থাপন করে",
+  "settings.extensions.console.replaced": "AAi Console-কে প্রতিস্থাপন করে",
   "settings.extensions.console.connect": "Console-এ {{name}} সংযুক্ত করুন",
   "settings.extensions.console.manage": "Console-এ {{name}} পরিচালনা করুন",
   "project.settings.autoAccept.description": "জিজ্ঞাসা না করেই এই প্রকল্পের অনুমতি অনুরোধ অনুমোদন করুন",
@@ -1406,8 +1406,8 @@ export const dict = {
   "lab.noControls": "এই পেজে কোনো নিয়ন্ত্রণ নেই",
   "lab.grid": "গ্রিড",
   "usage.title": "ব্যবহার",
-  "usage.section.go": "OpenCode Go",
-  "usage.section.console": "OpenCode Console",
+  "usage.section.go": "AAi Go",
+  "usage.section.console": "AAi Console",
   "usage.workspace.fallback": "আপনার ওয়ার্কস্পেস",
   "usage.time": "{{date}}, {{time}} ({{zone}})",
   "usage.go.rolling": "চলমান",
@@ -1470,8 +1470,8 @@ export const dict = {
   "usage.footer.budgetsReset": "বাজেট {{time}} রিসেট হবে",
   "usage.footer.creditsOnly": "খরচ শুধুমাত্র {{workspace}}-এর ক্রেডিট দ্বারা সীমিত",
   "usage.footer.details": "বিস্তারিত দেখুন",
-  "usage.signedOut.title": "OpenCode Console-এ সাইন ইন করা নেই",
-  "usage.signedOut.body": "আপনার ওয়ার্কস্পেসের বাজেট ও Go ব্যবহার দেখতে OpenCode Console সংযুক্ত করুন।",
+  "usage.signedOut.title": "AAi Console-এ সাইন ইন করা নেই",
+  "usage.signedOut.body": "আপনার ওয়ার্কস্পেসের বাজেট ও Go ব্যবহার দেখতে AAi Console সংযুক্ত করুন।",
   "usage.error": "ব্যবহারের সীমা লোড করা যায়নি।",
   "usage.retry": "আবার চেষ্টা করুন",
 } satisfies Partial<Record<Keys, string>>

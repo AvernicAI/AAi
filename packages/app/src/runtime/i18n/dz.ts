@@ -851,22 +851,22 @@ export const dict = {
   "voice.captions.hide": "ཡིག་བཀོད་སྦ་བཞག",
   "voice.connecting": "མཐུད་དོ…",
   "voice.you": "ཁྱོད:",
-  "voice.assistant": "OpenCode:",
+  "voice.assistant": "AAi:",
   "voice.failure.unavailable": "སྐད་འབོད་ཀྱི་དོན་ལུ་ སར་བར་འདི་གུ་ OpenAI API ལྡེ་མིག་དགོཔ་ཨིན།",
   "voice.failure.microphone": "འབོད་ནིའི་དོན་ལུ་ སྒྲ་དུང་འཛུལ་སྤྱོད་དགོཔ་ཨིན།",
   "voice.failure.dropped": "སྐད་འབོད་འདི་ མཐུད་ལམ་ཆད་སོང་།",
   "voice.failure.connection": "སྐད་འབོད་མཐུད་མ་ཚུགས།",
-  "desktop.microphoneUsage": "OpenCode གིས་ སྐད་འབོད་ཀྱི་དོན་ལུ་ ཁྱོད་ཀྱི་སྒྲ་དུང་ལག་ལེན་འཐབ་ཨིན།",
+  "desktop.microphoneUsage": "AAi གིས་ སྐད་འབོད་ཀྱི་དོན་ལུ་ ཁྱོད་ཀྱི་སྒྲ་དུང་ལག་ལེན་འཐབ་ཨིན།",
   "desktop.documentsFolderUsage":
-    "OpenCode གིས་ ཁྱོད་ཀྱིས་ཁ་ཕྱེ་མི་ལས་གཞི་དང་ དེ་ནང་གཡོག་བཀོལ་མི་བརྡ་བཀོད་ཚུ་གི་དོན་ལུ་ ཁྱོད་ཀྱི་ Documents སྣོད་འཛིན་ནང་གི་ཡིག་སྣོད་ཚུ་ལག་ལེན་འཐབ་ཨིན།",
+    "AAi གིས་ ཁྱོད་ཀྱིས་ཁ་ཕྱེ་མི་ལས་གཞི་དང་ དེ་ནང་གཡོག་བཀོལ་མི་བརྡ་བཀོད་ཚུ་གི་དོན་ལུ་ ཁྱོད་ཀྱི་ Documents སྣོད་འཛིན་ནང་གི་ཡིག་སྣོད་ཚུ་ལག་ལེན་འཐབ་ཨིན།",
   "desktop.desktopFolderUsage":
-    "OpenCode གིས་ ཁྱོད་ཀྱིས་ཁ་ཕྱེ་མི་ལས་གཞི་དང་ དེ་ནང་གཡོག་བཀོལ་མི་བརྡ་བཀོད་ཚུ་གི་དོན་ལུ་ ཁྱོད་ཀྱི་ Desktop གུ་གི་ཡིག་སྣོད་ཚུ་ལག་ལེན་འཐབ་ཨིན།",
+    "AAi གིས་ ཁྱོད་ཀྱིས་ཁ་ཕྱེ་མི་ལས་གཞི་དང་ དེ་ནང་གཡོག་བཀོལ་མི་བརྡ་བཀོད་ཚུ་གི་དོན་ལུ་ ཁྱོད་ཀྱི་ Desktop གུ་གི་ཡིག་སྣོད་ཚུ་ལག་ལེན་འཐབ་ཨིན།",
   "desktop.downloadsFolderUsage":
-    "OpenCode གིས་ ཁྱོད་ཀྱིས་ཁ་ཕྱེ་མི་ལས་གཞི་དང་ དེ་ནང་གཡོག་བཀོལ་མི་བརྡ་བཀོད་ཚུ་གི་དོན་ལུ་ ཁྱོད་ཀྱི་ Downloads སྣོད་འཛིན་ནང་གི་ཡིག་སྣོད་ཚུ་ལག་ལེན་འཐབ་ཨིན།",
+    "AAi གིས་ ཁྱོད་ཀྱིས་ཁ་ཕྱེ་མི་ལས་གཞི་དང་ དེ་ནང་གཡོག་བཀོལ་མི་བརྡ་བཀོད་ཚུ་གི་དོན་ལུ་ ཁྱོད་ཀྱི་ Downloads སྣོད་འཛིན་ནང་གི་ཡིག་སྣོད་ཚུ་ལག་ལེན་འཐབ་ཨིན།",
   "desktop.networkVolumesUsage":
-    "OpenCode གིས་ ཁྱོད་ཀྱིས་ཁ་ཕྱེ་མི་ལས་གཞི་དང་ དེ་ནང་གཡོག་བཀོལ་མི་བརྡ་བཀོད་ཚུ་གི་དོན་ལུ་ ཡོངས་འབྲེལ་བམ་པོ་གུ་གི་ཡིག་སྣོད་ཚུ་ལག་ལེན་འཐབ་ཨིན།",
+    "AAi གིས་ ཁྱོད་ཀྱིས་ཁ་ཕྱེ་མི་ལས་གཞི་དང་ དེ་ནང་གཡོག་བཀོལ་མི་བརྡ་བཀོད་ཚུ་གི་དོན་ལུ་ ཡོངས་འབྲེལ་བམ་པོ་གུ་གི་ཡིག་སྣོད་ཚུ་ལག་ལེན་འཐབ་ཨིན།",
   "desktop.removableVolumesUsage":
-    "OpenCode གིས་ ཁྱོད་ཀྱིས་ཁ་ཕྱེ་མི་ལས་གཞི་དང་ དེ་ནང་གཡོག་བཀོལ་མི་བརྡ་བཀོད་ཚུ་གི་དོན་ལུ་ བཏོན་བཏུབ་པའི་བམ་པོ་གུ་གི་ཡིག་སྣོད་ཚུ་ལག་ལེན་འཐབ་ཨིན།",
+    "AAi གིས་ ཁྱོད་ཀྱིས་ཁ་ཕྱེ་མི་ལས་གཞི་དང་ དེ་ནང་གཡོག་བཀོལ་མི་བརྡ་བཀོད་ཚུ་གི་དོན་ལུ་ བཏོན་བཏུབ་པའི་བམ་པོ་གུ་གི་ཡིག་སྣོད་ཚུ་ལག་ལེན་འཐབ་ཨིན།",
   "desktop.contextMenu.spellcheck": "ཡིག་སྦྱོར་ཞིབ་དཔྱད།",
   "desktop.contextMenu.spellcheckLanguages": "ཡིག་སྦྱོར་ཞིབ་དཔྱད་སྐད་ཡིག་ཚུ།",
   "session.location.unavailable": "ལཱ་ཡུན་གྱི་ས་གནས་འཐོབ་མི་ཚུགས།",
@@ -879,7 +879,7 @@ export const dict = {
   "session.location.moveFailed": "ལཱ་ཡུན་སྤོ་བཤུད་འབད་མ་ཚུགས།",
   "server.thisComputer": "གློག་རིག་འདི།",
   "command.provider.connect.description":
-    "OpenCode Go, OpenCode Console ཡང་ན་ དཔེ་ཚད་བྱིན་མི་གཞན་ཅིག་ལུ་ ནང་བསྐྱོད་འབད།",
+    "AAi Go, AAi Console ཡང་ན་ དཔེ་ཚད་བྱིན་མི་གཞན་ཅིག་ལུ་ ནང་བསྐྱོད་འབད།",
   "command.config.reload": "རིམ་སྒྲིག་ཡང་བསྐྱར་མངོན་གསལ།",
   "command.config.reload.description":
     "ཁྱོད་ཀྱི་རིམ་སྒྲིག་ནང་ལས་ ལས་ཚབ་དང་ བརྡ་བཀོད་ རིག་རྩལ་ MCP སར་བར་ དེ་ལས་ པ་ལག་ཨིན་ཚུ་ ཡང་བསྐྱར་མངོན་གསལ་འབད།",
@@ -887,7 +887,7 @@ export const dict = {
   "command.config.reload.done": "རིམ་སྒྲིག་ཡང་བསྐྱར་མངོན་གསལ་འབད་ཡོདཔ།",
   "command.config.reload.failed": "རིམ་སྒྲིག་ཡང་བསྐྱར་མངོན་གསལ་འབད་མ་ཚུགས།",
   "command.usage.view": "ལག་ལེན་བལྟ།",
-  "command.usage.view.description": "ཁྱོད་ཀྱི་ OpenCode Go ཚད་གཞི་དང་ Console འཆར་དངུལ་ཚུ་བལྟ།",
+  "command.usage.view.description": "ཁྱོད་ཀྱི་ AAi Go ཚད་གཞི་དང་ Console འཆར་དངུལ་ཚུ་བལྟ།",
   "command.session.branch.choose": "གཞི་རྟེན་ཡན་ལག་གདམ་ཁ་རྐྱབས།",
   "session.location.toggle": "ལཱ་ཡུན་གྱི་ས་གནས་སོར་སྟོན།",
   "command.commands.search": "བརྡ་བཀོད་ཚུ་འཚོལ།",
@@ -908,7 +908,7 @@ export const dict = {
   "palette.group.settings": "སྒྲིག་སྟངས་ཚུ།",
   "palette.session.location": "{{project}} · {{server}}",
   "dialog.provider.title": "མཉམ་བསྡེབ་ཚུ།",
-  "dialog.provider.description": "OpenCode གིས་ལག་ལེན་འཐབ་ཚུགསཔ་སྦེ་ ཞབས་ཏོག་ཚུ་མཐུད།",
+  "dialog.provider.description": "AAi གིས་ལག་ལེན་འཐབ་ཚུགསཔ་སྦེ་ ཞབས་ཏོག་ཚུ་མཐུད།",
   "dialog.provider.group.services": "ཞབས་ཏོག་ཚུ།",
   "dialog.provider.environmentOnly": "མཐའ་འཁོར་རྐྱངམ་ཅིག",
   "dialog.provider.signInRequired": "ནང་བསྐྱོད་དགོ →",
@@ -939,7 +939,7 @@ export const dict = {
   "provider.connect.opencode.freeName": "OpenCode Free",
   "provider.connect.console.retry": "ལོག་འབད་རྩོལ་བསྐྱེད།",
   "provider.connect.console.serviceKeyDescription":
-    "OpenCode Console ནང་ལས་ ཞབས་ཏོག་རྩིས་ཐོའི་ API ལྡེ་མིག་ལག་ལེན་འཐབ་སྟེ་མཐུད།",
+    "AAi Console ནང་ལས་ ཞབས་ཏོག་རྩིས་ཐོའི་ API ལྡེ་མིག་ལག་ལེན་འཐབ་སྟེ་མཐུད།",
   "provider.connect.console.instructions":
     "ཁྱོད་ཀྱི་བརའུ་ཟར་ནང་འཕྲོ་མཐུད་འབད། དེ་ནང་སྟོན་མི་ཨང་རྟགས་འདི་ འོག་གི་ཨང་རྟགས་དང་མཐུནམ་ཨིན་ན་ ངེས་གཏན་བཟོ།",
   "provider.connect.console.deviceCode": "ཐབས་འཕྲུལ་ཨང་རྟགས།",
@@ -965,7 +965,7 @@ export const dict = {
   "provider.connect.models.available": "འཐོབ་ཚུགས་པའི་དཔེ་ཚད་ཚུ།",
   "provider.connect.chatgptWelcome.title": "ChatGPT མཐུད་ཡོདཔ།",
   "provider.connect.chatgptWelcome.description":
-    "OpenCode ནང་གི་ འོས་འབབ་ཅན་གྱི་ཞུ་བ་ཚུ་གིས་ ཁྱོད་ཀྱི་ ChatGPT འཆར་གཞི་ལག་ལེན་འཐབ་ཚུགས།",
+    "AAi ནང་གི་ འོས་འབབ་ཅན་གྱི་ཞུ་བ་ཚུ་གིས་ ཁྱོད་ཀྱི་ ChatGPT འཆར་གཞི་ལག་ལེན་འཐབ་ཚུགས།",
   "provider.connect.chatgptWelcome.usage": "ChatGPT སྒྲིག་སྟངས་ནང་ ལག་ལེན་འཛིན་སྐྱོང་འཐབ།",
   "provider.connect.chatgptWelcome.confirm": "གོ་ཡི།",
   "provider.connect.models.list": "{{provider}} ལས་འཐོབ་ཚུགས་པའི་དཔེ་ཚད་ཚུ།",
@@ -975,7 +975,7 @@ export const dict = {
   "provider.connect.chatgptUsageLimit.close": "ཁ་བསྡམས།",
   "provider.connect.console.refreshFailed":
     "ཁྱོད་ཀྱི་རྩིས་ཐོ་མཐུད་ཡོདཔ་ཨིན་རུང་ ཁྱོད་ཀྱི་དཔེ་ཚད་ཚུ་མངོན་གསལ་འབད་མ་ཚུགས། ཡང་སེལ་འབད་ནིའི་དོན་ལུ་ ལོག་འབད་རྩོལ་བསྐྱེད།",
-  "provider.connect.console.connected": "OpenCode མཐུད་ཡོདཔ།",
+  "provider.connect.console.connected": "AAi མཐུད་ཡོདཔ།",
   "provider.connect.console.noModels":
     "ཁྱོད་ཀྱི་རྩིས་ཐོ་མཐུད་ཡོདཔ་ཨིན་རུང་ Console ལཱ་གི་ས་སྒོ་འདི་ནང་ འཐོབ་ཚུགས་པའི་དཔེ་ཚད་མེད། Console ནང་ དེ་གི་སྒྲིག་བཀོད་ཞིབ་དཔྱད་འབད་ཞིནམ་ལས་ ཡང་སེལ་འབད།",
   "provider.connect.console.modelsLoading":
@@ -984,7 +984,7 @@ export const dict = {
   "provider.connect.console.openingBrowser": "བརའུ་ཟར་ཁ་ཕྱེ་དོ།",
   "provider.connect.remote.label": "{{server}} གུ།",
   "provider.connect.remote.description":
-    "ཁྱོད་ཀྱི་ OpenCode ངོ་རྟགས་ཚུ་ སར་བར་འདི་གུ་བཞག་འོང་། དཔེ་ཚད་ཚུ་ སར་བར་འདི་བརྒྱུད་དེ་འཐོབ་འོང་།",
+    "ཁྱོད་ཀྱི་ AAi ངོ་རྟགས་ཚུ་ སར་བར་འདི་གུ་བཞག་འོང་། དཔེ་ཚད་ཚུ་ སར་བར་འདི་བརྒྱུད་དེ་འཐོབ་འོང་།",
   "provider.connect.claudeAgent.description":
     "ཁྱོད་ཀྱི་ Claude འཆར་གཞི་ ཡང་ན་ Claude Code ནང་བསྐྱོད་གཞན་ཅིག་ལག་ལེན་འཐབ། ཧེ་མ་ Claude Code གཞི་བཙུགས་འབད་ཞིནམ་ལས་ ནང་བསྐྱོད་འབད།",
   "provider.connect.claudeAgent.install": "Claude Code གཞི་བཙུགས།",
@@ -1018,7 +1018,7 @@ export const dict = {
     "ཁྱོད་ཀྱི་བརའུ་ཟར་ཁ་ཕྱེ་མ་ཚུགས། ལོག་འབད་རྩོལ་བསྐྱེད་ནིའི་དོན་ལུ་ བརའུ་ཟར་ཁ་ཕྱེ་ སེལ་འཐུ་འབད།",
   "provider.connect.oauth.paste.toggle": "ཐབས་འཕྲུལ་གཞན་ཅིག་ལས་ ནང་བསྐྱོད་འབད་དོ་ག?",
   "provider.connect.oauth.paste.description":
-    "ཁྱོད་ཀྱི་བརའུ་ཟར་གྱིས་ OpenCode གཡོག་བཀོལ་མི་འཕྲུལ་ཆས་ལུ་ལྷོད་མ་ཚུགས་པ་ཅིན་ དེ་ཁ་ཕྱོགས་སྒྱུར་ཡོད་པའི་ URL འདི་སྦྱར།",
+    "ཁྱོད་ཀྱི་བརའུ་ཟར་གྱིས་ AAi གཡོག་བཀོལ་མི་འཕྲུལ་ཆས་ལུ་ལྷོད་མ་ཚུགས་པ་ཅིན་ དེ་ཁ་ཕྱོགས་སྒྱུར་ཡོད་པའི་ URL འདི་སྦྱར།",
   "provider.connect.oauth.expired": "དབང་སྤྲོད་ཀྱི་དུས་ཚོད་ཡོལ་ཡོདཔ།",
   "model.details.input.text": "ཡིག་ཚིག",
   "model.details.input.image": "པར།",
@@ -1055,7 +1055,7 @@ export const dict = {
   "dialog.mcp.signIn": "ནང་བསྐྱོད།",
   "dialog.mcp.signIn.open": "{{name}} ལུ་ནང་བསྐྱོད།",
   "dialog.mcp.signIn.description":
-    "{{name}} ལུ་ནང་བསྐྱོད་འབད་ཚུགསཔ་སྦེ་ ཁྱོད་ཀྱི་བརའུ་ཟར་ཁ་ཕྱེཝ་ཨིན། དེ་གིས་ OpenCode གཡོག་བཀོལ་མི་འཕྲུལ་ཆས་ལུ་ལྷོད་མ་ཚུགས་པ་ཅིན་ ཁ་ཕྱོགས་སྒྱུར་ཡོད་པའི་ URL འདི་ འོག་ལུ་སྦྱར།",
+    "{{name}} ལུ་ནང་བསྐྱོད་འབད་ཚུགསཔ་སྦེ་ ཁྱོད་ཀྱི་བརའུ་ཟར་ཁ་ཕྱེཝ་ཨིན། དེ་གིས་ AAi གཡོག་བཀོལ་མི་འཕྲུལ་ཆས་ལུ་ལྷོད་མ་ཚུགས་པ་ཅིན་ ཁ་ཕྱོགས་སྒྱུར་ཡོད་པའི་ URL འདི་ འོག་ལུ་སྦྱར།",
   "dialog.mcp.signIn.syncFailed": "ནང་བསྐྱོད་འབད་ཡོདཔ་ཨིན་རུང་ {{name}} ཡང་སེལ་འབད་མ་ཚུགས: {{error}}",
   "dialog.mcp.error.details":
     "MCP སར་བར: {{name}}\nགནས་སྟངས: འཐུས་ཤོར\nརིམ་སྒྲིག: mcp.servers.{{name}}\nའཛོལ་བ: {{error}}",
@@ -1098,7 +1098,7 @@ export const dict = {
   "server.connect.link.unreachable":
     "{{url}} ལུ་ལྷོད་མ་ཚུགས། ཐབས་འཕྲུལ་འདི་གིས་ སར་བར་ལུ་ལྷོད་ཚུགསཔ་ཨིན་ན་ ཞིབ་དཔྱད་འབད་ཞིནམ་ལས་ ལོག་འབད་རྩོལ་བསྐྱེད།",
   "server.connect.link.legacy":
-    "ཆ་སྒྲིག་ཨང་རྟགས་འདི་ OpenCode གི་ཐོན་རིམ་རྙིངམ་ལས་ཨིན། སར་བར་གུ་ OpenCode དུས་མཐུན་བཟོ་ཞིནམ་ལས་ opencode pair ལོག་གཡོག་བཀོལ།",
+    "ཆ་སྒྲིག་ཨང་རྟགས་འདི་ AAi གི་ཐོན་རིམ་རྙིངམ་ལས་ཨིན། སར་བར་གུ་ AAi དུས་མཐུན་བཟོ་ཞིནམ་ལས་ opencode pair ལོག་གཡོག་བཀོལ།",
   "server.connect.camera.native":
     "ཤོག་ལེབ་འདི་གིས་ HTTP གུ་ པར་ཆས་ལག་ལེན་འཐབ་མི་ཚུགས། གོང་གི་ཆ་སྒྲིག་འབྲེལ་མཐུད་འདི་སྦྱར།",
   "dialog.server.signedOut":
@@ -1120,7 +1120,7 @@ export const dict = {
   "home.sessions.load.timeout": "སར་བར་གྱིས་ལན་སྤྲོད་ནི་ལུ་ དུས་ཚོད་ཧ་ཅང་གིས་ཕུགས་སོང་།",
   "tips.browse.title": "ཁྱོད་ཀྱི་བརའུ་ཟར་ཚད་འཛིན་འབད།",
   "tips.browse.description":
-    "OpenCode གིས་ ཁྱོད་ཀྱི་མཆོང་ལྡེ་དང་ ནང་བསྐྱོད་ རྒྱ་བསྐྱེད་ཚུ་དང་གཅིག་ཁར་ ཁྱོད་ཀྱི་བརའུ་ཟར་ནང་ལཱ་འབད་བཅུག",
+    "AAi གིས་ ཁྱོད་ཀྱི་མཆོང་ལྡེ་དང་ ནང་བསྐྱོད་ རྒྱ་བསྐྱེད་ཚུ་དང་གཅིག་ཁར་ ཁྱོད་ཀྱི་བརའུ་ཟར་ནང་ལཱ་འབད་བཅུག",
   "tips.browse.install": "གཞི་བཙུགས།",
   "tips.hex.title": "ཁྱོད་ཀྱི་སྐད་ལག་ལེན་འཐབ།",
   "tips.hex.description":
@@ -1310,7 +1310,7 @@ export const dict = {
     'སོར་ལྡེ་ཚུ་གིས་ པ་ལག་ཨིན་གྱི་ ཌེཀསི་ཊོཔ་ UI རྐྱངམ་ཅིག་ ཁ་བསྡམསཔ་ཨིན། དེ་གི་སར་བར་ཆ་ཤས་ཁ་བསྡམས་ནིའི་དོན་ལུ་ ཁྱོད་ཀྱི་ སྤྱི་ཁྱབ་ opencode.json ནང་གི་ plugins ལུ་ "-<id>" ཁ་སྐོང་རྐྱབས། ཡང་ན་ དེ་གི་ TUI ཆ་ཤས་ཁ་བསྡམས་ནིའི་དོན་ལུ་ cli.json ནང་གི་ plugins ལུ་ "-" དང་ དེ་གི་ TUI པ་ལག་ཨིན་ ID ཁ་སྐོང་རྐྱབས།',
   "settings.about.copyVersionFailed": "ཐོན་རིམ་འདྲ་བཤུས་འབད་མ་ཚུགས།",
   "settings.about.notices.title": "ཕྱོགས་གསུམ་པའི་བརྡ་དོན་ཚུ།",
-  "settings.about.notices.description": "OpenCode ནང་ འོག་གི་ཐོན་ཁུངས་ཁ་ཕྱེ་ཡོད་པའི་མཉེན་ཆས་ཚུ་ཚུདཔ་ཨིན།",
+  "settings.about.notices.description": "AAi ནང་ འོག་གི་ཐོན་ཁུངས་ཁ་ཕྱེ་ཡོད་པའི་མཉེན་ཆས་ཚུ་ཚུདཔ་ཨིན།",
   "settings.about.notices.license": "ཆོག་ཐམ་ཡིག་ཚིག",
   "settings.about.notices.fonts.title": "Office སྔོན་ལྟ་ནང་གི་ཡིག་གཟུགས་ཚུ།",
   "settings.about.notices.fonts.description":
@@ -1353,7 +1353,7 @@ export const dict = {
   "settings.extensions.sources.loadFailed": "རྒྱ་བསྐྱེད་ཀྱི་འབྱུང་ཁུངས་ཚུ་ མངོན་གསལ་འབད་མ་ཚུགས།",
   "settings.extensions.console.temporary":
     "སོར་ལྡེ་ཚུ་གིས་ ད་ལྟོའི་ལས་གཞིའི་དོན་ལུ་ MCP མཐུད་ལམ་ཚུ་ གནས་སྐབས་ཚད་འཛིན་འབདཝ་ཨིན་ ཁྱོད་ཀྱི་ Console དགའ་གདམ་ཚུ་མེན། སར་བར་རིམ་སྒྲིག་གི་བསྒྱུར་བཅོས་ཚུ་གིས་ དེ་ཚུ་ལོག་མཐུད་ཚུགས།",
-  "settings.extensions.console.replaced": "OpenCode Console གི་ཚབ་ལུ་བཙུགསཔ་ཨིན།",
+  "settings.extensions.console.replaced": "AAi Console གི་ཚབ་ལུ་བཙུགསཔ་ཨིན།",
   "settings.extensions.console.connect": "Console ནང་ {{name}} མཐུད།",
   "settings.extensions.console.manage": "Console ནང་ {{name}} འཛིན་སྐྱོང་།",
   "project.settings.autoAccept.description": "ལས་གཞི་འདི་གི་གནང་བ་ཞུ་བ་ཚུ་ མ་དྲིས་པར་ཆ་འཇོག་འབད།",
@@ -1433,8 +1433,8 @@ export const dict = {
   "lab.noControls": "ཤོག་ལེབ་འདི་ལུ་ ཚད་འཛིན་མེད།",
   "lab.grid": "དྲྭ་མིག",
   "usage.title": "ལག་ལེན།",
-  "usage.section.go": "OpenCode Go",
-  "usage.section.console": "OpenCode Console",
+  "usage.section.go": "AAi Go",
+  "usage.section.console": "AAi Console",
   "usage.workspace.fallback": "ཁྱོད་ཀྱི་ལཱ་གི་ས་སྒོ།",
   "usage.time": "{{date}} {{time}} ({{zone}})",
   "usage.go.rolling": "འཁོར་སྐྱོད།",
@@ -1497,8 +1497,8 @@ export const dict = {
   "usage.footer.budgetsReset": "འཆར་དངུལ་ཚུ་ {{time}} སླར་སྒྲིག་འབདཝ་ཨིན།",
   "usage.footer.creditsOnly": "འགྲོ་སོང་ཚུ་ {{workspace}} གི་ སྔོན་སྤྲོད་དངུལ་རྐྱངམ་ཅིག་གིས་ ཚད་འཛིན་འབདཝ་ཨིན།",
   "usage.footer.details": "ཁ་གསལ་བལྟ།",
-  "usage.signedOut.title": "OpenCode Console ལུ་ ནང་བསྐྱོད་མ་འབད་བས།",
-  "usage.signedOut.body": "ཁྱོད་ཀྱི་ལཱ་གི་ས་སྒོའི་འཆར་དངུལ་དང་ Go ལག་ལེན་ཚུ་ བལྟ་ནིའི་དོན་ལུ་ OpenCode Console མཐུད།",
+  "usage.signedOut.title": "AAi Console ལུ་ ནང་བསྐྱོད་མ་འབད་བས།",
+  "usage.signedOut.body": "ཁྱོད་ཀྱི་ལཱ་གི་ས་སྒོའི་འཆར་དངུལ་དང་ Go ལག་ལེན་ཚུ་ བལྟ་ནིའི་དོན་ལུ་ AAi Console མཐུད།",
   "usage.error": "ལག་ལེན་ཚད་ཚུ་ མངོན་གསལ་འབད་མ་ཚུགས།",
   "usage.retry": "ལོག་འབད་རྩོལ་བསྐྱེད།",
 } satisfies Partial<Record<Keys, string>>

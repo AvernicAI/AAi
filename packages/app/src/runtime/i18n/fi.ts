@@ -836,22 +836,22 @@ export const dict = {
   "voice.captions.hide": "Piilota tekstitys",
   "voice.connecting": "Yhdistetään…",
   "voice.you": "Sinä:",
-  "voice.assistant": "OpenCode:",
+  "voice.assistant": "AAi:",
   "voice.failure.unavailable": "Äänipuhelut vaativat OpenAI-API-avaimen tällä palvelimella.",
   "voice.failure.microphone": "Soittaminen vaatii mikrofonin käyttöoikeuden.",
   "voice.failure.dropped": "Puhelu katkesi.",
   "voice.failure.connection": "Puhelua ei voitu yhdistää.",
-  "desktop.microphoneUsage": "OpenCode käyttää mikrofoniasi äänipuheluihin.",
+  "desktop.microphoneUsage": "AAi käyttää mikrofoniasi äänipuheluihin.",
   "desktop.documentsFolderUsage":
-    "OpenCode käyttää Dokumentit-kansiosi tiedostoja projekteissa, jotka avaat, ja komennoissa, jotka suoritat siellä.",
+    "AAi käyttää Dokumentit-kansiosi tiedostoja projekteissa, jotka avaat, ja komennoissa, jotka suoritat siellä.",
   "desktop.desktopFolderUsage":
-    "OpenCode käyttää työpöytäsi tiedostoja projekteissa, jotka avaat, ja komennoissa, jotka suoritat siellä.",
+    "AAi käyttää työpöytäsi tiedostoja projekteissa, jotka avaat, ja komennoissa, jotka suoritat siellä.",
   "desktop.downloadsFolderUsage":
-    "OpenCode käyttää Lataukset-kansiosi tiedostoja projekteissa, jotka avaat, ja komennoissa, jotka suoritat siellä.",
+    "AAi käyttää Lataukset-kansiosi tiedostoja projekteissa, jotka avaat, ja komennoissa, jotka suoritat siellä.",
   "desktop.networkVolumesUsage":
-    "OpenCode käyttää verkkoasemien tiedostoja projekteissa, jotka avaat, ja komennoissa, jotka suoritat siellä.",
+    "AAi käyttää verkkoasemien tiedostoja projekteissa, jotka avaat, ja komennoissa, jotka suoritat siellä.",
   "desktop.removableVolumesUsage":
-    "OpenCode käyttää siirrettävien asemien tiedostoja projekteissa, jotka avaat, ja komennoissa, jotka suoritat siellä.",
+    "AAi käyttää siirrettävien asemien tiedostoja projekteissa, jotka avaat, ja komennoissa, jotka suoritat siellä.",
   "desktop.contextMenu.spellcheck": "Oikeinkirjoituksen tarkistus",
   "desktop.contextMenu.spellcheckLanguages": "Oikeinkirjoituksen kielet",
   "session.location.unavailable": "Istunnon sijainti ei ole käytettävissä",
@@ -864,7 +864,7 @@ export const dict = {
   "session.location.moveFailed": "Istunnon siirtäminen epäonnistui",
   "server.thisComputer": "Tämä tietokone",
   "command.provider.connect.description":
-    "Kirjaudu OpenCode Gohon, OpenCode Consoleen tai muuhun mallipalveluntarjoajaan",
+    "Kirjaudu AAi Gohon, AAi Consoleen tai muuhun mallipalveluntarjoajaan",
   "command.config.reload": "Lataa määritykset uudelleen",
   "command.config.reload.description":
     "Lataa agentit, komennot, taidot, MCP-palvelimet ja laajennukset uudelleen määrityksistäsi",
@@ -872,7 +872,7 @@ export const dict = {
   "command.config.reload.done": "Määritykset ladattu uudelleen",
   "command.config.reload.failed": "Määrityksiä ei voitu ladata uudelleen",
   "command.usage.view": "Näytä käyttö",
-  "command.usage.view.description": "Näytä OpenCode Go -kiintiösi ja Console-budjettisi",
+  "command.usage.view.description": "Näytä AAi Go -kiintiösi ja Console-budjettisi",
   "command.session.branch.choose": "Valitse perushaara",
   "session.location.toggle": "Näytä tai piilota istunnon sijainti",
   "command.commands.search": "Hae komentoja",
@@ -893,7 +893,7 @@ export const dict = {
   "palette.group.settings": "Asetukset",
   "palette.session.location": "{{project}} · {{server}}",
   "dialog.provider.title": "Integraatiot",
-  "dialog.provider.description": "Yhdistä palveluita, jotta OpenCode voi käyttää niitä.",
+  "dialog.provider.description": "Yhdistä palveluita, jotta AAi voi käyttää niitä.",
   "dialog.provider.group.services": "Palvelut",
   "dialog.provider.environmentOnly": "Vain ympäristön kautta",
   "dialog.provider.signInRequired": "Kirjautuminen vaaditaan →",
@@ -923,7 +923,7 @@ export const dict = {
   "provider.connect.opencode.name": "OpenCode",
   "provider.connect.opencode.freeName": "OpenCode Free",
   "provider.connect.console.retry": "Yritä uudelleen",
-  "provider.connect.console.serviceKeyDescription": "Yhdistä OpenCode Consolen palvelutilin API-avaimella.",
+  "provider.connect.console.serviceKeyDescription": "Yhdistä AAi Consolen palvelutilin API-avaimella.",
   "provider.connect.console.instructions": "Jatka selaimessa. Varmista, että siellä näkyvä koodi vastaa alla olevaa.",
   "provider.connect.console.deviceCode": "Laitekoodi",
   "provider.connect.console.deviceCode.label": "Laitekoodi: {{code}}",
@@ -955,7 +955,7 @@ export const dict = {
   "provider.connect.chatgptUsageLimit.close": "Sulje",
   "provider.connect.console.refreshFailed":
     "Tilisi on yhdistetty, mutta malleja ei voitu ladata. Päivitä ne yrittämällä uudelleen.",
-  "provider.connect.console.connected": "OpenCode yhdistetty",
+  "provider.connect.console.connected": "AAi yhdistetty",
   "provider.connect.console.noModels":
     "Tilisi on yhdistetty, mutta tässä Console-työtilassa ei ole saatavilla malleja. Tarkista sen asetukset Consolessa ja päivitä sitten.",
   "provider.connect.console.modelsLoading": "Mallejasi ladataan vielä. Tarkista uudelleen päivittämällä.",
@@ -963,7 +963,7 @@ export const dict = {
   "provider.connect.console.openingBrowser": "Avataan selainta",
   "provider.connect.remote.label": "palvelimella {{server}}",
   "provider.connect.remote.description":
-    "OpenCode-tunnistetietosi tallennetaan tälle palvelimelle. Mallit ovat käytettävissä tämän palvelimen kautta.",
+    "AAi-tunnistetietosi tallennetaan tälle palvelimelle. Mallit ovat käytettävissä tämän palvelimen kautta.",
   "provider.connect.claudeAgent.description":
     "Käytä Claude-tilaustasi tai muuta Claude Code -kirjautumista. Asenna ensin Claude Code ja kirjaudu sisään.",
   "provider.connect.claudeAgent.install": "Asenna Claude Code",
@@ -995,7 +995,7 @@ export const dict = {
   "provider.connect.oauth.browserFailed": "Selainta ei voitu avata. Yritä uudelleen valitsemalla Avaa selain.",
   "provider.connect.oauth.paste.toggle": "Kirjaudutko toiselta laitteelta?",
   "provider.connect.oauth.paste.description":
-    "Jos selaimesi ei tavoita konetta, jolla OpenCode on käynnissä, liitä URL-osoite, johon se ohjattiin.",
+    "Jos selaimesi ei tavoita konetta, jolla AAi on käynnissä, liitä URL-osoite, johon se ohjattiin.",
   "provider.connect.oauth.expired": "Valtuutus vanhentui",
   "model.details.input.text": "Teksti",
   "model.details.input.image": "Kuva",
@@ -1032,7 +1032,7 @@ export const dict = {
   "dialog.mcp.signIn": "Kirjaudu",
   "dialog.mcp.signIn.open": "Kirjaudu palveluun {{name}}",
   "dialog.mcp.signIn.description":
-    "Selain avautuu, jotta voit kirjautua palveluun {{name}}. Jos se ei tavoita konetta, jolla OpenCode on käynnissä, liitä alle URL-osoite, johon se ohjattiin.",
+    "Selain avautuu, jotta voit kirjautua palveluun {{name}}. Jos se ei tavoita konetta, jolla AAi on käynnissä, liitä alle URL-osoite, johon se ohjattiin.",
   "dialog.mcp.signIn.syncFailed": "Kirjauduttu sisään, mutta palvelua {{name}} ei voitu päivittää: {{error}}",
   "dialog.mcp.error.details":
     "MCP-palvelin: {{name}}\nTila: epäonnistui\nMääritys: mcp.servers.{{name}}\nVirhe: {{error}}",
@@ -1073,7 +1073,7 @@ export const dict = {
   "server.connect.link.unreachable":
     "Osoitteeseen {{url}} ei saatu yhteyttä. Varmista, että tämä laite tavoittaa palvelimen, ja yritä uudelleen.",
   "server.connect.link.legacy":
-    "Tämä pariliitoskoodi on OpenCoden vanhemmasta versiosta. Päivitä OpenCode palvelimella ja suorita sitten opencode pair uudelleen.",
+    "Tämä pariliitoskoodi on OpenCoden vanhemmasta versiosta. Päivitä AAi palvelimella ja suorita sitten opencode pair uudelleen.",
   "server.connect.camera.native":
     "Tämä sivu ei voi käyttää kameraa HTTP:n kautta. Liitä pariliitoslinkki yllä olevaan kenttään.",
   "dialog.server.signedOut":
@@ -1283,7 +1283,7 @@ export const dict = {
     'Kytkimet poistavat käytöstä vain laajennuksen työpöytäkäyttöliittymän. Poista sen palvelinosa käytöstä lisäämällä "-<id>" plugins-kohtaan globaalissa opencode.json-tiedostossasi, tai sen TUI-osa lisäämällä "-" ja sen TUI-laajennuksen tunnus plugins-kohtaan cli.json-tiedostossa.',
   "settings.about.copyVersionFailed": "Version kopiointi epäonnistui",
   "settings.about.notices.title": "Kolmannen osapuolen ilmoitukset",
-  "settings.about.notices.description": "OpenCode sisältää seuraavia avoimen lähdekoodin ohjelmistoja.",
+  "settings.about.notices.description": "AAi sisältää seuraavia avoimen lähdekoodin ohjelmistoja.",
   "settings.about.notices.license": "Lisenssiteksti",
   "settings.about.notices.fonts.title": "Office-esikatselujen fontit",
   "settings.about.notices.fonts.description":
@@ -1324,7 +1324,7 @@ export const dict = {
   "settings.extensions.sources.loadFailed": "Laajennusten lähteitä ei voitu ladata",
   "settings.extensions.console.temporary":
     "Kytkimet ohjaavat tilapäisesti nykyisen projektin MCP-yhteyksiä, eivät Console-asetuksiasi. Palvelimen määritysmuutokset voivat yhdistää ne uudelleen.",
-  "settings.extensions.console.replaced": "Korvaa OpenCode Consolen",
+  "settings.extensions.console.replaced": "Korvaa AAi Consolen",
   "settings.extensions.console.connect": "Yhdistä {{name}} Consolessa",
   "settings.extensions.console.manage": "Hallitse palvelua {{name}} Consolessa",
   "project.settings.autoAccept.description": "Hyväksy tämän projektin lupapyynnöt kysymättä",
@@ -1400,8 +1400,8 @@ export const dict = {
   "lab.noControls": "Tällä sivulla ei ole säätimiä",
   "lab.grid": "Ruudukko",
   "usage.title": "Käyttö",
-  "usage.section.go": "OpenCode Go",
-  "usage.section.console": "OpenCode Console",
+  "usage.section.go": "AAi Go",
+  "usage.section.console": "AAi Console",
   "usage.workspace.fallback": "työtilasi",
   "usage.time": "{{date}} klo {{time}} ({{zone}})",
   "usage.go.rolling": "Liukuva",
@@ -1465,8 +1465,8 @@ export const dict = {
   "usage.footer.budgetsReset": "Budjetit nollautuvat {{time}}",
   "usage.footer.creditsOnly": "Kuluja rajoittavat vain työtilan {{workspace}} krediitit",
   "usage.footer.details": "Näytä tiedot",
-  "usage.signedOut.title": "Et ole kirjautunut OpenCode Consoleen",
-  "usage.signedOut.body": "Yhdistä OpenCode Console nähdäksesi työtilasi budjetit ja Go-käytön.",
+  "usage.signedOut.title": "Et ole kirjautunut AAi Consoleen",
+  "usage.signedOut.body": "Yhdistä AAi Console nähdäksesi työtilasi budjetit ja Go-käytön.",
   "usage.error": "Käyttörajoja ei voitu ladata.",
   "usage.retry": "Yritä uudelleen",
 }

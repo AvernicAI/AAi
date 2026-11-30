@@ -142,7 +142,7 @@ export const dict = {
   "dialog.model.empty": "Загварын үр дүн алга",
   "dialog.model.manage": "Загваруудыг удирдах",
   "dialog.model.manage.description": "Загвар сонгогч дээр ямар загвар гарч ирэхийг тохируулна уу.",
-  "dialog.model.unpaid.freeModels.title": "OpenCode өгсөн үнэгүй загварууд",
+  "dialog.model.unpaid.freeModels.title": "AAi өгсөн үнэгүй загварууд",
   "dialog.model.unpaid.addMore.title": "Алдартай үйлчилгээ үзүүлэгчээс илүү олон загварыг нэмнэ үү",
   "dialog.model.unpaid.viewMoreProviders": "Өөр 70 гаруй үйлчилгээ үзүүлэгчийг харна уу",
   "dialog.provider.viewAll": "Илүү олон үйлчилгээ үзүүлэгчийг харуулах",
@@ -838,22 +838,22 @@ export const dict = {
   "voice.captions.hide": "Хадмал нуух",
   "voice.connecting": "Холбогдож байна…",
   "voice.you": "Та:",
-  "voice.assistant": "OpenCode:",
+  "voice.assistant": "AAi:",
   "voice.failure.unavailable": "Дуут дуудлагад энэ сервер дээр OpenAI API түлхүүр шаардлагатай.",
   "voice.failure.microphone": "Дуудлага хийхэд микрофоны хандалт шаардлагатай.",
   "voice.failure.dropped": "Дуудлага тасарлаа.",
   "voice.failure.connection": "Дуудлагыг холбож чадсангүй.",
-  "desktop.microphoneUsage": "OpenCode таны микрофоныг дуут дуудлагад ашигладаг.",
+  "desktop.microphoneUsage": "AAi таны микрофоныг дуут дуудлагад ашигладаг.",
   "desktop.documentsFolderUsage":
-    "OpenCode таны Documents хавтас дахь файлуудыг тэнд нээсэн төсөл болон ажиллуулсан командуудад ашигладаг.",
+    "AAi таны Documents хавтас дахь файлуудыг тэнд нээсэн төсөл болон ажиллуулсан командуудад ашигладаг.",
   "desktop.desktopFolderUsage":
-    "OpenCode таны Desktop дээрх файлуудыг тэнд нээсэн төсөл болон ажиллуулсан командуудад ашигладаг.",
+    "AAi таны Desktop дээрх файлуудыг тэнд нээсэн төсөл болон ажиллуулсан командуудад ашигладаг.",
   "desktop.downloadsFolderUsage":
-    "OpenCode таны Downloads хавтас дахь файлуудыг тэнд нээсэн төсөл болон ажиллуулсан командуудад ашигладаг.",
+    "AAi таны Downloads хавтас дахь файлуудыг тэнд нээсэн төсөл болон ажиллуулсан командуудад ашигладаг.",
   "desktop.networkVolumesUsage":
-    "OpenCode сүлжээний диск дээрх файлуудыг тэнд нээсэн төсөл болон ажиллуулсан командуудад ашигладаг.",
+    "AAi сүлжээний диск дээрх файлуудыг тэнд нээсэн төсөл болон ажиллуулсан командуудад ашигладаг.",
   "desktop.removableVolumesUsage":
-    "OpenCode зөөврийн диск дээрх файлуудыг тэнд нээсэн төсөл болон ажиллуулсан командуудад ашигладаг.",
+    "AAi зөөврийн диск дээрх файлуудыг тэнд нээсэн төсөл болон ажиллуулсан командуудад ашигладаг.",
   "desktop.contextMenu.spellcheck": "Зөв бичгийн шалгалт",
   "desktop.contextMenu.spellcheckLanguages": "Зөв бичгийн шалгалтын хэлүүд",
   "session.location.unavailable": "Сессийн байршил боломжгүй",
@@ -866,7 +866,7 @@ export const dict = {
   "session.location.moveFailed": "Сессийг шилжүүлж чадсангүй",
   "server.thisComputer": "Энэ компьютер",
   "command.provider.connect.description":
-    "OpenCode Go, OpenCode Console эсвэл өөр загварын үйлчилгээ үзүүлэгчид нэвтрэх",
+    "AAi Go, AAi Console эсвэл өөр загварын үйлчилгээ үзүүлэгчид нэвтрэх",
   "command.config.reload": "Тохиргоог дахин ачаалах",
   "command.config.reload.description":
     "Агент, команд, ур чадвар, MCP сервер болон нэмэлтүүдийг тохиргооноос дахин ачаалах",
@@ -874,7 +874,7 @@ export const dict = {
   "command.config.reload.done": "Тохиргоог дахин ачааллаа",
   "command.config.reload.failed": "Тохиргоог дахин ачаалж чадсангүй",
   "command.usage.view": "Хэрэглээг харах",
-  "command.usage.view.description": "OpenCode Go-ийн хэрэглээний хязгаар болон Console-ийн төсвийг харах",
+  "command.usage.view.description": "AAi Go-ийн хэрэглээний хязгаар болон Console-ийн төсвийг харах",
   "command.session.branch.choose": "Суурь салаа сонгох",
   "session.location.toggle": "Сессийн байршлыг сэлгэх",
   "command.commands.search": "Команд хайх",
@@ -895,7 +895,7 @@ export const dict = {
   "palette.group.settings": "Тохиргоо",
   "palette.session.location": "{{project}} · {{server}}",
   "dialog.provider.title": "Интеграцууд",
-  "dialog.provider.description": "OpenCode ашиглаж болохоор үйлчилгээнүүдийг холбоно уу.",
+  "dialog.provider.description": "AAi ашиглаж болохоор үйлчилгээнүүдийг холбоно уу.",
   "dialog.provider.group.services": "Үйлчилгээнүүд",
   "dialog.provider.environmentOnly": "Зөвхөн орчны хувьсагч",
   "dialog.provider.signInRequired": "Нэвтрэх шаардлагатай →",
@@ -926,7 +926,7 @@ export const dict = {
   "provider.connect.opencode.freeName": "OpenCode Free",
   "provider.connect.console.retry": "Дахин оролдох",
   "provider.connect.console.serviceKeyDescription":
-    "OpenCode Console-ийн үйлчилгээний бүртгэлийн API түлхүүрээр холбогдох.",
+    "AAi Console-ийн үйлчилгээний бүртгэлийн API түлхүүрээр холбогдох.",
   "provider.connect.console.instructions":
     "Хөтөч дээрээ үргэлжлүүлнэ үү. Тэнд харагдаж буй код доорх кодтой таарч байгааг баталгаажуулна уу.",
   "provider.connect.console.deviceCode": "Төхөөрөмжийн код",
@@ -952,7 +952,7 @@ export const dict = {
   "provider.connect.models.available": "Боломжтой загварууд",
   "provider.connect.chatgptWelcome.title": "ChatGPT холбогдлоо",
   "provider.connect.chatgptWelcome.description":
-    "OpenCode дахь шаардлага хангасан хүсэлтүүд таны ChatGPT багцыг ашиглаж болно.",
+    "AAi дахь шаардлага хангасан хүсэлтүүд таны ChatGPT багцыг ашиглаж болно.",
   "provider.connect.chatgptWelcome.usage": "Хэрэглээг ChatGPT тохиргоонд удирдах",
   "provider.connect.chatgptWelcome.confirm": "Ойлголоо",
   "provider.connect.models.list": "{{provider}}-оос боломжтой загварууд",
@@ -962,7 +962,7 @@ export const dict = {
   "provider.connect.chatgptUsageLimit.close": "Хаах",
   "provider.connect.console.refreshFailed":
     "Таны бүртгэл холбогдсон ч загваруудыг ачаалж чадсангүй. Шинэчлэхийн тулд дахин оролдоно уу.",
-  "provider.connect.console.connected": "OpenCode холбогдлоо",
+  "provider.connect.console.connected": "AAi холбогдлоо",
   "provider.connect.console.noModels":
     "Таны бүртгэл холбогдсон ч энэ Console ажлын талбарт боломжтой загвар алга. Console дээр тохиргоог нь шалгаад шинэчилнэ үү.",
   "provider.connect.console.modelsLoading": "Таны загварууд ачаалагдсаар байна. Дахин шалгахын тулд шинэчилнэ үү.",
@@ -970,7 +970,7 @@ export const dict = {
   "provider.connect.console.openingBrowser": "Хөтөч нээж байна",
   "provider.connect.remote.label": "{{server}} дээр",
   "provider.connect.remote.description":
-    "Таны OpenCode нэвтрэх мэдээлэл энэ сервер дээр хадгалагдана. Загварууд энэ серверээр дамжин ашиглагдана.",
+    "Таны AAi нэвтрэх мэдээлэл энэ сервер дээр хадгалагдана. Загварууд энэ серверээр дамжин ашиглагдана.",
   "provider.connect.claudeAgent.description":
     "Өөрийн Claude багц эсвэл өөр Claude Code нэвтрэлтийг ашиглана. Эхлээд Claude Code суулгаж нэвтэрнэ үү.",
   "provider.connect.claudeAgent.install": "Claude Code суулгах",
@@ -1004,7 +1004,7 @@ export const dict = {
     "Таны хөтчийг нээж чадсангүй. Дахин оролдохын тулд «Хөтөч нээх»-ийг сонгоно уу.",
   "provider.connect.oauth.paste.toggle": "Өөр төхөөрөмжөөс нэвтэрч байна уу?",
   "provider.connect.oauth.paste.description":
-    "Хэрэв таны хөтөч OpenCode ажиллаж буй машинд хүрч чадахгүй бол дахин чиглүүлсэн URL-ыг буулгана уу.",
+    "Хэрэв таны хөтөч AAi ажиллаж буй машинд хүрч чадахгүй бол дахин чиглүүлсэн URL-ыг буулгана уу.",
   "provider.connect.oauth.expired": "Зөвшөөрлийн хугацаа дууссан",
   "model.details.input.text": "Текст",
   "model.details.input.image": "Зураг",
@@ -1041,7 +1041,7 @@ export const dict = {
   "dialog.mcp.signIn": "Нэвтрэх",
   "dialog.mcp.signIn.open": "{{name}}-д нэвтрэх",
   "dialog.mcp.signIn.description":
-    "{{name}}-д нэвтрэхийн тулд таны хөтөч нээгдэнэ. Хэрэв хөтөч OpenCode ажиллаж буй машинд хүрч чадахгүй бол дахин чиглүүлсэн URL-ыг доор буулгана уу.",
+    "{{name}}-д нэвтрэхийн тулд таны хөтөч нээгдэнэ. Хэрэв хөтөч AAi ажиллаж буй машинд хүрч чадахгүй бол дахин чиглүүлсэн URL-ыг доор буулгана уу.",
   "dialog.mcp.signIn.syncFailed": "Нэвтэрсэн ч {{name}}-ийг шинэчилж чадсангүй: {{error}}",
   "dialog.mcp.error.details":
     "MCP сервер: {{name}}\nТөлөв: амжилтгүй\nТохиргоо: mcp.servers.{{name}}\nАлдаа: {{error}}",
@@ -1084,7 +1084,7 @@ export const dict = {
   "server.connect.link.unreachable":
     "{{url}}-д хүрч чадсангүй. Энэ төхөөрөмж серверт хүрч чадаж байгааг шалгаад дахин оролдоно уу.",
   "server.connect.link.legacy":
-    "Энэ хослуулах код OpenCode-ийн хуучин хувилбарынх байна. Сервер дээрх OpenCode-ийг шинэчлээд opencode pair-ийг дахин ажиллуулна уу.",
+    "Энэ хослуулах код AAi-ийн хуучин хувилбарынх байна. Сервер дээрх AAi-ийг шинэчлээд opencode pair-ийг дахин ажиллуулна уу.",
   "server.connect.camera.native": "Энэ хуудас HTTP-ээр камер ашиглах боломжгүй. Дээрх хослуулах холбоосыг буулгана уу.",
   "dialog.server.signedOut":
     "Энэ серверт хийсэн таны нэвтрэлт хүчингүй болсон. Шинэ хослуулах холбоос буулгах эсвэл серверийн нууц үгийг оруулна уу.",
@@ -1105,7 +1105,7 @@ export const dict = {
   "home.sessions.load.timeout": "Сервер хариулахад хэт удлаа",
   "tips.browse.title": "Хөтчөө удирдах",
   "tips.browse.description":
-    "OpenCode-д таны таб, нэвтрэлт, өргөтгөлүүдтэйгээр хөтөч дээр тань ажиллах боломж олгоно уу.",
+    "AAi-д таны таб, нэвтрэлт, өргөтгөлүүдтэйгээр хөтөч дээр тань ажиллах боломж олгоно уу.",
   "tips.browse.install": "Суулгах",
   "tips.hex.title": "Дуу хоолойгоо ашиглах",
   "tips.hex.description":
@@ -1294,7 +1294,7 @@ export const dict = {
     'Унтраалга нь зөвхөн нэмэлтийн ширээний аппын UI-г унтраана. Серверийн хэсгийг унтраахын тулд глобал opencode.json дахь plugins-д "-<id>" нэмнэ үү, TUI хэсгийг унтраахын тулд cli.json дахь plugins-д "-" болон TUI нэмэлтийн ID-г нэмнэ үү.',
   "settings.about.copyVersionFailed": "Хувилбарыг хуулж чадсангүй",
   "settings.about.notices.title": "Гуравдагч талын мэдэгдлүүд",
-  "settings.about.notices.description": "OpenCode дараах нээлттэй эхийн програм хангамжийг агуулдаг.",
+  "settings.about.notices.description": "AAi дараах нээлттэй эхийн програм хангамжийг агуулдаг.",
   "settings.about.notices.license": "Лицензийн текст",
   "settings.about.notices.fonts.title": "Office урьдчилан харагдац дахь фонтууд",
   "settings.about.notices.fonts.description":
@@ -1336,7 +1336,7 @@ export const dict = {
   "settings.extensions.sources.loadFailed": "Өргөтгөлийн эх сурвалжуудыг ачаалж чадсангүй",
   "settings.extensions.console.temporary":
     "Унтраалга нь таны Console-ийн тохиргоог биш, одоогийн төслийн MCP холболтуудыг түр удирдана. Серверийн тохиргооны өөрчлөлт тэдгээрийг дахин холбож болно.",
-  "settings.extensions.console.replaced": "OpenCode Console-ийг орлоно",
+  "settings.extensions.console.replaced": "AAi Console-ийг орлоно",
   "settings.extensions.console.connect": "{{name}}-ийг Console дээр холбох",
   "settings.extensions.console.manage": "{{name}}-ийг Console дээр удирдах",
   "project.settings.autoAccept.description": "Энэ төслийн зөвшөөрлийн хүсэлтүүдийг асуулгүйгээр батлах",
@@ -1414,8 +1414,8 @@ export const dict = {
   "lab.noControls": "Энэ хуудсанд удирдлага алга",
   "lab.grid": "Тор",
   "usage.title": "Хэрэглээ",
-  "usage.section.go": "OpenCode Go",
-  "usage.section.console": "OpenCode Console",
+  "usage.section.go": "AAi Go",
+  "usage.section.console": "AAi Console",
   "usage.workspace.fallback": "таны ажлын талбар",
   "usage.time": "{{date}}, {{time}} ({{zone}})",
   "usage.go.rolling": "Гулсах",
@@ -1478,8 +1478,8 @@ export const dict = {
   "usage.footer.budgetsReset": "Төсвүүд {{time}}-д шинэчлэгдэнэ",
   "usage.footer.creditsOnly": "Зарцуулалт зөвхөн {{workspace}}-ийн кредитээр хязгаарлагдана",
   "usage.footer.details": "Дэлгэрэнгүйг харах",
-  "usage.signedOut.title": "OpenCode Console-д нэвтрээгүй байна",
-  "usage.signedOut.body": "Ажлын талбарын төсөв болон Go-ийн хэрэглээгээ харахын тулд OpenCode Console-ийг холбоно уу.",
+  "usage.signedOut.title": "AAi Console-д нэвтрээгүй байна",
+  "usage.signedOut.body": "Ажлын талбарын төсөв болон Go-ийн хэрэглээгээ харахын тулд AAi Console-ийг холбоно уу.",
   "usage.error": "Хэрэглээний хязгаарыг ачаалж чадсангүй.",
   "usage.retry": "Дахин оролдох",
 }

@@ -3,8 +3,15 @@ import { AntigravityPlugin } from "./provider/antigravity/index.js"
 import { AmazonBedrockPlugin } from "./provider/amazon-bedrock.js"
 import { AvernicAIPlugin } from "./provider/avernicai.js"
 import { VyceCodePlugin } from "./provider/vyce-code.js"
+import {
+  CerebrasPlugin,
+  KiloPlugin,
+  LLMGatewayPlugin,
+  NvidiaPlugin,
+  OpenRouterPlugin,
+  ZenmuxPlugin,
+} from "./provider/attribution.js"
 import { AzurePlugin } from "./provider/azure.js"
-import { CerebrasPlugin } from "./provider/cerebras.js"
 import { ChatGPTPlugin } from "./provider/chatgpt.js"
 import { ClaudeAgentPlugin } from "./provider/claude-agent/index.js"
 import { CloudflareAIGatewayPlugin } from "./provider/cloudflare-ai-gateway.js"
@@ -16,12 +23,9 @@ import { FreebuffPlugin } from "./provider/freebuff.js"
 import { GithubCopilotPlugin } from "./provider/github-copilot.js"
 import { GitLabPlugin } from "./provider/gitlab.js"
 import { GoogleVertexPlugin } from "./provider/google-vertex.js"
-import { KiloPlugin } from "./provider/kilo.js"
-import { LLMGatewayPlugin } from "./provider/llmgateway.js"
 import { LMStudioPlugin } from "./provider/lmstudio.js"
 import { ModalPlugin } from "./provider/modal.js"
 import { NeonPlugin } from "./provider/neon.js"
-import { NvidiaPlugin } from "./provider/nvidia.js"
 import { OllamaPlugin } from "./provider/ollama.js"
 import { OmniRoutePlugin } from "./provider/omniroute.js"
 import { OpenAIPlugin } from "./provider/openai.js"
@@ -29,13 +33,11 @@ import { OpenAICompatibilityPlugin } from "./provider/openai-compatibility.js"
 import { OpenAIContextCapsPlugin } from "./provider/openai-context-caps.js"
 import { SnowflakeCortexPlugin } from "./provider/snowflake-cortex.js"
 import { OpencodePlugin } from "./provider/opencode.js"
-import { OpenRouterPlugin } from "./provider/openrouter.js"
 import { PoePlugin } from "./provider/poe.js"
 import { PromptCacheKeyPlugin } from "./provider/prompt-cache-key.js"
 import { SapAICorePlugin } from "./provider/sap-ai-core.js"
 import { VLLMPlugin } from "./provider/vllm.js"
 import { XAIPlugin } from "./provider/xai.js"
-import { ZenmuxPlugin } from "./provider/zenmux.js"
 import type { PluginInternal } from "./internal.js"
 
 export const ProviderPlugins: PluginInternal.InternalPlugin[] = [

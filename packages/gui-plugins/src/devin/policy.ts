@@ -16,6 +16,7 @@ export const sections: Record<Section, string> = {
   automations: "https://app.devin.ai/automations",
   security: "https://app.devin.ai/security",
   wiki: "https://app.devin.ai/wiki",
+  planUsage: "https://app.devin.ai/settings/usage",
 }
 
 export type SectionReturn = "idle" | "waiting" | "restored"

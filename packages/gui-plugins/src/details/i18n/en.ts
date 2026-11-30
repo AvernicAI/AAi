@@ -58,7 +58,7 @@ export default {
   "mcp.error.actionLabel": "Details for {{name}}",
   "mcp.signIn.open": "Sign in to {{name}}",
   "mcp.signIn.description":
-    "Your browser opens so you can sign in to {{name}}. If it can't reach the machine running OpenCode, paste the URL it was redirected to below.",
+    "Your browser opens so you can sign in to {{name}}. If it can't reach the machine running AAi, paste the URL it was redirected to below.",
   "mcp.signIn.waiting": "Waiting for authorization…",
   "mcp.signIn.failed": "Authorization failed: {{error}}",
   "mcp.signIn.expired": "Authorization expired",

@@ -148,7 +148,7 @@ export const dict = {
   "dialog.model.empty": "Không có kết quả mô hình",
   "dialog.model.manage": "Quản lý mô hình",
   "dialog.model.manage.description": "Tùy chỉnh mô hình nào xuất hiện trong bộ chọn mô hình.",
-  "dialog.model.unpaid.freeModels.title": "Các mô hình miễn phí do OpenCode cung cấp",
+  "dialog.model.unpaid.freeModels.title": "Các mô hình miễn phí do AAi cung cấp",
   "dialog.model.unpaid.addMore.title": "Thêm nhiều mô hình từ các nhà cung cấp phổ biến",
   "dialog.model.unpaid.viewMoreProviders": "Xem hơn 70 nhà cung cấp khác",
   "dialog.provider.viewAll": "Hiển thị thêm nhà cung cấp",
@@ -846,20 +846,20 @@ export const dict = {
   "voice.captions.hide": "Ẩn phụ đề",
   "voice.connecting": "Đang kết nối…",
   "voice.you": "Bạn:",
-  "voice.assistant": "OpenCode:",
+  "voice.assistant": "AAi:",
   "voice.failure.unavailable": "Cuộc gọi thoại cần khóa API OpenAI trên máy chủ này.",
   "voice.failure.microphone": "Cần quyền truy cập micrô để gọi.",
   "voice.failure.dropped": "Cuộc gọi đã bị ngắt.",
   "voice.failure.connection": "Không thể kết nối cuộc gọi.",
-  "desktop.microphoneUsage": "OpenCode dùng micrô của bạn cho cuộc gọi thoại.",
+  "desktop.microphoneUsage": "AAi dùng micrô của bạn cho cuộc gọi thoại.",
   "desktop.documentsFolderUsage":
-    "OpenCode dùng các tệp trong thư mục Tài liệu của bạn cho những dự án bạn mở và lệnh bạn chạy ở đó.",
+    "AAi dùng các tệp trong thư mục Tài liệu của bạn cho những dự án bạn mở và lệnh bạn chạy ở đó.",
   "desktop.desktopFolderUsage":
-    "OpenCode dùng các tệp trên Màn hình nền của bạn cho những dự án bạn mở và lệnh bạn chạy ở đó.",
+    "AAi dùng các tệp trên Màn hình nền của bạn cho những dự án bạn mở và lệnh bạn chạy ở đó.",
   "desktop.downloadsFolderUsage":
-    "OpenCode dùng các tệp trong thư mục Tải về của bạn cho những dự án bạn mở và lệnh bạn chạy ở đó.",
-  "desktop.networkVolumesUsage": "OpenCode dùng các tệp trên ổ mạng cho những dự án bạn mở và lệnh bạn chạy ở đó.",
-  "desktop.removableVolumesUsage": "OpenCode dùng các tệp trên ổ di động cho những dự án bạn mở và lệnh bạn chạy ở đó.",
+    "AAi dùng các tệp trong thư mục Tải về của bạn cho những dự án bạn mở và lệnh bạn chạy ở đó.",
+  "desktop.networkVolumesUsage": "AAi dùng các tệp trên ổ mạng cho những dự án bạn mở và lệnh bạn chạy ở đó.",
+  "desktop.removableVolumesUsage": "AAi dùng các tệp trên ổ di động cho những dự án bạn mở và lệnh bạn chạy ở đó.",
   "desktop.contextMenu.spellcheck": "Kiểm tra chính tả",
   "desktop.contextMenu.spellcheckLanguages": "Ngôn ngữ kiểm tra chính tả",
   "session.location.unavailable": "Vị trí phiên không khả dụng",
@@ -871,14 +871,14 @@ export const dict = {
   "session.location.moving": "Đang di chuyển phiên…",
   "session.location.moveFailed": "Không di chuyển được phiên",
   "server.thisComputer": "Máy tính này",
-  "command.provider.connect.description": "Đăng nhập vào OpenCode Go, OpenCode Console hoặc nhà cung cấp mô hình khác",
+  "command.provider.connect.description": "Đăng nhập vào AAi Go, AAi Console hoặc nhà cung cấp mô hình khác",
   "command.config.reload": "Tải lại cấu hình",
   "command.config.reload.description": "Tải lại tác nhân, lệnh, kỹ năng, máy chủ MCP và plugin từ cấu hình của bạn",
   "command.config.reload.pending": "Đang tải lại cấu hình…",
   "command.config.reload.done": "Đã tải lại cấu hình",
   "command.config.reload.failed": "Không thể tải lại cấu hình",
   "command.usage.view": "Xem mức sử dụng",
-  "command.usage.view.description": "Xem hạn mức OpenCode Go và ngân sách Console của bạn",
+  "command.usage.view.description": "Xem hạn mức AAi Go và ngân sách Console của bạn",
   "command.session.branch.choose": "Chọn nhánh cơ sở",
   "session.location.toggle": "Bật/tắt vị trí phiên",
   "command.commands.search": "Tìm kiếm lệnh",
@@ -899,7 +899,7 @@ export const dict = {
   "palette.group.settings": "Cài đặt",
   "palette.session.location": "{{project}} · {{server}}",
   "dialog.provider.title": "Tích hợp",
-  "dialog.provider.description": "Kết nối dịch vụ để OpenCode có thể sử dụng.",
+  "dialog.provider.description": "Kết nối dịch vụ để AAi có thể sử dụng.",
   "dialog.provider.group.services": "Dịch vụ",
   "dialog.provider.environmentOnly": "Chỉ từ môi trường",
   "dialog.provider.signInRequired": "Cần đăng nhập →",
@@ -929,7 +929,7 @@ export const dict = {
   "provider.connect.opencode.name": "OpenCode",
   "provider.connect.opencode.freeName": "OpenCode Free",
   "provider.connect.console.retry": "Thử lại",
-  "provider.connect.console.serviceKeyDescription": "Kết nối bằng khóa API của tài khoản dịch vụ từ OpenCode Console.",
+  "provider.connect.console.serviceKeyDescription": "Kết nối bằng khóa API của tài khoản dịch vụ từ AAi Console.",
   "provider.connect.console.instructions":
     "Tiếp tục trong trình duyệt. Xác nhận mã hiển thị ở đó khớp với mã bên dưới.",
   "provider.connect.console.deviceCode": "Mã thiết bị",
@@ -951,7 +951,7 @@ export const dict = {
   "provider.connect.models.available": "Mô hình khả dụng",
   "provider.connect.chatgptWelcome.title": "Đã kết nối ChatGPT",
   "provider.connect.chatgptWelcome.description":
-    "Các yêu cầu đủ điều kiện trong OpenCode có thể dùng gói ChatGPT của bạn.",
+    "Các yêu cầu đủ điều kiện trong AAi có thể dùng gói ChatGPT của bạn.",
   "provider.connect.chatgptWelcome.usage": "Quản lý mức sử dụng trong cài đặt ChatGPT",
   "provider.connect.chatgptWelcome.confirm": "Đã hiểu",
   "provider.connect.models.list": "Mô hình khả dụng từ {{provider}}",
@@ -961,7 +961,7 @@ export const dict = {
   "provider.connect.chatgptUsageLimit.close": "Đóng",
   "provider.connect.console.refreshFailed":
     "Tài khoản của bạn đã kết nối, nhưng không thể tải mô hình. Hãy thử lại để làm mới.",
-  "provider.connect.console.connected": "Đã kết nối OpenCode",
+  "provider.connect.console.connected": "Đã kết nối AAi",
   "provider.connect.console.noModels":
     "Tài khoản của bạn đã kết nối, nhưng không gian làm việc Console này không có mô hình khả dụng. Kiểm tra thiết lập trong Console rồi làm mới.",
   "provider.connect.console.modelsLoading": "Mô hình của bạn vẫn đang tải. Làm mới để kiểm tra lại.",
@@ -969,7 +969,7 @@ export const dict = {
   "provider.connect.console.openingBrowser": "Đang mở trình duyệt",
   "provider.connect.remote.label": "trên {{server}}",
   "provider.connect.remote.description":
-    "Thông tin xác thực OpenCode của bạn sẽ được lưu trên máy chủ này. Các mô hình sẽ khả dụng thông qua máy chủ này.",
+    "Thông tin xác thực AAi của bạn sẽ được lưu trên máy chủ này. Các mô hình sẽ khả dụng thông qua máy chủ này.",
   "provider.connect.claudeAgent.description":
     "Dùng gói Claude của bạn hoặc thông tin đăng nhập Claude Code khác. Hãy cài đặt Claude Code và đăng nhập trước.",
   "provider.connect.claudeAgent.install": "Cài đặt Claude Code",
@@ -1002,7 +1002,7 @@ export const dict = {
   "provider.connect.oauth.browserFailed": "Không thể mở trình duyệt của bạn. Chọn Mở trình duyệt để thử lại.",
   "provider.connect.oauth.paste.toggle": "Đăng nhập từ thiết bị khác?",
   "provider.connect.oauth.paste.description":
-    "Nếu trình duyệt không thể kết nối tới máy đang chạy OpenCode, hãy dán URL mà nó được chuyển hướng đến.",
+    "Nếu trình duyệt không thể kết nối tới máy đang chạy AAi, hãy dán URL mà nó được chuyển hướng đến.",
   "provider.connect.oauth.expired": "Ủy quyền đã hết hạn",
   "model.details.input.text": "Văn bản",
   "model.details.input.image": "Hình ảnh",
@@ -1039,7 +1039,7 @@ export const dict = {
   "dialog.mcp.signIn": "Đăng nhập",
   "dialog.mcp.signIn.open": "Đăng nhập vào {{name}}",
   "dialog.mcp.signIn.description":
-    "Trình duyệt sẽ mở để bạn đăng nhập vào {{name}}. Nếu trình duyệt không thể kết nối tới máy đang chạy OpenCode, hãy dán URL mà nó được chuyển hướng đến vào bên dưới.",
+    "Trình duyệt sẽ mở để bạn đăng nhập vào {{name}}. Nếu trình duyệt không thể kết nối tới máy đang chạy AAi, hãy dán URL mà nó được chuyển hướng đến vào bên dưới.",
   "dialog.mcp.signIn.syncFailed": "Đã đăng nhập, nhưng không thể làm mới {{name}}: {{error}}",
   "dialog.mcp.error.details":
     "Máy chủ MCP: {{name}}\nTrạng thái: thất bại\nCấu hình: mcp.servers.{{name}}\nLỗi: {{error}}",
@@ -1080,7 +1080,7 @@ export const dict = {
   "server.connect.link.unreachable":
     "Không thể kết nối tới {{url}}. Kiểm tra xem thiết bị này có kết nối được tới máy chủ không, sau đó thử lại.",
   "server.connect.link.legacy":
-    "Mã ghép cặp này từ phiên bản OpenCode cũ hơn. Cập nhật OpenCode trên máy chủ, sau đó chạy lại opencode pair.",
+    "Mã ghép cặp này từ phiên bản AAi cũ hơn. Cập nhật AAi trên máy chủ, sau đó chạy lại opencode pair.",
   "server.connect.camera.native": "Trang này không thể dùng camera qua HTTP. Hãy dán liên kết ghép cặp ở trên.",
   "dialog.server.signedOut":
     "Thông tin đăng nhập của bạn cho máy chủ này không còn hợp lệ. Dán liên kết ghép cặp mới hoặc nhập mật khẩu máy chủ.",
@@ -1101,7 +1101,7 @@ export const dict = {
   "home.sessions.load.timeout": "Máy chủ phản hồi quá lâu",
   "tips.browse.title": "Điều khiển trình duyệt của bạn",
   "tips.browse.description":
-    "Cho phép OpenCode làm việc trong trình duyệt của bạn với các tab, thông tin đăng nhập và tiện ích mở rộng.",
+    "Cho phép AAi làm việc trong trình duyệt của bạn với các tab, thông tin đăng nhập và tiện ích mở rộng.",
   "tips.browse.install": "Cài đặt",
   "tips.hex.title": "Dùng giọng nói của bạn",
   "tips.hex.description":
@@ -1289,7 +1289,7 @@ export const dict = {
     'Công tắc chỉ tắt giao diện desktop của plugin. Thêm "-<id>" vào plugins trong opencode.json toàn cục để tắt phần máy chủ, hoặc thêm "-" cùng ID plugin TUI của nó vào plugins trong cli.json để tắt phần TUI.',
   "settings.about.copyVersionFailed": "Không sao chép được phiên bản",
   "settings.about.notices.title": "Thông báo của bên thứ ba",
-  "settings.about.notices.description": "OpenCode bao gồm các phần mềm nguồn mở sau.",
+  "settings.about.notices.description": "AAi bao gồm các phần mềm nguồn mở sau.",
   "settings.about.notices.license": "Văn bản giấy phép",
   "settings.about.notices.fonts.title": "Phông chữ trong bản xem trước Office",
   "settings.about.notices.fonts.description":
@@ -1330,7 +1330,7 @@ export const dict = {
   "settings.extensions.sources.loadFailed": "Không thể tải nguồn tiện ích mở rộng",
   "settings.extensions.console.temporary":
     "Công tắc tạm thời điều khiển kết nối MCP cho dự án hiện tại, không phải tùy chọn Console của bạn. Thay đổi cấu hình máy chủ có thể kết nối lại chúng.",
-  "settings.extensions.console.replaced": "Thay thế OpenCode Console",
+  "settings.extensions.console.replaced": "Thay thế AAi Console",
   "settings.extensions.console.connect": "Kết nối {{name}} trong Console",
   "settings.extensions.console.manage": "Quản lý {{name}} trong Console",
   "project.settings.autoAccept.description": "Phê duyệt yêu cầu quyền của dự án này mà không cần hỏi",
@@ -1403,8 +1403,8 @@ export const dict = {
   "lab.noControls": "Trang này không có điều khiển",
   "lab.grid": "Lưới",
   "usage.title": "Mức sử dụng",
-  "usage.section.go": "OpenCode Go",
-  "usage.section.console": "OpenCode Console",
+  "usage.section.go": "AAi Go",
+  "usage.section.console": "AAi Console",
   "usage.workspace.fallback": "không gian làm việc của bạn",
   "usage.time": "{{date}} lúc {{time}} ({{zone}})",
   "usage.go.rolling": "Cuốn chiếu",
@@ -1467,8 +1467,8 @@ export const dict = {
   "usage.footer.budgetsReset": "Ngân sách đặt lại {{time}}",
   "usage.footer.creditsOnly": "Chi tiêu chỉ bị giới hạn bởi tín dụng của {{workspace}}",
   "usage.footer.details": "Xem chi tiết",
-  "usage.signedOut.title": "Chưa đăng nhập vào OpenCode Console",
-  "usage.signedOut.body": "Kết nối OpenCode Console để xem ngân sách không gian làm việc và mức sử dụng Go của bạn.",
+  "usage.signedOut.title": "Chưa đăng nhập vào AAi Console",
+  "usage.signedOut.body": "Kết nối AAi Console để xem ngân sách không gian làm việc và mức sử dụng Go của bạn.",
   "usage.error": "Không thể tải giới hạn sử dụng.",
   "usage.retry": "Thử lại",
 }

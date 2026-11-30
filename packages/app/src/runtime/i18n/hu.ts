@@ -153,7 +153,7 @@ export const dict = {
   "dialog.model.empty": "Nincsenek modelleredmények",
   "dialog.model.manage": "Modellek kezelése",
   "dialog.model.manage.description": "Testreszabhatja, hogy mely modellek jelenjenek meg a modellválasztóban.",
-  "dialog.model.unpaid.freeModels.title": "A OpenCode ingyenes modelljei",
+  "dialog.model.unpaid.freeModels.title": "A AAi ingyenes modelljei",
   "dialog.model.unpaid.addMore.title": "Adjon hozzá további modelleket a népszerű szolgáltatóktól",
   "dialog.model.unpaid.viewMoreProviders": "További 70+ szolgáltató megtekintése",
   "dialog.provider.viewAll": "További szolgáltatók megjelenítése",
@@ -845,7 +845,7 @@ export const dict = {
   "voice.captions.hide": "Feliratok elrejtése",
   "voice.connecting": "Csatlakozás…",
   "voice.you": "Ön:",
-  "voice.assistant": "OpenCode:",
+  "voice.assistant": "AAi:",
   "voice.failure.unavailable": "A hanghívásokhoz OpenAI API-kulcs szükséges ezen a szerveren.",
   "voice.failure.microphone": "A híváshoz mikrofonhozzáférés szükséges.",
   "voice.failure.dropped": "A hívás megszakadt.",
@@ -867,7 +867,7 @@ export const dict = {
   "session.location.moveFailed": "Nem sikerült áthelyezni a munkamenetet",
   "server.thisComputer": "Ez a számítógép",
   "command.provider.connect.description":
-    "Bejelentkezés az OpenCode Go, az OpenCode Console vagy más modellszolgáltató fiókjába",
+    "Bejelentkezés az AAi Go, az AAi Console vagy más modellszolgáltató fiókjába",
   "command.config.reload": "Konfiguráció újratöltése",
   "command.config.reload.description":
     "Ügynökök, parancsok, készségek, MCP-szerverek és beépülő modulok újratöltése a konfigurációból",
@@ -875,7 +875,7 @@ export const dict = {
   "command.config.reload.done": "Konfiguráció újratöltve",
   "command.config.reload.failed": "Nem sikerült újratölteni a konfigurációt",
   "command.usage.view": "Használat megtekintése",
-  "command.usage.view.description": "Az OpenCode Go keret és a Console költségkeretek megtekintése",
+  "command.usage.view.description": "Az AAi Go keret és a Console költségkeretek megtekintése",
   "command.session.branch.choose": "Alapág kiválasztása",
   "session.location.toggle": "Munkamenet helyének megjelenítése/elrejtése",
   "command.commands.search": "Parancsok keresése",
@@ -896,7 +896,7 @@ export const dict = {
   "palette.group.settings": "Beállítások",
   "palette.session.location": "{{project}} · {{server}}",
   "dialog.provider.title": "Integrációk",
-  "dialog.provider.description": "Csatlakoztasson szolgáltatásokat, hogy az OpenCode használhassa őket.",
+  "dialog.provider.description": "Csatlakoztasson szolgáltatásokat, hogy az AAi használhassa őket.",
   "dialog.provider.group.services": "Szolgáltatások",
   "dialog.provider.environmentOnly": "Csak környezeti változóból",
   "dialog.provider.signInRequired": "Bejelentkezés szükséges →",
@@ -927,7 +927,7 @@ export const dict = {
   "provider.connect.opencode.freeName": "OpenCode Free",
   "provider.connect.console.retry": "Próbálja újra",
   "provider.connect.console.serviceKeyDescription":
-    "Csatlakozás az OpenCode Console-ból származó szolgáltatásfiók API-kulccsal.",
+    "Csatlakozás az AAi Console-ból származó szolgáltatásfiók API-kulccsal.",
   "provider.connect.console.instructions":
     "Folytassa a böngészőben. Ellenőrizze, hogy az ott látható kód megegyezik-e az alábbival.",
   "provider.connect.console.deviceCode": "Eszközkód",
@@ -952,7 +952,7 @@ export const dict = {
   "provider.connect.models.available": "Elérhető modellek",
   "provider.connect.chatgptWelcome.title": "ChatGPT csatlakoztatva",
   "provider.connect.chatgptWelcome.description":
-    "Az OpenCode jogosult kérései használhatják az Ön ChatGPT-előfizetését.",
+    "Az AAi jogosult kérései használhatják az Ön ChatGPT-előfizetését.",
   "provider.connect.chatgptWelcome.usage": "Használat kezelése a ChatGPT beállításaiban",
   "provider.connect.chatgptWelcome.confirm": "Értem",
   "provider.connect.models.list": "A(z) {{provider}} elérhető modelljei",
@@ -963,7 +963,7 @@ export const dict = {
   "provider.connect.chatgptUsageLimit.close": "Bezárás",
   "provider.connect.console.refreshFailed":
     "A fiókja csatlakoztatva van, de nem sikerült betölteni a modelleket. Próbálja újra a frissítéshez.",
-  "provider.connect.console.connected": "OpenCode csatlakoztatva",
+  "provider.connect.console.connected": "AAi csatlakoztatva",
   "provider.connect.console.noModels":
     "A fiókja csatlakoztatva van, de ebben a Console-munkaterületben nincs elérhető modell. Ellenőrizze a beállítását a Console-ban, majd frissítsen.",
   "provider.connect.console.modelsLoading": "A modellek még töltődnek. Frissítsen az újbóli ellenőrzéshez.",
@@ -971,7 +971,7 @@ export const dict = {
   "provider.connect.console.openingBrowser": "Böngésző megnyitása",
   "provider.connect.remote.label": "itt: {{server}}",
   "provider.connect.remote.description":
-    "Az OpenCode hitelesítő adatait ez a szerver tárolja. A modellek ezen a szerveren keresztül érhetők el.",
+    "Az AAi hitelesítő adatait ez a szerver tárolja. A modellek ezen a szerveren keresztül érhetők el.",
   "provider.connect.claudeAgent.description":
     "Claude-előfizetés vagy más Claude Code-bejelentkezés használata. Előbb telepítse a Claude Code-ot, és jelentkezzen be.",
   "provider.connect.claudeAgent.install": "Claude Code telepítése",
@@ -1005,7 +1005,7 @@ export const dict = {
     "Nem sikerült megnyitni a böngészőt. Az újrapróbáláshoz válassza a Böngésző megnyitása lehetőséget.",
   "provider.connect.oauth.paste.toggle": "Másik eszközről jelentkezik be?",
   "provider.connect.oauth.paste.description":
-    "Ha a böngésző nem éri el az OpenCode-ot futtató gépet, illessze be az URL-t, amelyre átirányította.",
+    "Ha a böngésző nem éri el az AAi-ot futtató gépet, illessze be az URL-t, amelyre átirányította.",
   "provider.connect.oauth.expired": "Az engedélyezés lejárt",
   "model.details.input.text": "Szöveg",
   "model.details.input.image": "Kép",
@@ -1042,7 +1042,7 @@ export const dict = {
   "dialog.mcp.signIn": "Bejelentkezés",
   "dialog.mcp.signIn.open": "Bejelentkezés ide: {{name}}",
   "dialog.mcp.signIn.description":
-    "Megnyílik a böngésző, hogy bejelentkezhessen ide: {{name}}. Ha nem éri el az OpenCode-ot futtató gépet, illessze be alább az URL-t, amelyre átirányította.",
+    "Megnyílik a böngésző, hogy bejelentkezhessen ide: {{name}}. Ha nem éri el az AAi-ot futtató gépet, illessze be alább az URL-t, amelyre átirányította.",
   "dialog.mcp.signIn.syncFailed": "Bejelentkezve, de a(z) {{name}} frissítése nem sikerült: {{error}}",
   "dialog.mcp.error.details":
     "MCP-szerver: {{name}}\nÁllapot: sikertelen\nKonfiguráció: mcp.servers.{{name}}\nHiba: {{error}}",
@@ -1084,13 +1084,13 @@ export const dict = {
   "server.connect.link.unreachable":
     "Nem érhető el: {{url}}. Ellenőrizze, hogy ez az eszköz eléri-e a szervert, majd próbálja újra.",
   "server.connect.link.legacy":
-    "Ez a párosítási kód az OpenCode egy régebbi verziójából származik. Frissítse az OpenCode-ot a szerveren, majd futtassa újra az opencode pair parancsot.",
+    "Ez a párosítási kód az AAi egy régebbi verziójából származik. Frissítse az AAi-ot a szerveren, majd futtassa újra az opencode pair parancsot.",
   "server.connect.camera.native":
     "Ez az oldal HTTP-n keresztül nem használhatja a kamerát. Illessze be a párosítási linket fent.",
   "dialog.server.signedOut":
     "A bejelentkezése ehhez a szerverhez már nem érvényes. Illesszen be egy új párosítási linket, vagy adja meg a szerver jelszavát.",
   "toast.permissions.autoaccept.project.title": "Engedélyek automatikus elfogadása ebben a projektben",
-  "toast.permissions.autoaccept.project.description": "Az OpenCode automatikusan jóváhagyja a projekt engedélykéréseit",
+  "toast.permissions.autoaccept.project.description": "Az AAi automatikusan jóváhagyja a projekt engedélykéréseit",
   "toast.language.loadFailed.title": "Nem sikerült betölteni: {{language}}",
   "toast.session.import.pending": "Munkamenet importálása…",
   "toast.storage.writeFailed.title": "Egyes módosításokat nem sikerül menteni",
@@ -1106,7 +1106,7 @@ export const dict = {
   "home.sessions.load.timeout": "A szerver túl sokáig nem válaszolt",
   "tips.browse.title": "Irányítsa a böngészőjét",
   "tips.browse.description":
-    "Hagyja, hogy az OpenCode a böngészőjében dolgozzon a lapjaival, bejelentkezéseivel és bővítményeivel.",
+    "Hagyja, hogy az AAi a böngészőjében dolgozzon a lapjaival, bejelentkezéseivel és bővítményeivel.",
   "tips.browse.install": "Telepítés",
   "tips.hex.title": "Használja a hangját",
   "tips.hex.description":
@@ -1295,7 +1295,7 @@ export const dict = {
     'A kapcsolók csak a beépülő modul asztali felületét kapcsolják ki. A szerverrész kikapcsolásához adja hozzá a "-<id>" bejegyzést a plugins listához a globális opencode.json fájlban, a TUI-rész kikapcsolásához pedig a "-" előtagot és a TUI-beépülő modul azonosítóját a cli.json plugins listájához.',
   "settings.about.copyVersionFailed": "Nem sikerült másolni a verziót",
   "settings.about.notices.title": "Harmadik féltől származó közlemények",
-  "settings.about.notices.description": "Az OpenCode a következő nyílt forráskódú szoftvereket tartalmazza.",
+  "settings.about.notices.description": "Az AAi a következő nyílt forráskódú szoftvereket tartalmazza.",
   "settings.about.notices.license": "Licenc szövege",
   "settings.about.notices.fonts.title": "Betűtípusok az Office-előnézetekben",
   "settings.about.notices.fonts.description":
@@ -1337,7 +1337,7 @@ export const dict = {
   "settings.extensions.sources.loadFailed": "Nem sikerült betölteni a bővítményforrásokat",
   "settings.extensions.console.temporary":
     "A kapcsolók ideiglenesen az aktuális projekt MCP-kapcsolatait vezérlik, nem a Console-beállításait. A szerverkonfiguráció módosításai újracsatlakoztathatják őket.",
-  "settings.extensions.console.replaced": "Felülírja az OpenCode Console-t",
+  "settings.extensions.console.replaced": "Felülírja az AAi Console-t",
   "settings.extensions.console.connect": "A(z) {{name}} csatlakoztatása a Console-ban",
   "settings.extensions.console.manage": "A(z) {{name}} kezelése a Console-ban",
   "project.settings.autoAccept.description": "A projekt engedélykéréseinek jóváhagyása kérdezés nélkül",
@@ -1418,8 +1418,8 @@ export const dict = {
   "lab.noControls": "Ennek az oldalnak nincsenek vezérlői",
   "lab.grid": "Rács",
   "usage.title": "Használat",
-  "usage.section.go": "OpenCode Go",
-  "usage.section.console": "OpenCode Console",
+  "usage.section.go": "AAi Go",
+  "usage.section.console": "AAi Console",
   "usage.workspace.fallback": "az Ön munkaterülete",
   "usage.time": "{{date}} {{time}} ({{zone}})",
   "usage.go.rolling": "Gördülő",
@@ -1482,9 +1482,9 @@ export const dict = {
   "usage.footer.budgetsReset": "A költségkeretek visszaállnak: {{time}}",
   "usage.footer.creditsOnly": "A költést csak a(z) {{workspace}} kreditje korlátozza",
   "usage.footer.details": "Részletek megtekintése",
-  "usage.signedOut.title": "Nincs bejelentkezve az OpenCode Console-ba",
+  "usage.signedOut.title": "Nincs bejelentkezve az AAi Console-ba",
   "usage.signedOut.body":
-    "Csatlakoztassa az OpenCode Console-t a munkaterület költségkereteinek és a Go használatának megtekintéséhez.",
+    "Csatlakoztassa az AAi Console-t a munkaterület költségkereteinek és a Go használatának megtekintéséhez.",
   "usage.error": "Nem sikerült betölteni a használati korlátokat.",
   "usage.retry": "Próbálja újra",
 }

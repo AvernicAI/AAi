@@ -142,7 +142,7 @@ export const dict = {
   "dialog.model.empty": "Δεν υπάρχουν αποτελέσματα μοντέλου",
   "dialog.model.manage": "Διαχείριση μοντέλων",
   "dialog.model.manage.description": "Προσαρμογή των μοντέλων που εμφανίζονται στον επιλογέα μοντέλων.",
-  "dialog.model.unpaid.freeModels.title": "Δωρεάν μοντέλα παρέχονται από OpenCode",
+  "dialog.model.unpaid.freeModels.title": "Δωρεάν μοντέλα παρέχονται από AAi",
   "dialog.model.unpaid.addMore.title": "Προσθήκη περισσότερων μοντέλων από δημοφιλείς παρόχους",
   "dialog.model.unpaid.viewMoreProviders": "Δείτε 70+ ακόμη παρόχους",
   "dialog.provider.viewAll": "Εμφάνιση περισσότερων παρόχων",
@@ -855,22 +855,22 @@ export const dict = {
   "voice.captions.hide": "Απόκρυψη υποτίτλων",
   "voice.connecting": "Σύνδεση…",
   "voice.you": "Εσείς:",
-  "voice.assistant": "OpenCode:",
+  "voice.assistant": "AAi:",
   "voice.failure.unavailable": "Οι φωνητικές κλήσεις απαιτούν κλειδί API του OpenAI σε αυτόν τον διακομιστή.",
   "voice.failure.microphone": "Απαιτείται πρόσβαση στο μικρόφωνο για την κλήση.",
   "voice.failure.dropped": "Η κλήση αποσυνδέθηκε.",
   "voice.failure.connection": "Δεν ήταν δυνατή η σύνδεση της κλήσης.",
-  "desktop.microphoneUsage": "Το OpenCode χρησιμοποιεί το μικρόφωνό σας για φωνητικές κλήσεις.",
+  "desktop.microphoneUsage": "Το AAi χρησιμοποιεί το μικρόφωνό σας για φωνητικές κλήσεις.",
   "desktop.documentsFolderUsage":
-    "Το OpenCode χρησιμοποιεί αρχεία στον φάκελο Έγγραφα για τα έργα που ανοίγετε και τις εντολές που εκτελείτε εκεί.",
+    "Το AAi χρησιμοποιεί αρχεία στον φάκελο Έγγραφα για τα έργα που ανοίγετε και τις εντολές που εκτελείτε εκεί.",
   "desktop.desktopFolderUsage":
-    "Το OpenCode χρησιμοποιεί αρχεία στην Επιφάνεια εργασίας για τα έργα που ανοίγετε και τις εντολές που εκτελείτε εκεί.",
+    "Το AAi χρησιμοποιεί αρχεία στην Επιφάνεια εργασίας για τα έργα που ανοίγετε και τις εντολές που εκτελείτε εκεί.",
   "desktop.downloadsFolderUsage":
-    "Το OpenCode χρησιμοποιεί αρχεία στον φάκελο Λήψεις για τα έργα που ανοίγετε και τις εντολές που εκτελείτε εκεί.",
+    "Το AAi χρησιμοποιεί αρχεία στον φάκελο Λήψεις για τα έργα που ανοίγετε και τις εντολές που εκτελείτε εκεί.",
   "desktop.networkVolumesUsage":
-    "Το OpenCode χρησιμοποιεί αρχεία σε τόμους δικτύου για τα έργα που ανοίγετε και τις εντολές που εκτελείτε εκεί.",
+    "Το AAi χρησιμοποιεί αρχεία σε τόμους δικτύου για τα έργα που ανοίγετε και τις εντολές που εκτελείτε εκεί.",
   "desktop.removableVolumesUsage":
-    "Το OpenCode χρησιμοποιεί αρχεία σε αφαιρούμενους τόμους για τα έργα που ανοίγετε και τις εντολές που εκτελείτε εκεί.",
+    "Το AAi χρησιμοποιεί αρχεία σε αφαιρούμενους τόμους για τα έργα που ανοίγετε και τις εντολές που εκτελείτε εκεί.",
   "desktop.contextMenu.spellcheck": "Ορθογραφικός έλεγχος",
   "desktop.contextMenu.spellcheckLanguages": "Γλώσσες ορθογραφικού ελέγχου",
   "session.location.unavailable": "Η τοποθεσία της συνεδρίας δεν είναι διαθέσιμη",
@@ -882,7 +882,7 @@ export const dict = {
   "session.location.moving": "Μετακίνηση συνεδρίας…",
   "session.location.moveFailed": "Αποτυχία μετακίνησης συνεδρίας",
   "server.thisComputer": "Αυτός ο υπολογιστής",
-  "command.provider.connect.description": "Συνδεθείτε στο OpenCode Go, στο OpenCode Console ή σε άλλον πάροχο μοντέλων",
+  "command.provider.connect.description": "Συνδεθείτε στο AAi Go, στο AAi Console ή σε άλλον πάροχο μοντέλων",
   "command.config.reload": "Επαναφόρτωση διαμόρφωσης",
   "command.config.reload.description":
     "Επαναφόρτωση πρακτόρων, εντολών, δεξιοτήτων, διακομιστών MCP και πρόσθετων από τη διαμόρφωσή σας",
@@ -890,7 +890,7 @@ export const dict = {
   "command.config.reload.done": "Η διαμόρφωση επαναφορτώθηκε",
   "command.config.reload.failed": "Δεν ήταν δυνατή η επαναφόρτωση της διαμόρφωσης",
   "command.usage.view": "Προβολή χρήσης",
-  "command.usage.view.description": "Δείτε το όριο του OpenCode Go και τους προϋπολογισμούς του Console",
+  "command.usage.view.description": "Δείτε το όριο του AAi Go και τους προϋπολογισμούς του Console",
   "command.session.branch.choose": "Επιλογή βασικού κλάδου",
   "session.location.toggle": "Εναλλαγή τοποθεσίας συνεδρίας",
   "command.commands.search": "Αναζήτηση εντολών",
@@ -942,7 +942,7 @@ export const dict = {
   "provider.connect.opencode.freeName": "OpenCode Free",
   "provider.connect.console.retry": "Δοκιμάστε ξανά",
   "provider.connect.console.serviceKeyDescription":
-    "Σύνδεση με κλειδί API λογαριασμού υπηρεσίας από το OpenCode Console.",
+    "Σύνδεση με κλειδί API λογαριασμού υπηρεσίας από το AAi Console.",
   "provider.connect.console.instructions":
     "Συνεχίστε στο πρόγραμμα περιήγησης. Βεβαιωθείτε ότι ο κωδικός που εμφανίζεται εκεί ταιριάζει με τον παρακάτω.",
   "provider.connect.console.deviceCode": "Κωδικός συσκευής",
@@ -969,7 +969,7 @@ export const dict = {
   "provider.connect.models.available": "Διαθέσιμα μοντέλα",
   "provider.connect.chatgptWelcome.title": "Το ChatGPT συνδέθηκε",
   "provider.connect.chatgptWelcome.description":
-    "Τα επιλέξιμα αιτήματα στο OpenCode μπορούν να χρησιμοποιούν το πρόγραμμα ChatGPT σας.",
+    "Τα επιλέξιμα αιτήματα στο AAi μπορούν να χρησιμοποιούν το πρόγραμμα ChatGPT σας.",
   "provider.connect.chatgptWelcome.usage": "Διαχείριση χρήσης στις ρυθμίσεις του ChatGPT",
   "provider.connect.chatgptWelcome.confirm": "Κατάλαβα",
   "provider.connect.models.list": "Διαθέσιμα μοντέλα από {{provider}}",
@@ -979,7 +979,7 @@ export const dict = {
   "provider.connect.chatgptUsageLimit.close": "Κλείσιμο",
   "provider.connect.console.refreshFailed":
     "Ο λογαριασμός σας συνδέθηκε, αλλά δεν ήταν δυνατή η φόρτωση των μοντέλων σας. Δοκιμάστε ξανά για ανανέωση.",
-  "provider.connect.console.connected": "Το OpenCode συνδέθηκε",
+  "provider.connect.console.connected": "Το AAi συνδέθηκε",
   "provider.connect.console.noModels":
     "Ο λογαριασμός σας συνδέθηκε, αλλά αυτός ο χώρος εργασίας του Console δεν έχει διαθέσιμα μοντέλα. Ελέγξτε τη ρύθμισή του στο Console και ανανεώστε.",
   "provider.connect.console.modelsLoading": "Τα μοντέλα σας φορτώνονται ακόμα. Ανανεώστε για να ελέγξετε ξανά.",
@@ -987,7 +987,7 @@ export const dict = {
   "provider.connect.console.openingBrowser": "Άνοιγμα προγράμματος περιήγησης",
   "provider.connect.remote.label": "στο {{server}}",
   "provider.connect.remote.description":
-    "Τα διαπιστευτήρια του OpenCode θα αποθηκευτούν σε αυτόν τον διακομιστή. Τα μοντέλα θα είναι διαθέσιμα μέσω αυτού του διακομιστή.",
+    "Τα διαπιστευτήρια του AAi θα αποθηκευτούν σε αυτόν τον διακομιστή. Τα μοντέλα θα είναι διαθέσιμα μέσω αυτού του διακομιστή.",
   "provider.connect.claudeAgent.description":
     "Χρησιμοποιήστε το πρόγραμμα Claude σας ή άλλη σύνδεση Claude Code. Εγκαταστήστε το Claude Code και συνδεθείτε πρώτα.",
   "provider.connect.claudeAgent.install": "Εγκατάσταση Claude Code",
@@ -1021,7 +1021,7 @@ export const dict = {
     "Δεν ήταν δυνατό το άνοιγμα του προγράμματος περιήγησης. Επιλέξτε Άνοιγμα προγράμματος περιήγησης για να δοκιμάσετε ξανά.",
   "provider.connect.oauth.paste.toggle": "Συνδέεστε από άλλη συσκευή;",
   "provider.connect.oauth.paste.description":
-    "Αν το πρόγραμμα περιήγησης δεν μπορεί να φτάσει στο μηχάνημα που εκτελεί το OpenCode, επικολλήστε το URL στο οποίο ανακατευθύνθηκε.",
+    "Αν το πρόγραμμα περιήγησης δεν μπορεί να φτάσει στο μηχάνημα που εκτελεί το AAi, επικολλήστε το URL στο οποίο ανακατευθύνθηκε.",
   "provider.connect.oauth.expired": "Η εξουσιοδότηση έληξε",
   "model.details.input.text": "Κείμενο",
   "model.details.input.image": "Εικόνα",
@@ -1058,7 +1058,7 @@ export const dict = {
   "dialog.mcp.signIn": "Σύνδεση",
   "dialog.mcp.signIn.open": "Σύνδεση στο {{name}}",
   "dialog.mcp.signIn.description":
-    "Το πρόγραμμα περιήγησης ανοίγει για να συνδεθείτε στο {{name}}. Αν δεν μπορεί να φτάσει στο μηχάνημα που εκτελεί το OpenCode, επικολλήστε παρακάτω το URL στο οποίο ανακατευθύνθηκε.",
+    "Το πρόγραμμα περιήγησης ανοίγει για να συνδεθείτε στο {{name}}. Αν δεν μπορεί να φτάσει στο μηχάνημα που εκτελεί το AAi, επικολλήστε παρακάτω το URL στο οποίο ανακατευθύνθηκε.",
   "dialog.mcp.signIn.syncFailed": "Συνδεθήκατε, αλλά δεν ήταν δυνατή η ανανέωση του {{name}}: {{error}}",
   "dialog.mcp.error.details":
     "Διακομιστής MCP: {{name}}\nΚατάσταση: απέτυχε\nΔιαμόρφωση: mcp.servers.{{name}}\nΣφάλμα: {{error}}",
@@ -1125,7 +1125,7 @@ export const dict = {
   "home.sessions.load.timeout": "Ο διακομιστής άργησε πολύ να απαντήσει",
   "tips.browse.title": "Ελέγξτε το πρόγραμμα περιήγησής σας",
   "tips.browse.description":
-    "Αφήστε το OpenCode να εργάζεται στο πρόγραμμα περιήγησής σας με τις καρτέλες, τις συνδέσεις και τις επεκτάσεις σας.",
+    "Αφήστε το AAi να εργάζεται στο πρόγραμμα περιήγησής σας με τις καρτέλες, τις συνδέσεις και τις επεκτάσεις σας.",
   "tips.browse.install": "Εγκατάσταση",
   "tips.hex.title": "Χρησιμοποιήστε τη φωνή σας",
   "tips.hex.description":
@@ -1313,7 +1313,7 @@ export const dict = {
     'Οι διακόπτες απενεργοποιούν μόνο το περιβάλλον επιφάνειας εργασίας ενός πρόσθετου. Προσθέστε "-<id>" στα plugins του καθολικού opencode.json για να απενεργοποιήσετε το τμήμα διακομιστή του, ή "-" και το ID του πρόσθετου TUI του στα plugins του cli.json για να απενεργοποιήσετε το τμήμα TUI του.',
   "settings.about.copyVersionFailed": "Αποτυχία αντιγραφής έκδοσης",
   "settings.about.notices.title": "Σημειώσεις τρίτων",
-  "settings.about.notices.description": "Το OpenCode περιλαμβάνει το ακόλουθο λογισμικό ανοιχτού κώδικα.",
+  "settings.about.notices.description": "Το AAi περιλαμβάνει το ακόλουθο λογισμικό ανοιχτού κώδικα.",
   "settings.about.notices.license": "Κείμενο άδειας",
   "settings.about.notices.fonts.title": "Γραμματοσειρές στις προεπισκοπήσεις Office",
   "settings.about.notices.fonts.description":
@@ -1355,7 +1355,7 @@ export const dict = {
   "settings.extensions.sources.loadFailed": "Δεν ήταν δυνατή η φόρτωση των πηγών επεκτάσεων",
   "settings.extensions.console.temporary":
     "Οι διακόπτες ελέγχουν προσωρινά τις συνδέσεις MCP για το τρέχον έργο, όχι τις προτιμήσεις σας στο Console. Αλλαγές στη διαμόρφωση του διακομιστή μπορεί να τις επανασυνδέσουν.",
-  "settings.extensions.console.replaced": "Αντικαθιστά το OpenCode Console",
+  "settings.extensions.console.replaced": "Αντικαθιστά το AAi Console",
   "settings.extensions.console.connect": "Σύνδεση του {{name}} στο Console",
   "settings.extensions.console.manage": "Διαχείριση του {{name}} στο Console",
   "project.settings.autoAccept.description": "Έγκριση των αιτημάτων άδειας αυτού του έργου χωρίς ερώτηση",
@@ -1436,8 +1436,8 @@ export const dict = {
   "lab.noControls": "Αυτή η σελίδα δεν έχει στοιχεία ελέγχου",
   "lab.grid": "Πλέγμα",
   "usage.title": "Χρήση",
-  "usage.section.go": "OpenCode Go",
-  "usage.section.console": "OpenCode Console",
+  "usage.section.go": "AAi Go",
+  "usage.section.console": "AAi Console",
   "usage.workspace.fallback": "τον χώρο εργασίας σας",
   "usage.time": "{{date}} στις {{time}} ({{zone}})",
   "usage.go.rolling": "Κυλιόμενο",
@@ -1500,9 +1500,9 @@ export const dict = {
   "usage.footer.budgetsReset": "Οι προϋπολογισμοί επαναφέρονται {{time}}",
   "usage.footer.creditsOnly": "Οι δαπάνες περιορίζονται μόνο από τις πιστώσεις του {{workspace}}",
   "usage.footer.details": "Προβολή λεπτομερειών",
-  "usage.signedOut.title": "Δεν έχετε συνδεθεί στο OpenCode Console",
+  "usage.signedOut.title": "Δεν έχετε συνδεθεί στο AAi Console",
   "usage.signedOut.body":
-    "Συνδέστε το OpenCode Console για να δείτε τους προϋπολογισμούς του χώρου εργασίας σας και τη χρήση του Go.",
+    "Συνδέστε το AAi Console για να δείτε τους προϋπολογισμούς του χώρου εργασίας σας και τη χρήση του Go.",
   "usage.error": "Δεν ήταν δυνατή η φόρτωση των ορίων χρήσης.",
   "usage.retry": "Δοκιμάστε ξανά",
 }

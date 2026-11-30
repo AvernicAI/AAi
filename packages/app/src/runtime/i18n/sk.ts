@@ -167,7 +167,7 @@ export const dict = {
   "dialog.model.empty": "Nenašli sa žiadne modely",
   "dialog.model.manage": "Spravovať modely",
   "dialog.model.manage.description": "Prispôsobte si, ktoré modely sa zobrazia vo výbere modelov.",
-  "dialog.model.unpaid.freeModels.title": "Bezplatné modely poskytované OpenCode",
+  "dialog.model.unpaid.freeModels.title": "Bezplatné modely poskytované AAi",
   "dialog.model.unpaid.addMore.title": "Pridať ďalšie modely od populárnych poskytovateľov",
   "dialog.model.unpaid.viewMoreProviders": "Zobraziť viac ako 70 ďalších poskytovateľov",
   "dialog.provider.viewAll": "Zobraziť viac poskytovateľov",
@@ -859,22 +859,22 @@ export const dict = {
   "voice.captions.hide": "Skryť titulky",
   "voice.connecting": "Pripája sa…",
   "voice.you": "Vy:",
-  "voice.assistant": "OpenCode:",
+  "voice.assistant": "AAi:",
   "voice.failure.unavailable": "Hlasové hovory vyžadujú API kľúč OpenAI na tomto serveri.",
   "voice.failure.microphone": "Na volanie je potrebný prístup k mikrofónu.",
   "voice.failure.dropped": "Hovor sa prerušil.",
   "voice.failure.connection": "Hovor sa nepodarilo spojiť.",
-  "desktop.microphoneUsage": "OpenCode používa váš mikrofón na hlasové hovory.",
+  "desktop.microphoneUsage": "AAi používa váš mikrofón na hlasové hovory.",
   "desktop.documentsFolderUsage":
-    "OpenCode používa súbory v priečinku Dokumenty pre projekty, ktoré tam otvoríte, a príkazy, ktoré tam spustíte.",
+    "AAi používa súbory v priečinku Dokumenty pre projekty, ktoré tam otvoríte, a príkazy, ktoré tam spustíte.",
   "desktop.desktopFolderUsage":
-    "OpenCode používa súbory na ploche pre projekty, ktoré tam otvoríte, a príkazy, ktoré tam spustíte.",
+    "AAi používa súbory na ploche pre projekty, ktoré tam otvoríte, a príkazy, ktoré tam spustíte.",
   "desktop.downloadsFolderUsage":
-    "OpenCode používa súbory v priečinku Stiahnuté súbory pre projekty, ktoré tam otvoríte, a príkazy, ktoré tam spustíte.",
+    "AAi používa súbory v priečinku Stiahnuté súbory pre projekty, ktoré tam otvoríte, a príkazy, ktoré tam spustíte.",
   "desktop.networkVolumesUsage":
-    "OpenCode používa súbory na sieťových zväzkoch pre projekty, ktoré tam otvoríte, a príkazy, ktoré tam spustíte.",
+    "AAi používa súbory na sieťových zväzkoch pre projekty, ktoré tam otvoríte, a príkazy, ktoré tam spustíte.",
   "desktop.removableVolumesUsage":
-    "OpenCode používa súbory na vymeniteľných zväzkoch pre projekty, ktoré tam otvoríte, a príkazy, ktoré tam spustíte.",
+    "AAi používa súbory na vymeniteľných zväzkoch pre projekty, ktoré tam otvoríte, a príkazy, ktoré tam spustíte.",
   "desktop.contextMenu.spellcheck": "Kontrola pravopisu",
   "desktop.contextMenu.spellcheckLanguages": "Jazyky kontroly pravopisu",
   "session.location.unavailable": "Umiestnenie relácie nie je dostupné",
@@ -887,7 +887,7 @@ export const dict = {
   "session.location.moveFailed": "Reláciu sa nepodarilo presunúť",
   "server.thisComputer": "Tento počítač",
   "command.provider.connect.description":
-    "Prihláste sa do OpenCode Go, OpenCode Console alebo k inému poskytovateľovi modelov",
+    "Prihláste sa do AAi Go, AAi Console alebo k inému poskytovateľovi modelov",
   "command.config.reload": "Znova načítať konfiguráciu",
   "command.config.reload.description":
     "Znova načítať agentov, príkazy, zručnosti, MCP servery a pluginy z konfigurácie",
@@ -895,7 +895,7 @@ export const dict = {
   "command.config.reload.done": "Konfigurácia znova načítaná",
   "command.config.reload.failed": "Konfiguráciu sa nepodarilo znova načítať",
   "command.usage.view": "Zobraziť využitie",
-  "command.usage.view.description": "Pozrite si svoj limit OpenCode Go a rozpočty v Console",
+  "command.usage.view.description": "Pozrite si svoj limit AAi Go a rozpočty v Console",
   "command.session.branch.choose": "Vybrať základnú vetvu",
   "session.location.toggle": "Prepnúť umiestnenie relácie",
   "command.commands.search": "Hľadať príkazy",
@@ -916,7 +916,7 @@ export const dict = {
   "palette.group.settings": "Nastavenia",
   "palette.session.location": "{{project}} · {{server}}",
   "dialog.provider.title": "Integrácie",
-  "dialog.provider.description": "Pripojte služby, aby ich OpenCode mohol používať.",
+  "dialog.provider.description": "Pripojte služby, aby ich AAi mohol používať.",
   "dialog.provider.group.services": "Služby",
   "dialog.provider.environmentOnly": "Iba prostredie",
   "dialog.provider.signInRequired": "Vyžaduje sa prihlásenie →",
@@ -948,7 +948,7 @@ export const dict = {
   "provider.connect.opencode.name": "OpenCode",
   "provider.connect.opencode.freeName": "OpenCode Free",
   "provider.connect.console.retry": "Skúsiť znova",
-  "provider.connect.console.serviceKeyDescription": "Pripojte sa pomocou API kľúča servisného účtu z OpenCode Console.",
+  "provider.connect.console.serviceKeyDescription": "Pripojte sa pomocou API kľúča servisného účtu z AAi Console.",
   "provider.connect.console.instructions":
     "Pokračujte v prehliadači. Overte, že kód, ktorý sa tam zobrazí, sa zhoduje s kódom nižšie.",
   "provider.connect.console.deviceCode": "Kód zariadenia",
@@ -973,7 +973,7 @@ export const dict = {
   "provider.connect.models.description": "Vyberte model, s ktorým začnete. Model môžete kedykoľvek zmeniť.",
   "provider.connect.models.available": "Dostupné modely",
   "provider.connect.chatgptWelcome.title": "ChatGPT pripojený",
-  "provider.connect.chatgptWelcome.description": "Oprávnené požiadavky v OpenCode môžu využívať váš plán ChatGPT.",
+  "provider.connect.chatgptWelcome.description": "Oprávnené požiadavky v AAi môžu využívať váš plán ChatGPT.",
   "provider.connect.chatgptWelcome.usage": "Spravujte využitie v nastaveniach ChatGPT",
   "provider.connect.chatgptWelcome.confirm": "Rozumiem",
   "provider.connect.models.list": "Modely dostupné od {{provider}}",
@@ -983,7 +983,7 @@ export const dict = {
   "provider.connect.chatgptUsageLimit.close": "Zavrieť",
   "provider.connect.console.refreshFailed":
     "Váš účet je pripojený, ale modely sa nepodarilo načítať. Skúste ich obnoviť znova.",
-  "provider.connect.console.connected": "OpenCode pripojený",
+  "provider.connect.console.connected": "AAi pripojený",
   "provider.connect.console.noModels":
     "Váš účet je pripojený, ale tento pracovný priestor Console nemá žiadne dostupné modely. Skontrolujte jeho nastavenie v Console a potom obnovte.",
   "provider.connect.console.modelsLoading": "Vaše modely sa ešte načítavajú. Obnovte a skontrolujte znova.",
@@ -991,7 +991,7 @@ export const dict = {
   "provider.connect.console.openingBrowser": "Otvára sa prehliadač",
   "provider.connect.remote.label": "na {{server}}",
   "provider.connect.remote.description":
-    "Vaše prihlasovacie údaje OpenCode sa uložia na tomto serveri. Modely budú dostupné prostredníctvom tohto servera.",
+    "Vaše prihlasovacie údaje AAi sa uložia na tomto serveri. Modely budú dostupné prostredníctvom tohto servera.",
   "provider.connect.claudeAgent.description":
     "Použite svoj plán Claude alebo iné prihlásenie do Claude Code. Najprv nainštalujte Claude Code a prihláste sa.",
   "provider.connect.claudeAgent.install": "Nainštalovať Claude Code",
@@ -1025,7 +1025,7 @@ export const dict = {
     "Nepodarilo sa otvoriť prehliadač. Ak to chcete skúsiť znova, vyberte Otvoriť prehliadač.",
   "provider.connect.oauth.paste.toggle": "Prihlasujete sa z iného zariadenia?",
   "provider.connect.oauth.paste.description":
-    "Ak sa prehliadač nedostane k počítaču, na ktorom beží OpenCode, vložte URL, na ktorú bol presmerovaný.",
+    "Ak sa prehliadač nedostane k počítaču, na ktorom beží AAi, vložte URL, na ktorú bol presmerovaný.",
   "provider.connect.oauth.expired": "Platnosť autorizácie vypršala",
   "model.details.input.text": "Text",
   "model.details.input.image": "Obrázok",
@@ -1062,7 +1062,7 @@ export const dict = {
   "dialog.mcp.signIn": "Prihlásiť sa",
   "dialog.mcp.signIn.open": "Prihlásiť sa do {{name}}",
   "dialog.mcp.signIn.description":
-    "Otvorí sa prehliadač, aby ste sa mohli prihlásiť do {{name}}. Ak sa nedostane k počítaču, na ktorom beží OpenCode, vložte nižšie URL, na ktorú bol presmerovaný.",
+    "Otvorí sa prehliadač, aby ste sa mohli prihlásiť do {{name}}. Ak sa nedostane k počítaču, na ktorom beží AAi, vložte nižšie URL, na ktorú bol presmerovaný.",
   "dialog.mcp.signIn.syncFailed": "Prihlásenie prebehlo, ale {{name}} sa nepodarilo obnoviť: {{error}}",
   "dialog.mcp.error.details":
     "MCP server: {{name}}\nStav: zlyhal\nKonfigurácia: mcp.servers.{{name}}\nChyba: {{error}}",
@@ -1126,7 +1126,7 @@ export const dict = {
   "home.sessions.load.timeout": "Server neodpovedal včas",
   "tips.browse.title": "Ovládajte svoj prehliadač",
   "tips.browse.description":
-    "Nechajte OpenCode pracovať vo vašom prehliadači s vašimi kartami, prihláseniami a rozšíreniami.",
+    "Nechajte AAi pracovať vo vašom prehliadači s vašimi kartami, prihláseniami a rozšíreniami.",
   "tips.browse.install": "Nainštalovať",
   "tips.hex.title": "Používajte svoj hlas",
   "tips.hex.description":
@@ -1330,7 +1330,7 @@ export const dict = {
     'Prepínače vypínajú iba desktopové rozhranie pluginu. Ak chcete vypnúť jeho serverovú časť, pridajte "-<id>" do plugins v globálnom opencode.json; ak chcete vypnúť jeho TUI časť, pridajte "-" a ID jeho TUI pluginu do plugins v cli.json.',
   "settings.about.copyVersionFailed": "Verziu sa nepodarilo skopírovať",
   "settings.about.notices.title": "Oznámenia tretích strán",
-  "settings.about.notices.description": "OpenCode obsahuje nasledujúci softvér s otvoreným zdrojovým kódom.",
+  "settings.about.notices.description": "AAi obsahuje nasledujúci softvér s otvoreným zdrojovým kódom.",
   "settings.about.notices.license": "Text licencie",
   "settings.about.notices.fonts.title": "Písma v náhľadoch Office",
   "settings.about.notices.fonts.description":
@@ -1373,7 +1373,7 @@ export const dict = {
   "settings.extensions.sources.loadFailed": "Zdroje rozšírení sa nepodarilo načítať",
   "settings.extensions.console.temporary":
     "Prepínače dočasne ovládajú MCP pripojenia pre aktuálny projekt, nie vaše predvoľby v Console. Zmeny konfigurácie servera ich môžu znova pripojiť.",
-  "settings.extensions.console.replaced": "Nahrádza OpenCode Console",
+  "settings.extensions.console.replaced": "Nahrádza AAi Console",
   "settings.extensions.console.connect": "Pripojiť {{name}} v Console",
   "settings.extensions.console.manage": "Spravovať {{name}} v Console",
   "project.settings.autoAccept.description": "Schvaľovať žiadosti o povolenie tohto projektu bez pýtania",
@@ -1453,8 +1453,8 @@ export const dict = {
   "lab.noControls": "Táto stránka nemá ovládacie prvky",
   "lab.grid": "Mriežka",
   "usage.title": "Využitie",
-  "usage.section.go": "OpenCode Go",
-  "usage.section.console": "OpenCode Console",
+  "usage.section.go": "AAi Go",
+  "usage.section.console": "AAi Console",
   "usage.workspace.fallback": "váš pracovný priestor",
   "usage.time": "{{date}} o {{time}} ({{zone}})",
   "usage.go.rolling": "Priebežne",
@@ -1519,8 +1519,8 @@ export const dict = {
   "usage.footer.budgetsReset": "Rozpočty sa obnovia {{time}}",
   "usage.footer.creditsOnly": "Výdavky obmedzujú iba kredity, ktoré má {{workspace}}",
   "usage.footer.details": "Zobraziť podrobnosti",
-  "usage.signedOut.title": "Nie ste prihlásení do OpenCode Console",
-  "usage.signedOut.body": "Pripojte OpenCode Console a zobrazte rozpočty svojho pracovného priestoru a využitie Go.",
+  "usage.signedOut.title": "Nie ste prihlásení do AAi Console",
+  "usage.signedOut.body": "Pripojte AAi Console a zobrazte rozpočty svojho pracovného priestoru a využitie Go.",
   "usage.error": "Limity využitia sa nepodarilo načítať.",
   "usage.retry": "Skúsiť znova",
 }

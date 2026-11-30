@@ -166,7 +166,7 @@ export const dict = {
   "dialog.model.manage": "Modelleri yönet",
   "dialog.model.manage.description": "Model seçicide hangi modellerin görüneceğini özelleştirin.",
 
-  "dialog.model.unpaid.freeModels.title": "OpenCode tarafından sunulan ücretsiz modeller",
+  "dialog.model.unpaid.freeModels.title": "AAi tarafından sunulan ücretsiz modeller",
   "dialog.model.unpaid.addMore.title": "Popüler sağlayıcılardan daha fazla model ekleyin",
   "dialog.model.unpaid.viewMoreProviders": "70'ten fazla sağlayıcı daha görüntüle",
 
@@ -908,22 +908,22 @@ export const dict = {
   "voice.captions.hide": "Altyazıları gizle",
   "voice.connecting": "Bağlanıyor…",
   "voice.you": "Siz:",
-  "voice.assistant": "OpenCode:",
+  "voice.assistant": "AAi:",
   "voice.failure.unavailable": "Sesli aramalar için bu sunucuda bir OpenAI API anahtarı gerekir.",
   "voice.failure.microphone": "Arama yapmak için mikrofon erişimi gerekir.",
   "voice.failure.dropped": "Arama kesildi.",
   "voice.failure.connection": "Arama bağlanamadı.",
-  "desktop.microphoneUsage": "OpenCode, sesli aramalar için mikrofonunuzu kullanır.",
+  "desktop.microphoneUsage": "AAi, sesli aramalar için mikrofonunuzu kullanır.",
   "desktop.documentsFolderUsage":
-    "OpenCode, açtığınız projeler ve orada çalıştırdığınız komutlar için Belgeler klasörünüzdeki dosyaları kullanır.",
+    "AAi, açtığınız projeler ve orada çalıştırdığınız komutlar için Belgeler klasörünüzdeki dosyaları kullanır.",
   "desktop.desktopFolderUsage":
-    "OpenCode, açtığınız projeler ve orada çalıştırdığınız komutlar için Masaüstünüzdeki dosyaları kullanır.",
+    "AAi, açtığınız projeler ve orada çalıştırdığınız komutlar için Masaüstünüzdeki dosyaları kullanır.",
   "desktop.downloadsFolderUsage":
-    "OpenCode, açtığınız projeler ve orada çalıştırdığınız komutlar için İndirilenler klasörünüzdeki dosyaları kullanır.",
+    "AAi, açtığınız projeler ve orada çalıştırdığınız komutlar için İndirilenler klasörünüzdeki dosyaları kullanır.",
   "desktop.networkVolumesUsage":
-    "OpenCode, açtığınız projeler ve orada çalıştırdığınız komutlar için ağ birimlerindeki dosyaları kullanır.",
+    "AAi, açtığınız projeler ve orada çalıştırdığınız komutlar için ağ birimlerindeki dosyaları kullanır.",
   "desktop.removableVolumesUsage":
-    "OpenCode, açtığınız projeler ve orada çalıştırdığınız komutlar için çıkarılabilir birimlerdeki dosyaları kullanır.",
+    "AAi, açtığınız projeler ve orada çalıştırdığınız komutlar için çıkarılabilir birimlerdeki dosyaları kullanır.",
   "desktop.contextMenu.spellcheck": "Yazım denetimi",
   "desktop.contextMenu.spellcheckLanguages": "Yazım Denetimi Dilleri",
   "session.location.unavailable": "Oturum konumu kullanılamıyor",
@@ -936,7 +936,7 @@ export const dict = {
   "session.location.moveFailed": "Oturum taşınamadı",
   "server.thisComputer": "Bu bilgisayar",
   "command.provider.connect.description":
-    "OpenCode Go, OpenCode Console veya başka bir model sağlayıcısında oturum açın",
+    "AAi Go, AAi Console veya başka bir model sağlayıcısında oturum açın",
   "command.config.reload": "Yapılandırmayı yeniden yükle",
   "command.config.reload.description":
     "Ajanları, komutları, becerileri, MCP sunucularını ve eklentileri yapılandırmanızdan yeniden yükleyin",
@@ -944,7 +944,7 @@ export const dict = {
   "command.config.reload.done": "Yapılandırma yeniden yüklendi",
   "command.config.reload.failed": "Yapılandırma yeniden yüklenemedi",
   "command.usage.view": "Kullanımı görüntüle",
-  "command.usage.view.description": "OpenCode Go kotanızı ve Console bütçelerinizi görün",
+  "command.usage.view.description": "AAi Go kotanızı ve Console bütçelerinizi görün",
   "command.session.branch.choose": "Temel dalı seç",
   "session.location.toggle": "Oturum konumunu aç/kapat",
   "command.commands.search": "Komut ara",
@@ -965,7 +965,7 @@ export const dict = {
   "palette.group.settings": "Ayarlar",
   "palette.session.location": "{{project}} · {{server}}",
   "dialog.provider.title": "Entegrasyonlar",
-  "dialog.provider.description": "OpenCode'un kullanabilmesi için hizmetleri bağlayın.",
+  "dialog.provider.description": "AAi'un kullanabilmesi için hizmetleri bağlayın.",
   "dialog.provider.group.services": "Hizmetler",
   "dialog.provider.environmentOnly": "Yalnızca ortam",
   "dialog.provider.signInRequired": "Oturum açılması gerekiyor →",
@@ -996,7 +996,7 @@ export const dict = {
   "provider.connect.opencode.freeName": "OpenCode Free",
   "provider.connect.console.retry": "Tekrar dene",
   "provider.connect.console.serviceKeyDescription":
-    "OpenCode Console'dan alınan bir hizmet hesabı API anahtarıyla bağlanın.",
+    "AAi Console'dan alınan bir hizmet hesabı API anahtarıyla bağlanın.",
   "provider.connect.console.instructions":
     "Tarayıcınızda devam edin. Orada gösterilen kodun aşağıdakiyle eşleştiğini doğrulayın.",
   "provider.connect.console.deviceCode": "Cihaz kodu",
@@ -1019,7 +1019,7 @@ export const dict = {
   "provider.connect.models.description": "Başlamak için bir model seçin. Modeli istediğiniz zaman değiştirebilirsiniz.",
   "provider.connect.models.available": "Kullanılabilir modeller",
   "provider.connect.chatgptWelcome.title": "ChatGPT bağlandı",
-  "provider.connect.chatgptWelcome.description": "OpenCode'daki uygun istekler ChatGPT planınızı kullanabilir.",
+  "provider.connect.chatgptWelcome.description": "AAi'daki uygun istekler ChatGPT planınızı kullanabilir.",
   "provider.connect.chatgptWelcome.usage": "Kullanımı ChatGPT ayarlarından yönetin",
   "provider.connect.chatgptWelcome.confirm": "Anladım",
   "provider.connect.models.list": "{{provider}} üzerinden kullanılabilir modeller",
@@ -1029,7 +1029,7 @@ export const dict = {
   "provider.connect.chatgptUsageLimit.close": "Kapat",
   "provider.connect.console.refreshFailed":
     "Hesabınız bağlandı ancak modelleriniz yüklenemedi. Yenilemek için tekrar deneyin.",
-  "provider.connect.console.connected": "OpenCode bağlandı",
+  "provider.connect.console.connected": "AAi bağlandı",
   "provider.connect.console.noModels":
     "Hesabınız bağlandı ancak bu Console çalışma alanında kullanılabilir model yok. Kurulumunu Console'da kontrol edip yenileyin.",
   "provider.connect.console.modelsLoading": "Modelleriniz hâlâ yükleniyor. Tekrar kontrol etmek için yenileyin.",
@@ -1037,7 +1037,7 @@ export const dict = {
   "provider.connect.console.openingBrowser": "Tarayıcı açılıyor",
   "provider.connect.remote.label": "{{server}} üzerinde",
   "provider.connect.remote.description":
-    "OpenCode kimlik bilgileriniz bu sunucuda saklanacak. Modeller bu sunucu üzerinden kullanılabilir olacak.",
+    "AAi kimlik bilgileriniz bu sunucuda saklanacak. Modeller bu sunucu üzerinden kullanılabilir olacak.",
   "provider.connect.claudeAgent.description":
     "Claude planınızı veya başka bir Claude Code oturumunu kullanın. Önce Claude Code'u yükleyip oturum açın.",
   "provider.connect.claudeAgent.install": "Claude Code'u yükle",
@@ -1069,7 +1069,7 @@ export const dict = {
   "provider.connect.oauth.browserFailed": "Tarayıcınız açılamadı. Tekrar denemek için Tarayıcıyı aç'ı seçin.",
   "provider.connect.oauth.paste.toggle": "Başka bir cihazdan mı oturum açıyorsunuz?",
   "provider.connect.oauth.paste.description":
-    "Tarayıcınız OpenCode'u çalıştıran makineye erişemiyorsa, yönlendirildiği URL'yi yapıştırın.",
+    "Tarayıcınız AAi'u çalıştıran makineye erişemiyorsa, yönlendirildiği URL'yi yapıştırın.",
   "provider.connect.oauth.expired": "Yetkilendirmenin süresi doldu",
   "model.details.input.text": "Metin",
   "model.details.input.image": "Görsel",
@@ -1106,7 +1106,7 @@ export const dict = {
   "dialog.mcp.signIn": "Oturum aç",
   "dialog.mcp.signIn.open": "{{name}} hesabında oturum aç",
   "dialog.mcp.signIn.description":
-    "{{name}} hesabında oturum açabilmeniz için tarayıcınız açılır. Tarayıcı OpenCode'u çalıştıran makineye erişemiyorsa, yönlendirildiği URL'yi aşağıya yapıştırın.",
+    "{{name}} hesabında oturum açabilmeniz için tarayıcınız açılır. Tarayıcı AAi'u çalıştıran makineye erişemiyorsa, yönlendirildiği URL'yi aşağıya yapıştırın.",
   "dialog.mcp.signIn.syncFailed": "Oturum açıldı ancak {{name}} yenilenemedi: {{error}}",
   "dialog.mcp.error.details":
     "MCP sunucusu: {{name}}\nDurum: başarısız\nYapılandırma: mcp.servers.{{name}}\nHata: {{error}}",
@@ -1149,7 +1149,7 @@ export const dict = {
   "server.connect.link.unreachable":
     "{{url}} adresine ulaşılamadı. Bu cihazın sunucuya erişebildiğini kontrol edip tekrar deneyin.",
   "server.connect.link.legacy":
-    "Bu eşleştirme kodu OpenCode'un eski bir sürümüne ait. Sunucudaki OpenCode'u güncelleyip opencode pair komutunu yeniden çalıştırın.",
+    "Bu eşleştirme kodu AAi'un eski bir sürümüne ait. Sunucudaki AAi'u güncelleyip opencode pair komutunu yeniden çalıştırın.",
   "server.connect.camera.native":
     "Bu sayfa HTTP üzerinden kamerayı kullanamaz. Eşleştirme bağlantısını yukarıya yapıştırın.",
   "dialog.server.signedOut":
@@ -1171,7 +1171,7 @@ export const dict = {
   "home.sessions.load.timeout": "Sunucunun yanıt vermesi çok uzun sürdü",
   "tips.browse.title": "Tarayıcınızı kontrol edin",
   "tips.browse.description":
-    "OpenCode'un sekmeleriniz, oturum açtığınız hesaplar ve uzantılarınızla tarayıcınızda çalışmasına izin verin.",
+    "AAi'un sekmeleriniz, oturum açtığınız hesaplar ve uzantılarınızla tarayıcınızda çalışmasına izin verin.",
   "tips.browse.install": "Yükle",
   "tips.hex.title": "Sesinizi kullanın",
   "tips.hex.description":
@@ -1359,7 +1359,7 @@ export const dict = {
     'Anahtarlar yalnızca bir eklentinin masaüstü arayüzünü kapatır. Sunucu bölümünü kapatmak için genel opencode.json dosyanızdaki plugins listesine "-<id>" ekleyin; TUI bölümünü kapatmak için ise cli.json dosyasındaki plugins listesine "-" ve TUI eklentisinin kimliğini ekleyin.',
   "settings.about.copyVersionFailed": "Sürüm kopyalanamadı",
   "settings.about.notices.title": "Üçüncü taraf bildirimleri",
-  "settings.about.notices.description": "OpenCode aşağıdaki açık kaynak yazılımları içerir.",
+  "settings.about.notices.description": "AAi aşağıdaki açık kaynak yazılımları içerir.",
   "settings.about.notices.license": "Lisans metni",
   "settings.about.notices.fonts.title": "Office önizlemelerindeki yazı tipleri",
   "settings.about.notices.fonts.description":
@@ -1401,7 +1401,7 @@ export const dict = {
   "settings.extensions.sources.loadFailed": "Uzantı kaynakları yüklenemedi",
   "settings.extensions.console.temporary":
     "Anahtarlar, Console tercihlerinizi değil, geçerli projenin MCP bağlantılarını geçici olarak kontrol eder. Sunucu yapılandırması değişiklikleri bunları yeniden bağlayabilir.",
-  "settings.extensions.console.replaced": "OpenCode Console'un yerini alır",
+  "settings.extensions.console.replaced": "AAi Console'un yerini alır",
   "settings.extensions.console.connect": "{{name}} hizmetini Console'da bağla",
   "settings.extensions.console.manage": "{{name}} hizmetini Console'da yönet",
   "project.settings.autoAccept.description": "Bu projenin izin isteklerini sormadan onaylayın",
@@ -1479,8 +1479,8 @@ export const dict = {
   "lab.noControls": "Bu sayfada kontrol yok",
   "lab.grid": "Izgara",
   "usage.title": "Kullanım",
-  "usage.section.go": "OpenCode Go",
-  "usage.section.console": "OpenCode Console",
+  "usage.section.go": "AAi Go",
+  "usage.section.console": "AAi Console",
   "usage.workspace.fallback": "çalışma alanınız",
   "usage.time": "{{date}} {{time}} ({{zone}})",
   "usage.go.rolling": "Kayan",
@@ -1543,8 +1543,8 @@ export const dict = {
   "usage.footer.budgetsReset": "Bütçeler {{time}} sıfırlanır",
   "usage.footer.creditsOnly": "Harcama yalnızca {{workspace}} kredileriyle sınırlıdır",
   "usage.footer.details": "Ayrıntıları görüntüle",
-  "usage.signedOut.title": "OpenCode Console'da oturum açılmadı",
-  "usage.signedOut.body": "Çalışma alanınızın bütçelerini ve Go kullanımınızı görmek için OpenCode Console'u bağlayın.",
+  "usage.signedOut.title": "AAi Console'da oturum açılmadı",
+  "usage.signedOut.body": "Çalışma alanınızın bütçelerini ve Go kullanımınızı görmek için AAi Console'u bağlayın.",
   "usage.error": "Kullanım sınırları yüklenemedi.",
   "usage.retry": "Tekrar dene",
 } satisfies Partial<Record<Keys, string>>

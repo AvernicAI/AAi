@@ -142,7 +142,7 @@ export const dict = {
   "dialog.model.empty": "نتیجه مدلی وجود ندارد",
   "dialog.model.manage": "مدل ها را مدیریت کنید",
   "dialog.model.manage.description": "مدل‌هایی که در انتخابگر مدل ظاهر می‌شوند را سفارشی کنید.",
-  "dialog.model.unpaid.freeModels.title": "مدل های رایگان ارائه شده توسط OpenCode",
+  "dialog.model.unpaid.freeModels.title": "مدل های رایگان ارائه شده توسط AAi",
   "dialog.model.unpaid.addMore.title": "مدل های بیشتری از ارائه دهندگان محبوب اضافه کنید",
   "dialog.model.unpaid.viewMoreProviders": "70+ ارائه‌دهنده دیگر را ببینید",
   "dialog.provider.viewAll": "نمایش ارائه دهندگان بیشتر",
@@ -834,22 +834,22 @@ export const dict = {
   "voice.captions.hide": "پنهان کردن زیرنویس",
   "voice.connecting": "در حال اتصال…",
   "voice.you": "شما:",
-  "voice.assistant": "OpenCode:",
+  "voice.assistant": "AAi:",
   "voice.failure.unavailable": "تماس صوتی به کلید API ‏OpenAI روی این سرور نیاز دارد.",
   "voice.failure.microphone": "برای تماس، دسترسی به میکروفون لازم است.",
   "voice.failure.dropped": "تماس قطع شد.",
   "voice.failure.connection": "برقراری تماس ممکن نشد.",
-  "desktop.microphoneUsage": "OpenCode برای تماس‌های صوتی از میکروفون شما استفاده می‌کند.",
+  "desktop.microphoneUsage": "AAi برای تماس‌های صوتی از میکروفون شما استفاده می‌کند.",
   "desktop.documentsFolderUsage":
-    "OpenCode برای پروژه‌هایی که باز می‌کنید و دستورهایی که در آن‌ها اجرا می‌کنید از فایل‌های پوشه Documents استفاده می‌کند.",
+    "AAi برای پروژه‌هایی که باز می‌کنید و دستورهایی که در آن‌ها اجرا می‌کنید از فایل‌های پوشه Documents استفاده می‌کند.",
   "desktop.desktopFolderUsage":
-    "OpenCode برای پروژه‌هایی که باز می‌کنید و دستورهایی که در آن‌ها اجرا می‌کنید از فایل‌های Desktop استفاده می‌کند.",
+    "AAi برای پروژه‌هایی که باز می‌کنید و دستورهایی که در آن‌ها اجرا می‌کنید از فایل‌های Desktop استفاده می‌کند.",
   "desktop.downloadsFolderUsage":
-    "OpenCode برای پروژه‌هایی که باز می‌کنید و دستورهایی که در آن‌ها اجرا می‌کنید از فایل‌های پوشه Downloads استفاده می‌کند.",
+    "AAi برای پروژه‌هایی که باز می‌کنید و دستورهایی که در آن‌ها اجرا می‌کنید از فایل‌های پوشه Downloads استفاده می‌کند.",
   "desktop.networkVolumesUsage":
-    "OpenCode برای پروژه‌هایی که باز می‌کنید و دستورهایی که در آن‌ها اجرا می‌کنید از فایل‌های درایوهای شبکه استفاده می‌کند.",
+    "AAi برای پروژه‌هایی که باز می‌کنید و دستورهایی که در آن‌ها اجرا می‌کنید از فایل‌های درایوهای شبکه استفاده می‌کند.",
   "desktop.removableVolumesUsage":
-    "OpenCode برای پروژه‌هایی که باز می‌کنید و دستورهایی که در آن‌ها اجرا می‌کنید از فایل‌های درایوهای جداشدنی استفاده می‌کند.",
+    "AAi برای پروژه‌هایی که باز می‌کنید و دستورهایی که در آن‌ها اجرا می‌کنید از فایل‌های درایوهای جداشدنی استفاده می‌کند.",
   "desktop.contextMenu.spellcheck": "غلط‌یابی",
   "desktop.contextMenu.spellcheckLanguages": "زبان‌های غلط‌یابی",
   "session.location.unavailable": "مکان جلسه در دسترس نیست",
@@ -861,7 +861,7 @@ export const dict = {
   "session.location.moving": "در حال انتقال جلسه…",
   "session.location.moveFailed": "انتقال جلسه ناموفق بود",
   "server.thisComputer": "این رایانه",
-  "command.provider.connect.description": "ورود به OpenCode Go، ‏OpenCode Console یا ارائه‌دهنده مدل دیگر",
+  "command.provider.connect.description": "ورود به AAi Go، ‏AAi Console یا ارائه‌دهنده مدل دیگر",
   "command.config.reload": "بارگیری مجدد پیکربندی",
   "command.config.reload.description":
     "بارگیری مجدد عامل‌ها، دستورها، مهارت‌ها، سرورهای MCP و افزونه‌ها از پیکربندی شما",
@@ -869,7 +869,7 @@ export const dict = {
   "command.config.reload.done": "پیکربندی دوباره بارگیری شد",
   "command.config.reload.failed": "بارگیری مجدد پیکربندی ممکن نشد",
   "command.usage.view": "مشاهده مصرف",
-  "command.usage.view.description": "سهمیه OpenCode Go و بودجه‌های Console خود را ببینید",
+  "command.usage.view.description": "سهمیه AAi Go و بودجه‌های Console خود را ببینید",
   "command.session.branch.choose": "انتخاب شاخه پایه",
   "session.location.toggle": "تغییر مکان جلسه",
   "command.commands.search": "جست‌وجوی دستورها",
@@ -890,7 +890,7 @@ export const dict = {
   "palette.group.settings": "تنظیمات",
   "palette.session.location": "{{project}} · {{server}}",
   "dialog.provider.title": "یکپارچه‌سازی‌ها",
-  "dialog.provider.description": "سرویس‌ها را متصل کنید تا OpenCode بتواند از آن‌ها استفاده کند.",
+  "dialog.provider.description": "سرویس‌ها را متصل کنید تا AAi بتواند از آن‌ها استفاده کند.",
   "dialog.provider.group.services": "سرویس‌ها",
   "dialog.provider.environmentOnly": "فقط محیط",
   "dialog.provider.signInRequired": "نیاز به ورود ←",
@@ -920,7 +920,7 @@ export const dict = {
   "provider.connect.opencode.name": "OpenCode",
   "provider.connect.opencode.freeName": "OpenCode Free",
   "provider.connect.console.retry": "تلاش دوباره",
-  "provider.connect.console.serviceKeyDescription": "با کلید API حساب سرویس از OpenCode Console متصل شوید.",
+  "provider.connect.console.serviceKeyDescription": "با کلید API حساب سرویس از AAi Console متصل شوید.",
   "provider.connect.console.instructions":
     "در مرورگر خود ادامه دهید. مطمئن شوید کدی که آنجا نمایش داده می‌شود با کد زیر یکسان است.",
   "provider.connect.console.deviceCode": "کد دستگاه",
@@ -941,7 +941,7 @@ export const dict = {
   "provider.connect.models.available": "مدل‌های در دسترس",
   "provider.connect.chatgptWelcome.title": "ChatGPT متصل شد",
   "provider.connect.chatgptWelcome.description":
-    "درخواست‌های واجد شرایط در OpenCode می‌توانند از طرح ChatGPT شما استفاده کنند.",
+    "درخواست‌های واجد شرایط در AAi می‌توانند از طرح ChatGPT شما استفاده کنند.",
   "provider.connect.chatgptWelcome.usage": "مدیریت مصرف در تنظیمات ChatGPT",
   "provider.connect.chatgptWelcome.confirm": "متوجه شدم",
   "provider.connect.models.list": "مدل‌های در دسترس از ⁨{{provider}}⁩",
@@ -951,7 +951,7 @@ export const dict = {
   "provider.connect.chatgptUsageLimit.close": "بستن",
   "provider.connect.console.refreshFailed":
     "حساب شما متصل است، اما بارگیری مدل‌ها ممکن نشد. برای تازه‌سازی دوباره تلاش کنید.",
-  "provider.connect.console.connected": "OpenCode متصل شد",
+  "provider.connect.console.connected": "AAi متصل شد",
   "provider.connect.console.noModels":
     "حساب شما متصل است، اما این فضای کاری Console هیچ مدل در دسترسی ندارد. تنظیمات آن را در Console بررسی کنید و سپس تازه‌سازی کنید.",
   "provider.connect.console.modelsLoading": "مدل‌های شما هنوز در حال بارگیری‌اند. برای بررسی دوباره، تازه‌سازی کنید.",
@@ -959,7 +959,7 @@ export const dict = {
   "provider.connect.console.openingBrowser": "در حال باز کردن مرورگر",
   "provider.connect.remote.label": "روی ⁨{{server}}⁩",
   "provider.connect.remote.description":
-    "اطلاعات ورود OpenCode شما روی این سرور ذخیره می‌شود. مدل‌ها از طریق این سرور در دسترس خواهند بود.",
+    "اطلاعات ورود AAi شما روی این سرور ذخیره می‌شود. مدل‌ها از طریق این سرور در دسترس خواهند بود.",
   "provider.connect.claudeAgent.description":
     "از طرح Claude خود یا ورود دیگری به Claude Code استفاده کنید. ابتدا Claude Code را نصب کنید و وارد شوید.",
   "provider.connect.claudeAgent.install": "نصب Claude Code",
@@ -993,7 +993,7 @@ export const dict = {
     "باز کردن مرورگر ممکن نشد. برای تلاش دوباره، «باز کردن مرورگر» را انتخاب کنید.",
   "provider.connect.oauth.paste.toggle": "از دستگاه دیگری وارد می‌شوید؟",
   "provider.connect.oauth.paste.description":
-    "اگر مرورگر شما به دستگاهی که OpenCode روی آن اجرا می‌شود دسترسی ندارد، نشانی‌ای را که به آن هدایت شد بچسبانید.",
+    "اگر مرورگر شما به دستگاهی که AAi روی آن اجرا می‌شود دسترسی ندارد، نشانی‌ای را که به آن هدایت شد بچسبانید.",
   "provider.connect.oauth.expired": "مجوز منقضی شد",
   "model.details.input.text": "متن",
   "model.details.input.image": "تصویر",
@@ -1030,7 +1030,7 @@ export const dict = {
   "dialog.mcp.signIn": "ورود",
   "dialog.mcp.signIn.open": "ورود به ⁨{{name}}⁩",
   "dialog.mcp.signIn.description":
-    "مرورگر شما باز می‌شود تا وارد ⁨{{name}}⁩ شوید. اگر به دستگاهی که OpenCode روی آن اجرا می‌شود دسترسی ندارد، نشانی‌ای را که به آن هدایت شد در زیر بچسبانید.",
+    "مرورگر شما باز می‌شود تا وارد ⁨{{name}}⁩ شوید. اگر به دستگاهی که AAi روی آن اجرا می‌شود دسترسی ندارد، نشانی‌ای را که به آن هدایت شد در زیر بچسبانید.",
   "dialog.mcp.signIn.syncFailed": "وارد شدید، اما تازه‌سازی ⁨{{name}}⁩ ممکن نشد: ⁨{{error}}⁩",
   "dialog.mcp.error.details": "سرور MCP: ⁨{{name}}⁩\nوضعیت: ناموفق\nپیکربندی: mcp.servers.{{name}}\nخطا: ⁨{{error}}⁩",
   "dialog.fork.search.empty": "پیامی یافت نشد",
@@ -1070,7 +1070,7 @@ export const dict = {
   "server.connect.link.unreachable":
     "دسترسی به ⁨{{url}}⁩ ممکن نشد. مطمئن شوید این دستگاه به سرور دسترسی دارد و دوباره تلاش کنید.",
   "server.connect.link.legacy":
-    "این کد جفت‌سازی از نسخه قدیمی‌تر OpenCode است. OpenCode را روی سرور به‌روزرسانی کنید و دوباره opencode pair را اجرا کنید.",
+    "این کد جفت‌سازی از نسخه قدیمی‌تر AAi است. AAi را روی سرور به‌روزرسانی کنید و دوباره opencode pair را اجرا کنید.",
   "server.connect.camera.native":
     "این صفحه نمی‌تواند از طریق HTTP از دوربین استفاده کند. پیوند جفت‌سازی را در بالا بچسبانید.",
   "dialog.server.signedOut":
@@ -1091,7 +1091,7 @@ export const dict = {
   "home.sessions.load.failed": "بارگیری جلسه‌ها ممکن نشد",
   "home.sessions.load.timeout": "پاسخ سرور بیش از حد طول کشید",
   "tips.browse.title": "مرورگر خود را کنترل کنید",
-  "tips.browse.description": "اجازه دهید OpenCode با برگه‌ها، ورودها و افزونه‌های شما در مرورگرتان کار کند.",
+  "tips.browse.description": "اجازه دهید AAi با برگه‌ها، ورودها و افزونه‌های شما در مرورگرتان کار کند.",
   "tips.browse.install": "نصب",
   "tips.hex.title": "از صدای خود استفاده کنید",
   "tips.hex.description":
@@ -1278,7 +1278,7 @@ export const dict = {
     "کلیدها فقط رابط دسکتاپ افزونه را خاموش می‌کنند. برای خاموش کردن بخش سرور آن، «-<id>» را به plugins در opencode.json سراسری خود اضافه کنید؛ یا برای خاموش کردن بخش TUI آن، «-» و شناسه افزونه TUI را به plugins در cli.json اضافه کنید.",
   "settings.about.copyVersionFailed": "کپی نسخه ناموفق بود",
   "settings.about.notices.title": "اطلاعیه‌های شخص ثالث",
-  "settings.about.notices.description": "OpenCode شامل نرم‌افزارهای متن‌باز زیر است.",
+  "settings.about.notices.description": "AAi شامل نرم‌افزارهای متن‌باز زیر است.",
   "settings.about.notices.license": "متن مجوز",
   "settings.about.notices.fonts.title": "قلم‌های پیش‌نمایش‌های Office",
   "settings.about.notices.fonts.description":
@@ -1320,7 +1320,7 @@ export const dict = {
   "settings.extensions.sources.loadFailed": "بارگیری منابع افزونه‌ها ممکن نشد",
   "settings.extensions.console.temporary":
     "کلیدها به‌طور موقت اتصال‌های MCP را برای پروژه فعلی کنترل می‌کنند، نه ترجیحات Console شما را. تغییرات پیکربندی سرور ممکن است آن‌ها را دوباره متصل کند.",
-  "settings.extensions.console.replaced": "جایگزین OpenCode Console می‌شود",
+  "settings.extensions.console.replaced": "جایگزین AAi Console می‌شود",
   "settings.extensions.console.connect": "اتصال ⁨{{name}}⁩ در Console",
   "settings.extensions.console.manage": "مدیریت ⁨{{name}}⁩ در Console",
   "project.settings.autoAccept.description": "درخواست‌های مجوز این پروژه را بدون پرسش تأیید کنید",
@@ -1399,8 +1399,8 @@ export const dict = {
   "lab.noControls": "این صفحه هیچ کنترلی ندارد",
   "lab.grid": "شبکه",
   "usage.title": "مصرف",
-  "usage.section.go": "OpenCode Go",
-  "usage.section.console": "OpenCode Console",
+  "usage.section.go": "AAi Go",
+  "usage.section.console": "AAi Console",
   "usage.workspace.fallback": "فضای کاری شما",
   "usage.time": "⁨{{date}}⁩ ساعت ⁨{{time}}⁩ (⁨{{zone}}⁩)",
   "usage.go.rolling": "غلتان",
@@ -1463,8 +1463,8 @@ export const dict = {
   "usage.footer.budgetsReset": "بازنشانی بودجه‌ها ⁨{{time}}⁩",
   "usage.footer.creditsOnly": "هزینه فقط با اعتبار ⁨{{workspace}}⁩ محدود می‌شود",
   "usage.footer.details": "مشاهده جزئیات",
-  "usage.signedOut.title": "وارد OpenCode Console نشده‌اید",
-  "usage.signedOut.body": "برای دیدن بودجه‌های فضای کاری و مصرف Go، به OpenCode Console متصل شوید.",
+  "usage.signedOut.title": "وارد AAi Console نشده‌اید",
+  "usage.signedOut.body": "برای دیدن بودجه‌های فضای کاری و مصرف Go، به AAi Console متصل شوید.",
   "usage.error": "بارگیری محدودیت‌های مصرف ممکن نشد.",
   "usage.retry": "تلاش دوباره",
 }
