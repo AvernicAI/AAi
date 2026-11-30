@@ -2013,7 +2013,7 @@ test("free usage limit offers OpenCode Go once per 24h, transitions Subscribe to
   using openSpy = spyOn(Open, "openUrl").mockResolvedValue(undefined as never)
   await setup.waitForFrame((frame) => frame.includes("Free limit reached"))
   const upsell = setup.captureCharFrame()
-  expect(upsell).toContain("OpenCode Go gives you reliable access")
+  expect(upsell).toContain("AAi Go gives you reliable access")
   expect(upsell).toContain("▀▀▀▀ ▀▀▀▀")
   expect(upsell).toContain("opencode.ai/go")
   expect(upsell).toContain("don't show again")
@@ -2027,7 +2027,7 @@ test("free usage limit offers OpenCode Go once per 24h, transitions Subscribe to
   await setup.waitForFrame((frame) => !frame.includes("Free limit reached"))
   const frame = setup.captureCharFrame()
   expect(frame).toContain("You've used today's free messages. They reset at")
-  expect(frame).toContain("Upgrade to OpenCode Go → /connect · Switch model → /models")
+  expect(frame).toContain("Upgrade to AAi Go → /connect · Switch model → /models")
   expect(frame).not.toContain("Error:")
   expect(frame).not.toContain("Session failed")
   // The delivered prompt (not the queued one) shows once in the transcript and once more back in the composer.
