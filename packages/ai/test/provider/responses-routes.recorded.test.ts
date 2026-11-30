@@ -12,7 +12,7 @@ const run = toDefinitions([
     name: "run",
     description: "Run a Python snippet.",
     input: Schema.Struct({ code: Schema.String }),
-    success: Schema.String,
+    output: Schema.String,
     freeform: { type: "text" },
   }),
 ])
@@ -53,7 +53,7 @@ for (const item of [
       )
       expect(response.text.trim()).toMatch(/^OK\.?$/)
       expect(response.events.some(LLMEvent.is.textDelta)).toBe(true)
-      expect(response.finishReason.normalized).toBe("stop")
+      expect(response.finish.reason).toBe("stop")
       expect(response.usage.outputTokens).toBeGreaterThan(0)
     }),
   )
@@ -84,7 +84,7 @@ for (const item of [
       )
       expect(response.toolCalls).toMatchObject([{ name: "run", input: { code: expect.stringContaining("print(1)") } }])
       expect(response.toolCalls[0]?.providerMetadata).toMatchObject({ [item.provider]: { custom: true } })
-      expect(response.finishReason.normalized).toBe("tool-calls")
+      expect(response.finish.reason).toBe("tool-calls")
     }),
   )
 }
