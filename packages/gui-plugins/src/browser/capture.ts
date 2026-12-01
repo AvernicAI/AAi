@@ -148,7 +148,7 @@ export function undrawable(window: {
 
 const causes: Record<Exclude<Undrawable, "stalled">, string> = {
   minimized: "The OpenCode window is minimized, so the system does not draw this tab.",
-  hidden: "OpenCode is hidden, so the system does not draw this tab.",
+  hidden: "AlphaAI is hidden, so the system does not draw this tab.",
 }
 
 export function undrawableMessage(reason: Undrawable, deadline = CAPTURE_DEADLINE_MS) {

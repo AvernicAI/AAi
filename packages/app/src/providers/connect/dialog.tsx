@@ -287,6 +287,15 @@ const providerNote = (id: string) => {
   if (id === "opencode-go") return "dialog.provider.opencodeGo.tagline" as const
 }
 
+const pricingLabels = {
+  "free-access": "dialog.provider.group.freeAccess",
+  trial: "dialog.provider.group.trial",
+  paid: "dialog.provider.group.paid",
+  unknown: "dialog.provider.group.pricingUnknown",
+} as const
+
+const rank = (id: string) => (popularProviders.includes(id) ? popularProviders.indexOf(id) : popularProviders.length)
+
 function ProviderPicker(props: { directory?: string; onSelect: (provider: string) => void; onPrepare?: () => void }) {
   const integrations = useIntegrations(() => props.directory)
   const language = useLanguage()
@@ -314,15 +323,17 @@ function ProviderPicker(props: { directory?: string; onSelect: (provider: string
   const pricingGroup = (category: ReturnType<typeof providerPricing>) =>
     createMemo(() =>
       providers()
-        .filter((row) => row.id !== "fireworks-ai" && providerPricing(row.id) === category)
-        .toSorted(
-          (a, b) =>
-            Number(b.connections.length > 0) - Number(a.connections.length > 0) ||
-            (popularProviders.indexOf(a.id) < 0 ? popularProviders.length : popularProviders.indexOf(a.id)) -
-              (popularProviders.indexOf(b.id) < 0 ? popularProviders.length : popularProviders.indexOf(b.id)) ||
-            a.name.localeCompare(b.name),
-        ),
+        .filter(
+          (row) => row.id !== "fireworks-ai" && row.connections.length === 0 && providerPricing(row.id) === category,
+        )
+        .toSorted((a, b) => rank(a.id) - rank(b.id) || a.name.localeCompare(b.name)),
     )
+
+  const connected = createMemo(() =>
+    providers()
+      .filter((row) => row.id !== "fireworks-ai" && row.connections.length > 0)
+      .toSorted((a, b) => rank(a.id) - rank(b.id) || a.name.localeCompare(b.name)),
+  )
 
   const playground = createMemo(() => providers().filter((row) => row.id === "fireworks-ai"))
   const free = pricingGroup("free-access")
@@ -337,6 +348,7 @@ function ProviderPicker(props: { directory?: string; onSelect: (provider: string
   )
 
   const groups = () => [
+    { title: language.t("dialog.provider.connected"), items: connected },
     { title: language.t("dialog.provider.group.mcp"), items: mcp },
     { title: language.t("dialog.provider.group.playground"), items: playground },
     { title: language.t("dialog.provider.group.freeAccess"), items: free },
@@ -349,7 +361,9 @@ function ProviderPicker(props: { directory?: string; onSelect: (provider: string
   const disabled = (row: IntegrationInfo) => connectMethods(row).length === 0 && providerAccounts(row).length === 0
 
   const rows = createMemo(() =>
-    [...mcp(), ...playground(), ...free(), ...trial(), ...paid(), ...unknown()].filter((row) => !disabled(row)),
+    [...connected(), ...mcp(), ...playground(), ...free(), ...trial(), ...paid(), ...unknown()].filter(
+      (row) => !disabled(row),
+    ),
   )
 
   let picker: HTMLDivElement | undefined
@@ -414,6 +428,7 @@ function ProviderPicker(props: { directory?: string; onSelect: (provider: string
                   <For each={group.items()}>
                     {(provider) => {
                       const connection = () => provider.connections[0]
+                      const pricing = providerPricing(provider.id)
 
                       // The server lists the active account first.
                       const account = () => {
@@ -465,6 +480,9 @@ function ProviderPicker(props: { directory?: string; onSelect: (provider: string
                                 {label()}
                               </Badge>
                             )}
+                          </Show>
+                          <Show when={group.items === connected && pricing !== "unknown"}>
+                            <Badge class="shrink-0">{language.t(pricingLabels[pricing])}</Badge>
                           </Show>
                           <Show when={!!connection()?.status}>
                             <span

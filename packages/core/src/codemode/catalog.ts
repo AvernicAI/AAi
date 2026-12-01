@@ -6,7 +6,7 @@ export type Tool = {
   readonly type: "tool"
   readonly name: string
   readonly description: string
-  /** Read only for the tools the catalog shows. */
+  /** Read only when the tool can still fit in the remaining inline budget or is looked up. */
   readonly signature: string
   readonly pinned?: boolean
 }
@@ -97,18 +97,23 @@ export function summarize(inventory: Inventory, options: Options = {}): Summary 
   }
   const active = new Set(visible)
   let remaining = budget - headers - pinned
-  while (active.size > 0) {
+  while (remaining > 0 && active.size > 0) {
     for (const namespace of active) {
+      if (remaining <= 0) break
       const entry = namespace.selectionOrder[namespace.selectionIndex]
-      const candidate = entry && listing(entry)
-      if (!candidate || cost(candidate.line) > remaining) {
+      if (!entry) {
         active.delete(namespace)
         continue
       }
-      namespace.selectedListings.push(candidate)
       namespace.selectionIndex += 1
-      remaining -= cost(candidate.line)
       if (namespace.selectionIndex === namespace.selectionOrder.length) active.delete(namespace)
+      const suffix = unpinnedSuffix(entry.tool.description)
+      if (cost(`  - ${suffix}`) > remaining) continue
+      const candidate = { path: entry.path, line: `  - ${entry.tool.signature}${suffix}` }
+      const candidateCost = cost(candidate.line)
+      if (candidateCost > remaining) continue
+      namespace.selectedListings.push(candidate)
+      remaining -= candidateCost
     }
   }
 
@@ -140,11 +145,13 @@ function listing(entry: { readonly path: string; readonly tool: Tool }) {
     const continuation = rest.map((line) => `    // ${line}`.trimEnd())
     return { path: entry.path, line: [`  - ${entry.tool.signature}${suffix}`, ...continuation].join("\n") }
   }
-  const firstLine = entry.tool.description.split("\n", 1)[0]?.trim() ?? ""
-  const description =
-    firstLine.length > DESCRIPTION_LIMIT ? firstLine.slice(0, DESCRIPTION_LIMIT - 3) + "..." : firstLine
-  const suffix = description.length === 0 ? "" : ` // ${description}`
-  return { path: entry.path, line: `  - ${entry.tool.signature}${suffix}` }
+  return { path: entry.path, line: `  - ${entry.tool.signature}${unpinnedSuffix(entry.tool.description)}` }
+}
+
+function unpinnedSuffix(description: string) {
+  const firstLine = description.split("\n", 1)[0]?.trim() ?? ""
+  const text = firstLine.length > DESCRIPTION_LIMIT ? firstLine.slice(0, DESCRIPTION_LIMIT - 3) + "..." : firstLine
+  return text.length === 0 ? "" : ` // ${text}`
 }
 
 export function flatten(entries: ReadonlyArray<Tool | Namespace>, path: ReadonlyArray<string> = []) {

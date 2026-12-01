@@ -8,7 +8,6 @@ import {
   KiloPlugin,
   LLMGatewayPlugin,
   NvidiaPlugin,
-  OpenRouterPlugin,
   ZenmuxPlugin,
 } from "./provider/attribution.js"
 import { AzurePlugin } from "./provider/azure.js"
@@ -22,6 +21,7 @@ import { FireworksPlugin } from "./provider/fireworks.js"
 import { FreebuffPlugin } from "./provider/freebuff.js"
 import { GithubCopilotPlugin } from "./provider/github-copilot.js"
 import { GitLabPlugin } from "./provider/gitlab.js"
+import { GoogleAIPlanPlugin } from "./provider/google-ai-plan.js"
 import { GoogleVertexPlugin } from "./provider/google-vertex.js"
 import { LMStudioPlugin } from "./provider/lmstudio.js"
 import { ModalPlugin } from "./provider/modal.js"
@@ -31,6 +31,7 @@ import { OmniRoutePlugin } from "./provider/omniroute.js"
 import { OpenAIPlugin } from "./provider/openai.js"
 import { OpenAICompatibilityPlugin } from "./provider/openai-compatibility.js"
 import { OpenAIContextCapsPlugin } from "./provider/openai-context-caps.js"
+import { OpenRouterPlugin } from "./provider/openrouter.js"
 import { SnowflakeCortexPlugin } from "./provider/snowflake-cortex.js"
 import { OpencodePlugin } from "./provider/opencode.js"
 import { PoePlugin } from "./provider/poe.js"
@@ -57,6 +58,7 @@ export const ProviderPlugins: PluginInternal.InternalPlugin[] = [
   FireworksPlugin,
   GithubCopilotPlugin,
   GitLabPlugin,
+  GoogleAIPlanPlugin,
   GoogleVertexPlugin,
   KiloPlugin,
   LLMGatewayPlugin,

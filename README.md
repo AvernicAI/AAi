@@ -2,7 +2,7 @@
 
 <p align="center">An AI coding agent for the terminal, desktop, and web — built on <a href="https://opencode.ai">OpenCode</a>.</p>
 
-AAi keeps OpenCode's model catalog, **OpenCode Zen**, and **OpenCode Go** connectivity as its default provider
+AAi keeps the upstream model catalog, **AAi Zen**, and **AAi Go** connectivity as its default provider
 story. AvernicAi is an additional, optional OpenAI-compatible provider: it stays hidden until you give it a key,
 so existing OpenCode accounts and models keep working exactly as before.
 
@@ -170,13 +170,13 @@ bun run dev:web
 bun run check
 ```
 
-## Connecting to OpenCode
+## Connecting to AAi model services
 
-AAi loads the models.dev catalog used by OpenCode. Public OpenCode free models appear without an API key when available.
-Sign in to use paid Console models or connect OpenCode Go with an active subscription.
+AAi loads the models.dev catalog used by OpenCode. AAi Free models appear without an API key when available.
+Sign in to use paid Console models or connect AAi Go with an active subscription.
 
 ```bash
-aai auth login   # choose OpenCode / OpenCode Go
+aai auth login   # choose AAi / AAi Go
 aai models       # list what is available
 ```
 
@@ -184,7 +184,7 @@ The `aai` command is an alias for the built-in `opencode` binary command, so eit
 
 For other providers, open **Settings → Providers** and look for **LLM API presets**. Use the setup method shown for the provider:
 some accept anonymous requests, while others require a free account or API key. Model access, region limits, and quotas
-are set by each provider. If OpenCode free models are missing, check that `OPENCODE_DISABLE_FREE_MODELS` is not set to
+are set by each provider. If AAi Free models are missing, check that `OPENCODE_DISABLE_FREE_MODELS` is not set to
 `1` or `true` on the server and that your organization allows free models.
 
 ## OmniRoute gateway

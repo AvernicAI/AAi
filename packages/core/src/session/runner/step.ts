@@ -4,7 +4,7 @@ import {
   AIError,
   InvalidProviderOutputError,
   LLMClient,
-  isContextOverflowFailure,
+  isContextOverflow,
   type ToolCall,
 } from "@opencode/ai/effect"
 import type { Agent } from "@opencode/schema/agent"
@@ -206,7 +206,7 @@ export const make = Effect.gen(function* () {
 
         if (
           !publisher.record().outputStarted &&
-          isContextOverflowFailure(streamFailure) &&
+          isContextOverflow(streamFailure) &&
           (yield* restore(input.recoverOverflow))
         ) {
           yield* Effect.logWarning("provider rejected the request as too long; compacting", {
@@ -265,7 +265,7 @@ export const make = Effect.gen(function* () {
           return Outcome.Fallback({ error: llmError })
         }
         const retry =
-          llmFailure && llmError && !isContextOverflowFailure(llmFailure)
+          llmFailure && llmError && !isContextOverflow(llmFailure)
             ? yield* restore(
                 input.retry(
                   llmFailure,

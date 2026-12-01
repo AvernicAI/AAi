@@ -1,4 +1,4 @@
-import { consoleReturnWindow } from "../lifecycle/deep-link"
+import { consoleReturnWindow } from "../../shared/deep-links"
 
 export type DeepLinkWindow = { readonly status: "loading" } | { readonly status: "ready"; readonly clientID: number }
 
