@@ -1,4 +1,4 @@
-import { expect, sourceURL, story } from "../../stories/playwright/story"
+import { expect, sourceURL, test } from "../../lab/playwright/test"
 
 const modules = {
   fixture: sourceURL(new URL("../../gui-plugins/src/ide/panel.fixture.tsx", import.meta.url)),
@@ -15,7 +15,7 @@ type Handle = {
   disableTerminal(): void
 }
 
-story(
+test(
   "IDE quick open reaches collapsed folders, commands update preferences, and edits save and attach",
   async ({ page, mount }) => {
     page.on("pageerror", (error) => console.error(error.message))
