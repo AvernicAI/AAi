@@ -1,11 +1,11 @@
-import { expect, sourceURL, story } from "../../stories/playwright/story"
+import { expect, sourceURL, test } from "../../lab/playwright/test"
 
 const modules = {
   fixture: sourceURL(new URL("../../gui-plugins/src/jarvis/jarvis.fixture.tsx", import.meta.url)),
   host: sourceURL(new URL("./plugin-host.fixture.tsx", import.meta.url)),
 }
 
-story("Jarvis stays in the session and follows the existing editor and terminal activity", async ({ page, mount }) => {
+test("Jarvis stays in the session and follows the existing editor and terminal activity", async ({ page, mount }) => {
   await mount("ui-line-comment--editor", { globals: { theme: "dark" } })
 
   const fixture = await page.evaluateHandle(async (modules) => {

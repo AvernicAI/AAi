@@ -1,6 +1,6 @@
-import { expect, story } from "../../stories/playwright/story"
+import { expect, test } from "../../lab/playwright/test"
 
-story("AI workspace actions share one keyboard-accessible titlebar menu", async ({ mount, page }) => {
+test("AI workspace actions share one keyboard-accessible titlebar menu", async ({ mount, page }) => {
   await mount("app-titlebar-items--workspaces")
   const menu = page.getByRole("button", { name: "AI workspaces" })
   await expect(menu).toHaveCount(1)
