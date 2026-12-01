@@ -21,6 +21,7 @@ import { FireworksPlugin } from "./provider/fireworks.js"
 import { FreebuffPlugin } from "./provider/freebuff.js"
 import { GithubCopilotPlugin } from "./provider/github-copilot.js"
 import { GitLabPlugin } from "./provider/gitlab.js"
+import { GoogleAIPlanPlugin } from "./provider/google-ai-plan.js"
 import { GoogleVertexPlugin } from "./provider/google-vertex.js"
 import { LMStudioPlugin } from "./provider/lmstudio.js"
 import { ModalPlugin } from "./provider/modal.js"
@@ -57,6 +58,7 @@ export const ProviderPlugins: PluginInternal.InternalPlugin[] = [
   FireworksPlugin,
   GithubCopilotPlugin,
   GitLabPlugin,
+  GoogleAIPlanPlugin,
   GoogleVertexPlugin,
   KiloPlugin,
   LLMGatewayPlugin,

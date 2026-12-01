@@ -10,6 +10,7 @@ export const popularProviders = [
   "omniroute",
   "opencode-go",
   "opencode",
+  "google-ai-plan",
   "openai",
   "anthropic",
   "github-copilot",

@@ -16,6 +16,7 @@ import {
   RateLimitError,
   UnknownProviderError,
   type UserMessage,
+  TextPart,
 } from "@opencode/ai/effect"
 import { OpenAIChat } from "@opencode/ai/protocols/openai-chat"
 import { AnthropicMessages, OpenAIResponses } from "@opencode/ai/protocols"
@@ -1234,7 +1235,7 @@ describe("SessionRunnerLLM", () => {
         for (const message of event.messages) {
           const canary = message.metadata?.canary as { context: string[] } | undefined
           if (message.role !== "user" || canary === undefined) continue
-          ;(message.content as Array<UserMessage["content"][number]>).unshift(Message.text(canary.context.join("\n")))
+          ;(message.content as Array<UserMessage["content"][number]>).unshift(TextPart.make(canary.context.join("\n")))
         }
       }),
     )
@@ -1242,7 +1243,7 @@ describe("SessionRunnerLLM", () => {
 
     yield* s.runPrompt("Start")
 
-    expect(s.requests[0]?.messages.at(-1)?.content).toEqual([Message.text("CANARY-TOKEN"), Message.text("Start")])
+    expect(s.requests[0]?.messages.at(-1)?.content).toEqual([TextPart.make("CANARY-TOKEN"), TextPart.make("Start")])
     expect(s.requests[0]?.messages.some((message) => Object.hasOwn(message, "metadata"))).toBe(false)
     const compiled = yield* compileRequest(s.requests[0]!)
     expect(JSON.stringify(compiled.body)).toContain("CANARY-TOKEN")
@@ -1255,7 +1256,7 @@ describe("SessionRunnerLLM", () => {
       Effect.sync(() => {
         for (const message of event.messages) {
           if (message.role !== "user" || message.metadata !== undefined) continue
-          ;(message.content as Array<UserMessage["content"][number]>).unshift(Message.text("EDITED"))
+          ;(message.content as Array<UserMessage["content"][number]>).unshift(TextPart.make("EDITED"))
         }
       }),
     )
@@ -1263,7 +1264,7 @@ describe("SessionRunnerLLM", () => {
 
     yield* s.runPrompt("Start")
 
-    expect(s.requests[0]?.messages.at(-1)?.content).toEqual([Message.text("EDITED"), Message.text("Start")])
+    expect(s.requests[0]?.messages.at(-1)?.content).toEqual([TextPart.make("EDITED"), TextPart.make("Start")])
   })
 
   for (const resume of [false, true]) {
@@ -1889,7 +1890,7 @@ describe("SessionRunnerLLM", () => {
       s.currentModel = LanguageModel.update(original, { id: "different-deployment" })
       yield* s.session.prompt({ sessionID: forked.id, text: "Switched fork", resume: false })
       yield* s.session.resume(forked.id)
-      expect(s.requests.at(-1)?.messages[0]?.content).toEqual([Message.text("Original request")])
+      expect(s.requests.at(-1)?.messages[0]?.content).toEqual([TextPart.make("Original request")])
       expect(s.requests.at(-1)?.messages.filter((message) => message.role === "system")).toEqual([
         Message.system("Newest instructions"),
       ])
@@ -1903,7 +1904,7 @@ describe("SessionRunnerLLM", () => {
           ?.messages.flatMap((message) => [...message.content])
           .some((part) => part.type === "compaction"),
       ).toBe(false)
-      expect(s.requests.at(-1)?.messages[0]?.content).toEqual([Message.text("Original request")])
+      expect(s.requests.at(-1)?.messages[0]?.content).toEqual([TextPart.make("Original request")])
       expect(
         (yield* s.session.messages({ sessionID: forked.id })).find((message) => message.type === "compaction"),
       ).toMatchObject({ native })

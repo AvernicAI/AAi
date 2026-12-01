@@ -31,7 +31,8 @@ export const appHandlers = AppRpcs.toLayer(
         Effect.sync(() => {
           const contents = sender(handoff, context)
           const win = BrowserWindow.fromWebContents(contents)
-          // Only an app window's own renderer receives deep links, not one embedded in it.
+
+          // Only an app window’s own renderer receives deep links.
           const id = win?.webContents === contents ? getWindowID(win) : undefined
 
           if (id) lifecycle.deepLinks.ready(id, context.client.id)
