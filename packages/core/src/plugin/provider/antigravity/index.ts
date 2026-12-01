@@ -12,7 +12,6 @@ import { Permission } from "../../../permission.js"
 import { Shell } from "../../../shell.js"
 import { Location } from "../../../location.js"
 import { Environment } from "../../../environment/index.js"
-import { EnvironmentUnavailable } from "../../../environment/unavailable.js"
 import { ProviderRefresh } from "../refresh.js"
 import { AntigravityProtocol } from "./protocol.js"
 import { AntigravityHost } from "./host.js"
@@ -29,7 +28,7 @@ export const AntigravityPlugin = define({
     const location = yield* Effect.serviceOption(Location.Service)
     const environment = yield* Effect.serviceOption(Environment.Service)
     if (Option.isSome(location) && location.value.workspaceID !== undefined) return
-    if (Option.isSome(environment) && environment.value.spawner === EnvironmentUnavailable.spawner) return
+    if (Option.isSome(environment) && !environment.value.local) return
     const permission = yield* Permission.Service
     const shell = yield* Shell.Service
     const write = yield* FileWrite.Service
