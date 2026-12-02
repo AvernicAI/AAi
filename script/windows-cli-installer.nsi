@@ -16,7 +16,7 @@ VIAddVersionKey "FileDescription" "AAi CLI Setup"
 VIAddVersionKey "FileVersion" "${CLI_VERSION}"
 VIAddVersionKey "ProductVersion" "${CLI_VERSION}"
 
-!define MUI_ICON "${__FILEDIR__}\..\packages\desktop\resources\icons\icon.ico"
+!define MUI_ICON "${CLI_ICON}"
 !define MUI_FINISHPAGE_TEXT "AAi CLI ${CLI_VERSION} is installed. Open a new terminal and run aai --version."
 !insertmacro MUI_PAGE_WELCOME
 !insertmacro MUI_PAGE_INSTFILES
