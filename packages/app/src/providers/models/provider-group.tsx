@@ -280,6 +280,8 @@ export function ProviderModelGroup(props: {
   ref?: (element: HTMLElement) => void
   onExpandedChange: (expanded: boolean) => void
 }) {
+  const language = useLanguage()
+
   return (
     <section
       ref={props.ref}
