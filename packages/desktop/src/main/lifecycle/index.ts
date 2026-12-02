@@ -12,7 +12,7 @@ import { sendMenuCommand } from "../native/menu"
 import { onNativeTranslations } from "../native/translations"
 import { DesktopStorage } from "../storage"
 import { safeWebContentsOrigin } from "../windows/state"
-import { getLastFocusedWindow, mainWindows } from "../windows"
+import { getLastFocusedWindow, getMainWindows, mainWindows } from "../windows"
 import type { Scope } from "@opencode/plugin/gui/host"
 import { marks } from "./marks"
 import { createBackgroundNotice } from "./background-notice"
@@ -40,6 +40,7 @@ export interface Interface {
   readonly restart: (keep: Scope, handoff?: Handoff) => Promise<void>
   readonly focusOrRestore: () => void
   readonly createWindow: () => BrowserWindow
+  readonly openSettingsWindow: (url?: string) => BrowserWindow
   readonly restoreWindows: () => BrowserWindow[]
 }
 
@@ -98,6 +99,7 @@ const runtime = Layer.effect(
     })
 
     const createWindow = windows.create
+    const openSettingsWindow = windows.openSettings
     const restoreWindows = windows.restore
 
     const focusWindow = (win: BrowserWindow | null) => {
@@ -262,6 +264,7 @@ const runtime = Layer.effect(
       restart: driver.restart,
       createWindow,
       focusOrRestore,
+      openSettingsWindow,
       restoreWindows: () => {
         // A quit that started while the layers loaded (the user closed the first window) opens no new window.
         if (!restoresWindows(driver.state())) return []

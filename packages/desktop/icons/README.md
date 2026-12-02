@@ -1,4 +1,10 @@
-# Tauri Icons
+# Desktop icons
+
+The amber production and teal development icons share the AlphaAI mark. Each channel's `alphaai.svg` is the artwork source. The desktop launcher, tray, and installer use the exported PNG, ICO, and ICNS assets in that channel's folder. Windows CLI setup reads the checked-in ICO directly.
+
+Render the SVG at 1024 px with transparency and downsample from that master for the PNG and ICO sizes. For ICNS, center a 928 px rendering on a transparent 1024 px canvas before downsampling. Export `dock.png` at 256 px from the same padded master.
+
+## Legacy icon workflow
 
 Here's the process I've been using to create icons:
 

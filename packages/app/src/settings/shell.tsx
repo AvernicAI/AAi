@@ -2,9 +2,9 @@ import { useDialog } from "@opencode/ui/context/dialog"
 import { createEffect, createMemo, For, on, onCleanup, onMount, Show, Switch, Match, type Accessor } from "solid-js"
 import { createStore } from "solid-js/store"
 import { useLanguage } from "@/runtime/i18n/language"
+import { usePlatform } from "@/runtime/platform/platform"
 import { useTabs } from "@/shell/tabs/tabs"
 import { useGlobal, useServerCtx } from "@/runtime/server/runtime"
-import { usePlatform } from "@/runtime/platform/platform"
 import { ServerConnection } from "@/runtime/server/registry"
 import type { LocalProject } from "@/shell/state/layout"
 import { DialogServer } from "@/servers/connect/dialog"
@@ -172,9 +172,9 @@ export function SettingsScreen() {
 
 function RootSettings() {
   const language = useLanguage()
+  const platform = usePlatform()
   const dialog = useDialog()
   const surface = useSettingsSurface()
-  const platform = usePlatform()
   const inventory = useSettingsServers()
 
   const [state, setState] = createStore<{ worktreeFilterReset: number; modelProvider: string | undefined }>({
@@ -260,6 +260,7 @@ function RootSettings() {
       value={surface.view().tab}
       groups={groups()}
       backLabel={language.t("settings.backToApp")}
+      hideBack={platform.settingsWindow}
       onBack={() => surface.close()}
       onChange={change}
     >
@@ -327,6 +328,7 @@ function RootSettings() {
             <SettingsPanel value="models">
               <SettingsModels
                 active={surface.view().tab === "models"}
+                directory={activeDirectory()}
                 provider={state.modelProvider}
                 headerAction={<SettingsServerSwitcher />}
                 onConsumeTarget={() => setState("modelProvider", undefined)}

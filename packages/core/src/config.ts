@@ -3,6 +3,7 @@ export * as Config from "./config.js"
 import { makeLocationNode } from "@opencode/util/effect/app-node"
 import path from "path"
 import { isDeepStrictEqual } from "node:util"
+import { isRecord } from "@opencode/util/record"
 import { applyEdits, modify, type ParseError, parse } from "jsonc-parser"
 import { Context, Effect, FiberHandle, FiberMap, Layer, Option, PubSub, Ref, Schema, Semaphore, Stream } from "effect"
 import { Directory, Document, Info, type Patch, type Entry, Event } from "@opencode/schema/config"
@@ -538,37 +539,14 @@ export const layer = (options?: Options) =>
             (yield* Effect.filter(candidates, fs.isFile)).at(-1) ?? path.join(directory, "opencode.jsonc")
           const text = (yield* fs.readFileStringSafe(filepath)) ?? "{}\n"
           const updated = yield* Effect.try({
-            try: () =>
-              Object.entries(patch)
-                .filter((entry) => entry[1] !== undefined)
-                .flatMap(([key, value]) =>
-                  key === "mcp"
-                    ? Object.entries(patch.mcp?.servers ?? {}).map(([name, server]) => ({
-                        path: ["mcp", "servers", name],
-                        value: server,
-                      }))
-                    : key === "providers"
-                      ? Object.entries(patch.providers ?? {}).map(([id, provider]) => ({
-                          path: [key, id],
-                          value: provider,
-                        }))
-                      : [{ path: [key], value }],
-                )
-                .reduce(
-                  (current, entry) =>
-                    applyEdits(
-                      current,
-                      modify(current, entry.path, entry.value ?? undefined, {
-                        formattingOptions: { tabSize: 2, insertSpaces: true },
-                      }),
-                    ),
-                  text,
-                ),
+            try: () => applyPatch(text, patch),
             catch: (cause) => new FSUtil.FileSystemError({ method: "config.update", cause }),
           })
           yield* fs.writeWithDirs(filepath, updated.endsWith("\n") ? updated : `${updated}\n`)
-          // Callers can read back their saved settings as soon as the update succeeds.
-          yield* reload()
+          yield* reload().pipe(
+            Effect.provide(context),
+            Effect.catchCause((cause) => Effect.logError("failed to reload config", { cause })),
+          )
         },
         (effect) => updateLock.withPermit(effect),
       )
@@ -633,3 +611,50 @@ export function configured(options?: Options) {
 }
 
 export const node = configured()
+
+function applyPatch(text: string, patch: Patch) {
+  const entries = [
+    ...Object.entries(patch.mcp?.servers ?? {}).map(([name, value]) => ({ path: ["mcp", "servers", name], value })),
+    ...Object.entries(patch.providers ?? {}).map(([name, value]) => ({ path: ["providers", name], value })),
+    ...(patch.shell !== undefined ? [{ path: ["shell"], value: patch.shell }] : []),
+    ...(patch.compaction !== undefined ? [{ path: ["compaction"], value: patch.compaction }] : []),
+  ]
+  const updated = entries.reduce((current, entry) => editConfigJson(current, entry.path, entry.value ?? undefined), text)
+  if (patch.agents?.title?.model === undefined) return updated
+  return applyTitleModelPatch(updated, patch.agents.title.model)
+}
+
+function applyTitleModelPatch(text: string, model: string | null) {
+  if (model !== null) return editConfigJson(text, ["agents", "title", "model"], model)
+  const parsed: unknown = parse(text, [], { allowTrailingComma: true })
+  if (!isRecord(parsed)) return text
+  const nativeTitle = isRecord(parsed.agents) && isRecord(parsed.agents.title) ? parsed.agents.title : undefined
+  const withoutModel =
+    nativeTitle && "model" in nativeTitle ? editConfigJson(text, ["agents", "title", "model"], undefined) : text
+  // Keep an explicit empty native `agents.title` when legacy V1 keys exist so ConfigNormalize clears
+  // the title model without deleting `small_model` or `agent.title.model` for V1 installs.
+  if (hasLegacyTitleModel(parsed))
+    return nativeTitle ? withoutModel : editConfigJson(withoutModel, ["agents", "title"], {})
+  return nativeTitle ? pruneEmptyObjectPath(withoutModel, ["agents", "title"]) : withoutModel
+}
+
+function hasLegacyTitleModel(parsed: Record<string, unknown>) {
+  if (typeof parsed.small_model === "string") return true
+  return isRecord(parsed.agent) && isRecord(parsed.agent.title) && parsed.agent.title.model !== undefined
+}
+
+function pruneEmptyObjectPath(text: string, [rootKey, childKey]: readonly [string, string]) {
+  const parsed: unknown = parse(text, [], { allowTrailingComma: true })
+  if (!isRecord(parsed)) return text
+  const root = parsed[rootKey]
+  if (!isRecord(root)) return text
+  const child = root[childKey]
+  const emptyChild = isRecord(child) && Object.keys(child).length === 0
+  const withoutChild = emptyChild ? editConfigJson(text, [rootKey, childKey], undefined) : text
+  const remaining = Object.keys(root).filter((key) => key !== childKey || !emptyChild)
+  return remaining.length === 0 ? editConfigJson(withoutChild, [rootKey], undefined) : withoutChild
+}
+
+function editConfigJson(text: string, jsonPath: string[], value: unknown) {
+  return applyEdits(text, modify(text, jsonPath, value, { formattingOptions: { tabSize: 2, insertSpaces: true } }))
+}

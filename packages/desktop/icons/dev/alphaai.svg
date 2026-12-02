@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">
+  <title>AlphaAI Dev</title>
+  <defs>
+    <linearGradient id="tile" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#197C71"/>
+      <stop offset=".53" stop-color="#15524E"/>
+      <stop offset="1" stop-color="#172F37"/>
+    </linearGradient>
+    <radialGradient id="light" cx=".22" cy=".11" r=".88">
+      <stop stop-color="#82EBD3" stop-opacity=".44"/>
+      <stop offset="1" stop-color="#35BEAA" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="mark" x1="0" y1="0" x2=".25" y2="1">
+      <stop stop-color="#F0FFF7"/>
+      <stop offset="1" stop-color="#98E4CE"/>
+    </linearGradient>
+    <path id="alpha" d="M25 98 55 34h14l32 64H85l-6-13H47l-6 13Zm28-26h20L62.6 50Z" fill-rule="evenodd"/>
+  </defs>
+  <rect x="6" y="10" width="116" height="114" rx="27" fill="#142F34" opacity=".82"/>
+  <rect x="6" y="5" width="116" height="114" rx="27" fill="url(#tile)"/>
+  <rect x="6" y="5" width="116" height="114" rx="27" fill="url(#light)"/>
+  <rect x="7" y="6" width="114" height="112" rx="26" fill="none" stroke="#82DEC5" stroke-opacity=".6" stroke-width="2"/>
+  <use href="#alpha" y="3" fill="#142F34" opacity=".6"/>
+  <use href="#alpha" fill="url(#mark)"/>
+  <path d="M96 19l3.2 7.8 7.8 3.2-7.8 3.2L96 41l-3.2-7.8L85 30l7.8-3.2Z" fill="#A3F5DB"/>
+</svg>
