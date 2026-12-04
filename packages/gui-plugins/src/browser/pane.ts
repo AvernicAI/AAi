@@ -307,7 +307,14 @@ export function createBrowserPane(input: {
             if (shared) handle.network = createDirectNetwork(input.profile.session)
 
             if (!shared) {
-              handle.network = yield* createBrowserNetwork({ server, rpc, attachment, location: options.location, partition })
+              handle.network = yield* createBrowserNetwork({
+                server,
+                rpc,
+                attachment,
+                location: options.location,
+                partition,
+                log: (level, message, data) => input.log.write(level, message, { session: handle.session, ...data }),
+              })
 
               // Only when the user chose to share sign-ins with remote servers do they carry over, both ways, so a page
               // of a remote server is signed in where the profile is; otherwise `link` leaves the partition apart.
@@ -1281,8 +1288,10 @@ export function createBrowserPane(input: {
       }
 
       const existingAccount = account && inventory(binding).tabs.find((tab) => tab.account === account.id)
+
       if (existingAccount && action.url === undefined) {
         if (action.focus !== false) present(existingAccount.id)
+
         return { value: existingAccount, files: [] }
       }
 

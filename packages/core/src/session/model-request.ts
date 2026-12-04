@@ -4,9 +4,10 @@ import {
   ai,
   AssistantMessage,
   type ContentPart,
+  GenerationOptions,
   type GenerationOptionsFields,
   LanguageModel,
-  type LLM,
+  type LLMRequestInput,
   type LLMRequest,
   type Media,
   type MediaPart,
@@ -17,7 +18,7 @@ import {
   UserMessage,
   TextPart,
 } from "@opencode/ai/effect"
-import { GENERATION_KEYS, type StreamOptions } from "@opencode/ai/route"
+import { Api, ProviderShared, type StreamOptions } from "@opencode/ai/internal"
 import type {
   SessionCompaction,
   SessionContext,
@@ -85,7 +86,7 @@ export interface Input {
   readonly tools?: Tool.Snapshot
   readonly system: Array<SystemPart>
   readonly messages: Array<SessionRequestMessage>
-  readonly toolChoice?: LLM.LLMRequestInput["toolChoice"]
+  readonly toolChoice?: LLMRequestInput["toolChoice"]
   /** Only the durable runner may use a stateful WebSocket. */
   readonly webSocket?: "session"
   /** Prompt size, measured by the provider or estimated. The default output limit leaves room for it. */
@@ -110,7 +111,7 @@ export const baseTranscript = (input: {
   readonly initial: ReadonlyArray<Instructions.Rendered>
   readonly messages: ReadonlyArray<SessionMessage.Info>
 }) => {
-  const providerMetadataKey = input.model.model.route.providerMetadataKey ?? input.model.model.provider
+  const providerMetadataKey = Api.record(input.model.model.api).metadataKey ?? input.model.model.provider
   return {
     providerMetadataKey,
     system: [
@@ -314,8 +315,10 @@ export const layer = Layer.effect(
         }),
       )
       const entries = Object.entries(shaped.options)
-      const generation = Object.fromEntries(entries.filter(([k]) => GENERATION_KEYS.has(k))) as GenerationOptionsFields
-      const providerOptions = Object.fromEntries(entries.filter(([k]) => !GENERATION_KEYS.has(k)))
+      const generation = Object.fromEntries(
+        entries.filter(([k]) => Object.hasOwn(GenerationOptions.fields, k)),
+      ) as GenerationOptionsFields
+      const native = Object.fromEntries(entries.filter(([k]) => !Object.hasOwn(GenerationOptions.fields, k)))
       const affinity = SessionAffinity.get(session)
       const base = ai.request({
         model: model.model,
@@ -350,22 +353,21 @@ export const layer = Layer.effect(
         tools: Array.from(hooked, ([name, t]) => ({ ...t, name })),
         toolChoice: input.toolChoice,
         ...generation,
-        providerOptions: Object.keys(providerOptions).length === 0 ? undefined : providerOptions,
+        native: Object.keys(native).length === 0 ? undefined : native,
       })
 
-      const baseURL = base.model.route.endpoint.baseURL
+      const baseURL = ProviderShared.baseURL(base.model)
       const modelHook = yield* hooks.trigger("session", "model.request", {
         ...scope,
         baseURL,
         headers: { ...base.http?.headers },
       })
-      const route =
-        modelHook.baseURL !== undefined && modelHook.baseURL !== baseURL
-          ? base.model.route.with({ endpoint: { baseURL: modelHook.baseURL } })
-          : base.model.route
       const request = {
         ...base,
-        model: route === base.model.route ? base.model : LanguageModel.update(base.model, { route }),
+        model:
+          modelHook.baseURL !== undefined && modelHook.baseURL !== baseURL
+            ? LanguageModel.update(base.model, { api: base.model.api.with({ baseURL: modelHook.baseURL }) })
+            : base.model,
         http: { ...base.http, headers: Object.keys(modelHook.headers).length === 0 ? undefined : modelHook.headers },
       }
       const hasHttpHooks =
@@ -375,7 +377,12 @@ export const layer = Layer.effect(
         ? (req, handler) =>
             Effect.gen(function* () {
               const request = yield* HttpClientRequest.toWeb(req)
-              const before = yield* hooks.trigger("session", "http.request", { ...scope, request })
+              const before = yield* hooks.trigger("session", "http.request", { ...scope, request, response: undefined })
+              const reply = (sent: HttpClientRequest.HttpClientRequest, response: Response) =>
+                hooks
+                  .trigger("session", "http.response", { ...scope, request: before.request, response })
+                  .pipe(Effect.map((after) => HttpClientResponse.fromWeb(sent, after.response)))
+              if (before.response) return yield* reply(HttpClientRequest.fromWeb(before.request), before.response)
               // A hook that kept the request object cannot have replaced its body, so the original body is sent as is.
               // Reading it back would hold a second full copy of the request, screenshots included, for the whole call.
               const sent =
@@ -389,15 +396,11 @@ export const layer = Layer.effect(
                       )
                     : HttpClientRequest.fromWeb(before.request)
               const res = yield* handler(sent)
-              const after = yield* hooks.trigger("session", "http.response", {
-                ...scope,
-                request: before.request,
-                response: new Response(
-                  [204, 205, 304].includes(res.status) ? null : yield* Stream.toReadableStreamEffect(res.stream),
-                  { status: res.status, headers: res.headers },
-                ),
-              })
-              return HttpClientResponse.fromWeb(sent, after.response)
+              const response = new Response(
+                [204, 205, 304].includes(res.status) ? null : yield* Stream.toReadableStreamEffect(res.stream),
+                { status: res.status, headers: res.headers },
+              )
+              return yield* reply(sent, response)
             })
         : undefined
       // HTTP hooks wrap every HTTP request, including the WebSocket fallback path. The route decides

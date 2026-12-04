@@ -950,7 +950,6 @@ export const dict = {
   "provider.connect.console.connected": "AAi tengt",
   "provider.connect.console.noModels":
     "Reikningurinn þinn er tengdur en þetta Console-vinnusvæði hefur engin tiltæk líkön. Athugaðu uppsetninguna í Console og endurnýjaðu svo.",
-  "provider.connect.console.modelsLoading": "Líkönin eru enn að hlaðast. Endurnýjaðu til að athuga aftur.",
   "provider.connect.console.refresh": "Endurnýja líkön",
   "provider.connect.console.openingBrowser": "Opnar vafra",
   "provider.connect.remote.label": "á {{server}}",
@@ -1367,8 +1366,6 @@ export const dict = {
   "settings.providers.account.switched.description": "Notar nú {{account}}.",
   "settings.providers.account.removed.title": "{{account}} fjarlægður",
   "settings.providers.account.removed.description": "{{provider}} mun ekki lengur nota þennan reikning.",
-  "settings.providers.console.available.one": "{{count}} þjónustuveita tiltæk",
-  "settings.providers.console.available.other": "{{count}} þjónustuveitur tiltækar",
   "settings.providers.tag.account": "Reikningur",
   "settings.models.enableAll": "Virkja öll líkön",
   "settings.models.disableAll": "Gera öll líkön óvirk",

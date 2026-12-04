@@ -17,6 +17,7 @@ import { Socket } from "effect/socket"
 import { Api } from "../api"
 import { ServerAuth } from "../auth"
 import { CorsConfig, isAllowedRequestOrigin } from "../cors"
+import { authorizedRequest } from "../middleware/authorization"
 import { locationErrors, requestRef, response } from "../location"
 import { holdLocation, type Outbound, runPtySocket } from "./pty-socket"
 
@@ -153,14 +154,14 @@ export const McpHandler = HttpApiBuilder.group(Api, "server.mcp", (handlers) =>
       )
       .handle(
         "mcp.list",
-        Effect.fn(function* () {
+        Effect.fnUntraced(function* () {
           const service = yield* Mcp.Service
           return yield* response(service.servers())
         }),
       )
       .handle(
         "mcp.add",
-        Effect.fn(function* (ctx) {
+        Effect.fnUntraced(function* (ctx) {
           const service = yield* Mcp.Service
           yield* service.add(ctx.params.server, ctx.payload.config)
           return HttpApiSchema.NoContent.make()
@@ -168,7 +169,7 @@ export const McpHandler = HttpApiBuilder.group(Api, "server.mcp", (handlers) =>
       )
       .handle(
         "mcp.remove",
-        Effect.fn(function* (ctx) {
+        Effect.fnUntraced(function* (ctx) {
           const service = yield* Mcp.Service
           yield* notFound(service.remove(ctx.params.server))
           return HttpApiSchema.NoContent.make()
@@ -176,7 +177,7 @@ export const McpHandler = HttpApiBuilder.group(Api, "server.mcp", (handlers) =>
       )
       .handle(
         "mcp.connect",
-        Effect.fn(function* (ctx) {
+        Effect.fnUntraced(function* (ctx) {
           const service = yield* Mcp.Service
           yield* notFound(service.connect(ctx.params.server))
           return HttpApiSchema.NoContent.make()
@@ -184,7 +185,7 @@ export const McpHandler = HttpApiBuilder.group(Api, "server.mcp", (handlers) =>
       )
       .handle(
         "mcp.disconnect",
-        Effect.fn(function* (ctx) {
+        Effect.fnUntraced(function* (ctx) {
           const service = yield* Mcp.Service
           yield* notFound(service.disconnect(ctx.params.server))
           return HttpApiSchema.NoContent.make()
@@ -192,14 +193,14 @@ export const McpHandler = HttpApiBuilder.group(Api, "server.mcp", (handlers) =>
       )
       .handle(
         "mcp.resource.catalog",
-        Effect.fn(function* () {
+        Effect.fnUntraced(function* () {
           const service = yield* Mcp.Service
           return yield* response(service.resourceCatalog())
         }),
       )
       .handle(
         "mcp.clientToken",
-        Effect.fn(function* (ctx) {
+        Effect.fnUntraced(function* (ctx) {
           // The custom header forces a CORS preflight, so cross-origin pages cannot mint tickets.
           if (
             ctx.headers[PTY_CONNECT_TOKEN_HEADER] !== PTY_CONNECT_TOKEN_HEADER_VALUE ||
@@ -234,6 +235,8 @@ export const McpHandler = HttpApiBuilder.group(Api, "server.mcp", (handlers) =>
             }))
           )
             return HttpServerResponse.empty({ status: 403 })
+          if (!ctx.query.ticket && ServerAuth.required(auth) && !(yield* authorizedRequest(ctx.request, auth)))
+            return HttpServerResponse.empty({ status: 401 })
 
           return yield* Effect.gen(function* () {
             const mcp = yield* Mcp.Service

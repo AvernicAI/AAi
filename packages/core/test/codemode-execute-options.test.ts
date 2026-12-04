@@ -37,6 +37,7 @@ const it = testEffect(
 const tool = (full: boolean) =>
   CodeModeTool.create(
     { tools: new Map(), namespaces: new Map() },
+    { full, agents: false },
     () => Effect.die("unused"),
     {} as Permission.Interface,
     full ? (Context.empty() as never) : undefined,
@@ -104,7 +105,7 @@ describe("execute timeout and background", () => {
       })
       expect(() => Schema.decodeUnknownSync(CodeModeTool.FullInput)({ code: "1", timeout: 0 })).toThrow()
       expect(() => Schema.decodeUnknownSync(CodeModeTool.FullInput)({ code: "1", timeout: 1.5 })).toThrow()
-      expect(tool(true).description).toContain("do not poll")
+      expect(tool(true).description).toContain("Don't poll, sleep, or run it again.")
     }),
   )
 
@@ -140,9 +141,14 @@ describe("execute timeout and background", () => {
       const h = yield* harness
       const result = yield* h.run(context("ses_bg_timeout"), script(300), { background: true, timeout: 50 })
       expect((yield* h.jobs.get(String(result.metadata?.jobID)))?.status).toBe("running")
+      // A quietly cancelled script sends no notice and leaves no outbox row.
+      const cancelled = yield* h.run(context("ses_bg_timeout"), script(60_000), { background: true })
+      yield* h.jobs.cancel(String(cancelled.metadata?.jobID), { quiet: true })
       yield* Deferred.await(h.notified)
+      expect(h.notices).toHaveLength(1)
       expect(h.notices[0]?.metadata).toMatchObject({ jobID: result.metadata?.jobID, state: "completed" })
       expect(h.notices[0]?.text).toContain("done")
+      expect((yield* h.jobs.pendingBackground).map((job) => job.id)).not.toContain(cancelled.metadata?.jobID)
     }),
   )
   it.effect("a background call with bad syntax or invalid input fails on this call and starts no job", () =>
@@ -158,7 +164,7 @@ describe("execute timeout and background", () => {
             messageID: SessionMessage.ID.create(),
             call: { type: "tool-call", id: "call-execute", name: "execute", input },
           },
-          { services: Context.empty() as never },
+          { mode: { full: true, agents: false }, services: Context.empty() as never },
         )
       for (const code of ["const x: string = 1", "return (", "   "]) {
         const foreground = yield* run({ code })

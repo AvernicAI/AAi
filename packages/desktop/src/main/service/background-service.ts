@@ -10,7 +10,7 @@ import { emitIpcEvent } from "../ipc-events"
 import { ApplicationLifecycle } from "../lifecycle"
 import { endsApp } from "../lifecycle/machine"
 import { Shutdown } from "../lifecycle/shutdown"
-import { getMainWindows } from "../windows"
+import { getRendererWindows } from "../windows"
 import { BackgroundServiceMachine } from "./background-service-machine"
 import { cleanStages } from "./cli-stages"
 import { keptStages, serviceVersion, shouldRetryEnsure } from "./cli-version"
@@ -45,7 +45,7 @@ export const layer = Layer.effect(
         SidecarCredentials.set(data)
         // Every window moves its requests and event stream to the new origin, not only the one that reconnected.
         const event = new SidecarChanged({ url: data.url })
-        getMainWindows().forEach((win) => emitIpcEvent(win.webContents, event))
+        getRendererWindows().forEach((win) => emitIpcEvent(win.webContents, event))
       },
     })
 
@@ -108,17 +108,20 @@ const ensure = Effect.fn("BackgroundService.ensure")(function* (mode: Background
 
       return run(setup.cli.version)
     })
+
   function retry(index: number): Effect.Effect<Endpoint, unknown> {
     return Effect.tryPromise(attempt).pipe(
       Effect.catch((error) => {
         if (index >= connectRetryDelays.length || !retryableConnectFailure(classifyConnectFailure(error)))
           return Effect.fail(error)
+
         return Effect.sleep(Duration.millis(connectRetryDelays[index] ?? 0)).pipe(
           Effect.andThen(() => retry(index + 1)),
         )
       }),
     )
   }
+
   const service = yield* retry(0)
 
   const ready = yield* adopt(setup, service, false)
@@ -167,22 +170,20 @@ const prepare = Effect.fn("BackgroundService.prepare")(function* (mode: Backgrou
   const paths = yield* DesktopPaths.resolve
   const resources = app.isPackaged ? process.resourcesPath : paths.developmentResourcesRoot
   const ultima3d = path.join(resources, "ultima3d")
+
   const hasUltima3d = yield* fs.exists(
     path.join(ultima3d, process.platform === "win32" ? "ultima3d-server.exe" : "ultima3d-server"),
   )
-  return {
-    cli,
-    client,
-    file,
-    isolated,
-    version,
-    env: {
-      OPENCODE_DESKTOP_MCP_HOST: "1",
-      OPENCODE_EXPERIMENTAL_CAPABILITY_DISCOVERY: "1",
-      OPENCODE_PULLSTACK_SKILLS: path.join(resources, "pullstack", "skills"),
-      ...(hasUltima3d ? { OPENCODE_ULTIMA3D_RESOURCES: ultima3d } : {}),
-    },
+
+  const env = {
+    OPENCODE_DESKTOP_MCP_HOST: "1",
+    OPENCODE_EXPERIMENTAL_CAPABILITY_DISCOVERY: "1",
+    OPENCODE_PULLSTACK_SKILLS: path.join(resources, "pullstack", "skills"),
   }
+
+  if (hasUltima3d) Object.assign(env, { OPENCODE_ULTIMA3D_RESOURCES: ultima3d })
+
+  return { cli, client, file, isolated, version, env }
 })
 
 function serviceFile(path: Path.Path, reuse: boolean) {

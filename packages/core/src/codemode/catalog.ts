@@ -51,7 +51,8 @@ export type Options = {
 const DESCRIPTION_LIMIT = 2_000
 const NAMESPACE_DESCRIPTION_LIMIT = 120
 const CHARACTERS_PER_TOKEN = 4
-const INLINE_BUDGET = 2_000
+// Unpinned tools are found with `search` unless a caller passes a budget for inline listings.
+const INLINE_BUDGET = 0
 
 // Keep full inventory metadata, then budget visible namespaces and select listings round-robin until the
 // inline budget is exhausted. The selection depends only on the tools, and only selected signatures are rendered.
