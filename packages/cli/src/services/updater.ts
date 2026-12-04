@@ -413,7 +413,7 @@ const make = Effect.gen(function* () {
       title: `AAi is managed by ${owner.name}`,
       detail: `This copy was installed with ${owner.name}, which keeps its own record of the installed version, so AAi won't update it directly.`,
       command: `${owner.command}${target}`,
-      retry: "Run the command above, then restart OpenCode.",
+      retry: "Run the command above, then restart AlphaAI.",
     })
 
   const managedMessage = (error: UpgradeError) => `${error.title}. Update it with ${error.command}`

@@ -37,10 +37,10 @@ export default {
   timedOut: "Serveri vonoi shumë të përgjigjej",
   "setup.mcp": "Shto një server me AAi",
   "setup.mcp.prompt":
-    "Më ndihmo të shtoj një server MCP në konfigurimin tim global të OpenCode. Më pyet cilin shërbim dua të lidh, pastaj konfiguroje dhe kontrollo që lidhet.",
+    "Më ndihmo të shtoj një server MCP në konfigurimin tim global të AlphaAI. Më pyet cilin shërbim dua të lidh, pastaj konfiguroje dhe kontrollo që lidhet.",
   "setup.plugins": "Shto një shtojcë me AAi",
   "setup.plugins.prompt":
-    "Më ndihmo të shtoj një shtojcë në konfigurimin tim global të OpenCode. Më pyet çfarë dua të bëjë, sugjero një shtojcë, pastaj shtoje.",
+    "Më ndihmo të shtoj një shtojcë në konfigurimin tim global të AlphaAI. Më pyet çfarë dua të bëjë, sugjero një shtojcë, pastaj shtoje.",
   "setup.skills": "Aftësi e re me AAi",
   "setup.skills.prompt":
     "Më ndihmo të shkruaj një aftësi të re AAi në konfigurimin tim global. Më pyet çfarë duhet të të mësojë, pastaj shkruaj SKILL.md-në e saj.",

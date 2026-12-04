@@ -37,10 +37,10 @@ export default {
   timedOut: "Server neodpovedal včas",
   "setup.mcp": "Pridať server pomocou AAi",
   "setup.mcp.prompt":
-    "Pomôž mi pridať MCP server do mojej globálnej konfigurácie OpenCode. Opýtaj sa ma, ktorú službu chcem pripojiť, potom ju nastav a over, že sa pripojí.",
+    "Pomôž mi pridať MCP server do mojej globálnej konfigurácie AlphaAI. Opýtaj sa ma, ktorú službu chcem pripojiť, potom ju nastav a over, že sa pripojí.",
   "setup.plugins": "Pridať plugin pomocou AAi",
   "setup.plugins.prompt":
-    "Pomôž mi pridať plugin do mojej globálnej konfigurácie OpenCode. Opýtaj sa ma, čo má robiť, navrhni plugin a potom ho pridaj.",
+    "Pomôž mi pridať plugin do mojej globálnej konfigurácie AlphaAI. Opýtaj sa ma, čo má robiť, navrhni plugin a potom ho pridaj.",
   "setup.skills": "Nová zručnosť pomocou AAi",
   "setup.skills.prompt":
     "Pomôž mi napísať novú zručnosť AAi v mojej globálnej konfigurácii. Opýtaj sa ma, čo ťa má naučiť, a potom napíš jej SKILL.md.",

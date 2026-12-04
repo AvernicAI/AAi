@@ -13,7 +13,7 @@ export default {
   "close.failed": "Terminál se nepodařilo zavřít",
   "request.timedOut": "Server neodpověděl včas",
   "create.failed": "Terminál se nepodařilo vytvořit",
-  "create.unsupported": "Tento server je pro terminály příliš starý. Aktualizujte na něm OpenCode.",
+  "create.unsupported": "Tento server je pro terminály příliš starý. Aktualizujte na něm AlphaAI.",
   "rename.failed": "Terminál se nepodařilo přejmenovat",
   "rename.unsupported": "Přejmenování terminálů bude dostupné po restartu terminálové služby AAi",
   disconnected: "Terminál odpojen",

@@ -38,10 +38,10 @@ export default {
   timedOut: "Strežnik se je predolgo odzival",
   "setup.mcp": "Dodaj strežnik z AAi",
   "setup.mcp.prompt":
-    "Pomagaj mi dodati MCP strežnik v mojo globalno konfiguracijo OpenCode. Vprašaj me, katero storitev želim povezati, nato jo nastavi in preveri, ali se poveže.",
+    "Pomagaj mi dodati MCP strežnik v mojo globalno konfiguracijo AlphaAI. Vprašaj me, katero storitev želim povezati, nato jo nastavi in preveri, ali se poveže.",
   "setup.plugins": "Dodaj vtičnik z AAi",
   "setup.plugins.prompt":
-    "Pomagaj mi dodati vtičnik v mojo globalno konfiguracijo OpenCode. Vprašaj me, kaj naj počne, predlagaj vtičnik in ga nato dodaj.",
+    "Pomagaj mi dodati vtičnik v mojo globalno konfiguracijo AlphaAI. Vprašaj me, kaj naj počne, predlagaj vtičnik in ga nato dodaj.",
   "setup.skills": "Nova veščina z AAi",
   "setup.skills.prompt":
     "Pomagaj mi napisati novo veščino AAi v moji globalni konfiguraciji. Vprašaj me, česa naj te nauči, nato napiši njen SKILL.md.",

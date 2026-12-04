@@ -341,9 +341,9 @@ export default {
   "prompt.system.microphone.win32":
     "Windows blocks the microphone for apps. Turn on microphone access in Settings > Privacy & security > Microphone.",
   "prompt.system.camera.darwin":
-    "macOS blocks the camera for OpenCode. Turn it on in System Settings > Privacy & Security > Camera.",
+    "macOS blocks the camera for AlphaAI. Turn it on in System Settings > Privacy & Security > Camera.",
   "prompt.system.microphone.darwin":
-    "macOS blocks the microphone for OpenCode. Turn it on in System Settings > Privacy & Security > Microphone.",
+    "macOS blocks the microphone for AlphaAI. Turn it on in System Settings > Privacy & Security > Microphone.",
   "prompt.system.camera.other": "The system did not let AAi use the camera.",
   "prompt.system.microphone.other": "The system did not let AAi use the microphone.",
   "settings.sites.title": "Site permissions",

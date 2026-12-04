@@ -1,6 +1,6 @@
 import { expect, test } from "bun:test"
 import { ai, AI } from "@opencode/ai/effect"
-import { RequestExecutor } from "@opencode/ai/route"
+import { RequestExecutor } from "@opencode/ai/internal"
 import { Effect, Layer, Schedule, Stream } from "effect"
 import { Integration } from "@opencode/core/integration"
 import { Model } from "@opencode/core/model"

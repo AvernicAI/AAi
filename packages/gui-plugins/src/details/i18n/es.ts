@@ -38,10 +38,10 @@ export default {
   timedOut: "El servidor tardó demasiado en responder",
   "setup.mcp": "Añadir un servidor con AAi",
   "setup.mcp.prompt":
-    "Ayúdame a añadir un servidor MCP a mi configuración global de OpenCode. Pregúntame qué servicio quiero conectar, luego configúralo y comprueba que se conecta.",
+    "Ayúdame a añadir un servidor MCP a mi configuración global de AlphaAI. Pregúntame qué servicio quiero conectar, luego configúralo y comprueba que se conecta.",
   "setup.plugins": "Añadir un plugin con AAi",
   "setup.plugins.prompt":
-    "Ayúdame a añadir un plugin a mi configuración global de OpenCode. Pregúntame qué quiero que haga, sugiere un plugin y luego añádelo.",
+    "Ayúdame a añadir un plugin a mi configuración global de AlphaAI. Pregúntame qué quiero que haga, sugiere un plugin y luego añádelo.",
   "setup.skills": "Nueva habilidad con AAi",
   "setup.skills.prompt":
     "Ayúdame a escribir una nueva habilidad de AAi en mi configuración global. Pregúntame qué debería enseñarte y luego escribe su SKILL.md.",

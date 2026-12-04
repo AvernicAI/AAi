@@ -1034,7 +1034,6 @@ export type ExperimentalSessionLogOutput =
               readonly reasoning: number
               readonly cache: { readonly read: number; readonly write: number }
             }
-            readonly contextTokens?: number | undefined
             readonly snapshot?: Snapshot.ID | undefined
             readonly files?: ReadonlyArray<RelativePath> | undefined
           }
@@ -1070,7 +1069,6 @@ export type ExperimentalSessionLogOutput =
                   readonly cache: { readonly read: number; readonly write: number }
                 }
               | undefined
-            readonly contextTokens?: number | undefined
             readonly snapshot?: Snapshot.ID | undefined
             readonly files?: ReadonlyArray<RelativePath> | undefined
           }
@@ -1188,6 +1186,22 @@ export type ExperimentalSessionLogOutput =
             readonly input: { readonly [x: string]: unknown }
             readonly executed: boolean
             readonly native?: SessionMessage.Native | undefined
+          }
+        }
+      | {
+          readonly id: Event.ID
+          readonly created: number
+          readonly metadata?: { readonly [x: string]: unknown } | undefined
+          readonly type: "session.tool.durable"
+          readonly durable: { readonly aggregateID: string; readonly seq: Event.Seq; readonly version: Event.Version }
+          readonly location?:
+            | { readonly directory: AbsolutePath; readonly workspaceID?: Workspace.ID | undefined }
+            | undefined
+          readonly data: {
+            readonly sessionID: Session.ID
+            readonly assistantMessageID: SessionMessage.ID
+            readonly id: string
+            readonly data: Schema.Json
           }
         }
       | {
@@ -2191,6 +2205,7 @@ export type EventSubscribeInput = {
         | "session.tool.input.delta"
         | "session.tool.input.ended"
         | "session.tool.called"
+        | "session.tool.durable"
         | "session.tool.progress"
         | "session.tool.success"
         | "session.tool.failed"
@@ -2576,6 +2591,12 @@ export type ExperimentalAutomationResumeOperation<E = never> = (
   input: ExperimentalAutomationResumeInput,
 ) => Effect.Effect<ExperimentalAutomationResumeOutput, E>
 
+export type ExperimentalAutomationRunInput = { readonly automationID: Automation.ID }
+export type ExperimentalAutomationRunOutput = Automation.Info
+export type ExperimentalAutomationRunOperation<E = never> = (
+  input: ExperimentalAutomationRunInput,
+) => Effect.Effect<ExperimentalAutomationRunOutput, E>
+
 export type ExperimentalAutomationDeleteInput = { readonly automationID: Automation.ID }
 export type ExperimentalAutomationDeleteOutput = void
 export type ExperimentalAutomationDeleteOperation<E = never> = (
@@ -2888,6 +2909,7 @@ export interface ExperimentalApi<E = never> {
     readonly get: ExperimentalAutomationGetOperation<E>
     readonly pause: ExperimentalAutomationPauseOperation<E>
     readonly resume: ExperimentalAutomationResumeOperation<E>
+    readonly run: ExperimentalAutomationRunOperation<E>
     readonly delete: ExperimentalAutomationDeleteOperation<E>
   }
   readonly artifacts: {

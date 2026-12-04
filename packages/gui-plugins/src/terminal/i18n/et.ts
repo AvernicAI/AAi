@@ -13,7 +13,7 @@ export default {
   "close.failed": "Terminali ei õnnestunud sulgeda",
   "request.timedOut": "Server ei vastanud piisavalt kiiresti",
   "create.failed": "Terminali ei õnnestunud luua",
-  "create.unsupported": "See server on terminalide jaoks liiga vana. Uuenda selles serveris OpenCode.",
+  "create.unsupported": "See server on terminalide jaoks liiga vana. Uuenda selles serveris AlphaAI.",
   "rename.failed": "Terminali ei õnnestunud ümber nimetada",
   "rename.unsupported": "Terminali ümbernimetamine on saadaval pärast AAi'i terminaliteenuse taaskäivitamist",
   disconnected: "Terminali ühendus katkes",

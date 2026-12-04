@@ -31,13 +31,11 @@ const document = (experimental?: ConstructorParameters<typeof ConfigExperimental
   })
 
 // AAi defaults its task checklist on, and wildcard overrides leave that default intact.
-const every = (
-  state: Flag.State,
-  opencode_api: Flag.State = { enabled: false, source: "default" },
-): Record<Flag.Key, Flag.State> => ({
+const every = (state: Flag.State, local: Flag.State = { enabled: false, source: "default" }): Record<Flag.Key, Flag.State> => ({
   ...Record.map(ConfigFlag.registry, () => state),
   todo: { enabled: true, source: "default" },
-  opencode_api,
+  opencode_api: local,
+  google_ai_plan: local,
 })
 
 describe("Flag.resolve", () => {

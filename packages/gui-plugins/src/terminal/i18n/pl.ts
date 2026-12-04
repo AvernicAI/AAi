@@ -13,7 +13,7 @@ export default {
   "close.failed": "Nie udało się zamknąć terminala",
   "request.timedOut": "Serwer zbyt długo nie odpowiadał",
   "create.failed": "Nie udało się utworzyć terminala",
-  "create.unsupported": "Ten serwer jest zbyt stary, aby obsługiwać terminale. Zaktualizuj na nim OpenCode.",
+  "create.unsupported": "Ten serwer jest zbyt stary, aby obsługiwać terminale. Zaktualizuj na nim AlphaAI.",
   "rename.failed": "Nie udało się zmienić nazwy terminala",
   "rename.unsupported": "Zmiana nazwy terminala będzie dostępna po ponownym uruchomieniu usługi terminala AAi",
   disconnected: "Terminal rozłączony",
