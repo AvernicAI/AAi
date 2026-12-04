@@ -292,7 +292,8 @@ export function make<
       }),
       // A later extension's module name wins over an earlier one's.
       modules: Object.assign({}, ...picked.map((extension) => extension.modules ?? {})),
-      limits: { timeoutMs: limits.timeoutMs, maxOutputBytes: limits.maxOutputBytes },
+      // psychoscript's maximum; real JSON such as accessibility trees nests past its default of 32.
+      limits: { timeoutMs: limits.timeoutMs, maxOutputBytes: limits.maxOutputBytes, maxValueDepth: 256 },
       // Arguments cross as JSON would carry them: functions are left out and promises are awaited.
       translate: { functions: "drop", promises: "await" },
     }) as unknown as Language.Runtime<R>
@@ -334,19 +335,9 @@ const extensionValue = <R>(
   hooks: ToolRuntime.Hooks<R>,
   run: Run,
 ): unknown => {
-  if (value instanceof Host.Fn) {
+  if (value instanceof Host.Fn || value instanceof Host.DurableFn || value instanceof Host.Namespace) {
     const observing = observeHooks(extension, label, hooks, run)
-    const made = lowered(value) as Host.Fn<unknown>
-    return observing === undefined ? made : Host.observe(made, observing)
-  }
-  if (value instanceof Host.DurableFn) {
-    const observing = observeHooks(extension, label, hooks, run)
-    const made = lowered(value) as Host.DurableFn<unknown>
-    return observing === undefined ? made : Host.observe(made, observing)
-  }
-  if (value instanceof Host.Namespace) {
-    const observing = observeHooks(extension, label, hooks, run)
-    const made = lowered(value) as Host.Namespace<unknown>
+    const made = lowered(value) as Host.Fn<unknown> | Host.DurableFn<unknown> | Host.Namespace<unknown>
     return observing === undefined ? made : Host.observe(made, observing)
   }
   if (typeof value === "function") {

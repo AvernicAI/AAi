@@ -6,6 +6,7 @@ import { Cause, Effect, Exit, FiberMap, Layer } from "effect"
 import { Database } from "../../database/database.js"
 import { Bus } from "../../bus.js"
 import { CodeModeAgents } from "../../codemode/agents.js"
+import { ServerHandoff } from "../../codemode/handoff-signal.js"
 import { Environment } from "../../environment/index.js"
 import { Flag } from "../../flag.js"
 import { LocationLifecycle } from "../../location-lifecycle.js"
@@ -26,6 +27,7 @@ import { SessionSchema } from "../schema.js"
 import { SessionStore } from "../store.js"
 import { SessionMessageTable } from "../sql.js"
 import { SessionTitle } from "../title.js"
+import { ThinkingSignature } from "../thinking-signature.js"
 import { toSessionError } from "../to-session-error.js"
 import { DrainResult, reach, Service, type Interface, type Position } from "./index.js"
 import { Snapshot } from "../../snapshot.js"
@@ -69,6 +71,8 @@ const layer = Layer.effect(
     const skills = yield* Skill.Service
     const cwd = yield* SessionCwd.make
     const pty = yield* PersistentPty.Service
+    const handoff = yield* ServerHandoff.Service
+    const signatures = yield* ThinkingSignature.Service
     // Title generation starts once input is visible and must not delay model execution.
     const titles = yield* FiberMap.make<SessionSchema.ID, void, never>()
 
@@ -260,6 +264,7 @@ const layer = Layer.effect(
       const retry = yield* SessionRunnerRetry.make(bus, sessionID)
       let initial: SessionContext.Loaded | undefined = first
       let recoverOverflow = true
+      let recoverSignature = true
       let recoverContinuation = true
       let retryAttempt: number | undefined
       while (true) {
@@ -333,7 +338,8 @@ const layer = Layer.effect(
             isLocationClosed: lifecycle.isClosed,
             interruption,
             stopReason,
-            handoffPrepared: pty.handoffPrepared,
+            // Flag off sees exactly the daemon ticket, as on dev.
+            handoffPrepared: () => pty.handoffPrepared() || (flags.current().full_codemode.enabled && handoff.active()),
             sessionID,
             assistantMessageID,
             agent: loaded.agent.id,
@@ -366,6 +372,11 @@ const layer = Layer.effect(
                     .pipe(Effect.map((result) => result.status === "completed"))
                 : Effect.succeed(false),
             ),
+            recoverSignature: Effect.sync(() => {
+              if (!recoverSignature) return false
+              signatures.reject(loaded.model)
+              return true
+            }),
           })
           .pipe(Effect.provideService(Environment.CurrentWorkingDirectory, activeCwd))
         retryAttempt = undefined
@@ -429,6 +440,9 @@ const layer = Layer.effect(
           Compacted: Effect.fnUntraced(function* () {
             recoverOverflow = false
             assistantMessageID = SessionMessage.ID.create()
+          }),
+          RequireSignature: Effect.fnUntraced(function* () {
+            recoverSignature = false
           }),
           RecoverFull: Effect.fnUntraced(function* () {
             recoverContinuation = false
@@ -520,8 +534,10 @@ export const node = makeLocationNode({
     PluginHooks.node,
     Job.node,
     SessionTitle.node,
+    ThinkingSignature.node,
     Snapshot.node,
     PersistentPty.node,
+    ServerHandoff.node,
     ToolOutput.node,
     Skill.node,
     Database.node,

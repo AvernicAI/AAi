@@ -17,6 +17,7 @@ import { Socket } from "effect/socket"
 import { Api } from "../api"
 import { ServerAuth } from "../auth"
 import { CorsConfig, isAllowedRequestOrigin } from "../cors"
+import { authorizedRequest } from "../middleware/authorization"
 import { locationErrors, requestRef, response } from "../location"
 import { holdLocation, type Outbound, runPtySocket } from "./pty-socket"
 
@@ -234,6 +235,8 @@ export const McpHandler = HttpApiBuilder.group(Api, "server.mcp", (handlers) =>
             }))
           )
             return HttpServerResponse.empty({ status: 403 })
+          if (!ctx.query.ticket && ServerAuth.required(auth) && !(yield* authorizedRequest(ctx.request, auth)))
+            return HttpServerResponse.empty({ status: 401 })
 
           return yield* Effect.gen(function* () {
             const mcp = yield* Mcp.Service

@@ -393,6 +393,10 @@ export type MachineVersion = string
 
 export type MachineUpdateState = "downloading" | "draining" | "restarting" | "up-to-date"
 
+export type MachineFileTicket = { url: string; expires?: number | undefined }
+
+export type MachineFileEntry = { path: string; type: "file" | "directory" }
+
 export type PushSettings = { paused: boolean; until?: number }
 
 export type PushDeviceID = string
@@ -479,6 +483,15 @@ export type SessionForkBoundary =
   | { type: "before"; messageID: SessionMessageID }
   | { type: "through"; messageID: SessionMessageID }
 
+export type SessionMessageAgentSelected = {
+  id: SessionMessageID
+  metadata?: { [x: string]: JsonValue }
+  time: { created: number }
+  type: "agent-switched"
+  agent: AgentID
+  previous?: AgentID
+}
+
 export type SessionMessageSynthetic = {
   id: SessionMessageID
   metadata?: { [x: string]: JsonValue }
@@ -507,16 +520,11 @@ export type SessionMessageCompactionRunning = {
   summary: string
 }
 
-export type SessionMessageAgentSelected = {
-  id: SessionMessageID
-  metadata?: { [x: string]: JsonValue }
-  time: { created: number }
-  type: "agent-switched"
-  agent: AgentID
-  previous?: AgentID
-}
+export type UsageLimitsBudgetModel = { providerID: ProviderID; modelID: string; name: string; spent?: MoneyUSD }
 
 export type SessionGenerateResponse = { data: { text: string; tokens: TokenUsageInfo; cost: MoneyUSD } }
+
+export type FileSystemEntry = { path: RelativePath; type: "file" | "directory" }
 
 export type SessionRevert = {
   messageID: SessionMessageID
@@ -630,10 +638,6 @@ export type ToolContent = ToolTextContent | ToolFileContent
 
 export type SessionMessageAssistantRetry = { attempt: number; at: number; error: SessionStructuredError }
 
-export type FileSystemEntry = { path: RelativePath; type: "file" | "directory" }
-
-export type UsageLimitsBudgetModel = { providerID: ProviderID; modelID: string; name: string; spent?: MoneyUSD }
-
 export type SessionMessageCompactionFailed = {
   type: "compaction"
   id: SessionMessageID
@@ -736,6 +740,8 @@ export type InstructionEntryInfo = { key: InstructionEntryKey; value: JsonValue 
 
 export type InstructionEntrySnapshot = Array<{ key: InstructionEntryKey; value: JsonValue; removed: boolean }>
 
+export type EventLogSynced = { type: "log.synced"; aggregateID: string; seq?: EventSeq }
+
 export type LocationRef = { directory: AbsolutePath; workspaceID?: WorkspaceID }
 
 export type SessionMessageAssistantText1 = { type: "text"; text: string; native?: SessionMessageNative1 }
@@ -748,8 +754,6 @@ export type SessionMessageAssistantReasoning1 = {
 }
 
 export type ToolContent1 = ToolTextContent | ToolFileContent1
-
-export type EventLogSynced = { type: "log.synced"; aggregateID: string; seq?: EventSeq }
 
 export type ModelCompatibility = {
   reasoningField?: ModelReasoningField
@@ -1203,6 +1207,15 @@ export type ReferenceSource = ReferenceLocalSource | ReferenceGitSource
 
 export type WorktreeList = Array<WorktreeDirectory>
 
+export type SessionMessageModelSelected = {
+  id: SessionMessageID
+  metadata?: { [x: string]: JsonValue }
+  time: { created: number }
+  type: "model-switched"
+  model: ModelRef
+  previous?: ModelRef
+}
+
 export type SessionMessageCompactionCompleted = {
   type: "compaction"
   id: SessionMessageID
@@ -1215,15 +1228,6 @@ export type SessionMessageCompactionCompleted = {
   summary: string
   cost?: MoneyUSD
   tokens?: TokenUsageInfo
-}
-
-export type SessionMessageModelSelected = {
-  id: SessionMessageID
-  metadata?: { [x: string]: JsonValue }
-  time: { created: number }
-  type: "model-switched"
-  model: ModelRef
-  previous?: ModelRef
 }
 
 export type SessionStatsModelUsage = { model: ModelRef; steps: number; tokens: TokenUsageInfo; cost: MoneyUSD }
@@ -1270,6 +1274,21 @@ export type ModelVariant = {
 export type PermissionRuleset = Array<PermissionRule>
 
 export type AutomationActionPrompt = { type: "prompt"; prompt: string; to: AutomationTarget }
+
+export type UsageLimitsBudget = {
+  id: string
+  limit: MoneyUSD
+  spent: MoneyUSD
+  scope: "each" | "combined"
+  per: "set" | "model"
+  coverage: "all" | "models"
+  models: Array<UsageLimitsBudgetModel>
+  vendors: Array<string>
+  inputPriceAtLeast?: MoneyUSDPerMillionTokens
+  picked: boolean
+  shared: boolean
+  resetsAt: number
+}
 
 export type GenerateImageResult = {
   images: Array<GenerateImageOutput2>
@@ -1320,21 +1339,6 @@ export type SessionMessageToolStateError = {
   metadata?: { [x: string]: JsonValue }
 }
 
-export type UsageLimitsBudget = {
-  id: string
-  limit: MoneyUSD
-  spent: MoneyUSD
-  scope: "each" | "combined"
-  per: "set" | "model"
-  coverage: "all" | "models"
-  models: Array<UsageLimitsBudgetModel>
-  vendors: Array<string>
-  inputPriceAtLeast?: MoneyUSDPerMillionTokens
-  picked: boolean
-  shared: boolean
-  resetsAt: number
-}
-
 export type FormField =
   | FormStringField
   | FormNumberField
@@ -1366,6 +1370,16 @@ export type SessionModelSelected = {
   durable: { aggregateID: string; seq: EventSeq; version: 1 }
   location?: LocationRef
   data: { sessionID: SessionID; model: ModelRef; previous?: ModelRef }
+}
+
+export type SessionMoved = {
+  id: EventID
+  created: number
+  metadata?: { [x: string]: any }
+  type: "session.moved"
+  durable: { aggregateID: string; seq: EventSeq; version: 1 }
+  location?: LocationRef
+  data: { sessionID: SessionID; location: LocationRef; projectID: ProjectID; subpath?: RelativePath }
 }
 
 export type SessionRenamed = {
@@ -1453,6 +1467,8 @@ export type SessionInboxDelivered = {
   location?: LocationRef
   data: { sessionID: SessionID; inboxID: SessionMessageID }
 }
+
+export type SessionInboxMovePayload1 = { location: LocationRef; projectID: ProjectID; subpath?: RelativePath }
 
 export type SessionInboxCancelled = {
   id: EventID
@@ -2348,18 +2364,6 @@ export type ExperimentalSpaceDeleted = {
   data: { space: SpaceName; key: SpaceKey; revision: SpaceRevision }
 }
 
-export type SessionMoved = {
-  id: EventID
-  created: number
-  metadata?: { [x: string]: any }
-  type: "session.moved"
-  durable: { aggregateID: string; seq: EventSeq; version: 1 }
-  location?: LocationRef
-  data: { sessionID: SessionID; location: LocationRef; projectID: ProjectID; subpath?: RelativePath }
-}
-
-export type SessionInboxMovePayload1 = { location: LocationRef; projectID: ProjectID; subpath?: RelativePath }
-
 export type SessionToolSuccess = {
   id: EventID
   created: number
@@ -2613,16 +2617,6 @@ export type ModelInfo = {
   limit: { context: number; input?: number; output: number }
 }
 
-export type SessionPermissions = {
-  id: EventID
-  created: number
-  metadata?: { [x: string]: any }
-  type: "session.permissions"
-  durable: { aggregateID: string; seq: EventSeq; version: 1 }
-  location?: LocationRef
-  data: { sessionID: SessionID; permissions: PermissionRuleset }
-}
-
 export type SessionInfo = {
   id: SessionID
   parentID?: SessionID
@@ -2663,6 +2657,16 @@ export type SessionCreated = {
     permissions?: PermissionRuleset
     version: string
   }
+}
+
+export type SessionPermissions = {
+  id: EventID
+  created: number
+  metadata?: { [x: string]: any }
+  type: "session.permissions"
+  durable: { aggregateID: string; seq: EventSeq; version: 1 }
+  location?: LocationRef
+  data: { sessionID: SessionID; permissions: PermissionRuleset }
 }
 
 export type ConfigEntry =
@@ -2904,6 +2908,12 @@ export type ConfigEntry =
 
 export type AutomationAction = AutomationActionPrompt | AutomationActionCode | AutomationActionShell
 
+export type UsageLimitsInfo = {
+  workspace: { id: string; name?: string; usageURL: string }
+  go?: UsageLimitsGo
+  budgets: Array<UsageLimitsBudget>
+}
+
 export type GenerateImageResponse = { data: GenerateImageResult }
 
 export type SessionInboxUser = {
@@ -2927,12 +2937,6 @@ export type SessionMessageAssistantTool = {
     | SessionMessageToolStateCompleted
     | SessionMessageToolStateError
   time: { created: number; ran?: number; completed?: number }
-}
-
-export type UsageLimitsInfo = {
-  workspace: { id: string; name?: string; usageURL: string }
-  go?: UsageLimitsGo
-  budgets: Array<UsageLimitsBudget>
 }
 
 export type FormFields = [FormField, ...Array<FormField>]
@@ -2988,7 +2992,7 @@ export type ExperimentalJobUpdated = {
   data: { info: JobInfo }
 }
 
-export type FormFields2 = [FormField1, ...Array<FormField1>]
+export type FormFields1 = [FormField1, ...Array<FormField1>]
 
 export type SpacePage = SpaceSnapshot | SpaceDelta
 
@@ -3090,7 +3094,7 @@ export type GenerateVideoJob = GenerateVideoRunning | GenerateVideoCompleted | G
 
 export type GenerateDecisionsResponse = { data: GenerateDecisionResult }
 
-export type FormInfo1 = { id: FormID; sessionID: string; title: string; metadata?: FormMetadata1; fields: FormFields2 }
+export type FormInfo1 = { id: FormID; sessionID: string; title: string; metadata?: FormMetadata1; fields: FormFields1 }
 
 export type SessionMessageInfo =
   | SessionMessageAgentSelected
@@ -5015,6 +5019,7 @@ export type ExperimentalMediaGetOutput = globalThis.Uint8Array
 
 export type ExperimentalBlobListInput = {
   readonly sessionID?: string | undefined
+  readonly mime?: string | undefined
   readonly limit?: number | undefined
   readonly cursor?: string | undefined
 }
@@ -5199,6 +5204,18 @@ export type ExperimentalMachineUpdateInput = {
 }
 
 export type ExperimentalMachineUpdateOutput = { data: MachineUpdateResult }["data"]
+
+export type ExperimentalMachineFileTicketInput = { readonly path: string }
+
+export type ExperimentalMachineFileTicketOutput = { data: MachineFileTicket }["data"]
+
+export type ExperimentalMachineFileReadInput = { readonly path: string; readonly ticket?: string | undefined }
+
+export type ExperimentalMachineFileReadOutput = globalThis.Uint8Array
+
+export type ExperimentalMachineFileListInput = { readonly path: string }
+
+export type ExperimentalMachineFileListOutput = { data: Array<MachineFileEntry> }["data"]
 
 export type ExperimentalPushGetOutput = { data: PushInfo }["data"]
 

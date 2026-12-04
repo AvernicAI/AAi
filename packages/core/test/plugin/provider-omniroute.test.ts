@@ -124,7 +124,7 @@ it.live("discovers the active key's chat, routing, image and embedding models th
         return yield* resolver.resolve({ providerID, id: Model.ID.make("auto") })
       }).pipe(Effect.provide(ModelResolver.layer))
       if (!resolved) return yield* Effect.fail(new Error("OmniRoute routing combo did not resolve"))
-      yield* AI.stream(ai.request({ model: resolved.model, prompt: "Hello" })).pipe(
+      yield* ai.stream(ai.request({ model: resolved.model, prompt: "Hello" })).pipe(
         Stream.runDrain,
         Effect.provide(AI.layer.pipe(Layer.provide(RequestExecutor.layer))),
       )
