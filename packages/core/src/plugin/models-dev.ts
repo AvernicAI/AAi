@@ -329,6 +329,10 @@ export const ModelsDevPlugin = define({
 })
 
 const prepared = new WeakMap<readonly ModelsDev.Snapshot[], readonly ModelsDev.Snapshot[]>()
+const catalogNames = new Map([
+  ["opencode", "AAi"],
+  ["opencode-go", "AAi Go"],
+])
 
 function snapshots(data: readonly ModelsDev.Snapshot[]) {
   const cached = prepared.get(data)
@@ -340,6 +344,7 @@ function snapshots(data: readonly ModelsDev.Snapshot[]) {
     )
     .map((provider) => ({
       ...provider,
+      info: { ...provider.info, name: catalogNames.get(provider.info.id) ?? provider.info.name },
       models: provider.models.filter(
         (model) =>
           model.status !== "deprecated" &&
