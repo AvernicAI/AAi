@@ -66,7 +66,7 @@ export default function StudioPage() {
       <p>{ctx.t("studio.description")}</p>
       <div class="aai-skill-search">
         <Button
-          variant="primary"
+          variant="contrast"
           disabled={service().status !== "active" || status().type === "installing"}
           onClick={() => void install()}
         >
