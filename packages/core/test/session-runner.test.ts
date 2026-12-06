@@ -3230,7 +3230,7 @@ describe("SessionRunnerLLM", () => {
           TestLLM.complete(
             {
               reason: "stop",
-              providerMetadata: { [s.currentModel.provider]: { responseId: "summary" } },
+              native: { [s.currentModel.provider]: { responseId: "summary" } },
             },
             StreamEvent.textDelta({ id: "prefix-summary", text: "## Objective\n- Checkpoint summary" }),
           ),
@@ -3314,7 +3314,7 @@ describe("SessionRunnerLLM", () => {
           yield* s.llm.push(
             invalid.map((event) =>
               event.type === "finish"
-                ? { ...event, providerMetadata: { openai: { responseId: "rejected-summary-state" } } }
+                ? { ...event, native: { openai: { responseId: "rejected-summary-state" } } }
                 : event,
             ),
             summary
@@ -3389,7 +3389,7 @@ describe("SessionRunnerLLM", () => {
       {
         reason: "unknown",
         usage: { nonCachedInputTokens: 10 },
-        providerMetadata: { openai: { responseId: "discarded-draft" } },
+        native: { openai: { responseId: "discarded-draft" } },
       },
       StreamEvent.textDelta({ id: "draft", text: "## Objective\n- Partial draft" }),
     )
@@ -4113,9 +4113,9 @@ describe("SessionRunnerLLM", () => {
     const unsigned = { gateway: { signature: "" } }
     yield* s.llm.push(
       TestLLM.stop(
-        StreamEvent.reasoningStart({ id: "reasoning-1", providerMetadata: unsigned }),
+        StreamEvent.reasoningStart({ id: "reasoning-1", native: unsigned }),
         StreamEvent.reasoningDelta({ id: "reasoning-1", text: "Think" }),
-        StreamEvent.reasoningEnd({ id: "reasoning-1", providerMetadata: unsigned }),
+        StreamEvent.reasoningEnd({ id: "reasoning-1", native: unsigned }),
         StreamEvent.textStart({ id: "text-1" }),
         StreamEvent.textDelta({ id: "text-1", text: "First answer" }),
         StreamEvent.textEnd({ id: "text-1" }),
@@ -4497,7 +4497,7 @@ describe("SessionRunnerLLM", () => {
           name: "web_search",
           input: { query: "hello" },
           providerExecuted: true,
-          providerMetadata: { openai: { source: "provider" } },
+          native: { openai: { source: "provider" } },
         }),
         StreamEvent.toolResult({
           id: "call-provider",
@@ -4510,7 +4510,7 @@ describe("SessionRunnerLLM", () => {
             ],
           },
           providerExecuted: true,
-          providerMetadata: { openai: { source: "provider" } },
+          native: { openai: { source: "provider" } },
         }),
       ),
     )
@@ -4684,11 +4684,11 @@ describe("SessionRunnerLLM", () => {
         StreamEvent.reasoningDelta({ id: "reasoning-anthropic", text: "Signed thought" }),
         StreamEvent.reasoningEnd({
           id: "reasoning-anthropic",
-          providerMetadata: { openai: { signature: "sig_1" }, anthropic: { ignored: true } },
+          native: { openai: { signature: "sig_1" }, anthropic: { ignored: true } },
         }),
         StreamEvent.reasoningStart({
           id: "reasoning-openai",
-          providerMetadata: {
+          native: {
             openai: { itemId: "rs_1", reasoningEncryptedContent: null },
             anthropic: { ignored: true },
           },
@@ -4696,7 +4696,7 @@ describe("SessionRunnerLLM", () => {
         StreamEvent.reasoningDelta({ id: "reasoning-openai", text: "Encrypted thought" }),
         StreamEvent.reasoningEnd({
           id: "reasoning-openai",
-          providerMetadata: {
+          native: {
             openai: { itemId: "rs_1", reasoningEncryptedContent: "encrypted-state" },
             anthropic: { ignored: true },
           },
@@ -4730,12 +4730,12 @@ describe("SessionRunnerLLM", () => {
       {
         type: "reasoning",
         text: "Signed thought",
-        providerMetadata: { openai: { signature: "sig_1" } },
+        native: { openai: { signature: "sig_1" } },
       },
       {
         type: "reasoning",
         text: "Encrypted thought",
-        providerMetadata: { openai: { itemId: "rs_1", reasoningEncryptedContent: "encrypted-state" } },
+        native: { openai: { itemId: "rs_1", reasoningEncryptedContent: "encrypted-state" } },
       },
     ])
   })
@@ -4753,7 +4753,7 @@ describe("SessionRunnerLLM", () => {
         StreamEvent.textDelta({ id: "text-0", text: " world" }),
         StreamEvent.reasoningEnd({
           id: "reasoning-0",
-          providerMetadata: { openai: { reasoningField: "reasoning", reasoningDetails: details } },
+          native: { openai: { reasoningField: "reasoning", reasoningDetails: details } },
         }),
         StreamEvent.textEnd({ id: "text-0" }),
       ),
@@ -4783,7 +4783,7 @@ describe("SessionRunnerLLM", () => {
       {
         type: "reasoning",
         text: "thinking",
-        providerMetadata: { openai: { reasoningField: "reasoning", reasoningDetails: details } },
+        native: { openai: { reasoningField: "reasoning", reasoningDetails: details } },
       },
     ])
   })
@@ -4795,12 +4795,12 @@ describe("SessionRunnerLLM", () => {
       TestLLM.stop(
         StreamEvent.textStart({
           id: "commentary",
-          providerMetadata: { openai: { itemId: "msg_commentary", phase: "commentary" } },
+          native: { openai: { itemId: "msg_commentary", phase: "commentary" } },
         }),
         StreamEvent.textDelta({ id: "commentary", text: "Checking." }),
         StreamEvent.textEnd({
           id: "commentary",
-          providerMetadata: {
+          native: {
             openai: { itemId: "msg_commentary", phase: "commentary" },
             anthropic: { ignored: true },
           },
@@ -4825,7 +4825,7 @@ describe("SessionRunnerLLM", () => {
       {
         type: "text",
         text: "Checking.",
-        providerMetadata: { openai: { itemId: "msg_commentary", phase: "commentary" } },
+        native: { openai: { itemId: "msg_commentary", phase: "commentary" } },
       },
     ])
   })
@@ -4840,14 +4840,14 @@ describe("SessionRunnerLLM", () => {
           name: "web_search",
           input: { query: "Effect" },
           providerExecuted: true,
-          providerMetadata: { openai: { itemId: "hosted-search" }, fake: { ignored: true } },
+          native: { openai: { itemId: "hosted-search" }, fake: { ignored: true } },
         }),
         StreamEvent.toolResult({
           id: "hosted-search",
           name: "web_search",
           result: { type: "json", value: [{ title: "Effect" }] },
           providerExecuted: true,
-          providerMetadata: { openai: { blockType: "web_search_tool_result" }, anthropic: { ignored: true } },
+          native: { openai: { blockType: "web_search_tool_result" }, anthropic: { ignored: true } },
         }),
       ),
     )
@@ -4866,7 +4866,7 @@ describe("SessionRunnerLLM", () => {
         name: "web_search",
         input: { query: "Effect" },
         providerExecuted: true,
-        providerMetadata: { openai: { itemId: "hosted-search" } },
+        native: { openai: { itemId: "hosted-search" } },
       },
       {
         type: "tool-result",
@@ -4875,7 +4875,7 @@ describe("SessionRunnerLLM", () => {
         // The generic replay result derives from canonical stored content.
         result: { type: "text", value: '[{"title":"Effect"}]' },
         providerExecuted: true,
-        providerMetadata: { openai: { blockType: "web_search_tool_result" } },
+        native: { openai: { blockType: "web_search_tool_result" } },
       },
     ])
   })
@@ -5603,7 +5603,7 @@ describe("SessionRunnerLLM", () => {
         type: "tool-call",
         id: "call-hosted-interrupted",
         providerExecuted: true,
-        providerMetadata: { openai: { itemId: "call-hosted-interrupted" } },
+        native: { openai: { itemId: "call-hosted-interrupted" } },
       },
       { type: "tool-result", id: "call-hosted-interrupted", providerExecuted: true, result: { type: "error" } },
     ])
@@ -6249,12 +6249,12 @@ describe("SessionRunnerLLM", () => {
     yield* s.llm.push([
       StreamEvent.reasoningStart({ id: "r1" }),
       StreamEvent.reasoningDelta({ id: "r1", text: "Plan before tool" }),
-      StreamEvent.reasoningEnd({ id: "r1", providerMetadata: { openai: { signature: "sig_tool_interrupt" } } }),
+      StreamEvent.reasoningEnd({ id: "r1", native: { openai: { signature: "sig_tool_interrupt" } } }),
       StreamEvent.toolCall({
         id: "call-await-interrupt",
         name: "echo",
         input: { text: "blocked" },
-        providerMetadata: { openai: { thoughtSignature: "tool_sig_1" } },
+        native: { openai: { thoughtSignature: "tool_sig_1" } },
       }),
       StreamEvent.finish({ reason: "tool-calls" }),
     ])
@@ -6299,13 +6299,13 @@ describe("SessionRunnerLLM", () => {
           {
             type: "reasoning",
             text: "Plan before tool",
-            providerMetadata: { openai: { signature: "sig_tool_interrupt" } },
+            native: { openai: { signature: "sig_tool_interrupt" } },
           },
           {
             type: "tool-call",
             id: "call-await-interrupt",
             name: "echo",
-            providerMetadata: { openai: { thoughtSignature: "tool_sig_1" } },
+            native: { openai: { thoughtSignature: "tool_sig_1" } },
           },
         ],
       },
@@ -6323,12 +6323,12 @@ describe("SessionRunnerLLM", () => {
         Stream.fromIterable([
           StreamEvent.reasoningStart({ id: "r1" }),
           StreamEvent.reasoningDelta({ id: "r1", text: "Closed thought" }),
-          StreamEvent.reasoningEnd({ id: "r1", providerMetadata: { openai: { signature: "sig_closed" } } }),
+          StreamEvent.reasoningEnd({ id: "r1", native: { openai: { signature: "sig_closed" } } }),
           StreamEvent.toolCall({
             id: "call-first",
             name: "echo",
             input: { text: "first" },
-            providerMetadata: { openai: { thoughtSignature: "tool_sig_first" } },
+            native: { openai: { thoughtSignature: "tool_sig_first" } },
           }),
           StreamEvent.toolInputStart({ id: "call-second-cut", name: "echo" }),
           StreamEvent.toolInputDelta({ id: "call-second-cut", name: "echo", text: '{"text":"half' }),
@@ -6351,13 +6351,13 @@ describe("SessionRunnerLLM", () => {
       {
         role: "assistant",
         content: [
-          { type: "reasoning", text: "Closed thought", providerMetadata: { openai: { signature: "sig_closed" } } },
+          { type: "reasoning", text: "Closed thought", native: { openai: { signature: "sig_closed" } } },
           {
             type: "tool-call",
             id: "call-first",
             name: "echo",
             input: { text: "first" },
-            providerMetadata: { openai: { thoughtSignature: "tool_sig_first" } },
+            native: { openai: { thoughtSignature: "tool_sig_first" } },
           },
         ],
       },
@@ -6463,7 +6463,7 @@ describe("SessionRunnerLLM", () => {
         {
           reason: "stop",
           raw: "end_turn",
-          providerMetadata: { openai: { responseId: "response-1", serviceTier: "priority" } },
+          native: { openai: { responseId: "response-1", serviceTier: "priority" } },
         },
         StreamEvent.textStart({ id: "answer" }),
         StreamEvent.textDelta({ id: "answer", text: "Complete" }),
@@ -6491,7 +6491,7 @@ describe("SessionRunnerLLM", () => {
         {
           reason: "content-filter",
           raw: "SAFETY",
-          providerMetadata: {
+          native: {
             openai: {
               responseId: "response-blocked",
               refusal: { category: "safety", explanation: "Prompt blocked" },
@@ -7317,7 +7317,7 @@ describe("SessionRunnerLLM", () => {
           failure(),
           StreamEvent.reasoningStart({
             id: "disconnected-reasoning",
-            providerMetadata: {
+            native: {
               openai: { itemId: "rs_disconnected", reasoningEncryptedContent: "encrypted-state" },
             },
           }),
