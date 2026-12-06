@@ -43,7 +43,7 @@ const setup: Plugin.Setup<typeof definition> = (ctx) => {
           id: "library",
           title: ctx.t("title"),
           keywords:
-            "plugins marketplace library skills SkillMD npm catalog explore download install enable disable prompts templates workflows",
+            "plugins marketplace library skills SkillMD npm catalog explore download install enable disable prompts templates workflows gamedev studio godot unity unreal roblox gamemaker",
         },
       ]
     },

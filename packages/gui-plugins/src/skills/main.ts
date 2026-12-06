@@ -19,6 +19,13 @@ const setup: Plugin.MainSetup = (ctx) => {
   }
 
   ctx.provide(SkillLibrary, {
+    installStudio: async (input) => {
+      if (!path.isAbsolute(input.directory)) throw new Error("Choose an absolute project folder")
+
+      const { installGameDevStudio } = await import("@opencode/util/gamedev-studio")
+
+      return installGameDevStudio(input.directory)
+    },
     search: async (input) => {
       const { searchCatalog } = await import("./library")
 

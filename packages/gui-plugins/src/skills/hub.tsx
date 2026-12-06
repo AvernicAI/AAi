@@ -5,10 +5,11 @@ import type definition from "./index"
 import LibraryPage from "./page"
 import PackagesPage from "./plugins"
 import RecipesPage from "./recipes"
+import StudioPage from "./studio"
 
 export default function LibraryHub() {
   const ctx = usePlugin<typeof definition>()
-  const [state, setState] = createStore<{ tab: "plugins" | "skills" | "recipes" | "saved" }>({ tab: "plugins" })
+  const [state, setState] = createStore<{ tab: "plugins" | "skills" | "recipes" | "studio" | "saved" }>({ tab: "plugins" })
 
   return (
     <div class="aai-library-hub" data-prevent-autofocus>
@@ -22,7 +23,7 @@ export default function LibraryHub() {
         </div>
       </div>
       <div class="aai-skill-tabs" role="tablist" aria-label={ctx.t("title")}>
-        <For each={["plugins", "skills", "recipes", "saved"] as const}>
+        <For each={["plugins", "skills", "recipes", "studio", "saved"] as const}>
           {(tab) => (
             <button role="tab" aria-selected={state.tab === tab} onClick={() => setState("tab", tab)}>
               {ctx.t(`hub.${tab}`)}
@@ -38,6 +39,9 @@ export default function LibraryHub() {
       </Show>
       <Show when={state.tab === "recipes"}>
         <RecipesPage />
+      </Show>
+      <Show when={state.tab === "studio"}>
+        <StudioPage />
       </Show>
     </div>
   )

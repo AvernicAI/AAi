@@ -254,6 +254,15 @@ const Root = Spec.make(typeof OPENCODE_CLI_NAME === "string" ? OPENCODE_CLI_NAME
       globalFlags: ServerFlags,
       params: LoginParams,
     }),
+    Spec.make("gamedev", {
+      description: "Install the bundled AAi GameDev Studio kit in a project",
+      params: {
+        project: Argument.String("project").pipe(
+          Argument.withDescription("Existing project folder (defaults to the current directory)"),
+          Argument.optional,
+        ),
+      },
+    }),
     Spec.make("mcp", {
       description: "Manage MCP (Model Context Protocol) servers",
       commands: [
