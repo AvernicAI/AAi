@@ -85,6 +85,15 @@ const target = { catalog: Catalog, slug: Schema.NonEmptyString }
 export const SkillLibrary = Ipc.define({
   id: "skills.library",
   methods: {
+    installStudio: {
+      input: Schema.Struct({ directory: Schema.NonEmptyString }),
+      output: Schema.Struct({
+        directory: Schema.NonEmptyString,
+        added: Schema.Int,
+        current: Schema.Int,
+        conflicts: Schema.Array(Schema.String),
+      }),
+    },
     search: {
       input: Schema.Struct({
         catalog: Catalog,
