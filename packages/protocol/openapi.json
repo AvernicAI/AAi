@@ -19474,6 +19474,9 @@
           "lastOutput": {
             "type": "string"
           },
+          "running": {
+            "type": "boolean"
+          },
           "state": {},
           "time": {
             "type": "object",
