@@ -2757,7 +2757,8 @@ describe("SessionRunnerLLM", () => {
 
     yield* register("alpha", 12)
     yield* s.runPrompt("First")
-    expect(catalogOf(s.requests.at(-1))).toContain("- alpha (12 tools, none shown)")
+    expect(catalogOf(s.requests.at(-1))).toContain("The catalog is partial.")
+    expect(catalogOf(s.requests.at(-1))).not.toContain("tools.alpha.")
 
     const beta = yield* register("beta", 1)
     yield* s.runPrompt("Second")
@@ -2785,7 +2786,8 @@ describe("SessionRunnerLLM", () => {
     yield* s.session.compact({ sessionID })
     yield* s.resume
     const latest = yield* s.runPrompt("Fifth")
-    expect(catalogOf(s.requests.at(-1))).toContain("- alpha (13 tools, none shown)")
+    expect(catalogOf(s.requests.at(-1))).toContain("The catalog is partial.")
+    expect(catalogOf(s.requests.at(-1))).not.toContain("tools.alpha.")
     expect(catalogOf(s.requests.at(-1))).not.toContain("- beta")
     expect(updates(s.requests.at(-1))).toEqual([])
 
@@ -2793,7 +2795,8 @@ describe("SessionRunnerLLM", () => {
     const forked = yield* s.session.fork({ sessionID, before: latest.id })
     yield* s.session.prompt({ sessionID: forked.id, text: "Forked", resume: false })
     yield* s.session.resume(forked.id)
-    expect(catalogOf(s.requests.at(-1))).toContain("- alpha (13 tools, none shown)")
+    expect(catalogOf(s.requests.at(-1))).toContain("The catalog is partial.")
+    expect(catalogOf(s.requests.at(-1))).not.toContain("tools.alpha.")
     expect(updates(s.requests.at(-1))).toEqual([])
   })
 
@@ -7566,7 +7569,7 @@ describe("SessionRunnerLLM", () => {
     expect(yield* recordedEventTypes(sessionID)).not.toContain("session.retry.scheduled.1")
   })
 
-  scenario("records OpenCode Console's Go usage limit 429 as a typed step failure without retrying", function* (s) {
+  scenario("records the AAi Go usage limit 429 as a typed step failure without retrying", function* (s) {
     // The exact refusal Console sends a Go subscriber at a limit.
     const body = JSON.stringify({
       type: "error",
@@ -7594,7 +7597,7 @@ describe("SessionRunnerLLM", () => {
           error: {
             type: "provider.go-limit",
             message:
-              "OpenCode Go 5 hour usage limit reached. Switch to a free model, or turn on Extra Usage on the Go page in OpenCode Console to keep going.",
+              "AAi Go 5 hour usage limit reached. Switch to a free model, or turn on Extra Usage on the Go page in AAi Console to keep going.",
             status: 429,
             response: { body },
             retryAfterMs: 3_600_000,
