@@ -2,7 +2,7 @@ import { expect, test } from "bun:test"
 import { mkdir, mkdtemp, readFile, readdir, rm, writeFile } from "node:fs/promises"
 import { tmpdir } from "node:os"
 import path from "node:path"
-import { installGameDevStudio } from "../src/gamedev-studio"
+import { installGameDevStudio } from "../src/gamedev-studio.js"
 
 test("adds a project kit once and keeps customized agents and project configuration", async () => {
   const root = await mkdtemp(path.join(tmpdir(), "aai-studio-"))

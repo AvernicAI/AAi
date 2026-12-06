@@ -1,6 +1,6 @@
 import { lstat, mkdir, readFile, realpath, writeFile } from "node:fs/promises"
 import path from "node:path"
-import bundle from "./gamedev-studio/bundle.json"
+import bundle from "./gamedev-studio/bundle.json" with { type: "json" }
 import { gameDevMcpConfig } from "./gamedev-presets.js"
 
 function hasCode(error: unknown, code: string) {
