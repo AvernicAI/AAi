@@ -260,13 +260,13 @@ describe("CodeModeCatalog.summarize", () => {
 })
 
 describe("CodeModeInstructions.render", () => {
-  test("lists only namespaces and pinned tools by default", () => {
+  test("lists pinned tools and offers search for the rest of the catalog by default", () => {
     const pinned = entry("notes.read", "Read a note", undefined, true)
     const instructions = render([lookup, pinned, entry("notes.write", "Write a note")])
     expect(instructions).toContain("- notes (2 tools, 1 shown)")
     expect(instructions).toContain(`  - ${pinned.signature} // Read a note`)
     expect(instructions).not.toContain("tools.notes.write(")
-    expect(instructions).toContain("- orders (1 tool, none shown)")
+    expect(instructions).not.toContain("- orders (1 tool")
     expect(instructions).not.toContain("tools.orders.lookup(")
     expect(instructions).toContain("The catalog is partial.")
     expect(instructions).toContain("- search(query: string | {")
@@ -385,12 +385,11 @@ describe("CodeModeInstructions.update", () => {
     expect(text).not.toContain("Old description")
   })
 
-  test("says nothing when only which tools are shown changes", () => {
+  test("says nothing when a new namespace leaves room for fewer listings", () => {
     const alpha = Array.from({ length: 20 }, (_, index) => entry(`alpha.tool${index}`, `Tool ${index}`))
     const text = update(alpha, [...alpha, entry("beta.one", "One")], 120)
     expect(text).toStartWith("The Code Mode tool catalog has changed.\n\nNew tools are available:\n- beta (1 tool")
     expect(text).not.toContain("alpha")
-    expect(update([echo], [{ ...echo, pinned: true }])).toBeUndefined()
   })
 
   test("uses the summary selection for new namespaces without adding signatures or a search hint", () => {

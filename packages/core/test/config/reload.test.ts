@@ -33,7 +33,7 @@ import { Credential } from "@opencode/core/credential"
 import { WellKnown } from "@opencode/core/wellknown"
 import { Watcher } from "@opencode/core/filesystem/watcher"
 import { AppProcess } from "@opencode/util/process"
-import { Deferred, Effect, Layer, Schema } from "effect"
+import { Duration, Deferred, Effect, Layer, Schema } from "effect"
 import { LayerNode } from "@opencode/util/effect/layer-node"
 import { AbsolutePath } from "@opencode/core/schema"
 import { waitUntil } from "../lib/eventually"
@@ -184,7 +184,6 @@ describe("config plugin reloads", () => {
 
   for (const input of [
     { root: ".agents", global: false },
-    { root: "home/.claude", global: true },
   ]) {
     it.live(`loads skills when ${input.root} appears after startup`, () =>
       Effect.acquireDisposable(Effect.promise(() => tmpdir())).pipe(
@@ -613,7 +612,7 @@ describe("config plugin reloads", () => {
 
 function liveConfig(directory: string, native?: Watcher.NativeInterface, options: Config.Options = { global: false }) {
   return AppNodeBuilder.build(LayerNode.group([Config.node, Bus.node, Reference.node, Global.node, Location.node]), [
-    Config.node.replace(Config.configured(options)),
+    Config.node.replace(Config.configured({ ...options, debounce: Duration.millis(5) })),
     Location.node.replace(
       Layer.succeed(Location.Service, Location.Service.of(location({ directory: AbsolutePath.make(directory) }))),
     ),

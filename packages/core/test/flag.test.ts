@@ -30,10 +30,11 @@ const document = (experimental?: ConstructorParameters<typeof ConfigExperimental
     info: new Info(experimental === undefined ? {} : { experimental: new ConfigExperimental.Info(experimental) }),
   })
 
-// AAi defaults its task checklist on, and wildcard overrides leave that default intact.
+// The AAi checklist defaults on, and the Code Mode REPL requires explicit opt-in.
 const every = (state: Flag.State, local: Flag.State = { enabled: false, source: "default" }): Record<Flag.Key, Flag.State> => ({
   ...Record.map(ConfigFlag.registry, () => state),
   todo: { enabled: true, source: "default" },
+  codemode_repl: { enabled: false, source: "default" },
   opencode_api: local,
   google_ai_plan: local,
 })
@@ -54,6 +55,21 @@ describe("Flag.resolve", () => {
     expect(Flag.resolve({ entries: [], channel: "latest" }).todo).toEqual({ enabled: true, source: "default" })
     expect(Flag.resolve({ entries: [], channel: "dev", overrides: "-todo" }).todo).toEqual({ enabled: false, source: "env" })
     expect(Flag.resolve({ entries: [document({ todo: false })], channel: "dev" }).todo).toEqual({ enabled: false, source: "config" })
+  })
+
+  test("the Code Mode REPL requires an explicit opt-in", () => {
+    expect(Flag.resolve({ entries: [], channel: "dev", overrides: "all" }).codemode_repl).toEqual({
+      enabled: false,
+      source: "default",
+    })
+    expect(Flag.resolve({ entries: [], channel: "latest", overrides: "codemode_repl" }).codemode_repl).toEqual({
+      enabled: true,
+      source: "env",
+    })
+    expect(Flag.resolve({ entries: [document({ codemode_repl: true })], channel: "latest" }).codemode_repl).toEqual({
+      enabled: true,
+      source: "config",
+    })
   })
 
   test("opencode_api defaults to on in local and dev builds and stays unavailable in releases", () => {

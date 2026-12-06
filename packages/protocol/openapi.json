@@ -16455,7 +16455,7 @@
                           "$ref": "#/components/schemas/Space.Name"
                         },
                         "cursor": {
-                          "$ref": "#/components/schemas/Space.Cursor_1"
+                          "$ref": "#/components/schemas/Space.Cursor_3"
                         }
                       },
                       "required": ["space", "cursor"],
@@ -20784,6 +20784,9 @@
               "full_codemode": {
                 "type": "boolean"
               },
+              "codemode_repl": {
+                "type": "boolean"
+              },
               "codemode_agents": {
                 "type": "boolean"
               },
@@ -20812,6 +20815,9 @@
                 "type": "boolean"
               },
               "browser_stream_tunnel": {
+                "type": "boolean"
+              },
+              "rich_media": {
                 "type": "boolean"
               },
               "video_generate": {
@@ -20904,6 +20910,20 @@
                 "anyOf": [
                   {
                     "type": "string"
+                  },
+                  {
+                    "type": "boolean",
+                    "enum": [false]
+                  }
+                ]
+              },
+              "machine_relays": {
+                "anyOf": [
+                  {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
                   },
                   {
                     "type": "boolean",
@@ -22125,7 +22145,7 @@
           "$ref": "#/components/schemas/Form.Field"
         }
       },
-      "Form.Fields_1": {
+      "Form.Fields_2": {
         "type": "array",
         "prefixItems": [
           {
@@ -22179,7 +22199,7 @@
             "$ref": "#/components/schemas/Form.Metadata"
           },
           "fields": {
-            "$ref": "#/components/schemas/Form.Fields_1"
+            "$ref": "#/components/schemas/Form.Fields_2"
           }
         },
         "required": ["id", "sessionID", "title", "fields"],
@@ -24751,6 +24771,12 @@
                     "type": {
                       "type": "string",
                       "enum": ["iroh"]
+                    },
+                    "relays": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      }
                     }
                   },
                   "required": ["type"],
@@ -29739,6 +29765,9 @@
       "Space.Cursor_2": {
         "type": "string",
         "description": "Covers every change up to this page; save it to subscribe or sync from."
+      },
+      "Space.Cursor_3": {
+        "type": "string"
       },
       "Space.Delta": {
         "type": "object",
