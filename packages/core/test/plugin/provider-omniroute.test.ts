@@ -1,7 +1,7 @@
 import { expect, test } from "bun:test"
 import { ai, AI } from "@opencode/ai/effect"
-import { RequestExecutor } from "@opencode/ai/internal"
 import { Effect, Layer, Schedule, Stream } from "effect"
+import { FetchHttpClient } from "effect/http"
 import { Integration } from "@opencode/core/integration"
 import { Model } from "@opencode/core/model"
 import { ModelResolver } from "@opencode/core/model-resolver"
@@ -126,7 +126,7 @@ it.live("discovers the active key's chat, routing, image and embedding models th
       if (!resolved) return yield* Effect.fail(new Error("OmniRoute routing combo did not resolve"))
       yield* ai.stream(ai.request({ model: resolved.model, prompt: "Hello" })).pipe(
         Stream.runDrain,
-        Effect.provide(AI.layer.pipe(Layer.provide(RequestExecutor.layer))),
+        Effect.provide(AI.layer.pipe(Layer.provide(FetchHttpClient.layer))),
       )
       expect(chat).toEqual([{ key: "Bearer first", body: expect.objectContaining({ model: "auto", stream: true }) }])
 
