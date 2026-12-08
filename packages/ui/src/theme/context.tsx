@@ -293,6 +293,7 @@ export const { use: useTheme, provider: ThemeProvider } = createSimpleContext({
   }) => {
     // An id no theme has yet stays selected until `settle`: a registered theme can arrive after startup.
     const custom = new Map(readPaletteThemes(read(CUSTOM_THEMES_KEY)).map((theme) => [theme.id, theme]))
+
     const initial = createThemeState({
       themeId: read(STORAGE_KEYS.THEME_ID) || props.defaultTheme || DEFAULT_THEME_ID,
       scheme: parseColorScheme(read(STORAGE_KEYS.COLOR_SCHEME) ?? "dark"),
@@ -405,6 +406,7 @@ export const { use: useTheme, provider: ThemeProvider } = createSimpleContext({
             dispatch({ type: "theme.registered", theme })
           })
         }
+
         if (e.key === STORAGE_KEYS.THEME_ID && e.newValue) dispatch({ type: "storage.theme.changed", id: e.newValue })
 
         if (e.key === STORAGE_KEYS.COLOR_SCHEME && e.newValue)
@@ -471,6 +473,7 @@ export const { use: useTheme, provider: ThemeProvider } = createSimpleContext({
        */
       saveTheme: (input: DesktopTheme) => {
         const theme = parsePaletteTheme(input)
+
         if (!theme.id.startsWith("aai-custom-")) throw new Error("Invalid custom theme ID")
         localStorage.setItem(CUSTOM_THEMES_KEY, JSON.stringify([...new Map(custom).set(theme.id, theme).values()]))
         custom.set(theme.id, theme)
@@ -479,14 +482,17 @@ export const { use: useTheme, provider: ThemeProvider } = createSimpleContext({
       },
       removeTheme: (id: string) => {
         const theme = custom.get(id)
+
         if (!theme) return
         localStorage.setItem(CUSTOM_THEMES_KEY, JSON.stringify([...custom.values()].filter((value) => value.id !== id)))
         custom.delete(id)
+
         if (state().committed.themeId === id) dispatch({ type: "theme.selected", id: DEFAULT_THEME_ID })
         dispatch({ type: "theme.unregistered", theme })
       },
       removePreviewTheme: () => {
         const theme = state().themes["aai-editor-preview"]
+
         if (theme) dispatch({ type: "theme.unregistered", theme })
       },
       settle: () => dispatch({ type: "settled" }),

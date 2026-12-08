@@ -248,6 +248,7 @@ function createStartupDriver(input: {
         async (error) => {
           const cause = localServerStartupError(error)
           const failure = await input.api.connectFailure().catch(() => null)
+
           if (failure) Object.defineProperty(cause, "localServerFailure", { value: failure })
           dispatch({ type: "startup.failed", error: cause })
         },
