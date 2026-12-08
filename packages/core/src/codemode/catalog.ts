@@ -54,26 +54,20 @@ const CHARACTERS_PER_TOKEN = 4
 // Unpinned tools are found with `search` unless a caller passes a budget for inline listings.
 const INLINE_BUDGET = 0
 
+const compareText = (left: string, right: string) => (left < right ? -1 : left > right ? 1 : 0)
+
 // Keep full inventory metadata, then budget visible namespaces and select listings round-robin until the
 // inline budget is exhausted. The selection depends only on the tools, and only selected signatures are rendered.
 export function summarize(inventory: Inventory, options: Options = {}): Summary {
   const budget = options.budget ?? INLINE_BUDGET
   const flattened = flatten(inventory.tools)
   const namespaces = [...Map.groupBy(flattened.tools, (tool) => tool.path.split(".", 1)[0] ?? tool.path)]
-    .sort(([left], [right]) => {
-      if (left < right) return -1
-      if (left > right) return 1
-      return 0
-    })
+    .sort(([left], [right]) => compareText(left, right))
     .map(([name, namespaceEntries]) => {
       const source = flattened.namespaces.get(name)?.description?.split("\n", 1)[0]?.trim()
       const description =
         source && source.length > NAMESPACE_DESCRIPTION_LIMIT ? source.slice(0, NAMESPACE_DESCRIPTION_LIMIT - 3) + "..." : source
-      const sorted = namespaceEntries.toSorted((left, right) => {
-        if (left.path < right.path) return -1
-        if (left.path > right.path) return 1
-        return 0
-      })
+      const sorted = namespaceEntries.toSorted((left, right) => compareText(left.path, right.path))
       return {
         name,
         ...(description === undefined ? {} : { description }),
@@ -172,7 +166,12 @@ export function flatten(entries: ReadonlyArray<Tool | Namespace>, path: Readonly
   return { tools, namespaces }
 }
 
-export function namespaceLine(namespace: NamespaceSummary, shown = namespace.entries.length) {
+export function namespaceLine(
+  namespace: Pick<NamespaceSummary, "name" | "description" | "tools"> & {
+    readonly entries?: NamespaceSummary["entries"]
+  },
+) {
+  const shown = namespace.entries?.length ?? 0
   const count = namespace.tools.length === 1 ? "1 tool" : `${namespace.tools.length} tools`
   const label =
     shown === namespace.tools.length ? count : shown === 0 ? `${count}, none shown` : `${count}, ${shown} shown`

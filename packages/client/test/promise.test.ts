@@ -83,6 +83,8 @@ test("exposes every standard HTTP API group", () => {
     "export",
     "skill",
     "wait",
+    "contextUsage",
+    "contextRaw",
     "instructions",
     "log",
   ])
@@ -97,6 +99,7 @@ test("exposes every standard HTTP API group", () => {
     "remove",
     "connect",
     "disconnect",
+    "app",
     "client",
   ])
   expect(Object.keys(client.experimental.integration.wellknown)).toEqual(["add"])
