@@ -16967,7 +16967,7 @@
                           "$ref": "#/components/schemas/Space.Name"
                         },
                         "cursor": {
-                          "$ref": "#/components/schemas/Space.Cursor_3"
+                          "$ref": "#/components/schemas/Space.Cursor_1"
                         }
                       },
                       "required": ["space", "cursor"],
@@ -22693,7 +22693,7 @@
           "$ref": "#/components/schemas/Form.Field"
         }
       },
-      "Form.Fields_2": {
+      "Form.Fields_1": {
         "type": "array",
         "prefixItems": [
           {
@@ -22747,7 +22747,7 @@
             "$ref": "#/components/schemas/Form.Metadata"
           },
           "fields": {
-            "$ref": "#/components/schemas/Form.Fields_2"
+            "$ref": "#/components/schemas/Form.Fields_1"
           }
         },
         "required": ["id", "sessionID", "title", "fields"],
@@ -30900,9 +30900,6 @@
       "Space.Cursor_2": {
         "type": "string",
         "description": "Covers every change up to this page; save it to subscribe or sync from."
-      },
-      "Space.Cursor_3": {
-        "type": "string"
       },
       "Space.Delta": {
         "type": "object",
