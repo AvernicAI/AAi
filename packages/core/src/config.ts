@@ -619,6 +619,9 @@ function applyPatch(text: string, patch: Patch) {
     ...Object.entries(patch.providers ?? {}).map(([name, value]) => ({ path: ["providers", name], value })),
     ...(patch.shell !== undefined ? [{ path: ["shell"], value: patch.shell }] : []),
     ...(patch.compaction !== undefined ? [{ path: ["compaction"], value: patch.compaction }] : []),
+    ...(patch.experimental?.mcp_apps !== undefined
+      ? [{ path: ["experimental", "mcp_apps"], value: patch.experimental.mcp_apps }]
+      : []),
   ]
   const updated = entries.reduce((current, entry) => editConfigJson(current, entry.path, entry.value ?? undefined), text)
   if (patch.agents?.title?.model === undefined) return updated

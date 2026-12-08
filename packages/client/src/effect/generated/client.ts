@@ -2458,6 +2458,7 @@ const EndpointExperimentalConfigUpdate = (raw: RawClient["server.config"]) => (i
         shell: input?.["shell"],
         compaction: input?.["compaction"],
         agents: input?.["agents"],
+        experimental: input?.["experimental"],
       },
     }).pipe(Effect.mapError(mapClientError)),
   )

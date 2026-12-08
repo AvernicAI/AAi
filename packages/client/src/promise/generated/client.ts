@@ -2371,6 +2371,7 @@ export function make(options: ClientOptions) {
                 shell: input?.["shell"],
                 compaction: input?.["compaction"],
                 agents: input?.["agents"],
+                experimental: input?.["experimental"],
               },
               successStatus: 204,
               declaredStatuses: [400, 401, 404],
