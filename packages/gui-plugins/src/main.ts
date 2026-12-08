@@ -29,9 +29,11 @@ import googleAIStudio from "./google-ai-studio"
 import ace from "./ace-ai"
 import chatBox from "./chat-box"
 import jarvis from "./jarvis"
+import benchmarks from "./benchmarks"
 
 /** Built-in plugins with their main entries, by id. Lists every built-in so their ids stay reserved. */
 export const builtins = compose({
+  benchmarks: { ...benchmarks, mainEntry: () => import("./benchmarks/main") },
   jarvis: { ...jarvis, mainEntry: () => import("./jarvis/main") },
   merlin: { ...merlin, mainEntry: () => import("./merlin/main") },
   orlon: { ...orlon, mainEntry: () => import("./orlon/main") },
