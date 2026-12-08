@@ -20,9 +20,12 @@ import { CorsConfig, isAllowedRequestOrigin } from "../cors"
 import { authorizedRequest } from "../middleware/authorization"
 import { locationErrors, requestRef, response } from "../location"
 import { holdLocation, type Outbound, runPtySocket } from "./pty-socket"
+import { missingSession } from "./session-error"
 
 const notFound = <A, R>(effect: Effect.Effect<A, Mcp.NotFoundError, R>) =>
   effect.pipe(Effect.mapError((error) => new McpServerNotFoundError({ server: error.server, message: error.message })))
+
+const refused = (error: McpTool.AppRefusedError) => new ForbiddenError({ message: error.message })
 
 const decodeRequest = Schema.decodeUnknownOption(
   Schema.Struct({
@@ -196,6 +199,45 @@ export const McpHandler = HttpApiBuilder.group(Api, "server.mcp", (handlers) =>
         Effect.fnUntraced(function* () {
           const service = yield* Mcp.Service
           return yield* response(service.resourceCatalog())
+        }),
+      )
+      .handle(
+        "mcp.app.resource",
+        Effect.fnUntraced(function* (ctx) {
+          const service = yield* McpTool.Service
+          return yield* response(
+            service
+              .appResource({ sessionID: ctx.payload.sessionID, server: ctx.params.server, uri: ctx.payload.uri })
+              .pipe(
+                Effect.catchTags({
+                  "McpTool.AppRefusedError": (error) => Effect.fail(refused(error)),
+                  "Session.NotFoundError": (error) => Effect.fail(missingSession(error)),
+                  "MCP.NotFoundError": (error) =>
+                    Effect.fail(new McpServerNotFoundError({ server: error.server, message: error.message })),
+                }),
+              ),
+          )
+        }),
+      )
+      .handle(
+        "mcp.app.call",
+        Effect.fnUntraced(function* (ctx) {
+          const service = yield* McpTool.Service
+          return yield* response(
+            service
+              .appCall({
+                sessionID: ctx.payload.sessionID,
+                server: ctx.params.server,
+                name: ctx.payload.name,
+                args: ctx.payload.arguments ?? {},
+              })
+              .pipe(
+                Effect.catchTags({
+                  "McpTool.AppRefusedError": (error) => Effect.fail(refused(error)),
+                  "Session.NotFoundError": (error) => Effect.fail(missingSession(error)),
+                }),
+              ),
+          )
         }),
       )
       .handle(
