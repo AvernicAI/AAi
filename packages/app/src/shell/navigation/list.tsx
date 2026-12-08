@@ -492,16 +492,19 @@ function SectionView(props: {
       <Show when={props.section.rows.length > 0}>
         <div data-titlebar-tab-list data-orientation="vertical" class="flex w-full min-w-0 flex-col">
           <For each={props.section.rows.map((row) => row.key)}>
-            {(key) => (
-              <Switch>
-                <Match when={sessionRow(props.rows.get(key))}>
-                  {(row) => <NavigationSessionRow ctx={props.ctx} row={row()} section={props.section} />}
-                </Match>
-                <Match when={draftRow(props.rows.get(key))}>
-                  {(row) => <NavigationDraftRow ctx={props.ctx} row={row()} />}
-                </Match>
-              </Switch>
-            )}
+            {(key) => {
+              // A removed key can render once more before For disposes it, so keep its last row until then.
+              const row = createMemo<Row | undefined>((last) => props.rows.get(key) ?? last)
+
+              return (
+                <Switch>
+                  <Match when={sessionRow(row())}>
+                    {(item) => <NavigationSessionRow ctx={props.ctx} row={item()} section={props.section} />}
+                  </Match>
+                  <Match when={draftRow(row())}>{(item) => <NavigationDraftRow ctx={props.ctx} row={item()} />}</Match>
+                </Switch>
+              )
+            }}
           </For>
         </div>
       </Show>
