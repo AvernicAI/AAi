@@ -38,6 +38,7 @@ const every = (
   todo: { enabled: true, source: "default" },
   codemode_repl: { enabled: false, source: "default" },
   env_secrets: { enabled: false, source: "default" },
+  model_speeds: { enabled: false, source: "default" },
   opencode_api: local,
 })
 
@@ -59,7 +60,7 @@ describe("Flag.resolve", () => {
     expect(Flag.resolve({ entries: [document({ todo: false })], channel: "dev" }).todo).toEqual({ enabled: false, source: "config" })
   })
 
-  test.each(["codemode_repl", "env_secrets"] as const)("%s requires explicit opt-in", (key) => {
+  test.each(["codemode_repl", "env_secrets", "model_speeds"] as const)("%s requires explicit opt-in", (key) => {
     expect(Flag.resolve({ entries: [], channel: "dev", overrides: "all" })[key]).toEqual({
       enabled: false,
       source: "default",
