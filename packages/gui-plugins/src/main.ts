@@ -30,6 +30,7 @@ import ace from "./ace-ai"
 import chatBox from "./chat-box"
 import jarvis from "./jarvis"
 import benchmarks from "./benchmarks"
+import mcpApp from "./mcp-app"
 
 /** Built-in plugins with their main entries, by id. Lists every built-in so their ids stay reserved. */
 export const builtins = compose({
@@ -64,4 +65,5 @@ export const builtins = compose({
   "microsoft-office": microsoftOffice,
   sources,
   goal,
+  "mcp-app": mcpApp,
 })

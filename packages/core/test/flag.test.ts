@@ -30,11 +30,14 @@ const document = (experimental?: ConstructorParameters<typeof ConfigExperimental
     info: new Info(experimental === undefined ? {} : { experimental: new ConfigExperimental.Info(experimental) }),
   })
 
-// The AAi checklist defaults on, and the Code Mode REPL requires explicit opt-in.
-const every = (state: Flag.State, local: Flag.State = { enabled: false, source: "default" }): Record<Flag.Key, Flag.State> => ({
+const every = (
+  state: Flag.State,
+  local: Flag.State = { enabled: false, source: "default" },
+): Record<Flag.Key, Flag.State> => ({
   ...Record.map(ConfigFlag.registry, () => state),
   todo: { enabled: true, source: "default" },
   codemode_repl: { enabled: false, source: "default" },
+  env_secrets: { enabled: false, source: "default" },
   opencode_api: local,
 })
 
@@ -56,16 +59,16 @@ describe("Flag.resolve", () => {
     expect(Flag.resolve({ entries: [document({ todo: false })], channel: "dev" }).todo).toEqual({ enabled: false, source: "config" })
   })
 
-  test("the Code Mode REPL requires an explicit opt-in", () => {
-    expect(Flag.resolve({ entries: [], channel: "dev", overrides: "all" }).codemode_repl).toEqual({
+  test.each(["codemode_repl", "env_secrets"] as const)("%s requires explicit opt-in", (key) => {
+    expect(Flag.resolve({ entries: [], channel: "dev", overrides: "all" })[key]).toEqual({
       enabled: false,
       source: "default",
     })
-    expect(Flag.resolve({ entries: [], channel: "latest", overrides: "codemode_repl" }).codemode_repl).toEqual({
+    expect(Flag.resolve({ entries: [], channel: "latest", overrides: key })[key]).toEqual({
       enabled: true,
       source: "env",
     })
-    expect(Flag.resolve({ entries: [document({ codemode_repl: true })], channel: "latest" }).codemode_repl).toEqual({
+    expect(Flag.resolve({ entries: [document({ [key]: true })], channel: "latest" })[key]).toEqual({
       enabled: true,
       source: "config",
     })

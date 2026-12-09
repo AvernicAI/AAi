@@ -62,6 +62,10 @@ export class RemoteConfig extends Schema.Class<RemoteConfig>("Mcp.RemoteConfig")
     description: "Tool allowlist. Omit to allow all tools, or set an empty list to allow none.",
   }),
   oauth: Schema.Union([OAuthConfig, Schema.Literal(false)]).pipe(optional),
+  identity: Schema.String.pipe(optional).annotate({
+    description:
+      "ID of an entry in `identities` whose token is sent as `Authorization: Bearer <token>`, instead of the server's own OAuth. Requires the identities flag.",
+  }),
   disabled: Schema.Boolean.pipe(optional),
   codemode: Schema.Boolean.pipe(optional).annotate({
     description: "Expose this server's tools through Code Mode. Defaults to true.",

@@ -14,6 +14,7 @@ describe("settings route", () => {
     const models: SettingsView = { type: "root", tab: "models", server: "wsl:Debian" }
     const developer: SettingsView = { type: "root", tab: "developer", server: "wsl:Debian" }
     expect(parse(developer)).toMatchObject(developer)
+    const roles: SettingsView = { type: "root", tab: "roles", server: "wsl:Debian" }
     // Preferences with a selected server names its tab, which a link to the old server page lacks.
     const preferences: SettingsView = { type: "root", tab: "general", server: "wsl:Debian" }
 
@@ -27,6 +28,7 @@ describe("settings route", () => {
 
     expect(parse(root)).toEqual({ ...root, server: undefined, subtab: undefined })
     expect(parse(models)).toEqual({ ...models, subtab: undefined })
+    expect(parse(roles)).toEqual({ ...roles, subtab: undefined })
     expect(settingsViewUrl(preferences)).toBe("/settings?server=wsl%3ADebian&tab=general")
     expect(parse(preferences)).toEqual({ ...preferences, subtab: undefined })
     expect(parse(project)).toEqual(project)

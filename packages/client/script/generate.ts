@@ -16,6 +16,7 @@ import { Command } from "@opencode/schema/command"
 import { Config } from "@opencode/schema/config"
 import { ConfigProvider } from "@opencode/schema/config/provider"
 import { Credential } from "@opencode/schema/credential"
+import { EnvSecret } from "@opencode/schema/env-secret"
 import { Event } from "@opencode/schema/event"
 import { EventLog } from "@opencode/schema/event-log"
 import { FileDiff } from "@opencode/schema/file-diff"
@@ -79,6 +80,7 @@ const effectTypeReferences = [
   ...namespaceTypes("Config", "@opencode/schema/config", Config),
   ...namespaceTypes("ConfigProvider", "@opencode/schema/config/provider", ConfigProvider),
   ...namespaceTypes("Credential", "@opencode/schema/credential", Credential),
+  ...namespaceTypes("EnvSecret", "@opencode/schema/env-secret", EnvSecret),
   ...namespaceTypes("Event", "@opencode/schema/event", Event),
   ...namespaceTypes("EventLog", "@opencode/schema/event-log", EventLog),
   ...namespaceTypes("FileDiff", "@opencode/schema/file-diff", FileDiff),

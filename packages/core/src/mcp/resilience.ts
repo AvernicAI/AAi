@@ -76,8 +76,9 @@ export const savedKey = (input: {
             oauth: null,
             disabled: null,
             pool: null,
+            // Servers that use an identity save no listing, so the key leaves it out.
           } satisfies Record<
-            Exclude<keyof Mcp.RemoteConfig, "tools"> | "workspaceID" | "credential",
+            Exclude<keyof Mcp.RemoteConfig, "tools" | "identity"> | "workspaceID" | "credential",
             Schema.Json
           >)
         : ({

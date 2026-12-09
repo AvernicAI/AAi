@@ -124,7 +124,8 @@ export const key = (input: RemoteKey | LocalKey) => {
       codemode: input.config.codemode !== false,
       // Tool selection is enforced by each Location, not by the shared connection.
       tools: null,
-    } satisfies Record<keyof Mcp.RemoteConfig | "credential", Schema.Json>)
+      // Servers that use an identity are never pooled, so the key leaves it out and stays as it was.
+    } satisfies Record<Exclude<keyof Mcp.RemoteConfig, "identity"> | "credential", Schema.Json>)
   }
   // Only Locations on this host share local servers, so the execution plane is always the host.
   return canonicalJson({
