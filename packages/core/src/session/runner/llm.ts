@@ -316,6 +316,7 @@ const layer = Layer.effect(
           tools: loaded.tools,
           initial: loaded.initial,
           messages: loaded.messages,
+          attachmentPaths: loaded.attachmentPaths,
         })
         const prompt = loaded.messages.findLast((message) => message.type === "user" || message.type === "assistant")
         if (process.env.OPENCODE_EXPERIMENTAL_CAPABILITY_DISCOVERY === "1" && prompt?.type === "user") {
@@ -353,6 +354,7 @@ const layer = Layer.effect(
             Effect.map((prepared) => ({
               request: prepared.request,
               options: prepared.options,
+              context: prepared.context,
               retry: prepared.retry,
               executeTool: prepared.executeTool,
             })),

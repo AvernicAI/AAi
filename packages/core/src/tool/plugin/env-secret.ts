@@ -145,7 +145,7 @@ export const Plugin = {
                           {
                             key: "status",
                             title: "Status",
-                            description: `Choose Done once ${input.name} is added in OpenCode Secrets.`,
+                            description: `Choose Done once ${input.name} is added in AAi Secrets.`,
                             type: "string",
                             required: true,
                             custom: false,
@@ -192,7 +192,7 @@ export const Plugin = {
                     )
                     if (!saved) {
                       return yield* new ToolFailure({
-                        message: `${input.name} is still not set. The user has to add it in OpenCode Secrets (the desktop app's Settings › Secrets, or /secret ${input.name} in its composer) before shell commands can use it.`,
+                        message: `${input.name} is still not set. The user has to add it in AAi Secrets (the desktop app's Settings › Secrets, or /secret ${input.name} in its composer) before shell commands can use it.`,
                       })
                     }
 
@@ -214,7 +214,7 @@ export const Plugin = {
 function fallbackMessage(name: EnvSecret.Name, reason: string | undefined) {
   return [
     ...(reason ? [reason] : []),
-    `Add ${name} in OpenCode Secrets: in the desktop app, open Settings › Secrets or type /secret ${name} in the composer. Don't paste the value here.`,
+    `Add ${name} in AAi Secrets: in the desktop app, open Settings › Secrets or type /secret ${name} in the composer. Don't paste the value here.`,
   ].join("\n\n")
 }
 
