@@ -128,6 +128,7 @@ export default {
   "menu.go": "Go",
   "menu.run": "Run",
   "menu.ai": "AI",
+  connectClaude: "Connect Claude",
   quickOpen: "Quick open files",
   commandPalette: "Workspace commands",
   commandHint: "Search commands…",

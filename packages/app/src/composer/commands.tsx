@@ -50,10 +50,12 @@ export const useComposerCommands = (input: { model?: ModelSelection } = {}) => {
   const serverCommand = withCategory(language.t("command.category.server"))
 
   // Mirrors the TUI's `/connect`, which the Console's setup steps tell people to run.
-  const connectProvider = async () => {
+  const connectProvider = async (provider?: string) => {
     const { DialogConnectProvider } = await import("@/providers/connect/dialog")
     // Like the TUI, the model chosen after connecting applies to this composer.
-    void dialog.show(() => <DialogConnectProvider directory={workspace().directory} selection={model} />)
+    void dialog.show(() => (
+      <DialogConnectProvider directory={workspace().directory} selection={model} initialProvider={provider} />
+    ))
   }
 
   const openSecretBar = (_source?: string, rawInput?: string) => {
@@ -204,7 +206,14 @@ export const useComposerCommands = (input: { model?: ModelSelection } = {}) => {
       title: language.t("command.provider.connect"),
       description: language.t("command.provider.connect.description"),
       slash: "connect",
-      onSelect: connectProvider,
+      onSelect: () => connectProvider(),
+    }),
+    providerCommand({
+      id: "provider.claude",
+      title: language.t("command.provider.claude"),
+      description: language.t("command.provider.claude.description"),
+      slash: "claude",
+      onSelect: () => connectProvider("claude-agent"),
     }),
     providerCommand({
       id: "secret.set",

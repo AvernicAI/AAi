@@ -44,8 +44,8 @@ import { writeClipboard } from "@opencode/session-ui/copy"
 import { showToast } from "@/shell/notifications/toast"
 import "@/shell/search-list.css"
 
-export function useProviderConnectController() {
-  const [store, setStore] = createStore<{ selected?: string }>({})
+export function useProviderConnectController(initialProvider?: string) {
+  const [store, setStore] = createStore<{ selected?: string }>({ selected: initialProvider })
   const reset = () => setStore("selected", undefined)
 
   return {
@@ -65,6 +65,7 @@ export const DialogConnectProvider: Component<{
   /** Connects at the server's default Location instead of the current route's directory. */
   defaultLocation?: boolean
   controller?: ReturnType<typeof useProviderConnectController>
+  initialProvider?: string
   /** Opened for one provider from another flow, with no way back to the provider list. */
   standalone?: boolean
   /** Opens the selected provider at its accounts when it has any, as picking it from the provider list does. */
@@ -73,7 +74,7 @@ export const DialogConnectProvider: Component<{
   onDone?: () => void
   onConnected?: (provider: string) => void
 }> = (props) => {
-  const fallback = useProviderConnectController()
+  const fallback = useProviderConnectController(props.initialProvider)
   const external = props.controller ?? fallback
   const language = useLanguage()
   const dialog = useDialog()
@@ -1429,6 +1430,9 @@ function ProviderSteps(props: { provider: string; controller: ProviderDialogCont
       <div data-component="claude-agent-setup" class={STEP_CLASS}>
         <p>{language.t("provider.connect.claudeAgent.description")}</p>
         <ClaudeLogin />
+        <Button type="button" variant="ghost" onClick={() => platform.openExternal("https://claude.ai/chat")}>
+          {language.t("provider.connect.claudeAgent.webChat")}
+        </Button>
         <Show when={problem()}>{(message) => <ErrorLine>{message()}</ErrorLine>}</Show>
         <TextInput
           class="!w-full"
