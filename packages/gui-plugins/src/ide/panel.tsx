@@ -481,6 +481,14 @@ function IdeWorkspace(props: { model: IdeModel; session: MountedSession; screen:
       run: openTerminal,
     },
     { id: "attach", menu: "ai", title: ctx.t(preview() ? "attachFile" : "attach"), disabled: !active(), run: attach },
+    {
+      id: "claude",
+      menu: "ai",
+      title: ctx.t("connectClaude"),
+      run: () => {
+        if (!ctx.commands.run("provider.claude")) ctx.system.openExternal("https://claude.ai/chat")
+      },
+    },
   ]
 
   onMount(() => {

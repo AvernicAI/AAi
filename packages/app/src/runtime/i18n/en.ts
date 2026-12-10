@@ -130,6 +130,8 @@ export const dict = {
   "command.project.copyID": "Copy Project ID",
   "command.provider.connect": "Connect an integration",
   "command.provider.connect.description": "Sign in to AAi or connect another model provider",
+  "command.provider.claude": "Connect Claude",
+  "command.provider.claude.description": "Sign in through Claude Code or open Claude on the web",
   "command.settings.open": "Open settings",
   "command.settings.openWindow": "Open settings in new window",
   "command.config.reload": "Reload configuration",
@@ -344,7 +346,8 @@ export const dict = {
   "provider.connect.remote.description":
     "Your AAi credentials will be stored on this server. Models will be available through this server.",
   "provider.connect.claudeAgent.description":
-    "Use your Claude plan or another Claude Code login. Install Claude Code and sign in first.",
+    "To use an eligible Claude plan in AAi chat, install Claude Code and sign in with your Claude account. Use Claude on the web for Claude.ai chats.",
+  "provider.connect.claudeAgent.webChat": "Open Claude in your browser",
   "provider.connect.claudeAgent.install": "Install Claude Code",
   "provider.connect.claudeAgent.signIn.command": "Sign-in command",
   "provider.connect.claudeAgent.signIn.open": "Open Claude Code sign-in",
