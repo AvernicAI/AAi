@@ -30,11 +30,16 @@ const document = (experimental?: ConstructorParameters<typeof ConfigExperimental
     info: new Info(experimental === undefined ? {} : { experimental: new ConfigExperimental.Info(experimental) }),
   })
 
-// AAi defaults its task checklist on, and wildcard overrides leave that default intact.
-const every = (state: Flag.State, local: Flag.State = { enabled: false, source: "default" }): Record<Flag.Key, Flag.State> => ({
+// AAi defaults its task checklist on. The opt-in flags stay off by default.
+const every = (
+  state: Flag.State,
+  local: Flag.State = { enabled: false, source: "default" },
+): Record<Flag.Key, Flag.State> => ({
   ...Record.map(ConfigFlag.registry, () => state),
   todo: { enabled: true, source: "default" },
   codemode_repl: { enabled: false, source: "default" },
+  env_secrets: { enabled: false, source: "default" },
+  model_speeds: { enabled: false, source: "default" },
   opencode_api: local,
 })
 
@@ -56,20 +61,23 @@ describe("Flag.resolve", () => {
     expect(Flag.resolve({ entries: [document({ todo: false })], channel: "dev" }).todo).toEqual({ enabled: false, source: "config" })
   })
 
-  test.each(["codemode_repl"] as const)("%s is opt-in only: on only when named in OPENCODE_FLAGS or experimental.%s", (key) => {
-    expect(Flag.resolve({ entries: [], channel: "dev", overrides: "all" })[key]).toEqual({
-      enabled: false,
-      source: "default",
-    })
-    expect(Flag.resolve({ entries: [], channel: "latest", overrides: key })[key]).toEqual({
-      enabled: true,
-      source: "env",
-    })
-    expect(Flag.resolve({ entries: [document({ [key]: true })], channel: "latest" })[key]).toEqual({
-      enabled: true,
-      source: "config",
-    })
-  })
+  test.each(["codemode_repl", "env_secrets", "model_speeds"] as const)(
+    "%s is opt-in only: on only when named in OPENCODE_FLAGS or experimental.%s",
+    (key) => {
+      expect(Flag.resolve({ entries: [], channel: "dev", overrides: "all" })[key]).toEqual({
+        enabled: false,
+        source: "default",
+      })
+      expect(Flag.resolve({ entries: [], channel: "latest", overrides: key })[key]).toEqual({
+        enabled: true,
+        source: "env",
+      })
+      expect(Flag.resolve({ entries: [document({ [key]: true })], channel: "latest" })[key]).toEqual({
+        enabled: true,
+        source: "config",
+      })
+    },
+  )
 
   test("opencode_api defaults to on in local and dev builds and stays unavailable in releases", () => {
     const resolve = (channel: string, overrides?: string, experimental?: { opencode_api?: boolean }) =>

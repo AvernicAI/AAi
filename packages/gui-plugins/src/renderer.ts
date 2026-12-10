@@ -28,6 +28,7 @@ import microsoftOfficeRenderer from "./microsoft-office/renderer"
 import sources from "./sources"
 import sourcesRenderer from "./sources/renderer"
 import goal from "./goal"
+import mcpApp from "./mcp-app"
 import goalRenderer from "./goal/renderer"
 import ide from "./ide"
 import ideRenderer from "./ide/renderer"
@@ -61,6 +62,7 @@ import jarvis from "./jarvis"
 import jarvisRenderer from "./jarvis/renderer"
 import benchmarks from "./benchmarks"
 import benchmarksRenderer from "./benchmarks/renderer"
+import mcpAppRenderer from "./mcp-app/renderer"
 
 // The window renders once every built-in is active, so the small renderer entries load with the app, like the
 // features they replaced. Heavy UI stays behind `lazy()` inside them.
@@ -103,4 +105,5 @@ export const builtins = compose({
   },
   sources: { ...sources, windowEntry: eager(sourcesRenderer) },
   goal: { ...goal, windowEntry: eager(goalRenderer) },
+  "mcp-app": { ...mcpApp, windowEntry: eager(mcpAppRenderer) },
 })

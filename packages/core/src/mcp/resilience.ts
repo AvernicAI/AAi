@@ -76,10 +76,8 @@ export const savedKey = (input: {
             oauth: null,
             disabled: null,
             pool: null,
-          } satisfies Record<
-            Exclude<keyof Mcp.RemoteConfig, "tools"> | "workspaceID" | "credential",
-            Schema.Json
-          >)
+            // Tool selection and identity do not affect cached listings.
+          } satisfies Record<Exclude<keyof Mcp.RemoteConfig, "identity" | "tools"> | "workspaceID" | "credential", Schema.Json>)
         : ({
             workspaceID: input.workspaceID ?? null,
             type: input.config.type,
