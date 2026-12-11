@@ -81,6 +81,10 @@
 "experimental.integration.wellknown.add":{"method":"POST","path":"/api/experimental/integration/wellknown","fields":[["location","query",true,"{ directory: string? }?"],["url","payload",false,null]],"body":"object","reply":"empty"},
 "mcp.list":{"method":"GET","path":"/api/mcp","fields":[["location","query",true,"{ directory: string? }?"]],"body":null,"reply":"json"},
 "mcp.resource.catalog":{"method":"GET","path":"/api/mcp/resource","fields":[["location","query",true,"{ directory: string? }?"]],"body":null,"reply":"json"},
+"experimental.mcp.toolCatalog":{"method":"GET","path":"/api/experimental/mcp/:server/tools","fields":[["server","params",false,"string"],["location","query",true,"{ directory: string? }?"]],"body":null,"reply":"json"},
+"experimental.mcp.host":{"method":"POST","path":"/api/experimental/mcp/host/rpc","fields":[["location","query",true,"{ directory: string? }?"],["payload","payload",false,null]],"body":"json","reply":"json"},
+"experimental.mcp.hostStream":{"method":"GET","path":"/api/experimental/mcp/host/rpc","fields":[["location","query",true,"{ directory: string? }?"]],"body":null,"reply":"empty"},
+"experimental.mcp.hostSession":{"method":"DELETE","path":"/api/experimental/mcp/host/rpc","fields":[["location","query",true,"{ directory: string? }?"]],"body":null,"reply":"empty"},
 "experimental.mcp.add":{"method":"PUT","path":"/api/experimental/mcp/:server","fields":[["server","params",false,"string"],["location","query",true,"{ directory: string? }?"],["config","payload",false,null]],"body":"object","reply":"empty"},
 "experimental.mcp.remove":{"method":"DELETE","path":"/api/experimental/mcp/:server","fields":[["server","params",false,"string"],["location","query",true,"{ directory: string? }?"]],"body":null,"reply":"empty"},
 "experimental.mcp.connect":{"method":"POST","path":"/api/experimental/mcp/:server/connect","fields":[["server","params",false,"string"],["location","query",true,"{ directory: string? }?"]],"body":null,"reply":"empty"},
@@ -205,5 +209,5 @@
 "experimental.flag.get":{"method":"GET","path":"/api/experimental/flag","fields":[["location","query",true,"{ directory: string? }?"]],"body":null,"reply":"json"},
 "config.get":{"method":"GET","path":"/api/config","fields":[["location","query",true,"{ directory: string? }?"]],"body":null,"reply":"json"},
 "config.shells":{"method":"GET","path":"/api/config/shell","fields":[],"body":null,"reply":"json"},
-"experimental.config.update":{"method":"PATCH","path":"/api/experimental/config","fields":[["shell","payload",true,null],["agents","payload",true,null],["experimental","payload",true,null]],"body":"object","reply":"empty"}
+"experimental.config.update":{"method":"PATCH","path":"/api/experimental/config","fields":[["mcp","payload",true,null],["providers","payload",true,null],["shell","payload",true,null],["compaction","payload",true,null],["agents","payload",true,null],["experimental","payload",true,null]],"body":"object","reply":"empty"}
 }

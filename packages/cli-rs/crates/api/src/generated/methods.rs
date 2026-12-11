@@ -108,6 +108,10 @@ impl Client {
     endpoint!(" `POST /api/experimental/integration/wellknown` (`wellknown.add`)", experimental_integration_wellknown_add, experimental_integration_wellknown_add_call, empty, (), input: ExperimentalIntegrationWellknownAddInput);
     endpoint!(" `GET /api/mcp` (`list`)", mcp_list, mcp_list_call, json, McpListOutput, input: McpListInput);
     endpoint!(" `GET /api/mcp/resource` (`resource.catalog`)", mcp_resource_catalog, mcp_resource_catalog_call, json, McpResourceCatalogOutput, input: McpResourceCatalogInput);
+    endpoint!(" `GET /api/experimental/mcp/:server/tools` (`toolCatalog`)", experimental_mcp_tool_catalog, experimental_mcp_tool_catalog_call, json, ExperimentalMcpToolCatalogOutput, input: ExperimentalMcpToolCatalogInput);
+    endpoint!(" `POST /api/experimental/mcp/host/rpc` (`host`)", experimental_mcp_host, experimental_mcp_host_call, json, ExperimentalMcpHostOutput, input: ExperimentalMcpHostInput);
+    endpoint!(" `GET /api/experimental/mcp/host/rpc` (`hostStream`)", experimental_mcp_host_stream, experimental_mcp_host_stream_call, empty, (), input: ExperimentalMcpHostStreamInput);
+    endpoint!(" `DELETE /api/experimental/mcp/host/rpc` (`hostSession`)", experimental_mcp_host_session, experimental_mcp_host_session_call, empty, (), input: ExperimentalMcpHostSessionInput);
     endpoint!(" `PUT /api/experimental/mcp/:server` (`add`)", experimental_mcp_add, experimental_mcp_add_call, empty, (), input: ExperimentalMcpAddInput);
     endpoint!(" `DELETE /api/experimental/mcp/:server` (`remove`)", experimental_mcp_remove, experimental_mcp_remove_call, empty, (), input: ExperimentalMcpRemoveInput);
     endpoint!(" `POST /api/experimental/mcp/:server/connect` (`connect`)", experimental_mcp_connect, experimental_mcp_connect_call, empty, (), input: ExperimentalMcpConnectInput);

@@ -1032,6 +1032,48 @@ pub fn mcp_resource_catalog(input: &McpResourceCatalogInput) -> Call<McpResource
     call
 }
 
+/// `GET /api/experimental/mcp/:server/tools` (`toolCatalog`)
+pub fn experimental_mcp_tool_catalog(
+    input: &ExperimentalMcpToolCatalogInput,
+) -> Call<ExperimentalMcpToolCatalogOutput> {
+    let mut call = Call::new("GET", String::new(), Reply::Json, 200, &[400, 401, 404]);
+    call.path = format!("/api/experimental/mcp/{}/tools", call.param(&input.server));
+    if let Some(value) = &input.location {
+        call.query("location", value);
+    }
+    call
+}
+
+/// `POST /api/experimental/mcp/host/rpc` (`host`)
+pub fn experimental_mcp_host(input: &ExperimentalMcpHostInput) -> Call<ExperimentalMcpHostOutput> {
+    let mut call =
+        Call::new("POST", "/api/experimental/mcp/host/rpc".to_owned(), Reply::Json, 200, &[400, 401, 403, 404]);
+    if let Some(value) = &input.location {
+        call.query("location", value);
+    }
+    call.json(&input.payload);
+    call
+}
+
+/// `GET /api/experimental/mcp/host/rpc` (`hostStream`)
+pub fn experimental_mcp_host_stream(input: &ExperimentalMcpHostStreamInput) -> Call<()> {
+    let mut call = Call::new("GET", "/api/experimental/mcp/host/rpc".to_owned(), Reply::Empty, 204, &[400, 401, 404]);
+    if let Some(value) = &input.location {
+        call.query("location", value);
+    }
+    call
+}
+
+/// `DELETE /api/experimental/mcp/host/rpc` (`hostSession`)
+pub fn experimental_mcp_host_session(input: &ExperimentalMcpHostSessionInput) -> Call<()> {
+    let mut call =
+        Call::new("DELETE", "/api/experimental/mcp/host/rpc".to_owned(), Reply::Empty, 204, &[400, 401, 404]);
+    if let Some(value) = &input.location {
+        call.query("location", value);
+    }
+    call
+}
+
 /// `PUT /api/experimental/mcp/:server` (`add`)
 pub fn experimental_mcp_add(input: &ExperimentalMcpAddInput) -> Call<()> {
     let mut call = Call::new("PUT", String::new(), Reply::Empty, 204, &[400, 401, 404]);
@@ -2445,8 +2487,17 @@ pub fn config_shells() -> Call<ConfigShellsOutput> {
 pub fn experimental_config_update(input: &ExperimentalConfigUpdateInput) -> Call<()> {
     let mut call = Call::new("PATCH", "/api/experimental/config".to_owned(), Reply::Empty, 204, &[400, 401, 404]);
     call.object();
+    if let Some(value) = &input.mcp {
+        call.field("mcp", value);
+    }
+    if let Some(value) = &input.providers {
+        call.field("providers", value);
+    }
     if let Some(value) = &input.shell {
         call.field("shell", value);
+    }
+    if let Some(value) = &input.compaction {
+        call.field("compaction", value);
     }
     if let Some(value) = &input.agents {
         call.field("agents", value);
@@ -3000,6 +3051,28 @@ pub fn probe(name: &str, input: &serde_json::Value) -> Option<Result<Call<serde_
                 ),
             )
         }
+        "experimental.mcp.toolCatalog" => Some((|| {
+            Ok(experimental_mcp_tool_catalog(&ExperimentalMcpToolCatalogInput {
+                server: field(input, "server")?,
+                location: field(input, "location")?,
+            })
+            .cast())
+        })()),
+        "experimental.mcp.host" => Some((|| {
+            Ok(experimental_mcp_host(&ExperimentalMcpHostInput {
+                location: field(input, "location")?,
+                payload: field(input, "payload")?,
+            })
+            .cast())
+        })()),
+        "experimental.mcp.hostStream" => Some((|| {
+            Ok(experimental_mcp_host_stream(&ExperimentalMcpHostStreamInput { location: field(input, "location")? })
+                .cast())
+        })()),
+        "experimental.mcp.hostSession" => Some((|| {
+            Ok(experimental_mcp_host_session(&ExperimentalMcpHostSessionInput { location: field(input, "location")? })
+                .cast())
+        })()),
         "experimental.mcp.add" => Some((|| {
             Ok(experimental_mcp_add(&ExperimentalMcpAddInput {
                 server: field(input, "server")?,
@@ -3695,7 +3768,10 @@ pub fn probe(name: &str, input: &serde_json::Value) -> Option<Result<Call<serde_
         "config.shells" => Some((|| Ok(config_shells().cast()))()),
         "experimental.config.update" => Some((|| {
             Ok(experimental_config_update(&ExperimentalConfigUpdateInput {
+                mcp: field(input, "mcp")?,
+                providers: field(input, "providers")?,
                 shell: field(input, "shell")?,
+                compaction: field(input, "compaction")?,
                 agents: field(input, "agents")?,
                 experimental: field(input, "experimental")?,
             })
