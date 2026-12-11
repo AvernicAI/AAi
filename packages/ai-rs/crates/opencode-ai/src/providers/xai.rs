@@ -1,4 +1,4 @@
-//! xAI inference provider (`xai::provider()`).
+//! xAI inference provider ([`Xai`]).
 //!
 //! Serves xAI Responses (`"responses"`, stateless with encrypted reasoning) as default and
 //! OpenAI-compatible Chat Completions (`"chat-completions"`, sending `x-grok-conv-id` for
@@ -18,6 +18,7 @@ pub(crate) const DEFAULT_BASE_URL: &str = "https://api.x.ai/v1";
 pub use crate::protocols::xai_images::XaiImageOptions;
 #[cfg(feature = "video")]
 pub use crate::protocols::xai_video::XaiVideoOptions;
+pub use crate::schema::provider_options::XaiResponsesOptions;
 
 /// Build the xAI provider reading `XAI_API_KEY` lazily on each request.
 static PROVIDER: LazyLock<Provider> = LazyLock::new(|| {
