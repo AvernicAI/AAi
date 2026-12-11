@@ -1194,8 +1194,8 @@ describe("SessionRunnerLLM", () => {
 
   scenario("learns from tool completions only after AI Core is enabled and recalls relevant candidates", function* (s) {
     const registry = yield* Tool.Service
-    const location = yield* Location.Service
-    const cache = AICore.open(Global.Path.state, location.directory)
+    const saved = yield* s.session.get(sessionID)
+    const cache = AICore.open(Global.Path.state, saved.location.directory)
 
     yield* transformTools(
       registry,
