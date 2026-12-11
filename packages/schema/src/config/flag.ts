@@ -8,6 +8,7 @@ export const wildcard = "all"
  * named explicitly in `experimental.<key>` or `OPENCODE_FLAGS`. Read a flag with Core's `Flag.enabled("<key>")`.
  */
 export const registry = {
+  aai_ai_core: "Use local tool outcome counts to break ties in AAi AI Core capability recall.",
   todo: "Enable the AAi task checklist and todowrite tool.",
   media_blob: "Store new session media once in a deduplicated blob table instead of inline in every message row.",
   artifacts: "Enable experimental artifacts backed by pluggable providers.",
@@ -62,7 +63,7 @@ export type Key = keyof typeof registry
 /** Flags the server reports to clients at `GET /api/experimental/flag`, so they can adapt their UI. */
 export const ui: readonly Key[] = ["full_codemode", "mcp_apps", "env_secrets", "sidebar_multi_select"]
 
-export const optInOnly: ReadonlySet<Key> = new Set(["todo", "codemode_repl", "env_secrets", "model_speeds"])
+export const optInOnly: ReadonlySet<Key> = new Set(["aai_ai_core", "todo", "codemode_repl", "env_secrets", "model_speeds"])
 
 /** Flags that stay off outside local and dev builds, whatever `OPENCODE_FLAGS` or config say. */
 export const localOnly: ReadonlySet<Key> = new Set(["opencode_api"])

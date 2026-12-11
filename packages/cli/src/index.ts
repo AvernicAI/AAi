@@ -66,6 +66,7 @@ const Handlers = Runtime.handlers(Commands, {
     switch: () => import("./commands/handlers/auth/switch"),
   },
   login: () => import("./commands/handlers/auth/login"),
+  "ai-core": () => import("./commands/handlers/ai-core"),
   gamedev: () => import("./commands/handlers/gamedev"),
   debug: {
     agents: () => import("./commands/handlers/debug/agents"),

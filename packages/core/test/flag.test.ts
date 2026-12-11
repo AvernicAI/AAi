@@ -35,6 +35,7 @@ const every = (
   local: Flag.State = { enabled: false, source: "default" },
 ): Record<Flag.Key, Flag.State> => ({
   ...Record.map(ConfigFlag.registry, () => state),
+  aai_ai_core: { enabled: false, source: "default" },
   todo: { enabled: true, source: "default" },
   codemode_repl: { enabled: false, source: "default" },
   env_secrets: { enabled: false, source: "default" },
@@ -60,7 +61,7 @@ describe("Flag.resolve", () => {
     expect(Flag.resolve({ entries: [document({ todo: false })], channel: "dev" }).todo).toEqual({ enabled: false, source: "config" })
   })
 
-  test.each(["codemode_repl", "env_secrets", "model_speeds"] as const)("%s requires explicit opt-in", (key) => {
+  test.each(["aai_ai_core", "codemode_repl", "env_secrets", "model_speeds"] as const)("%s requires explicit opt-in", (key) => {
     expect(Flag.resolve({ entries: [], channel: "dev", overrides: "all" })[key]).toEqual({
       enabled: false,
       source: "default",

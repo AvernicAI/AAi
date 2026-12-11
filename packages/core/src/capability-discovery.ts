@@ -45,6 +45,7 @@ export function rank<Item extends { readonly name: string; readonly description?
   query: string,
   inventory: ReadonlyArray<Item>,
   limit = 6,
+  tieBreak?: (item: Item) => number,
 ) {
   const terms = new Set(words(query.slice(0, 16_384)).filter((term) => !filler.has(term)))
   if (terms.size === 0) return []
@@ -53,10 +54,13 @@ export function rank<Item extends { readonly name: string; readonly description?
       const names = new Set(words(item.name))
       const description = new Set(words(item.description ?? ""))
       const score = [...terms].reduce((total, term) => total + (names.has(term) ? 5 : description.has(term) ? 1 : 0), 0)
-      return { item, score }
+      return { item, score, weight: tieBreak?.(item) ?? 0 }
     })
     .filter((match) => match.score > 0)
-    .sort((left, right) => right.score - left.score || left.item.name.localeCompare(right.item.name))
+    .sort(
+      (left, right) =>
+        right.score - left.score || right.weight - left.weight || left.item.name.localeCompare(right.item.name),
+    )
     .slice(0, limit)
     .map((match) => match.item)
 }

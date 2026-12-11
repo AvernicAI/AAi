@@ -3062,6 +3062,7 @@ export type ConfigEntry =
           portable_shell_scanner?: boolean
           codemode_vm?: boolean
           all_flags?: boolean
+          aai_ai_core?: boolean
           todo?: boolean
           media_blob?: boolean
           artifacts?: boolean

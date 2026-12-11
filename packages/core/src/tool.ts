@@ -32,7 +32,9 @@ import { Identifier } from "@opencode/schema/identifier"
 import { isRecord } from "@opencode/util/record"
 import { Context, Effect, Exit, Layer, Option, Ref, Result, Schema, SchemaIssue, Stream, Types } from "effect"
 import { makeLocationNode } from "@opencode/util/effect/app-node"
+import { Global } from "@opencode/util/global"
 import type { Agent } from "./agent.js"
+import { AICore } from "./ai-core.js"
 import { App } from "./app.js"
 import { Bus } from "./bus.js"
 import type { CodeModeAgents } from "./codemode/agents.js"
@@ -46,6 +48,7 @@ import { Database } from "./database/database.js"
 import { CodeModeTool } from "./codemode/tool.js"
 import { Flag } from "./flag.js"
 import { Image } from "./image.js"
+import { Location } from "./location.js"
 import { Mime } from "./mime.js"
 import { Permission } from "./permission.js"
 import { PermissionPolicy } from "./permission/policy.js"
@@ -195,6 +198,9 @@ const layer = Layer.effect(
     const image = yield* Image.Service
     const permission = yield* Permission.Service
     const flags = yield* Flag.Service
+    const global = yield* Global.Service
+    const location = yield* Location.Service
+    const cache = location.workspaceID === undefined ? AICore.open(global.state, location.directory) : undefined
     const bus = yield* Bus.Service
     const snapshots = yield* CodeModeSnapshots.Service
     const handoff = yield* ServerHandoff.Service
@@ -330,6 +336,9 @@ const layer = Layer.effect(
           ? tool
           : { ...tool, execute: (decoded: unknown, call: Tool.Context) => runDurable(phases, decoded, call) }
       const execution = yield* execute(runnable, input, { ...context, tool: calls(reachable, context) }).pipe(toResult)
+      if (cache && !tool.options?.namespace && AICore.tracks(tool.name) && (yield* flags.enabled("aai_ai_core")))
+        yield* cache.record(tool.name, Result.isSuccess(execution))
+
       return yield* complete(tool, name, input, context, execution)
     })
 
@@ -998,6 +1007,8 @@ export const node = makeLocationNode({
   deps: [
     PluginHooks.node,
     Image.node,
+    Global.node,
+    Location.node,
     Permission.node,
     Flag.node,
     Bus.node,
