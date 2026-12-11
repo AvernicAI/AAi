@@ -2,6 +2,7 @@
 
 /// Every feature flag, in registry order.
 pub const FLAGS: &[&str] = &[
+    "aai_ai_core",
     "todo",
     "media_blob",
     "artifacts",
@@ -29,7 +30,9 @@ pub const FLAGS: &[&str] = &[
 
 /// Flags only their own name turns on: `all`, `all_flags` and the build default leave them off.
 pub const OPT_IN_ONLY: &[&str] = &[
+    "aai_ai_core",
     "todo",
+    "codemode_repl",
     "env_secrets",
     "model_speeds",
 ];

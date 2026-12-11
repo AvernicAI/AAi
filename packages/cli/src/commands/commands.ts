@@ -255,6 +255,15 @@ const Root = Spec.make(typeof OPENCODE_CLI_NAME === "string" ? OPENCODE_CLI_NAME
       globalFlags: ServerFlags,
       params: LoginParams,
     }),
+    Spec.make("ai-core", {
+      description: "Show AAi AI Core's local tool outcome counts",
+      params: {
+        directory: Argument.String("directory").pipe(
+          Argument.withDescription("Workspace directory (defaults to the current directory)"),
+          Argument.optional,
+        ),
+      },
+    }),
     Spec.make("gamedev", {
       description: "Install the bundled AAi GameDev Studio kit in a project",
       params: {

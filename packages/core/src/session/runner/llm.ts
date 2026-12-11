@@ -45,6 +45,8 @@ import { PluginHooks } from "../../plugin/hooks.js"
 import { ProviderRouter } from "../../provider-router.js"
 import { MAX_STEPS_PROMPT } from "./max-steps.js"
 import { CapabilityDiscovery } from "../../capability-discovery.js"
+import { AICore } from "../../ai-core.js"
+import { Global } from "@opencode/util/global"
 import { Permission } from "../../permission.js"
 import { Skill } from "../../skill.js"
 
@@ -60,6 +62,7 @@ const layer = Layer.effect(
   Effect.gen(function* () {
     const bus = yield* Bus.Service
     const flags = yield* Flag.Service
+    const global = yield* Global.Service
     const lifecycle = yield* LocationLifecycle.Service
     const store = yield* SessionStore.Service
     const context = yield* SessionContext.Service
@@ -318,12 +321,20 @@ const layer = Layer.effect(
           messages: loaded.messages,
         })
         const prompt = loaded.messages.findLast((message) => message.type === "user" || message.type === "assistant")
-        if (process.env.OPENCODE_EXPERIMENTAL_CAPABILITY_DISCOVERY === "1" && prompt?.type === "user") {
+        const adaptive =
+          prompt?.type === "user" &&
+          loaded.session.location.workspaceID === undefined &&
+          (yield* flags.enabled("aai_ai_core"))
+        if (prompt?.type === "user" && (adaptive || process.env.OPENCODE_EXPERIMENTAL_CAPABILITY_DISCOVERY === "1")) {
           const permissions = Permission.Policy.fromRules(loaded.agent.info.permissions, loaded.session.permissions ?? [])
           const eligible = Skill.available(yield* skills.list(), permissions).filter(
             (skill) => skill.autoinvoke !== false,
           )
-          const matches = CapabilityDiscovery.rank(prompt.text, CapabilityDiscovery.inventory(loaded.tools, eligible))
+          const inventory = CapabilityDiscovery.inventory(loaded.tools, eligible)
+          const history = adaptive ? yield* AICore.open(global.state, loaded.session.location.directory).stats : []
+          const matches = CapabilityDiscovery.rank(prompt.text, inventory, 6, (item) =>
+            item.kind === "skill" ? 0 : AICore.weight(history, item.name),
+          )
           if (matches.length > 0)
             transcript.system.push(
               SystemPart.make(
@@ -566,6 +577,7 @@ export const node = makeLocationNode({
   layer,
   deps: [
     Bus.node,
+    Global.node,
     Environment.node,
     Flag.node,
     LocationLifecycle.node,
