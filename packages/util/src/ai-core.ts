@@ -3,8 +3,8 @@ export * as AICore from "./ai-core.js"
 import { createHash, randomUUID } from "node:crypto"
 import { readFile, rename, rm, writeFile } from "node:fs/promises"
 import path from "node:path"
-import { Flock } from "@opencode/util/flock"
 import { Effect, Option, Schema } from "effect"
+import { Flock } from "./flock.js"
 
 const tools = ["read", "glob", "grep"] as const
 const Tool = Schema.Literals(tools)

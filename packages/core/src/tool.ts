@@ -34,7 +34,7 @@ import { Context, Effect, Exit, Layer, Option, Ref, Result, Schema, SchemaIssue,
 import { makeLocationNode } from "@opencode/util/effect/app-node"
 import { Global } from "@opencode/util/global"
 import type { Agent } from "./agent.js"
-import { AICore } from "./ai-core.js"
+import { AICore } from "@opencode/util/ai-core"
 import { App } from "./app.js"
 import { Bus } from "./bus.js"
 import type { CodeModeAgents } from "./codemode/agents.js"

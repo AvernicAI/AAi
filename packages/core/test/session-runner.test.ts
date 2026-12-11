@@ -31,7 +31,7 @@ import { LayerNode } from "@opencode/util/effect/layer-node"
 import { Bus } from "@opencode/core/bus"
 import { Event } from "@opencode/schema/event"
 import { App } from "@opencode/core/app"
-import { AICore } from "@opencode/core/ai-core"
+import { AICore } from "@opencode/util/ai-core"
 import { Global } from "@opencode/util/global"
 import { Permission } from "@opencode/core/permission"
 import { EventTable } from "@opencode/core/event/sql"
@@ -67,6 +67,7 @@ import { Agent } from "@opencode/core/agent"
 import { Config } from "@opencode/core/config"
 import { Document, Info } from "@opencode/schema/config"
 import { ConfigCompaction } from "@opencode/schema/config/compaction"
+import { ConfigExperimental } from "@opencode/schema/config/experimental"
 import { Tool } from "@opencode/core/tool"
 import type { Info as ToolInfo } from "@opencode/schema/tool"
 import {
@@ -251,6 +252,7 @@ const makeRunnerState = (compaction?: SessionRunnerModel.Resolved["compaction"])
   return {
     currentModel: model,
     compaction,
+    experimental: undefined as ConfigExperimental.Info | undefined,
     modelResolveHook: resolvesModel,
     systemBaseline: "Initial context",
     systemRemoved: false,
@@ -450,17 +452,23 @@ const layer = Layer.unwrap(
       load: () => Effect.succeed(Instructions.empty),
     })
     const mcpInstructions = Layer.mock(McpInstructions.Service, { load: () => Effect.succeed(Instructions.empty) })
-    const config = Config.testLayer([
-      new Document({
-        type: "document",
-        info: new Info({
-          compaction: new ConfigCompaction.Info({
-            buffer: 3_000,
-            keep: new ConfigCompaction.Keep({ tokens: 1_000 }),
+    const config = Layer.mock(Config.Service, {
+      entries: () =>
+        Effect.sync(() => [
+          new Document({
+            type: "document",
+            info: new Info({
+              compaction: new ConfigCompaction.Info({
+                buffer: 3_000,
+                keep: new ConfigCompaction.Keep({ tokens: 1_000 }),
+              }),
+              ...(state.experimental === undefined ? {} : { experimental: state.experimental }),
+            }),
           }),
-        }),
-      }),
-    ])
+        ]),
+      compatibility: () => Effect.succeed({ claude: [], agents: [] }),
+      changes: () => Stream.never,
+    })
     const promptModels = Layer.mock(Model.Service, {
       get: () => Effect.undefined,
       all: () => Effect.succeed([]),

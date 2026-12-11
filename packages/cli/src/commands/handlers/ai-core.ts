@@ -1,5 +1,5 @@
 import path from "node:path"
-import { AICore } from "@opencode/core/ai-core"
+import { AICore } from "@opencode/util/ai-core"
 import { Global } from "@opencode/util/global"
 import { Effect, Option } from "effect"
 import { Commands } from "../commands"
