@@ -119,7 +119,7 @@ type ServerEntry = {
   // Set when a remote server is registered as an OAuth integration; the credential lives in the global store, under
   // the identity's own integration for a server that uses one (see credentialsOf).
   integrationID?: Integration.ID
-  // The identity whose token this server is sent instead of its own OAuth, while the identities flag is on.
+  // The identity whose token this server is sent instead of its own OAuth.
   readonly identity?: string
   // The credential that authenticated this connection (null for anonymous, undefined before first selection).
   credentialID?: string | null
@@ -441,14 +441,12 @@ export const layer = (options?: Options) =>
           ? undefined
           : Schedule.min([Schedule.exponential(options.reopen), Schedule.spaced("30 seconds")]).pipe(Schedule.jittered)
       const environment = yield* Environment.Service
-      const skills = yield* Flag.enabled("mcp_skills")
       const apps = yield* Flag.enabled("mcp_apps")
       const bus = yield* Bus.Service
       const forms = yield* Form.Service
       const integration = yield* Integration.Service
       const credentials = yield* Credential.Service
       const identities = yield* Identity.Service
-      const flags = yield* Flag.Service
       const fetch = yield* FetchHttpClient.Fetch
       const pool = yield* McpPool.Service
       const kv = yield* KV.Service
@@ -738,8 +736,7 @@ export const layer = (options?: Options) =>
           const saved = Option.getOrUndefined(McpResilience.decodeSaved(yield* kv.get(key)))
           if (!saved) continue
           // Saved skills are checked with the SDK's skill schema, so the SDK loads only when there are some to use.
-          if (!skills || saved.skills.length === 0)
-            return { tools: saved.tools, instructions: saved.instructions, skills: [] }
+          if (saved.skills.length === 0) return { tools: saved.tools, instructions: saved.instructions, skills: [] }
           const { McpClient } = yield* Effect.promise(() => import("./client.js"))
           return { tools: saved.tools, instructions: saved.instructions, skills: McpClient.decodeSkills(saved.skills) }
         }
@@ -898,9 +895,9 @@ export const layer = (options?: Options) =>
           }),
       }
 
-      // The identity a server signs in with: the one it names while the identities flag is on.
+      // The identity a server signs in with: the one it names.
       const identityOf = (config: Mcp.ServerConfig | undefined) =>
-        config?.type === "remote" && config.identity && flags.current().identities.enabled ? config.identity : undefined
+        config?.type === "remote" && config.identity ? config.identity : undefined
 
       const makeEntry = (name: ServerName, config: Mcp.ServerConfig, started: number): ServerEntry => {
         const identity = identityOf(config)
@@ -1046,7 +1043,7 @@ export const layer = (options?: Options) =>
                 target: target.success,
                 directory: location.directory,
                 clientInfo: options?.clientInfo,
-                skills,
+                skills: true,
                 apps,
               }),
         }
@@ -1268,12 +1265,10 @@ export const layer = (options?: Options) =>
 
         for (const [name, entry] of entries) {
           const updated = servers.get(name)
-          // Turning the identities flag on or off changes how a server signs in without changing its config.
-          if (isDeepStrictEqual(entry.config, updated) && entry.identity === identityOf(updated)) continue
+          if (isDeepStrictEqual(entry.config, updated)) continue
           if (
             entry.config.type === "remote" &&
             updated?.type === "remote" &&
-            entry.identity === identityOf(updated) &&
             isDeepStrictEqual({ ...entry.config, tools: undefined }, { ...updated, tools: undefined })
           ) {
             entry.config = updated
@@ -1286,13 +1281,6 @@ export const layer = (options?: Options) =>
           if (!entries.has(name)) yield* replaceServer(name, updated).pipe(locks.withLock(name))
         }
       })
-
-      fork(
-        flags.changes().pipe(
-          Stream.filter((changed) => changed.has("identities") && booted),
-          Stream.runForEach(() => reconcileLock.withPermit(reconcile())),
-        ),
-      )
 
       // Bring a server online (or back to needs_auth) when its integration's credential changes, so an
       // OAuth login takes effect without a restart. Only fires for the integrations we registered.
@@ -1455,7 +1443,7 @@ export const layer = (options?: Options) =>
                     tool: input.name,
                     message:
                       error instanceof McpError.ReplyLostError
-                        ? `MCP tool "${input.name}" on ${owner} "${server}" lost its reply before it finished. It may already have run, and OpenCode did not repeat it. Check before calling it again.`
+                        ? `MCP tool "${input.name}" on ${owner} "${server}" lost its reply before it finished. It may already have run, and AlphaAI did not repeat it. Check before calling it again.`
                         : `MCP tool "${input.name}" on ${owner} "${server}" failed: ${error.message}`,
                   }),
             )
@@ -1479,7 +1467,7 @@ export const layer = (options?: Options) =>
                   ? new ToolCallError({
                       server,
                       tool: input.name,
-                      message: `MCP tool "${input.name}" on server "${server}" was interrupted when the connection was replaced. It may already have run, and OpenCode did not repeat it. Check before calling it again.`,
+                      message: `MCP tool "${input.name}" on server "${server}" was interrupted when the connection was replaced. It may already have run, and AlphaAI did not repeat it. Check before calling it again.`,
                     })
                   : error,
               ),
@@ -1559,7 +1547,6 @@ export const layer = (options?: Options) =>
           })
         }),
         skills: Effect.fn("MCP.skills")(function* () {
-          if (!skills) return []
           return Array.from(entries).flatMap(([server, entry]) =>
             (entry.connection.skills ?? McpLifecycle.retained(entry.phase)?.skills ?? []).map(
               (skill): Skill => ({ server, entry: skill }),

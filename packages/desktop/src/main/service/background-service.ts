@@ -16,6 +16,7 @@ import { cleanStages } from "./cli-stages"
 import { keptStages, serviceVersion, shouldRetryEnsure } from "./cli-version"
 import { DesktopCli } from "./desktop-cli"
 import { getKeepServiceRunning } from "./keep-running"
+import { ServiceOptions } from "./service-options"
 import { SidecarCredentials } from "./sidecar-credentials"
 import { takeSidecarProbe } from "./sidecar-probe"
 
@@ -86,21 +87,20 @@ const ensure = Effect.fn("BackgroundService.ensure")(function* (mode: Background
   const setup = yield* prepare(mode)
 
   const run = (version = setup.version) =>
-    setup.client.Service.ensure({
-      file: setup.file,
-      version,
-      env: setup.env,
-      // A fixed port makes a second contender fail to bind and back off; port 0 never collides, so two
-      // services could boot against the same database.
-      command: [
-        ...setup.cli.command,
-        "serve",
-        "--service",
-        ...(setup.isolated ? ["--hostname", "0.0.0.0", "--port", String(0x0c0c)] : []),
-      ],
-      onStart: (reason, previousVersion) =>
-        runFork(Effect.logInfo("v2 CLI background service starting", { reason, previousVersion })),
-    })
+    setup.client.Service.ensure(
+      ServiceOptions.ensure({
+        ...setup,
+        version,
+        onStart: (reason, previousVersion) =>
+          runFork(
+            Effect.logInfo("v2 CLI background service starting", {
+              reason,
+              previousVersion,
+              env: Object.keys(setup.env ?? {}),
+            }),
+          ),
+      }),
+    )
 
   const attempt = () =>
     run().catch((error) => {
@@ -165,6 +165,7 @@ const prepare = Effect.fn("BackgroundService.prepare")(function* (mode: Backgrou
   const client = yield* Effect.promise(() => import("@opencode/client/service"))
 
   const file = serviceFile(path, reuse)
+  const savedEnv = yield* ServiceOptions.env(file ?? client.fallback())
 
   const fs = yield* FileSystem.FileSystem
   const paths = yield* DesktopPaths.resolve
@@ -176,6 +177,7 @@ const prepare = Effect.fn("BackgroundService.prepare")(function* (mode: Backgrou
   )
 
   const env = {
+    ...savedEnv,
     OPENCODE_DESKTOP_MCP_HOST: "1",
     OPENCODE_EXPERIMENTAL_CAPABILITY_DISCOVERY: "1",
     OPENCODE_PULLSTACK_SKILLS: path.join(resources, "pullstack", "skills"),

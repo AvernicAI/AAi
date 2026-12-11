@@ -117,6 +117,8 @@ import type {
   ExperimentalGenerateTextOutput,
   ExperimentalGenerateImageInput,
   ExperimentalGenerateImageOutput,
+  ExperimentalGenerateTranscriptionInput,
+  ExperimentalGenerateTranscriptionOutput,
   ExperimentalGenerateVideoCreateInput,
   ExperimentalGenerateVideoCreateOutput,
   ExperimentalGenerateVideoGetInput,
@@ -284,6 +286,8 @@ import type {
   ExperimentalAutomationListOutput,
   ExperimentalAutomationGetInput,
   ExperimentalAutomationGetOutput,
+  ExperimentalAutomationUpdateInput,
+  ExperimentalAutomationUpdateOutput,
   ExperimentalAutomationPauseInput,
   ExperimentalAutomationPauseOutput,
   ExperimentalAutomationResumeInput,
@@ -1315,6 +1319,23 @@ export function make(options: ClientOptions) {
             },
             requestOptions,
           ).then((value) => value.data),
+        transcription: (input: ExperimentalGenerateTranscriptionInput, requestOptions?: RequestOptions) =>
+          request<{ readonly data: ExperimentalGenerateTranscriptionOutput }>(
+            {
+              method: "POST",
+              path: `/api/experimental/generate/transcription`,
+              body: {
+                model: input["model"],
+                audio: input["audio"],
+                language: input["language"],
+                prompt: input["prompt"],
+              },
+              successStatus: 200,
+              declaredStatuses: [400, 401, 404, 422, 502, 503],
+              empty: false,
+            },
+            requestOptions,
+          ).then((value) => value.data),
         video: {
           create: (input: ExperimentalGenerateVideoCreateInput, requestOptions?: RequestOptions) =>
             request<{ readonly data: ExperimentalGenerateVideoCreateOutput }>(
@@ -1815,7 +1836,7 @@ export function make(options: ClientOptions) {
               method: "DELETE",
               path: `/api/experimental/blob/${encodeURIComponent(input.blobID)}`,
               successStatus: 204,
-              declaredStatuses: [400, 401, 404],
+              declaredStatuses: [400, 401, 404, 409],
               empty: true,
             },
             requestOptions,
@@ -1847,6 +1868,8 @@ export function make(options: ClientOptions) {
                 trigger: input["trigger"],
                 action: input["action"],
                 expires: input["expires"],
+                timeout: input["timeout"],
+                state: input["state"],
               },
               successStatus: 200,
               declaredStatuses: [400, 401, 403, 404],
@@ -1871,6 +1894,25 @@ export function make(options: ClientOptions) {
             {
               method: "GET",
               path: `/api/experimental/automation/${encodeURIComponent(input.automationID)}`,
+              successStatus: 200,
+              declaredStatuses: [400, 401, 403, 404],
+              empty: false,
+            },
+            requestOptions,
+          ).then((value) => value.data),
+        update: (input: ExperimentalAutomationUpdateInput, requestOptions?: RequestOptions) =>
+          request<{ readonly data: ExperimentalAutomationUpdateOutput }>(
+            {
+              method: "PATCH",
+              path: `/api/experimental/automation/${encodeURIComponent(input.automationID)}`,
+              body: {
+                name: input["name"],
+                trigger: input["trigger"],
+                action: input["action"],
+                expires: input["expires"],
+                timeout: input["timeout"],
+                state: input["state"],
+              },
               successStatus: 200,
               declaredStatuses: [400, 401, 403, 404],
               empty: false,

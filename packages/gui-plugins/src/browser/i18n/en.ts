@@ -194,8 +194,10 @@ export default {
   "settings.title": "Browser",
   "settings.open": "Browser settings",
   "settings.unavailable": "The browser is available in the desktop app.",
-  "settings.links.title": "Open links in AAi",
-  "settings.links.description": "Hold Shift and click a link to use your default browser",
+  "settings.links.title": "Open links in",
+  "settings.links.description": "Hold Shift and click a link to open it in the other browser",
+  "settings.links.opencode": "AAi",
+  "settings.links.system": "Default browser",
   "settings.remote.title": "Share sign-ins with remote servers",
   "settings.remote.description": "Only turn on for servers you trust, since they can access your signed\u2011in sites",
   "settings.import.title": "Import from another browser",
@@ -341,9 +343,9 @@ export default {
   "prompt.system.microphone.win32":
     "Windows blocks the microphone for apps. Turn on microphone access in Settings > Privacy & security > Microphone.",
   "prompt.system.camera.darwin":
-    "macOS blocks the camera for AAi. Turn it on in System Settings > Privacy & Security > Camera.",
+    "macOS blocks the camera for AlphaAI. Turn it on in System Settings > Privacy & Security > Camera.",
   "prompt.system.microphone.darwin":
-    "macOS blocks the microphone for AAi. Turn it on in System Settings > Privacy & Security > Microphone.",
+    "macOS blocks the microphone for AlphaAI. Turn it on in System Settings > Privacy & Security > Microphone.",
   "prompt.system.camera.other": "The system did not let AAi use the camera.",
   "prompt.system.microphone.other": "The system did not let AAi use the microphone.",
   "settings.sites.title": "Site permissions",
