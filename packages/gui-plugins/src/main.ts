@@ -30,10 +30,12 @@ import ace from "./ace-ai"
 import chatBox from "./chat-box"
 import jarvis from "./jarvis"
 import benchmarks from "./benchmarks"
+import aiMemory from "./ai-memory"
 import mcpApp from "./mcp-app"
 
 /** Built-in plugins with their main entries, by id. Lists every built-in so their ids stay reserved. */
 export const builtins = compose({
+  "ai-memory": aiMemory,
   benchmarks: { ...benchmarks, mainEntry: () => import("./benchmarks/main") },
   jarvis: { ...jarvis, mainEntry: () => import("./jarvis/main") },
   merlin: { ...merlin, mainEntry: () => import("./merlin/main") },

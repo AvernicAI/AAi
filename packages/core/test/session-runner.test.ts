@@ -32,6 +32,8 @@ import { Bus } from "@opencode/core/bus"
 import { Event } from "@opencode/schema/event"
 import { App } from "@opencode/core/app"
 import { AICore } from "@opencode/util/ai-core"
+import { AIMemoryBank } from "@opencode/core/ai-memory"
+import { KV } from "@opencode/core/kv"
 import { Global } from "@opencode/util/global"
 import { Permission } from "@opencode/core/permission"
 import { EventTable } from "@opencode/core/event/sql"
@@ -573,6 +575,7 @@ const layer = Layer.unwrap(
         SessionRunnerLLM.node,
         SessionExecution.node,
         Session.node,
+        KV.node,
       ]),
       [
         TestDatabase.replacement,
@@ -1191,8 +1194,14 @@ describe("SessionRunnerLLM", () => {
 
   scenario("learns from tool completions only after AI Core is enabled and recalls relevant candidates", function* (s) {
     const registry = yield* Tool.Service
+    const kv = yield* KV.Service
     const saved = yield* s.session.get(sessionID)
     const cache = AICore.open(Global.Path.state, saved.location.directory)
+
+    yield* AIMemoryBank.open(kv, saved.location).write({
+      nodes: [{ id: "test-note", kind: "lesson", title: "Matching paths", detail: "Prefer path patterns.", pinned: false }],
+      links: [],
+    })
 
     yield* transformTools(
       registry,
@@ -1213,8 +1222,10 @@ describe("SessionRunnerLLM", () => {
       yield* s.llm.push(TestLLM.toolCall(`call-ai-core-${enabled}`, "glob", {}), TestLLM.text("Done", "text-ai-core"))
       yield* s.runPrompt("Enumerate matching paths")
       const request = s.requests[enabled ? 2 : 0]
+      const system = request?.system.map((part) => part.text).join("\n")
 
-      expect(request?.system.map((part) => part.text).join("\n").includes('tool "glob"')).toBe(enabled)
+      expect(system?.includes('tool "glob"')).toBe(enabled)
+      expect(system?.includes("Prefer path patterns.")).toBe(enabled)
       expect(yield* cache.stats).toEqual(enabled ? [{ tool: "glob", completed: 1, failed: 0 }] : [])
     }
   })
