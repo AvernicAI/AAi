@@ -1,9 +1,11 @@
-import { createLatest, usePlugin } from "@opencode/plugin/gui"
+import { createKeyed, createLatest, usePlugin } from "@opencode/plugin/gui"
 import { AIMemory } from "@opencode/schema/ai-memory"
 import { Button } from "@opencode/ui/button"
+import { Loader } from "@opencode/ui/loader"
 import { createMemo, createSignal, For, onCleanup, Show } from "solid-js"
 import { createStore } from "solid-js/store"
 import type definition from "./index"
+import { transition, type State } from "./machine"
 
 const kinds: readonly AIMemory.Kind[] = ["memory", "lesson", "mistake", "topic"]
 
@@ -28,12 +30,11 @@ export default function MemoryPage() {
     kind: "",
     link: "",
     deleting: false,
-    busy: false,
-    failed: false,
     refresh: 0,
   })
 
   const [recall, setRecall] = createSignal<readonly AIMemory.Node[]>()
+  const [action, setAction] = createSignal<State>({ status: "idle" })
 
   const controller = new AbortController()
 
@@ -54,11 +55,19 @@ export default function MemoryPage() {
     },
     async ({ current }, signal) => ({
       target: current,
-      graph: await current.rpc.get({}, { location: current.location, signal }),
+      graph: await current.rpc.get(
+        {},
+        {
+          location: current.location,
+          signal: AbortSignal.any([signal, AbortSignal.timeout(15_000)]),
+        },
+      ),
     }),
   )
 
   const graph = () => {
+    if (resource.state !== "ready" && resource.state !== "refreshing") return
+
     const value = resource.latest
 
     if (value && target() === value.target) return value.graph
@@ -82,30 +91,45 @@ export default function MemoryPage() {
 
   const reset = (draft: AIMemory.Node = blank()) => set({ draft: { ...draft }, deleting: false, link: "" })
 
+  const dispatch = (event: Parameters<typeof transition>[1]) => setAction((value) => transition(value, event))
+
+  const resetAction = () => {
+    dispatch({ type: "reset" })
+    setRecall()
+  }
+
+  createKeyed(target, resetAction, { otherwise: resetAction })
+
+  const busy = () => action().status === "pending"
+
   async function perform<T>(
-    run: (current: NonNullable<ReturnType<typeof target>>) => Promise<T>,
+    run: (current: NonNullable<ReturnType<typeof target>>, signal: AbortSignal) => Promise<T>,
     done: (value: T) => void,
   ) {
     const current = target()
 
-    if (!current || state.busy) return
+    if (!current || busy()) return
 
-    set({ busy: true, failed: false })
+    const attempt = Symbol()
+    const signal = AbortSignal.any([controller.signal, AbortSignal.timeout(15_000)])
+
+    dispatch({ type: "start", attempt })
 
     try {
-      const result = await run(current)
+      const result = await run(current, signal)
 
-      if (!controller.signal.aborted && target() === current) done(result)
+      if (controller.signal.aborted || target() !== current) return
+
+      done(result)
+      dispatch({ type: "settled", attempt, ok: true })
     } catch {
-      if (!controller.signal.aborted && target() === current) set("failed", true)
-    } finally {
-      if (!controller.signal.aborted) set("busy", false)
+      if (!controller.signal.aborted && target() === current) dispatch({ type: "settled", attempt, ok: false })
     }
   }
 
-  const options = (current: NonNullable<ReturnType<typeof target>>) => ({
+  const options = (current: NonNullable<ReturnType<typeof target>>, signal: AbortSignal) => ({
     location: current.location,
-    signal: controller.signal,
+    signal,
   })
 
   const refresh = () => set("refresh", (value) => value + 1)
@@ -113,11 +137,11 @@ export default function MemoryPage() {
   const link = (target: string, remove: boolean) => {
     const source = state.draft.id
 
-    void perform((current) => current.rpc.link({ source, target, remove }, options(current)), refresh)
+    void perform((current, signal) => current.rpc.link({ source, target, remove }, options(current, signal)), refresh)
   }
 
   return (
-    <div class="min-h-0 flex-1 overflow-auto px-6 py-5 space-y-4">
+    <div data-scrollable class="h-full min-h-0 overflow-auto px-6 py-5 space-y-4">
       <header class="space-y-2">
         <h2 class="settings-tab-title">{ctx.t("title")}</h2>
         <p class="text-sm text-v2-text-text-muted">{ctx.t("scope")}</p>
@@ -161,7 +185,10 @@ export default function MemoryPage() {
         <p role="status">{ctx.t("missing")}</p>
       </Show>
       <Show when={target() && resource.loading}>
-        <p role="status">{ctx.t("loading")}</p>
+        <p role="status" class="flex items-center gap-2">
+          <Loader />
+          {ctx.t("loading")}
+        </p>
       </Show>
       <Show when={target() && resource.error}>
         <div class="flex flex-wrap items-center gap-2">
@@ -169,7 +196,7 @@ export default function MemoryPage() {
           <Button onClick={refresh}>{ctx.t("retry")}</Button>
         </div>
       </Show>
-      <Show when={state.failed}>
+      <Show when={action().status === "failed"}>
         <p role="alert">{ctx.t("actionFailed")}</p>
       </Show>
       <Show when={graph()} keyed>
@@ -189,8 +216,8 @@ export default function MemoryPage() {
               </div>
               <Button
                 variant="ghost"
-                disabled={state.busy || !current.nodes.length}
-                onClick={() => void perform((next) => next.rpc.organize({}, options(next)), refresh)}
+                disabled={busy() || !current.nodes.length}
+                onClick={() => void perform((next, signal) => next.rpc.organize({}, options(next, signal)), refresh)}
               >
                 {ctx.t("organize")}
               </Button>
@@ -206,7 +233,7 @@ export default function MemoryPage() {
               onSubmit={(event) => {
                 event.preventDefault()
                 void perform(
-                  (next) => next.rpc.recall({ query: state.query }, options(next)),
+                  (next, signal) => next.rpc.recall({ query: state.query }, options(next, signal)),
                   setRecall,
                 )
               }}
@@ -220,7 +247,7 @@ export default function MemoryPage() {
                   onInput={(e) => set("query", e.currentTarget.value)}
                 />
               </label>
-              <Button type="submit" disabled={state.busy}>
+              <Button type="submit" disabled={busy()}>
                 {ctx.t("recall")}
               </Button>
             </form>
@@ -295,7 +322,7 @@ export default function MemoryPage() {
                   }
 
                   void perform(
-                    (next) => next.rpc.save(draft.id ? { ...note, id: draft.id } : note, options(next)),
+                    (next, signal) => next.rpc.save(draft.id ? { ...note, id: draft.id } : note, options(next, signal)),
                     () => {
                       reset()
                       refresh()
@@ -351,19 +378,19 @@ export default function MemoryPage() {
                   {ctx.t("pin")}
                 </label>
                 <div class="flex flex-wrap gap-2">
-                  <Button type="submit" disabled={state.busy}>
+                  <Button type="submit" disabled={busy()}>
                     {ctx.t("save")}
                   </Button>
                   <Show when={state.draft.id}>
                     <Button
                       type="button"
                       variant="ghost"
-                      disabled={state.busy}
+                      disabled={busy()}
                       onClick={() => {
                         if (!state.deleting) return set("deleting", true)
                         const id = state.draft.id
                         void perform(
-                          (next) => next.rpc.remove({ id }, options(next)),
+                          (next, signal) => next.rpc.remove({ id }, options(next, signal)),
                           () => {
                             reset()
                             refresh()
@@ -384,7 +411,7 @@ export default function MemoryPage() {
                   <p class="font-medium">{ctx.t("related")}</p>
                   <For each={current.nodes.filter((node) => links().includes(node.id))}>
                     {(node) => (
-                      <Button type="button" variant="ghost" disabled={state.busy} onClick={() => link(node.id, true)}>
+                      <Button type="button" variant="ghost" disabled={busy()} onClick={() => link(node.id, true)}>
                         {ctx.t("removeLink", { title: node.title })}
                       </Button>
                     )}
@@ -405,7 +432,7 @@ export default function MemoryPage() {
                   <Button
                     type="button"
                     variant="ghost"
-                    disabled={!state.link || state.busy}
+                    disabled={!state.link || busy()}
                     onClick={() => link(state.link, false)}
                   >
                     {ctx.t("addLink")}

@@ -18,7 +18,9 @@ export interface Node extends Schema.Schema.Type<typeof Node> {}
 export const Node = Schema.Struct({ id: Schema.String, ...Note.fields }).annotate({ identifier: "AIMemory.Node" })
 
 export interface Link extends Schema.Schema.Type<typeof Link> {}
-export const Link = Schema.Struct({ source: Schema.String, target: Schema.String }).annotate({ identifier: "AIMemory.Link" })
+export const Link = Schema.Struct({ source: Schema.String, target: Schema.String }).annotate({
+  identifier: "AIMemory.Link",
+})
 
 export interface Graph extends Schema.Schema.Type<typeof Graph> {}
 export const Graph = Schema.Struct({
