@@ -415,14 +415,15 @@ function route(
     if (!protocol || !api) return undefined
     return { protocol, ...(api.base_url ? { baseURL: api.base_url } : {}) }
   }
-  // A transcription model names the transcription protocol of its `transcriptions` API
-  // (`protocols/openai-transcription`), which isn't a provider package: it's kept for the model's caller to load.
+  // A transcription model runs through its `transcriptions` API's entrypoint (`providers/<P>/transcriptions`), and is
+  // skipped when this build can't load one.
   if (model.type === "transcription") {
-    const api = apis.find(([protocol, entry]) => protocol === "transcriptions" && entry.sdk?.opencodeai)?.[1]
-    if (!api?.sdk?.opencodeai) return undefined
+    const [, api, opencodeai] =
+      apis.find(([protocol, , opencodeai]) => protocol === "transcriptions" && opencodeai) ?? []
+    if (!api || !opencodeai) return undefined
     return {
       protocol: "transcriptions",
-      package: api.sdk.opencodeai,
+      package: opencodeai,
       ...(api.base_url ? { baseURL: api.base_url } : {}),
     }
   }
@@ -648,7 +649,11 @@ function withPromotions(cases: readonly DateCase[]): DateCase[] {
   })
 }
 
-const nextDay = (day: string) => new Date(Date.parse(`${day}T00:00:00Z`) + 86_400_000).toISOString().slice(0, 10)
+// models.dev dates are unvalidated strings: one that isn't a day, or whose next day is past the last Date, has none.
+const nextDay = (day: string) => {
+  const next = new Date(Date.parse(`${day}T00:00:00Z`) + 86_400_000)
+  return Number.isNaN(next.getTime()) ? undefined : next.toISOString().slice(0, 10)
+}
 
 // A model's own price for a while ("half price until December"). Its price here stays the base price, as it always
 // has; the promotion says what models.dev charges against it, and until when.

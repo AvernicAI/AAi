@@ -64,26 +64,6 @@ const DEFAULT_EFFORT: &str = "medium";
 const WS_CHECKPOINT_PROTOCOL: &str = "open-responses.websocket.v1";
 const WS_CHECKPOINT_VERSION: u64 = 1;
 
-pub const OPENAI_RESPONSES_NATIVE_KEYS: &[&str] = &[
-    "store",
-    "metadata",
-    "safetyIdentifier",
-    "streamOptions",
-    "topLogprobs",
-    "reasoningEffort",
-    "reasoningSummary",
-    "include",
-    "textVerbosity",
-    "serviceTier",
-    "truncation",
-    "allowedTools",
-    "maxToolCalls",
-    "parallelToolCalls",
-    "reasoningMode",
-    "reasoningContext",
-    "contextManagement",
-];
-
 const OPENAI_TOOL_UPDATE_KINDS: &[ToolUpdateKind] = &[
     ToolUpdateKind::Add,
     ToolUpdateKind::Remove,
@@ -526,10 +506,6 @@ impl LanguageProtocol for OpenAiResponsesProtocol {
 
     fn path(&self) -> &'static str {
         PATH
-    }
-
-    fn native_keys(&self) -> &'static [&'static str] {
-        OPENAI_RESPONSES_NATIVE_KEYS
     }
 
     fn supports_effort_updates(&self, request: &Request) -> bool {
@@ -1130,6 +1106,24 @@ fn lower_media(part: &MediaPart, key: &str, protocol_name: &str) -> Result<Value
     };
 
     let mime = part.media.media_type.to_ascii_lowercase();
+    // Inline audio goes as an `input_audio` data URL; headerless PCM also needs its sample rate.
+    if mime.starts_with("audio/")
+        && let Some(inline) = part.media.inline()
+    {
+        let mut obj = Map::new();
+        obj.insert("type".into(), Value::String("input_audio".into()));
+        obj.insert("audio_url".into(), Value::String(inline.data_url));
+        if mime == "audio/pcm" {
+            let mut format = Map::new();
+            format.insert("type".into(), Value::String("audio/pcm".into()));
+            if let Some(rate) = part.media.info().and_then(|info| info.sample_rate) {
+                format.insert("sample_rate".into(), json!(rate));
+            }
+            obj.insert("format".into(), Value::Object(format));
+        }
+        return Ok(Value::Object(obj));
+    }
+
     let is_url = matches!(part.media.source, MediaSource::Url { .. });
     let location = part.media.wire_url().ok_or_else(|| {
         AiError::invalid_request(format!(
@@ -1303,19 +1297,6 @@ fn is_openai_hosted_tool_item(value: &Value) -> bool {
     )
 }
 
-fn rejects_pending_commentary(request: &Request) -> bool {
-    if request.model.provider() == "meta" {
-        return true;
-    }
-    let tail = request
-        .model
-        .id()
-        .rsplit('/')
-        .next()
-        .unwrap_or(request.model.id());
-    tail.to_ascii_lowercase().starts_with("muse-")
-}
-
 struct ToolChangeLoweringState<'a> {
     declared: bool,
     unavailable: Vec<String>,
@@ -1407,7 +1388,7 @@ pub(crate) fn lower_conversation(
     }
 
     let key = request.model.metadata_key();
-    let pending_commentary_rejected = rejects_pending_commentary(request);
+    let pending_commentary_rejected = crate::protocols::shared::served_by_meta(request);
     let async_enabled = is_openai && request.model.capabilities().async_tools();
     let running_calls: HashSet<&str> = request
         .messages
@@ -1917,7 +1898,11 @@ pub(crate) fn encode_openai_responses_body(request: &Request) -> Result<Map<Stri
 
     let conversation = lower_conversation(&updated_req, true, !head_items.is_empty(), &custom)?;
     let mut input = head_items;
-    input.extend(conversation);
+    if crate::protocols::shared::served_by_meta(request) {
+        input.extend(crate::protocols::shared::attach_tool_media(conversation));
+    } else {
+        input.extend(conversation);
+    }
 
     let mut body = Map::new();
     body.insert(
@@ -2647,6 +2632,27 @@ impl ResponsesParser {
             "image_generation_call" if self.is_openai => ("image_generation", json!({})),
             _ => return Ok(false),
         };
+
+        if item_type == "image_generation_call" {
+            if let Some(raw_res) = item.get("result")
+                && !raw_res.is_null()
+                && !raw_res.is_string()
+            {
+                return Err(self.event_err(
+                    "OpenAI Responses returned a malformed image_generation_call item",
+                    None,
+                ));
+            }
+            if let Some(raw_fmt) = item.get("output_format")
+                && !raw_fmt.is_null()
+                && !raw_fmt.is_string()
+            {
+                return Err(self.event_err(
+                    "OpenAI Responses returned a malformed image_generation_call item",
+                    None,
+                ));
+            }
+        }
 
         let result_value = if item_type == "image_generation_call"
             && let Some(b64) = item
@@ -4422,5 +4428,36 @@ mod ws_driver_unit_tests {
         let mut d6 = (ws_support.make_driver)(&body_no_budget).unwrap();
         let c6 = d6.create(Some(&cp)).unwrap();
         assert_eq!(c6.mode, ChannelMode::Full);
+    }
+}
+
+#[cfg(all(test, feature = "openai"))]
+mod audio_unit_tests {
+    use serde_json::json;
+
+    use crate::schema::media::{MediaAsset, MediaInfo};
+    use crate::schema::messages::MediaPart;
+
+    #[test]
+    fn lowers_inline_audio_as_input_audio() {
+        let wav = MediaPart::new(MediaAsset::from_base64("UklGRg==", "audio/wav"));
+        assert_eq!(
+            super::lower_media(&wav, "openai", "OpenAI Responses").unwrap(),
+            json!({ "type": "input_audio", "audio_url": "data:audio/wav;base64,UklGRg==" })
+        );
+        let pcm = MediaPart::new(MediaAsset::from_base64("AAECAw==", "audio/pcm").with_info(
+            MediaInfo {
+                sample_rate: Some(16000),
+                ..Default::default()
+            },
+        ));
+        assert_eq!(
+            super::lower_media(&pcm, "openai", "OpenAI Responses").unwrap(),
+            json!({
+                "type": "input_audio",
+                "audio_url": "data:audio/pcm;base64,AAECAw==",
+                "format": { "type": "audio/pcm", "sample_rate": 16000 }
+            })
+        );
     }
 }

@@ -40,23 +40,6 @@ const ADAPTER: &str = "open-responses";
 const NAME: &str = "Open Responses";
 pub const PATH: &str = "/responses";
 
-pub const NATIVE_KEYS: &[&str] = &[
-    "store",
-    "metadata",
-    "safetyIdentifier",
-    "streamOptions",
-    "topLogprobs",
-    "reasoningEffort",
-    "reasoningSummary",
-    "include",
-    "textVerbosity",
-    "serviceTier",
-    "truncation",
-    "allowedTools",
-    "maxToolCalls",
-    "parallelToolCalls",
-];
-
 static ITEM_COUNTER: AtomicU64 = AtomicU64::new(1);
 
 /// Default native options for stateless Responses hosts (`store: false`, `include: ["reasoning.encrypted_content"]`).
@@ -264,8 +247,8 @@ impl LanguageProtocol for OpenResponsesProtocol {
         PATH
     }
 
-    fn native_keys(&self) -> &'static [&'static str] {
-        NATIVE_KEYS
+    fn supports_effort_updates(&self, request: &Request) -> bool {
+        request.model.capabilities().reasoning_updates == Some(true)
     }
 
     fn encode_request(&self, request: &Request) -> Result<Map<String, Value>> {
@@ -430,6 +413,9 @@ fn encode_request_inner(
         }));
     }
     lower_messages(request, adapter, &custom, &mut input)?;
+    if crate::protocols::shared::served_by_meta(request) {
+        input = crate::protocols::shared::attach_tool_media(input);
+    }
 
     let mut body = Map::new();
     body.insert(
@@ -823,10 +809,7 @@ fn lower_messages(
     input: &mut Vec<Value>,
 ) -> Result<()> {
     let key = request.model.metadata_key();
-    let model_lower = request.model.id().to_ascii_lowercase();
-    let rejects_pending_commentary = request.model.provider() == "meta"
-        || model_lower.starts_with("muse-")
-        || model_lower.contains("/muse-");
+    let rejects_pending_commentary = crate::protocols::shared::served_by_meta(request);
 
     for message in &request.messages {
         match message {
