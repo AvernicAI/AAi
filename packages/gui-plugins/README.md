@@ -839,6 +839,7 @@ export default setup
 ```ts
 /** Built-in plugins with their main entries, by id. Lists every built-in so their ids stay reserved. */
 export const builtins = compose({
+  "ai-memory": aiMemory,
   benchmarks: { ...benchmarks, mainEntry: () => import("./benchmarks/main") },
   jarvis: { ...jarvis, mainEntry: () => import("./jarvis/main") },
   merlin: { ...merlin, mainEntry: () => import("./merlin/main") },
@@ -881,6 +882,7 @@ The window list adds each window entry, loaded with the app:
 ```ts
 /** Built-in plugins with their window entries, by id. The only place host builds name built-ins. */
 export const builtins = compose({
+  "ai-memory": { ...aiMemory, windowEntry: eager(aiMemoryRenderer) },
   benchmarks: { ...benchmarks, windowEntry: eager(benchmarksRenderer) },
   jarvis: { ...jarvis, windowEntry: eager(jarvisRenderer) },
   merlin: { ...merlin, windowEntry: eager(merlinRenderer) },
