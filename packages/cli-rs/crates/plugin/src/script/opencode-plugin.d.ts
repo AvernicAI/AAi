@@ -1356,6 +1356,15 @@ declare module "opencode:plugin" {
     subtask?: boolean
   }
 
+  export type ConfigCompactionEncoded = {
+    auto?: boolean
+    background?: boolean
+    keep?: {
+      tokens?: number
+    }
+    buffer?: ConfigCompactionPercent | number
+  }
+
   export type ConfigCompactionPercent = string
 
   export type ConfigDirectoryEncoded = {
@@ -2571,6 +2580,7 @@ declare module "opencode:plugin" {
     type: "remote"
     url: string
     headers?: Record<string, string>
+    tools?: string[]
     oauth?: McpOAuthConfigEncoded | false
     identity?: string
     disabled?: boolean
@@ -5008,7 +5018,12 @@ declare module "opencode:plugin" {
       }
       config: {
         update: (input?: {
+          mcp?: {
+            servers: Record<string, McpLocalConfigEncoded | McpRemoteConfigEncoded | null>
+          }
+          providers?: Record<string, ConfigProviderEncoded | null>
           shell?: string | null
+          compaction?: ConfigCompactionEncoded | null
           agents?: Record<string, {
             model?: ConfigModelShort | null
           }>
@@ -5179,10 +5194,30 @@ declare module "opencode:plugin" {
           server: string
           location?: { directory?: string }
         }) => Promise<void>
+        host: (input: {
+          location?: { directory?: string }
+          payload: unknown
+        }) => Promise<unknown>
+        hostSession: (input?: {
+          location?: { directory?: string }
+        }) => Promise<void>
+        hostStream: (input?: {
+          location?: { directory?: string }
+        }) => Promise<void>
         remove: (input: {
           server: string
           location?: { directory?: string }
         }) => Promise<void>
+        toolCatalog: (input: {
+          server: string
+          location?: { directory?: string }
+        }) => Promise<{
+          location: LocationPublicRef
+          data: Array<{
+            name: string
+            description?: string | null
+          }>
+        }>
       }
       media: {
         get: (input: {
