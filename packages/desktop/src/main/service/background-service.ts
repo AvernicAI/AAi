@@ -108,17 +108,20 @@ const ensure = Effect.fn("BackgroundService.ensure")(function* (mode: Background
 
       return run(setup.cli.version)
     })
+
   function retry(index: number): Effect.Effect<Endpoint, unknown> {
     return Effect.tryPromise(attempt).pipe(
       Effect.catch((error) => {
         if (index >= connectRetryDelays.length || !retryableConnectFailure(classifyConnectFailure(error)))
           return Effect.fail(error)
+
         return Effect.sleep(Duration.millis(connectRetryDelays[index] ?? 0)).pipe(
           Effect.andThen(() => retry(index + 1)),
         )
       }),
     )
   }
+
   const service = yield* retry(0)
 
   const ready = yield* adopt(setup, service, false)
@@ -162,29 +165,27 @@ const prepare = Effect.fn("BackgroundService.prepare")(function* (mode: Backgrou
   const client = yield* Effect.promise(() => import("@opencode/client/service"))
 
   const file = serviceFile(path, reuse)
-  const env = yield* ServiceOptions.env(file ?? client.fallback())
+  const savedEnv = yield* ServiceOptions.env(file ?? client.fallback())
 
   const fs = yield* FileSystem.FileSystem
   const paths = yield* DesktopPaths.resolve
   const resources = app.isPackaged ? process.resourcesPath : paths.developmentResourcesRoot
   const ultima3d = path.join(resources, "ultima3d")
+
   const hasUltima3d = yield* fs.exists(
     path.join(ultima3d, process.platform === "win32" ? "ultima3d-server.exe" : "ultima3d-server"),
   )
-  return {
-    cli,
-    client,
-    file,
-    isolated,
-    version,
-    env: {
-      ...env,
-      OPENCODE_DESKTOP_MCP_HOST: "1",
-      OPENCODE_EXPERIMENTAL_CAPABILITY_DISCOVERY: "1",
-      OPENCODE_PULLSTACK_SKILLS: path.join(resources, "pullstack", "skills"),
-      ...(hasUltima3d ? { OPENCODE_ULTIMA3D_RESOURCES: ultima3d } : {}),
-    },
+
+  const env = {
+    ...savedEnv,
+    OPENCODE_DESKTOP_MCP_HOST: "1",
+    OPENCODE_EXPERIMENTAL_CAPABILITY_DISCOVERY: "1",
+    OPENCODE_PULLSTACK_SKILLS: path.join(resources, "pullstack", "skills"),
   }
+
+  if (hasUltima3d) Object.assign(env, { OPENCODE_ULTIMA3D_RESOURCES: ultima3d })
+
+  return { cli, client, file, isolated, version, env }
 })
 
 function serviceFile(path: Path.Path, reuse: boolean) {
