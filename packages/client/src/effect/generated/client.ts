@@ -282,6 +282,8 @@ import type {
   ExperimentalAutomationListOutput,
   ExperimentalAutomationGetInput,
   ExperimentalAutomationGetOutput,
+  ExperimentalAutomationUpdateInput,
+  ExperimentalAutomationUpdateOutput,
   ExperimentalAutomationPauseInput,
   ExperimentalAutomationPauseOutput,
   ExperimentalAutomationResumeInput,
@@ -1848,6 +1850,8 @@ const EndpointExperimentalAutomationCreate =
           trigger: input["trigger"],
           action: input["action"],
           expires: input["expires"],
+          timeout: input["timeout"],
+          state: input["state"],
         },
       }).pipe(
         Effect.mapError(mapClientError),
@@ -1868,6 +1872,25 @@ const EndpointExperimentalAutomationGet =
   (raw: RawClient["server.experimental"]) => (input: ExperimentalAutomationGetInput) =>
     preserveEffect<ExperimentalAutomationGetOutput>()(
       raw["automation.get"]({ params: { automationID: input["automationID"] } }).pipe(
+        Effect.mapError(mapClientError),
+        Effect.map((value) => value.data),
+      ),
+    )
+
+const EndpointExperimentalAutomationUpdate =
+  (raw: RawClient["server.experimental"]) => (input: ExperimentalAutomationUpdateInput) =>
+    preserveEffect<ExperimentalAutomationUpdateOutput>()(
+      raw["automation.update"]({
+        params: { automationID: input["automationID"] },
+        payload: {
+          name: input["name"],
+          trigger: input["trigger"],
+          action: input["action"],
+          expires: input["expires"],
+          timeout: input["timeout"],
+          state: input["state"],
+        },
+      }).pipe(
         Effect.mapError(mapClientError),
         Effect.map((value) => value.data),
       ),
@@ -2222,6 +2245,7 @@ const adaptGroupExperimental = (raw: RawClient["server.experimental"]) => ({
     create: EndpointExperimentalAutomationCreate(raw),
     list: EndpointExperimentalAutomationList(raw),
     get: EndpointExperimentalAutomationGet(raw),
+    update: EndpointExperimentalAutomationUpdate(raw),
     pause: EndpointExperimentalAutomationPause(raw),
     resume: EndpointExperimentalAutomationResume(raw),
     run: EndpointExperimentalAutomationRun(raw),

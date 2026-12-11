@@ -81,6 +81,10 @@
 "experimental.integration.wellknown.add":{"location":{"directory":"s3"},"url":"s0"},
 "mcp.list":{"location":{"directory":"s3"}},
 "mcp.resource.catalog":{"location":{"directory":"s3"}},
+"experimental.mcp.toolCatalog":{"server":"s0","location":{"directory":"s3"}},
+"experimental.mcp.host":{"location":{"directory":"s3"},"payload":"any"},
+"experimental.mcp.hostStream":{"location":{"directory":"s3"}},
+"experimental.mcp.hostSession":{"location":{"directory":"s3"}},
 "experimental.mcp.add":{"server":"s0","location":{"directory":"s3"},"config":{"type":"local","command":["s3"],"cwd":"s2","environment":{"key":"s3"},"disabled":true,"codemode":true,"timeout":{"startup":2,"catalog":2,"execution":2},"protocol":"legacy","pool":true}},
 "experimental.mcp.remove":{"server":"s0","location":{"directory":"s3"}},
 "experimental.mcp.connect":{"server":"s0","location":{"directory":"s3"}},
@@ -139,9 +143,10 @@
 "experimental.blob.update":{"blobID":"s0","name":"s1","metadata":{"key":"any"}},
 "experimental.blob.remove":{"blobID":"s0"},
 "experimental.browser.tunnel":{},
-"experimental.automation.create":{"sessionID":"s0","directory":"s0","name":"s0","trigger":{"type":"at","at":"s2","tz":"s2"},"action":{"type":"prompt","prompt":"s2","to":{"session":"s4"}},"expires":"s0"},
+"experimental.automation.create":{"sessionID":"s0","directory":"s0","name":"s0","trigger":{"type":"at","at":"s2","tz":"s2"},"action":{"type":"prompt","prompt":"s2","to":{"session":"s4"}},"expires":"s0","timeout":"s0","state":"any"},
 "experimental.automation.list":{"sessionID":"s1","directory":"s1"},
 "experimental.automation.get":{"automationID":"s0"},
+"experimental.automation.update":{"automationID":"s0","name":"s0","trigger":{"type":"at","at":"s2","tz":"s2"},"action":{"type":"prompt","prompt":"s2","to":{"session":"s4"}},"expires":"s1","timeout":"s1","state":"any"},
 "experimental.automation.pause":{"automationID":"s0"},
 "experimental.automation.resume":{"automationID":"s0"},
 "experimental.automation.run":{"automationID":"s0"},
@@ -205,5 +210,5 @@
 "experimental.flag.get":{"location":{"directory":"s3"}},
 "config.get":{"location":{"directory":"s3"}},
 "config.shells":{},
-"experimental.config.update":{"shell":"s1","agents":{"key":{"model":"s3"}},"experimental":{"mcp_apps":true,"env_secrets":true}}
+"experimental.config.update":{"mcp":{"servers":{"key":{"type":"local","command":["s6"]}}},"providers":{"key":{"canonical":"s3","name":"s3","env":["s4"],"package":"s3","compatibility":{"reasoningField":"reasoning","requireReasoning":true,"maxTokensField":"max_completion_tokens","requireFinishReason":true,"requireAssistantAfterTool":true,"supportsPromptCacheKey":true,"streamUsage":true,"cacheFormat":"anthropic","requireSignature":true,"mediaInput":"assets"},"settings":{"timeout":1.5,"headerTimeout":1.5,"chunkTimeout":1.5,"compaction":{"type":"summary"},"cache":{"ttl":"s5","warming":true},"transport":"http","encoding":"zstd","tls":{"cert":"s5","key":"s5"}},"headers":{"key":"s4"},"body":{"key":"any"},"identity":"s3","models":{"key":{"modelID":"s5","type":"chat","family":"s5","name":"s5","releaseDate":"s5","compatibility":{"reasoningField":"reasoning","requireReasoning":true,"maxTokensField":"max_completion_tokens","requireFinishReason":true,"requireAssistantAfterTool":true,"supportsPromptCacheKey":true,"streamUsage":true,"cacheFormat":"anthropic","requireSignature":true,"supportsThinkingBlockBinding":true,"supportsEffortUpdates":true,"supportsSystemUpdates":true,"mediaInput":"assets"},"package":"s5","settings":{"compaction":{"type":"summary"},"cache":{"ttl":"s7","warming":true},"encoding":"zstd"},"headers":{"key":"s6"},"body":{"key":"any"},"capabilities":{"tools":true,"freeform":["text"],"input":["s7"],"output":["s7"],"temperature":true,"reasoning":{"supported":false}},"variants":[{"id":"s7"}],"cost":{"input":1.5,"output":1.5},"disabled":true,"limit":{"context":2,"input":2,"output":2}}}}},"shell":"s1","compaction":{"auto":true,"background":true,"keep":{"tokens":2},"buffer":"s3"},"agents":{"key":{"model":"s3"}},"experimental":{"mcp_apps":true,"env_secrets":true}}
 }

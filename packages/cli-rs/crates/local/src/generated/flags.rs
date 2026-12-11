@@ -10,12 +10,15 @@ pub const FLAGS: &[&str] = &[
     "model_speeds",
     "full_codemode",
     "codemode_repl",
+    "codemode_shell_timeout",
     "codemode_agents",
     "machines",
     "home_memory",
     "project_overlay",
     "opencode_api",
+    "mcp_skills",
     "compaction_jobs",
+    "session_tools",
     "sqlite_fts",
     "litellm",
     "portkey",
@@ -31,6 +34,7 @@ pub const FLAGS: &[&str] = &[
 /// Flags only their own name turns on: `all`, `all_flags` and the build default leave them off.
 pub const OPT_IN_ONLY: &[&str] = &[
     "todo",
+    "codemode_repl",
     "env_secrets",
     "model_speeds",
 ];

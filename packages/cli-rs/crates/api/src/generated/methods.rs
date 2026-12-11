@@ -108,6 +108,10 @@ impl Client {
     endpoint!(" `POST /api/experimental/integration/wellknown` (`wellknown.add`)", experimental_integration_wellknown_add, experimental_integration_wellknown_add_call, empty, (), input: ExperimentalIntegrationWellknownAddInput);
     endpoint!(" `GET /api/mcp` (`list`)", mcp_list, mcp_list_call, json, McpListOutput, input: McpListInput);
     endpoint!(" `GET /api/mcp/resource` (`resource.catalog`)", mcp_resource_catalog, mcp_resource_catalog_call, json, McpResourceCatalogOutput, input: McpResourceCatalogInput);
+    endpoint!(" `GET /api/experimental/mcp/:server/tools` (`toolCatalog`)", experimental_mcp_tool_catalog, experimental_mcp_tool_catalog_call, json, ExperimentalMcpToolCatalogOutput, input: ExperimentalMcpToolCatalogInput);
+    endpoint!(" `POST /api/experimental/mcp/host/rpc` (`host`)", experimental_mcp_host, experimental_mcp_host_call, json, ExperimentalMcpHostOutput, input: ExperimentalMcpHostInput);
+    endpoint!(" `GET /api/experimental/mcp/host/rpc` (`hostStream`)", experimental_mcp_host_stream, experimental_mcp_host_stream_call, empty, (), input: ExperimentalMcpHostStreamInput);
+    endpoint!(" `DELETE /api/experimental/mcp/host/rpc` (`hostSession`)", experimental_mcp_host_session, experimental_mcp_host_session_call, empty, (), input: ExperimentalMcpHostSessionInput);
     endpoint!(" `PUT /api/experimental/mcp/:server` (`add`)", experimental_mcp_add, experimental_mcp_add_call, empty, (), input: ExperimentalMcpAddInput);
     endpoint!(" `DELETE /api/experimental/mcp/:server` (`remove`)", experimental_mcp_remove, experimental_mcp_remove_call, empty, (), input: ExperimentalMcpRemoveInput);
     endpoint!(" `POST /api/experimental/mcp/:server/connect` (`connect`)", experimental_mcp_connect, experimental_mcp_connect_call, empty, (), input: ExperimentalMcpConnectInput);
@@ -187,6 +191,7 @@ impl Client {
     endpoint!(" `POST /api/experimental/automation` (`automation.create`)", experimental_automation_create, experimental_automation_create_call, data, ExperimentalAutomationCreateOutput, input: ExperimentalAutomationCreateInput);
     endpoint!(" `GET /api/experimental/automation` (`automation.list`)", experimental_automation_list, experimental_automation_list_call, data, ExperimentalAutomationListOutput, input: ExperimentalAutomationListInput);
     endpoint!(" `GET /api/experimental/automation/:automationID` (`automation.get`)", experimental_automation_get, experimental_automation_get_call, data, ExperimentalAutomationGetOutput, input: ExperimentalAutomationGetInput);
+    endpoint!(" `PATCH /api/experimental/automation/:automationID` (`automation.update`)", experimental_automation_update, experimental_automation_update_call, data, ExperimentalAutomationUpdateOutput, input: ExperimentalAutomationUpdateInput);
     endpoint!(" `POST /api/experimental/automation/:automationID/pause` (`automation.pause`)", experimental_automation_pause, experimental_automation_pause_call, data, ExperimentalAutomationPauseOutput, input: ExperimentalAutomationPauseInput);
     endpoint!(" `POST /api/experimental/automation/:automationID/resume` (`automation.resume`)", experimental_automation_resume, experimental_automation_resume_call, data, ExperimentalAutomationResumeOutput, input: ExperimentalAutomationResumeInput);
     endpoint!(" `POST /api/experimental/automation/:automationID/run` (`automation.run`)", experimental_automation_run, experimental_automation_run_call, data, ExperimentalAutomationRunOutput, input: ExperimentalAutomationRunInput);

@@ -1168,6 +1168,7 @@ declare module "opencode:plugin" {
     lastRunAt?: number
     lastOutcome?: AutomationOutcome
     lastOutput?: string
+    timeout?: AutomationDuration
     running?: boolean
     state?: unknown
     time: {
@@ -1355,6 +1356,15 @@ declare module "opencode:plugin" {
     subtask?: boolean
   }
 
+  export type ConfigCompactionEncoded = {
+    auto?: boolean
+    background?: boolean
+    keep?: {
+      tokens?: number
+    }
+    buffer?: ConfigCompactionPercent | number
+  }
+
   export type ConfigCompactionPercent = string
 
   export type ConfigDirectoryEncoded = {
@@ -1480,12 +1490,15 @@ declare module "opencode:plugin" {
       model_speeds?: boolean
       full_codemode?: boolean
       codemode_repl?: boolean
+      codemode_shell_timeout?: boolean
       codemode_agents?: boolean
       machines?: boolean
       home_memory?: boolean
       project_overlay?: boolean
       opencode_api?: boolean
+      mcp_skills?: boolean
       compaction_jobs?: boolean
+      session_tools?: boolean
       sqlite_fts?: boolean
       litellm?: boolean
       portkey?: boolean
@@ -2561,6 +2574,7 @@ declare module "opencode:plugin" {
     type: "remote"
     url: string
     headers?: Record<string, string>
+    tools?: string[]
     oauth?: McpOAuthConfigEncoded | false
     identity?: string
     disabled?: boolean
@@ -3229,6 +3243,7 @@ declare module "opencode:plugin" {
     sessionID: SessionID
     reason: "auto" | "manual"
     model?: ModelRef
+    credentialID?: CredentialID
     native?: SessionMessageNative
     text: string
     cost?: MoneyUSD
@@ -3627,6 +3642,7 @@ declare module "opencode:plugin" {
     type: "assistant"
     agent: AgentID
     model: ModelRef
+    credentialID?: CredentialID
     content: Array<SessionMessageAssistantText | SessionMessageAssistantReasoning | SessionMessageAssistantTool>
     snapshot?: {
       start?: SnapshotID
@@ -3690,6 +3706,7 @@ declare module "opencode:plugin" {
     status: "completed"
     reason: "auto" | "manual"
     model?: ModelRef
+    credentialID?: CredentialID
     native?: SessionMessageNative
     summary: string
     cost?: MoneyUSD
@@ -4070,6 +4087,7 @@ declare module "opencode:plugin" {
     assistantMessageID: SessionMessageID
     agent: AgentID
     model: ModelRef
+    credentialID?: CredentialID
     snapshot?: SnapshotID
     started: number
   }>
@@ -4351,7 +4369,7 @@ declare module "opencode:plugin" {
   }>
 
   export type TuiSessionSelect = _Event1<"tui.session.select", {
-    sessionID: SessionID & unknown
+    sessionID: SessionID
   }>
 
   export type TuiToastShow = _Event1<"tui.toast.show", {
@@ -4930,6 +4948,8 @@ declare module "opencode:plugin" {
           trigger: AutomationTrigger
           action: AutomationActionInput
           expires?: string
+          timeout?: string
+          state?: unknown
         }) => Promise<AutomationInfo>
         delete: (input: {
           automationID: string
@@ -4949,6 +4969,15 @@ declare module "opencode:plugin" {
         }) => Promise<AutomationInfo>
         run: (input: {
           automationID: string
+        }) => Promise<AutomationInfo>
+        update: (input: {
+          automationID: string
+          name?: string
+          trigger?: AutomationTrigger
+          action?: AutomationActionInput
+          expires?: string | false
+          timeout?: string | false
+          state?: unknown
         }) => Promise<AutomationInfo>
       }
       blob: {
@@ -4983,7 +5012,12 @@ declare module "opencode:plugin" {
       }
       config: {
         update: (input?: {
+          mcp?: {
+            servers: Record<string, McpLocalConfigEncoded | McpRemoteConfigEncoded | null>
+          }
+          providers?: Record<string, ConfigProviderEncoded | null>
           shell?: string | null
+          compaction?: ConfigCompactionEncoded | null
           agents?: Record<string, {
             model?: ConfigModelShort | null
           }>
@@ -5113,7 +5147,7 @@ declare module "opencode:plugin" {
           call: (input: {
             server: string
             location?: { directory?: string }
-            sessionID: SessionID & unknown
+            sessionID: SessionID
             name: unknown
             arguments?: Record<string, unknown> | null
           }) => Promise<{
@@ -5123,7 +5157,7 @@ declare module "opencode:plugin" {
           resource: (input: {
             server: string
             location?: { directory?: string }
-            sessionID: SessionID & unknown
+            sessionID: SessionID
             uri: string
           }) => Promise<{
             location: LocationPublicRef
@@ -5148,10 +5182,30 @@ declare module "opencode:plugin" {
           server: string
           location?: { directory?: string }
         }) => Promise<void>
+        host: (input: {
+          location?: { directory?: string }
+          payload: unknown
+        }) => Promise<unknown>
+        hostSession: (input?: {
+          location?: { directory?: string }
+        }) => Promise<void>
+        hostStream: (input?: {
+          location?: { directory?: string }
+        }) => Promise<void>
         remove: (input: {
           server: string
           location?: { directory?: string }
         }) => Promise<void>
+        toolCatalog: (input: {
+          server: string
+          location?: { directory?: string }
+        }) => Promise<{
+          location: LocationPublicRef
+          data: Array<{
+            name: string
+            description?: string | null
+          }>
+        }>
       }
       media: {
         get: (input: {
