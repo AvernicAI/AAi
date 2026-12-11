@@ -12,13 +12,13 @@ use crate::async_tools::apply_async_tools;
 use crate::error::{AiError, AiErrorReason, Result};
 use crate::generation::{Clock, SystemClock};
 use crate::loop_runner::{
-    Collected, LoopOptions, collect_stream, drive_loop, incomplete_answer_error, single_step_stream,
+    Collected, LoopOptions, drive_loop, incomplete_answer_error, single_step_stream,
 };
 use crate::protocols::prepare::{
     apply_cache_policy, apply_effort_updates, normalize_tool_history, plan_tool_updates,
     tools_update,
 };
-use crate::protocols::shared::{join_url, project_tool_schemas, with_native};
+use crate::protocols::shared::{join_url, project_tool_schemas};
 use crate::schema::events::{
     CompactionCheckpointResponse, CompactionMechanism, CompactionResponse, EventStream,
     TextResponse,
@@ -472,13 +472,6 @@ impl Client {
         Ok(drive_loop(self.clone(), request, options))
     }
 
-    /// Fold an [`EventStream`] from `stream` or `agent_loop` into a [`Collected`] summary of
-    /// every step, message, tool result, and total usage.
-    pub async fn collect(&self, stream: EventStream) -> Result<Collected> {
-        self.ensure_not_disposed()?;
-        collect_stream(stream).await
-    }
-
     /// Whether `request`'s model API supports compaction through `mechanism`.
     pub fn can_compact(&self, request: &Request, mechanism: CompactionMechanism) -> bool {
         request.model.can_compact(mechanism)
@@ -522,6 +515,9 @@ impl Client {
                 CompactionMechanism::Endpoint,
             ));
         };
+        if let Some(opts) = &request.provider_options {
+            opts.validate_for(protocol.id(), request.model.provider().as_str())?;
+        }
         let prepared = prepare_request(&request, protocol.as_ref());
         compaction
             .compact_endpoint(&prepared, executor, &options.middlewares)
@@ -583,6 +579,9 @@ impl Client {
             }
             None => None,
         };
+        if let Some(opts) = &request.provider_options {
+            opts.validate_for(protocol.id(), request.model.provider().as_str())?;
+        }
         let prepared = prepare_request(&request, protocol.as_ref());
         compaction
             .compact_trigger(&prepared, executor, &options.middlewares, ws)
@@ -912,7 +911,7 @@ impl<'a> LoopCall<'a> {
             .client
             .run_agent_loop(self.request, self.options)
             .await?;
-        self.client.collect(stream).await
+        stream.collect_loop().await
     }
 }
 
@@ -958,16 +957,18 @@ fn unsupported_compaction(request: &Request, mechanism: CompactionMechanism) -> 
         CompactionMechanism::Endpoint => ("compact", "explicit"),
         CompactionMechanism::Trigger => ("compact.trigger", "trigger"),
     };
-    AiError::new(AiErrorReason::Unsupported {
-        message: format!(
+    AiError::new(
+        AiErrorReason::Unsupported {
+            operation: op.into(),
+            provider: Some(request.model.provider().to_owned()),
+            route: Some(request.model.api().name().to_owned()),
+        },
+        format!(
             "{}/{} does not support {label} compaction",
             request.model.provider(),
             request.model.api().name()
         ),
-        operation: op.into(),
-        provider: Some(request.model.provider().to_owned()),
-        route: Some(request.model.api().name().to_owned()),
-    })
+    )
 }
 
 /// Hand-written builder for [`Client`].
@@ -1224,16 +1225,50 @@ fn is_forceable_name(request: &Request, target: &str) -> bool {
     present
 }
 
+fn inject_reasoning_effort(
+    native: &mut serde_json::Map<String, serde_json::Value>,
+    effort: &crate::schema::options::ReasoningEffort,
+    protocol_id: &str,
+) {
+    let value = serde_json::Value::String(effort.as_str().to_owned());
+    match protocol_id {
+        "anthropic-messages" | "alibaba-messages" | "meta-messages" | "zai-messages"
+        | "bedrock-converse" => {
+            native.insert("effort".to_owned(), value);
+        }
+        "google-interactions" => {
+            native.insert("thinkingLevel".to_owned(), value);
+        }
+        "gemini" => {
+            let entry = native
+                .entry("thinkingConfig".to_owned())
+                .or_insert_with(|| serde_json::Value::Object(serde_json::Map::new()));
+            if let Some(obj) = entry.as_object_mut() {
+                obj.insert("thinkingLevel".to_owned(), value);
+            }
+        }
+        _ => {
+            native.insert("reasoningEffort".to_owned(), value);
+        }
+    }
+}
+
 fn prepare_request(request: &Request, protocol: &dyn LanguageProtocol) -> Request {
     let mut resolved = apply_async_tools(request, protocol.supports_async_tools());
     if resolved.top_p.is_none() {
         resolved.top_p = request.model.default_top_p();
     }
-    if !request.model.native_defaults().is_empty() {
-        let mut effective_native = request.model.native_defaults().clone();
-        deep_merge_json(&mut effective_native, resolved.native);
-        resolved.native = effective_native;
+    let mut effective_native = request.model.native_defaults().clone();
+    if let Some(effort) = &request.reasoning_effort {
+        inject_reasoning_effort(&mut effective_native, effort, protocol.id());
     }
+    if let Some(opts) = &request.provider_options {
+        deep_merge_json(&mut effective_native, opts.to_wire_map());
+    }
+    if !resolved.native.is_empty() {
+        deep_merge_json(&mut effective_native, resolved.native);
+    }
+    resolved.native = effective_native;
     if resolved.model.capabilities().temperature == Some(false) {
         resolved.temperature = None;
     }
@@ -1262,17 +1297,22 @@ fn compile_language_request(
     auth_mode: AuthResolution,
 ) -> Result<(Request, CompiledRequest)> {
     let base_url = request.model.base_url().ok_or_else(|| {
-        AiError::new(AiErrorReason::ProviderConfiguration {
-            message: format!(
+        AiError::new(
+            AiErrorReason::ProviderConfiguration {
+                provider: request.model.provider().to_owned(),
+            },
+            format!(
                 "Provider `{}` needs a base_url for API `{}`",
                 request.model.provider(),
                 request.model.api().name()
             ),
-            provider: request.model.provider().to_owned(),
-        })
+        )
     })?;
 
     validate_request(request)?;
+    if let Some(opts) = &request.provider_options {
+        opts.validate_for(protocol.id(), request.model.provider().as_str())?;
+    }
     let resolved = prepare_request(request, protocol);
 
     validate_request(&resolved)?;
@@ -1286,15 +1326,9 @@ fn compile_language_request(
             .map(|(k, v)| (k.clone(), v.clone())),
     );
 
-    let encoded = protocol.encode_request(&resolved)?;
-    let mut body = with_native(
-        encoded,
-        &resolved.native,
-        protocol.native_keys(),
-        protocol.native_field(),
-    );
+    let mut body = protocol.encode_request(&resolved)?;
 
-    if let Some(overlay) = merged_http.body {
+    if let Some(overlay) = merged_http.body_object()?.cloned() {
         deep_merge_json(&mut body, overlay);
     }
 

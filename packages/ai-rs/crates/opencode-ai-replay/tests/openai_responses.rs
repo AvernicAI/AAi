@@ -9,7 +9,6 @@ use std::sync::Arc;
 
 use base64::Engine as _;
 use base64::engine::general_purpose::STANDARD;
-use futures_util::StreamExt;
 use opencode_ai::providers::openai::{self, ImageGenerationOptions};
 use opencode_ai::providers::opencode;
 use opencode_ai::{
@@ -86,8 +85,11 @@ async fn replays_openai_responses_gpt_5_5_reasoning() {
         .system("Show concise reasoning when the provider supports visible reasoning summaries.")
         .cache(CachePolicy::None)
         .max_tokens(120)
-        .native_entry("reasoningEffort", "low")
-        .native_entry("reasoningSummary", "auto");
+        .provider_options(
+            opencode_ai::providers::openai::OpenAiResponsesOptions::default()
+                .reasoning_effort(opencode_ai::ReasoningEffort::Low)
+                .reasoning_summary("auto"),
+        );
 
     let res = client.generate(req).await.unwrap();
     assert_eq!(res.finish.reason, FinishReason::Stop);
@@ -121,10 +123,13 @@ async fn replays_openai_responses_gpt_5_5_reasoning_continuation() {
     .system("Show concise reasoning when the provider supports visible reasoning summaries.")
     .cache(CachePolicy::None)
     .max_tokens(120)
-    .native_entry("store", false)
-    .native_entry("include", json!(["reasoning.encrypted_content"]))
-    .native_entry("reasoningEffort", "low")
-    .native_entry("reasoningSummary", "auto");
+    .provider_options(
+        opencode_ai::providers::openai::OpenAiResponsesOptions::default()
+            .store(false)
+            .include(["reasoning.encrypted_content"])
+            .reasoning_effort(opencode_ai::ReasoningEffort::Low)
+            .reasoning_summary("auto"),
+    );
 
     let mut stream = client.stream(first_req).await.unwrap();
     let mut events = Vec::new();
@@ -175,10 +180,13 @@ async fn replays_openai_responses_gpt_5_5_reasoning_continuation() {
     )
     .cache(CachePolicy::None)
     .max_tokens(40)
-    .native_entry("store", false)
-    .native_entry("include", json!(["reasoning.encrypted_content"]))
-    .native_entry("reasoningEffort", "low")
-    .native_entry("reasoningSummary", "auto");
+    .provider_options(
+        opencode_ai::providers::openai::OpenAiResponsesOptions::default()
+            .store(false)
+            .include(["reasoning.encrypted_content"])
+            .reasoning_effort(opencode_ai::ReasoningEffort::Low)
+            .reasoning_summary("auto"),
+    );
 
     let second = client.generate(second_req).await.unwrap();
     assert_eq!(second.finish.reason, FinishReason::Stop);
@@ -343,7 +351,7 @@ async fn replays_openai_responses_cache_gpt_6_2_sol() {
         .system(large_cacheable_system())
         .max_tokens(64)
         .affinity("recorded-cache-test-gpt-6-2")
-        .native_entry("reasoningEffort", "low");
+        .reasoning_effort(opencode_ai::ReasoningEffort::Low);
 
     let first = client.generate(req.clone()).await.unwrap();
     assert!(
@@ -396,7 +404,7 @@ fn async_request(model: opencode_ai::Model, messages: Vec<Message>) -> Request {
         .system(ASYNC_SYSTEM)
         .tools([async_weather_tool()])
         .max_tokens(2048)
-        .native_entry("reasoningEffort", "low")
+        .reasoning_effort(opencode_ai::ReasoningEffort::Low)
 }
 
 #[tokio::test]
@@ -572,7 +580,7 @@ async fn replays_async_tools_awaits_in_loop_like_any_tool() {
     let first_req = Request::prompt(model.clone(), "What's the weather in Paris? Use the tool.")
         .tools([async_weather_tool()])
         .max_tokens(2048)
-        .native_entry("reasoningEffort", "low");
+        .reasoning_effort(opencode_ai::ReasoningEffort::Low);
 
     let first = client.generate(first_req).await.unwrap();
     let calls = first.message.tool_calls();
@@ -595,7 +603,7 @@ async fn replays_async_tools_awaits_in_loop_like_any_tool() {
             Request::messages(model, history)
                 .tools([async_weather_tool()])
                 .max_tokens(2048)
-                .native_entry("reasoningEffort", "low"),
+                .reasoning_effort(opencode_ai::ReasoningEffort::Low),
         )
         .await
         .unwrap();

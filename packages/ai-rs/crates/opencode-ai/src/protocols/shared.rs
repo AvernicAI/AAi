@@ -29,44 +29,6 @@ pub fn mint_item_id(prefix: &str) -> String {
     format!("{prefix}_{seq:016x}")
 }
 
-/// Merge unknown `native` keys under the protocol-encoded request body (`Protocol.withNative`).
-///
-/// Keys listed in `typed_keys` are owned by the protocol's encoder and are not copied blindly;
-/// every other key in `native` passes through unchanged to the provider wire body.
-pub fn with_native(
-    encoded: Map<String, Value>,
-    native: &NativeOptions,
-    typed_keys: &[&str],
-    native_field: Option<&str>,
-) -> Map<String, Value> {
-    if native.is_empty() {
-        return encoded;
-    }
-    let mut extras = Map::new();
-    for (k, v) in native {
-        if !typed_keys.contains(&k.as_str()) {
-            extras.insert(k.clone(), v.clone());
-        }
-    }
-    if extras.is_empty() {
-        return encoded;
-    }
-    if let Some(field) = native_field {
-        let mut out = encoded;
-        let mut merged = extras;
-        if let Some(Value::Object(existing)) = out.remove(field) {
-            deep_merge_json(&mut merged, existing);
-        }
-        out.insert(field.to_owned(), Value::Object(merged));
-        return out;
-    }
-    // Unknown native keys merge under the protocol-built body so protocol fields win on conflicts;
-    // callers wanting to override protocol fields use `http.body`.
-    let mut out = extras;
-    deep_merge_json(&mut out, encoded);
-    out
-}
-
 /// Flatten nested [`ToolEntry`] namespaces into a flat list of [`ToolDefinition`]s,
 /// preserving declaration order for prompt-cache stability.
 pub fn flatten_tools(entries: &[ToolEntry]) -> Vec<ToolDefinition> {
@@ -143,7 +105,9 @@ pub(crate) fn project_tool_schemas(
 fn project_tool_entry(entry: ToolEntry, sanitizer: Option<ToolSchemaSanitizer>) -> ToolEntry {
     match entry {
         ToolEntry::Tool(mut def) => {
-            def.input_schema = project_schema(&def.input_schema, sanitizer);
+            if let Some(map) = def.input_schema.as_object() {
+                def.input_schema = Value::Object(project_schema(map, sanitizer));
+            }
             ToolEntry::Tool(def)
         }
         ToolEntry::Namespace(ns) => ToolEntry::Namespace(ToolNamespace {
@@ -857,10 +821,7 @@ pub(crate) fn tool_result_text(part: &ToolResultPart) -> String {
         ToolResultValue::Json { value } => {
             serde_json::to_string(value).unwrap_or_else(|_| "null".to_owned())
         }
-        ToolResultValue::Text { value } | ToolResultValue::Error { value } => match value {
-            Value::String(s) => s.clone(),
-            other => serde_json::to_string(other).unwrap_or_default(),
-        },
+        ToolResultValue::Text { value } | ToolResultValue::Error { value } => value.clone(),
         ToolResultValue::Content { value } => value
             .iter()
             .filter_map(|item| match item {
@@ -1000,8 +961,8 @@ impl CacheControlBudget {
         self.remaining -= 1;
         let mut obj = Map::new();
         obj.insert("type".into(), Value::String("ephemeral".into()));
-        if let Some(ttl) = &hint.ttl {
-            obj.insert("ttl".into(), Value::String(ttl.clone()));
+        if let Some(ttl) = hint.ttl_wire() {
+            obj.insert("ttl".into(), Value::String(ttl));
         }
         Some(Value::Object(obj))
     }
@@ -1027,10 +988,10 @@ pub(crate) fn gateway_cache(
 }
 
 /// Requested cache lifetime for routes that send it as a request-level option instead of inline markers.
-pub(crate) fn request_ttl(request: &crate::schema::request::Request) -> Option<&str> {
-    use crate::schema::options::CachePolicy;
+pub(crate) fn request_ttl(request: &crate::schema::request::Request) -> Option<String> {
+    use crate::schema::options::{CachePolicy, format_cache_ttl};
     match request.cache.as_ref()? {
-        CachePolicy::Custom(obj) => obj.ttl.as_deref(),
+        CachePolicy::Custom(obj) => obj.ttl.map(format_cache_ttl),
         CachePolicy::Auto | CachePolicy::None => None,
     }
 }

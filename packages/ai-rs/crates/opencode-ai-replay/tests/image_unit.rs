@@ -12,7 +12,6 @@ use std::error::Error as StdError;
 use std::sync::{Arc, Mutex};
 
 use bytes::Bytes;
-use futures_util::StreamExt;
 use opencode_ai::providers::{
     alibaba, azure,
     cloudflare_workers_ai::{self, CloudflareWorkersAiConfig},
@@ -154,8 +153,8 @@ async fn retains_response_body_http_and_decode_cause_across_image_providers() {
                 err.reason()
             );
             assert!(err.message().contains("invalid response"));
-            assert_eq!(err.reason().body(), Some(*raw_body));
-            let http = err.reason().http().unwrap();
+            assert_eq!(err.body(), Some(*raw_body));
+            let http = err.http().unwrap();
             assert_eq!(http.status, 200);
             assert_eq!(
                 http.headers.get("x-image-trace").map(String::as_str),
@@ -208,24 +207,24 @@ async fn openai_images_options_precedence_defaults_url_results_and_sse_events() 
                 .n(NonZeroU32::new(2).unwrap())
                 .aspect("1:1")
                 .resolution("2K")
-                .native_entry("outputFormat", "jpeg")
-                .native_entry("quality", "future-quality")
-                .native_entry("output_format", "avif")
-                .native_entry("outputCompression", 30)
-                .native_entry("output_compression", 40)
-                .native_entry("background", "opaque")
-                .native_entry("native_default", true)
-                .native_entry("future_option", true)
+                .provider_options(
+                    opencode_ai::providers::openai::OpenAiImageOptions::default()
+                        .quality("future-quality")
+                        .output_format("avif")
+                        .output_compression(40)
+                        .background("opaque"),
+                )
                 .http(
                     HttpOptions::default()
                         .header("x-request", "yes")
                         .query_param("trace", "1")
-                        .body(obj(json!({
+                        .body(json!({
+                            "native_default": true,
                             "output_format": "webp",
                             "output_compression": 50,
                             "future_option": "http",
                             "request_metadata": "value"
-                        }))),
+                        })),
                 ),
         )
         .await
@@ -327,7 +326,10 @@ async fn openai_images_options_precedence_defaults_url_results_and_sse_events() 
                     .image("flux-schnell"),
                 "A lighthouse",
             )
-            .native_entry("response_format", "url"),
+            .provider_options(opencode_ai::providers::openai::OpenAiImageOptions {
+                response_format: Some("url".into()),
+                ..Default::default()
+            }),
         )
         .await
         .unwrap();
@@ -348,7 +350,7 @@ async fn openai_images_options_precedence_defaults_url_results_and_sse_events() 
                     .image("image-alias"),
                 "A lighthouse",
             )
-            .native_entry("response_format", Value::Null),
+            .http(HttpOptions::default().body(json!({ "response_format": null }))),
         )
         .await
         .unwrap();
@@ -465,7 +467,7 @@ async fn openai_images_options_precedence_defaults_url_results_and_sse_events() 
         .await
         .unwrap();
     let err = s1.next().await.unwrap().unwrap_err();
-    assert!(matches!(err.reason(), AiErrorReason::ContentFilter { .. }));
+    assert!(matches!(err.reason(), AiErrorReason::ContentFilter));
     assert!(err.message().contains("rejected by the safety system"));
 
     let mut s2 = c_sse
@@ -498,12 +500,12 @@ async fn openai_edits_multipart_json_chatgpt_openrouter_vercel_and_sizing_confli
             ImageRequest::new(model.clone(), "Combine these images")
                 .image(MediaAsset::bytes(vec![1, 2, 3], "image/png"))
                 .image(MediaAsset::from_data_url("data:image/jpeg;base64,BAUG").unwrap())
-                .native_entry(
-                    "mask",
-                    serde_json::to_value(MediaAsset::bytes(vec![7, 8, 9], "image/png")).unwrap(),
+                .provider_options(
+                    opencode_ai::providers::openai::OpenAiImageOptions::default()
+                        .mask(MediaAsset::bytes(vec![7, 8, 9], "image/png"))
+                        .quality("high"),
                 )
-                .native_entry("quality", "high")
-                .native_entry("future_option", true)
+                .http(HttpOptions::default().body(json!({ "future_option": true })))
                 .http(
                     HttpOptions::default()
                         .header("content-type", "application/json")
@@ -544,10 +546,9 @@ async fn openai_edits_multipart_json_chatgpt_openrouter_vercel_and_sizing_confli
             ImageRequest::new(model.clone(), "Combine these images")
                 .image(MediaAsset::url_only("https://example.test/source.png"))
                 .image(MediaAsset::provider_ref_only("openai", "file_123"))
-                .native_entry(
-                    "mask",
-                    serde_json::to_value(MediaAsset::provider_ref_only("openai", "file_mask"))
-                        .unwrap(),
+                .provider_options(
+                    opencode_ai::providers::openai::OpenAiImageOptions::default()
+                        .mask(MediaAsset::provider_ref_only("openai", "file_mask")),
                 )
                 .http(HttpOptions::default().body(obj(json!({ "future_option": true })))),
         )
@@ -628,7 +629,9 @@ async fn openai_edits_multipart_json_chatgpt_openrouter_vercel_and_sizing_confli
             ImageRequest::new(or.image("openai/gpt-image-1-mini"), "Combine these images")
                 .image(MediaAsset::bytes(vec![1, 2, 3], "image/png"))
                 .image(MediaAsset::url_only("https://example.test/source.png"))
-                .native_entry("quality", "low"),
+                .provider_options(
+                    opencode_ai::providers::openai::OpenAiImageOptions::default().quality("low"),
+                ),
         )
         .await
         .unwrap();
@@ -658,9 +661,9 @@ async fn openai_edits_multipart_json_chatgpt_openrouter_vercel_and_sizing_confli
         .generate(
             ImageRequest::new(or.image("openai/gpt-image-1-mini"), "Paint")
                 .image(MediaAsset::bytes(vec![1, 2, 3], "image/png"))
-                .native_entry(
-                    "mask",
-                    serde_json::to_value(MediaAsset::bytes(vec![7, 8, 9], "image/png")).unwrap(),
+                .provider_options(
+                    opencode_ai::providers::openai::OpenAiImageOptions::default()
+                        .mask(MediaAsset::bytes(vec![7, 8, 9], "image/png")),
                 ),
         )
         .await
@@ -724,7 +727,9 @@ async fn openai_edits_multipart_json_chatgpt_openrouter_vercel_and_sizing_confli
         .generate(
             ImageRequest::new(model.clone(), "x")
                 .aspect("16:9")
-                .native_entry("size", "1024x1024"),
+                .provider_options(
+                    opencode_ai::providers::openai::OpenAiImageOptions::default().size("1024x1024"),
+                ),
         )
         .await
         .unwrap_err();
@@ -809,10 +814,15 @@ async fn google_images_inputs_options_candidates_thoughts_safety_and_declines() 
                 ))
                 .aspect("16:9")
                 .resolution("0.5K")
-                .native_entry("seed", 42)
-                .native_entry("thinkingLevel", "HIGH")
-                .native_entry("includeThoughts", true)
-                .native_entry("futureOption", true)
+                .provider_options(opencode_ai::providers::google::GoogleImageOptions {
+                    seed: Some(42),
+                    thinking_level: Some("HIGH".into()),
+                    include_thoughts: Some(true),
+                })
+                .http(
+                    HttpOptions::default()
+                        .body(json!({ "generationConfig": { "futureOption": true } })),
+                )
                 .http(
                     HttpOptions::default()
                         .header("x-request", "yes")
@@ -907,14 +917,14 @@ async fn google_images_inputs_options_candidates_thoughts_safety_and_declines() 
         .generate(ImageRequest::new(g_model.clone(), "x"))
         .await
         .unwrap_err();
-    assert!(matches!(e1.reason(), AiErrorReason::ContentFilter { .. }));
+    assert!(matches!(e1.reason(), AiErrorReason::ContentFilter));
     assert!(e1.message().contains("finish reasons: IMAGE_SAFETY"));
     let e2 = c_err
         .image()
         .generate(ImageRequest::new(g_model.clone(), "x"))
         .await
         .unwrap_err();
-    assert!(matches!(e2.reason(), AiErrorReason::ContentFilter { .. }));
+    assert!(matches!(e2.reason(), AiErrorReason::ContentFilter));
     assert!(e2.message().contains("PROHIBITED_CONTENT"));
     let e3 = c_err
         .image()
@@ -1016,10 +1026,7 @@ async fn xai_images_edits_moderation_warnings_and_custom_auth() {
         .generate(ImageRequest::new(model.clone(), "x"))
         .await
         .unwrap_err();
-    assert!(matches!(
-        all_mod.reason(),
-        AiErrorReason::ContentFilter { .. }
-    ));
+    assert!(matches!(all_mod.reason(), AiErrorReason::ContentFilter));
     // 4. Partially withheld -> remaining images + warning
     let partial = client
         .image()
@@ -1132,16 +1139,20 @@ async fn alibaba_images_workspace_regions_errors_and_validation() {
                 .image(MediaAsset::url_only("https://example.test/clock.png"))
                 .image(MediaAsset::bytes(vec![1, 2, 3], "image/png"))
                 .n(NonZeroU32::new(2).unwrap())
-                .native_entry("size", "1024*768")
-                .native_entry("seed", 7)
-                .native_entry("negativePrompt", "blurry")
-                .native_entry("watermark", false)
-                .native_entry("thinkingMode", true)
-                .native_entry("bbox_list", json!([[], [[1, 2, 3, 4]]]))
-                .http(
-                    HttpOptions::default()
-                        .body(obj(json!({ "parameters": { "watermark": true } }))),
-                ),
+                .provider_options(opencode_ai::providers::alibaba::AlibabaImageOptions {
+                    size: Some("1024*768".into()),
+                    seed: Some(7),
+                    negative_prompt: Some("blurry".into()),
+                    watermark: Some(false),
+                    thinking_mode: Some(true),
+                    ..Default::default()
+                })
+                .http(HttpOptions::default().body(json!({
+                    "parameters": {
+                        "watermark": true,
+                        "bbox_list": [[], [[1, 2, 3, 4]]]
+                    }
+                }))),
         )
         .await
         .unwrap();
@@ -1298,12 +1309,17 @@ async fn cloudflare_workers_ai_run_url_json_multipart_and_limits() {
                 workers.image("@cf/leonardo/lucid-origin").unwrap(),
                 "A red apple",
             )
-            .native_entry("width", 512)
-            .native_entry("height", 256)
-            .native_entry("seed", 7)
-            .native_entry("steps", 4)
-            .native_entry("guidance", 3)
-            .http(HttpOptions::default().body(obj(json!({ "guidance": 5 })))),
+            .provider_options(
+                opencode_ai::providers::cloudflare_workers_ai::CloudflareWorkersAiImageOptions {
+                    width: Some(512),
+                    height: Some(256),
+                    seed: Some(7),
+                    steps: Some(4),
+                    guidance: Some(3.0),
+                    ..Default::default()
+                },
+            )
+            .http(HttpOptions::default().body(json!({ "guidance": 5 }))),
         )
         .await
         .unwrap();
@@ -1531,7 +1547,10 @@ async fn deepinfra_azure_digitalocean_vertex_and_meta_image_wiring() {
         .generate(
             ImageRequest::new(meta_m, "x")
                 .aspect("16:9")
-                .native_entry("size", "512x512"),
+                .provider_options(opencode_ai::providers::meta::MetaImageOptions {
+                    size: Some("512x512".into()),
+                    ..Default::default()
+                }),
         )
         .await
         .unwrap_err();
@@ -1575,10 +1594,12 @@ async fn minimax_images_presets_limits_and_status_code_mapping() {
                 .n(NonZeroU32::new(2).unwrap())
                 .aspect("16:9")
                 .image(MediaAsset::url_only("https://example.test/face.jpg"))
-                .native_entry("responseFormat", "url")
-                .native_entry("response_format", "base64")
-                .native_entry("promptOptimizer", true)
-                .native_entry("seed", 7),
+                .provider_options(opencode_ai::providers::minimax::MiniMaxImageOptions {
+                    response_format: Some("base64".into()),
+                    prompt_optimizer: Some(true),
+                    seed: Some(7),
+                    ..Default::default()
+                }),
         )
         .await
         .unwrap();
@@ -1654,9 +1675,9 @@ async fn minimax_images_presets_limits_and_status_code_mapping() {
             .unwrap_err();
         let actual = match err.reason() {
             AiErrorReason::RateLimit { .. } => "RateLimit",
-            AiErrorReason::Authentication { .. } => "Authentication",
+            AiErrorReason::Authentication => "Authentication",
             AiErrorReason::QuotaExceeded { .. } => "QuotaExceeded",
-            AiErrorReason::ContentFilter { .. } => "ContentFilter",
+            AiErrorReason::ContentFilter => "ContentFilter",
             AiErrorReason::InvalidRequest { .. } => "InvalidRequest",
             AiErrorReason::Provider { .. } => "Provider",
             other => panic!("unexpected {other:?}"),
@@ -1689,7 +1710,7 @@ async fn minimax_images_presets_limits_and_status_code_mapping() {
             .await
             .unwrap_err()
             .reason(),
-        AiErrorReason::ContentFilter { .. }
+        AiErrorReason::ContentFilter
     ));
     assert!(matches!(
         c_blk
@@ -1745,15 +1766,20 @@ async fn zai_images_precedence_expiry_and_invalid_structures() {
         .image()
         .generate(
             ImageRequest::new(model.clone(), "A red circle")
-                .native_entry("quality", "hd")
-                .native_entry("userID", "alias-user")
-                .native_entry("user_id", "raw-user")
-                .native_entry("future_option", true)
+                .provider_options(opencode_ai::providers::zai::ZaiImageOptions {
+                    quality: Some("hd".into()),
+                    user_id: Some("raw-user".into()),
+                    ..Default::default()
+                })
                 .http(
                     HttpOptions::default()
                         .header("x-request", "yes")
                         .query_param("trace", "request")
-                        .body(obj(json!({ "quality": "final", "user_id": "final-user" }))),
+                        .body(json!({
+                            "quality": "final",
+                            "user_id": "final-user",
+                            "future_option": true
+                        })),
                 ),
         )
         .await
