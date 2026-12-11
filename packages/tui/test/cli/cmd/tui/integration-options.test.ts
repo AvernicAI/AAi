@@ -1,9 +1,11 @@
 import { describe, expect, test } from "bun:test"
 import type { IntegrationInfo } from "@opencode/client"
 import {
+  connectChoices,
   connectionSummary,
   connectMethods,
   credentialConnections,
+  integrationMembers,
   integrationOptions,
 } from "../../../../src/component/dialog-integration"
 
@@ -43,16 +45,28 @@ describe("integrationOptions", () => {
           connections: [{ type: "credential", id: "go", label: "Go", method: "key" }],
         }),
       ]).map((item) => item.id),
+    ).toEqual(["openai", "anthropic", "mistral", "opencode-go", "opencode", "github-copilot", "custom-z"])
+  })
+
+  test("offers Claude Agent's sign-in from Anthropic's row, ahead of the API key", () => {
+    const anthropic = integration({ id: "anthropic", name: "Anthropic", methods: [{ type: "key", label: "API key" }] })
+    const claude = integration({
+      id: "claude-agent",
+      name: "Claude Agent",
+      methods: [{ type: "external", id: "claude-login", label: "Claude Agent" }],
+    })
+
+    expect(
+      connectChoices(integrationMembers(anthropic, [claude, anthropic])).map((choice) => [
+        choice.integration.id,
+        choice.method.type,
+      ]),
     ).toEqual([
-      "openai",
-      "anthropic",
-      "mistral",
-      "opencode-go",
-      "opencode",
-      "claude-agent",
-      "github-copilot",
-      "custom-z",
+      ["claude-agent", "external"],
+      ["anthropic", "key"],
     ])
+    // Without Anthropic to list it under, Claude Agent keeps its own row.
+    expect(integrationOptions([claude]).map((item) => item.id)).toEqual(["claude-agent"])
   })
 
   test("keeps MCP integrations above popular integrations without relying on their IDs", () => {
