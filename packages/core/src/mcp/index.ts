@@ -119,7 +119,7 @@ type ServerEntry = {
   // Set when a remote server is registered as an OAuth integration; the credential lives in the global store, under
   // the identity's own integration for a server that uses one (see credentialsOf).
   integrationID?: Integration.ID
-  // The identity whose token this server is sent instead of its own OAuth, while the identities flag is on.
+  // The identity whose token this server is sent instead of its own OAuth.
   readonly identity?: string
   // The credential that authenticated this connection (null for anonymous, undefined before first selection).
   credentialID?: string | null
@@ -447,7 +447,6 @@ export const layer = (options?: Options) =>
       const integration = yield* Integration.Service
       const credentials = yield* Credential.Service
       const identities = yield* Identity.Service
-      const flags = yield* Flag.Service
       const fetch = yield* FetchHttpClient.Fetch
       const pool = yield* McpPool.Service
       const kv = yield* KV.Service
@@ -737,8 +736,7 @@ export const layer = (options?: Options) =>
           const saved = Option.getOrUndefined(McpResilience.decodeSaved(yield* kv.get(key)))
           if (!saved) continue
           // Saved skills are checked with the SDK's skill schema, so the SDK loads only when there are some to use.
-          if (saved.skills.length === 0)
-            return { tools: saved.tools, instructions: saved.instructions, skills: [] }
+          if (saved.skills.length === 0) return { tools: saved.tools, instructions: saved.instructions, skills: [] }
           const { McpClient } = yield* Effect.promise(() => import("./client.js"))
           return { tools: saved.tools, instructions: saved.instructions, skills: McpClient.decodeSkills(saved.skills) }
         }
@@ -897,9 +895,9 @@ export const layer = (options?: Options) =>
           }),
       }
 
-      // The identity a server signs in with: the one it names while the identities flag is on.
+      // The identity a server signs in with: the one it names.
       const identityOf = (config: Mcp.ServerConfig | undefined) =>
-        config?.type === "remote" && config.identity && flags.current().identities.enabled ? config.identity : undefined
+        config?.type === "remote" && config.identity ? config.identity : undefined
 
       const makeEntry = (name: ServerName, config: Mcp.ServerConfig, started: number): ServerEntry => {
         const identity = identityOf(config)
@@ -1267,11 +1265,8 @@ export const layer = (options?: Options) =>
 
         for (const [name, entry] of entries) {
           const updated = servers.get(name)
-          // The identities flag can change how a server signs in without changing its config.
-          const sameIdentity = entry.identity === identityOf(updated)
-          if (sameIdentity && isDeepStrictEqual(entry.config, updated)) continue
+          if (isDeepStrictEqual(entry.config, updated)) continue
           if (
-            sameIdentity &&
             entry.config.type === "remote" &&
             updated?.type === "remote" &&
             isDeepStrictEqual({ ...entry.config, tools: undefined }, { ...updated, tools: undefined })
@@ -1286,13 +1281,6 @@ export const layer = (options?: Options) =>
           if (!entries.has(name)) yield* replaceServer(name, updated).pipe(locks.withLock(name))
         }
       })
-
-      fork(
-        flags.changes().pipe(
-          Stream.filter((changed) => changed.has("identities") && booted),
-          Stream.runForEach(() => reconcileLock.withPermit(reconcile())),
-        ),
-      )
 
       // Bring a server online (or back to needs_auth) when its integration's credential changes, so an
       // OAuth login takes effect without a restart. Only fires for the integrations we registered.
