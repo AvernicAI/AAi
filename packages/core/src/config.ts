@@ -48,6 +48,10 @@ export function parseInline(text: string): Option.Option<Document> {
 
 export type IntegrationResult = ConfigIntegration.IntegrationResult
 
+export type UpdatePatch = Omit<Patch, "experimental"> & {
+  readonly experimental?: NonNullable<Patch["experimental"]> & { readonly aai_ai_core?: boolean | null }
+}
+
 export interface Interface {
   /** Returns location config documents and discovery sources from lowest to highest priority. */
   readonly entries: () => Effect.Effect<Entry[]>
@@ -63,7 +67,7 @@ export interface Interface {
    */
   readonly changes: () => Stream.Stream<Watcher.Update>
   /** Updates supported global config fields while preserving unrelated JSONC content. */
-  readonly update?: (patch: Patch) => Effect.Effect<void, FSUtil.Error>
+  readonly update?: (patch: UpdatePatch) => Effect.Effect<void, FSUtil.Error>
   /**
    * Replaces, or clears with `undefined`, the document an integration connection contributes. It loads right after
    * managed policies: its settings layer below remote, user, and project config, while its policies outrank theirs.
@@ -556,7 +560,7 @@ export const layer = (options?: Options) =>
       yield* reloadLock.withPermit(reconcile(sources))
 
       const update = Effect.fn("Config.update")(
-        function* (patch: Patch) {
+        function* (patch: UpdatePatch) {
           const directory = initial.global ?? AbsolutePath.make(globalService.config)
           const candidates = ConfigDiscovery.names.map((name) => path.join(directory, name))
           const filepath =
@@ -636,12 +640,15 @@ export function configured(options?: Options) {
 
 export const node = configured()
 
-function applyPatch(text: string, patch: Patch) {
+function applyPatch(text: string, patch: UpdatePatch) {
   const entries = [
     ...Object.entries(patch.mcp?.servers ?? {}).map(([name, value]) => ({ path: ["mcp", "servers", name], value })),
     ...Object.entries(patch.providers ?? {}).map(([name, value]) => ({ path: ["providers", name], value })),
     ...(patch.shell !== undefined ? [{ path: ["shell"], value: patch.shell }] : []),
     ...(patch.compaction !== undefined ? [{ path: ["compaction"], value: patch.compaction }] : []),
+    ...(patch.experimental?.aai_ai_core !== undefined
+      ? [{ path: ["experimental", "aai_ai_core"], value: patch.experimental.aai_ai_core }]
+      : []),
   ]
   const updated = entries.reduce((current, entry) => editConfigJson(current, entry.path, entry.value ?? undefined), text)
   const withAgents = patch.agents

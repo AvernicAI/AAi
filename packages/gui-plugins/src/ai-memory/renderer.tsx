@@ -13,10 +13,19 @@ const setup: Plugin.Setup<typeof definition> = (ctx) => {
 
   ctx.add(SettingsPage, {
     id: "ai-memory",
-    icon: "outline-globe",
+    icon: "outline-brain",
     layout: "fill",
     get title() {
       return ctx.t("title")
+    },
+    get entries() {
+      return [
+        {
+          id: "ai-memory",
+          title: ctx.t("title"),
+          keywords: "ai core memory bank graph recall cache lessons mistakes topics",
+        },
+      ]
     },
     render: () => <MemoryPage />,
   })

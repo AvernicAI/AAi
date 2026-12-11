@@ -3,8 +3,12 @@ export * as AIMemoryPlugin from "./ai-memory.js"
 import { randomUUID } from "node:crypto"
 import { define } from "@opencode/plugin/effect/plugin"
 import { AIMemory } from "@opencode/schema/ai-memory"
+import { AICore } from "@opencode/util/ai-core"
+import { Global } from "@opencode/util/global"
 import { Effect, Semaphore } from "effect"
 import { AIMemoryBank } from "../ai-memory.js"
+import { Config } from "../config.js"
+import { Flag } from "../flag.js"
 import { KV } from "../kv.js"
 import { Location } from "../location.js"
 
@@ -13,14 +17,53 @@ export const Plugin = define({
   effect: Effect.fn(function* (ctx) {
     const location = yield* Location.Service
     const kv = yield* KV.Service
+    const config = yield* Config.Service
+    const flags = yield* Flag.Service
+    const global = yield* Global.Service
     const bank = AIMemoryBank.open(kv, location)
     const gate = yield* Semaphore.make(1)
     const change = <E>(update: (graph: AIMemory.Graph) => Effect.Effect<AIMemory.Graph, E>) =>
       gate.withPermit(bank.read.pipe(Effect.flatMap(update), Effect.tap(bank.write)))
 
+    const readStatus = Effect.gen(function* () {
+      const enabled = yield* flags.enabled("aai_ai_core")
+      const recalls = yield* bank.recalls
+      const stats = location.workspaceID === undefined ? yield* AICore.open(global.state, location.directory).stats : []
+
+      return {
+        enabled,
+        totalRecalls: recalls.total,
+        recalls: recalls.nodes,
+        tools: stats.map((entry) => ({
+          tool: entry.tool,
+          completed: entry.completed,
+          failed: entry.failed,
+          weight: AICore.weight(stats, entry.tool),
+        })),
+      }
+    })
+
     yield* ctx.rpc
       .register(AIMemory.Definition, {
         get: () => bank.read,
+        status: () => readStatus,
+        toggle: ({ enabled }, context) =>
+          Effect.gen(function* () {
+            if (!config.update)
+              return yield* Effect.fail(
+                context.error("invalid", "Config updates are unavailable", { message: "Config updates are unavailable" }),
+              )
+
+            yield* config
+              .update({ experimental: { aai_ai_core: enabled } })
+              .pipe(
+                Effect.mapError(() =>
+                  context.error("invalid", "Could not update global config", { message: "Could not update global config" }),
+                ),
+              )
+
+            return yield* readStatus
+          }),
         save: (input, context) =>
           change((graph) => {
             const id = input.id ?? randomUUID()
@@ -46,6 +89,8 @@ export const Plugin = define({
               nodes: graph.nodes.filter((node) => node.id !== id),
               links: graph.links.filter((link) => link.source !== id && link.target !== id),
             }),
+          ).pipe(
+            Effect.tap((graph) => bank.pruneRecalls(new Set(graph.nodes.map((node) => node.id))).pipe(Effect.ignore)),
           ),
         link: (input, context) =>
           change((graph) => {
