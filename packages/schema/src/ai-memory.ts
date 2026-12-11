@@ -2,7 +2,7 @@ export * as AIMemory from "./ai-memory.js"
 
 import { Schema } from "effect"
 import { Rpc } from "./rpc.js"
-import { optional } from "./schema.js"
+import { NonNegativeInt, optional } from "./schema.js"
 
 export const Kind = Schema.Literals(["memory", "lesson", "mistake", "topic"])
 export type Kind = typeof Kind.Type
@@ -28,7 +28,24 @@ export const Graph = Schema.Struct({
   links: Schema.Array(Link).check(Schema.isMaxLength(256)),
 }).annotate({ identifier: "AIMemory.Graph" })
 
+export interface ToolStat extends Schema.Schema.Type<typeof ToolStat> {}
+export const ToolStat = Schema.Struct({
+  tool: Schema.String,
+  completed: NonNegativeInt,
+  failed: NonNegativeInt,
+  weight: Schema.Number,
+}).annotate({ identifier: "AIMemory.ToolStat" })
+
+export interface Status extends Schema.Schema.Type<typeof Status> {}
+export const Status = Schema.Struct({
+  enabled: Schema.Boolean,
+  totalRecalls: NonNegativeInt,
+  recalls: Schema.Record(Schema.String, NonNegativeInt),
+  tools: Schema.Array(ToolStat),
+}).annotate({ identifier: "AIMemory.Status" })
+
 const graph = Schema.toStandardSchemaV1(Graph)
+const status = Schema.toStandardSchemaV1(Status)
 const empty = Schema.toStandardSchemaV1(Schema.Struct({}))
 const errors = { invalid: Schema.toStandardSchemaV1(Schema.Struct({ message: Schema.String })) }
 
@@ -36,6 +53,12 @@ export const Definition = Rpc.define({
   id: "aai.ai-memory",
   methods: {
     get: { input: empty, output: graph },
+    status: { input: empty, output: status },
+    toggle: {
+      input: Schema.toStandardSchemaV1(Schema.Struct({ enabled: Schema.Boolean })),
+      output: status,
+      errors,
+    },
     save: {
       input: Schema.toStandardSchemaV1(Schema.Struct({ ...Note.fields, id: optional(Schema.String) })),
       output: graph,

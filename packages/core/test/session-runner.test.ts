@@ -1230,6 +1230,9 @@ describe("SessionRunnerLLM", () => {
       expect(system?.includes('tool "glob"')).toBe(enabled)
       expect(system?.includes("Prefer path patterns.")).toBe(enabled)
       expect(yield* cache.stats).toEqual(enabled ? [{ tool: "glob", completed: 1, failed: 0 }] : [])
+      expect(yield* AIMemoryBank.open(kv, saved.location).recalls).toEqual(
+        enabled ? { total: 1, nodes: { "test-note": 1 } } : { total: 0, nodes: {} },
+      )
     }
   })
 

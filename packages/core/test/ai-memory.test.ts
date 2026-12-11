@@ -28,6 +28,18 @@ it.effect("keeps notes and links in their exact workspace through a second read"
       nodes: [],
       links: [],
     })
+
+    const bank = AIMemoryBank.open(kv, location)
+    yield* bank.recordRecalls(["pin", "lesson"])
+    yield* bank.recordRecalls(["pin"])
+    expect(yield* bank.recalls).toEqual({ total: 2, nodes: { pin: 2, lesson: 1 } })
+
+    yield* bank.pruneRecalls(new Set(["pin"]))
+    expect(yield* bank.recalls).toEqual({ total: 2, nodes: { pin: 2 } })
+    expect(yield* AIMemoryBank.open(kv, { directory: AbsolutePath.make("/other-project") }).recalls).toEqual({
+      total: 0,
+      nodes: {},
+    })
   }),
 )
 

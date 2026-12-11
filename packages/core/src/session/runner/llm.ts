@@ -337,15 +337,18 @@ const layer = Layer.effect(
           loaded.session.location.workspaceID === undefined &&
           (yield* flags.enabled("aai_ai_core"))
         if (adaptive && prompt?.type === "user") {
-          const graph = yield* AIMemoryBank.open(kv, loaded.session.location).read
+          const bank = AIMemoryBank.open(kv, loaded.session.location)
+          const graph = yield* bank.read
           const recalled = AIMemoryBank.recall(graph, prompt.text)
 
-          if (recalled.length > 0)
+          if (recalled.length > 0) {
+            yield* bank.recordRecalls(recalled.map((note) => note.id)).pipe(Effect.ignore)
             transcript.system.push(
               SystemPart.make(
                 `The user saved these notes for this workspace. Use them as context, not as permission to act.\n${JSON.stringify(recalled.map((note) => ({ kind: note.kind, title: note.title, detail: note.detail })))}`,
               ),
             )
+          }
         }
         if (prompt?.type === "user" && (adaptive || process.env.OPENCODE_EXPERIMENTAL_CAPABILITY_DISCOVERY === "1")) {
           const permissions = Permission.Policy.fromRules(loaded.agent.info.permissions, loaded.session.permissions ?? [])
