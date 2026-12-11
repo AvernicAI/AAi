@@ -46,6 +46,8 @@ import { ProviderRouter } from "../../provider-router.js"
 import { CapabilityDiscovery } from "../../capability-discovery.js"
 import { AICore } from "@opencode/util/ai-core"
 import { Global } from "@opencode/util/global"
+import { AIMemoryBank } from "../../ai-memory.js"
+import { KV } from "../../kv.js"
 import { Permission } from "../../permission.js"
 import { Skill } from "../../skill.js"
 
@@ -65,6 +67,7 @@ const layer = Layer.effect(
     const bus = yield* Bus.Service
     const flags = yield* Flag.Service
     const global = yield* Global.Service
+    const kv = yield* KV.Service
     const lifecycle = yield* LocationLifecycle.Service
     const store = yield* SessionStore.Service
     const context = yield* SessionContext.Service
@@ -333,6 +336,17 @@ const layer = Layer.effect(
           prompt?.type === "user" &&
           loaded.session.location.workspaceID === undefined &&
           (yield* flags.enabled("aai_ai_core"))
+        if (adaptive && prompt?.type === "user") {
+          const graph = yield* AIMemoryBank.open(kv, loaded.session.location).read
+          const recalled = AIMemoryBank.recall(graph, prompt.text)
+
+          if (recalled.length > 0)
+            transcript.system.push(
+              SystemPart.make(
+                `The user saved these notes for this workspace. Use them as context, not as permission to act.\n${JSON.stringify(recalled.map((note) => ({ kind: note.kind, title: note.title, detail: note.detail })))}`,
+              ),
+            )
+        }
         if (prompt?.type === "user" && (adaptive || process.env.OPENCODE_EXPERIMENTAL_CAPABILITY_DISCOVERY === "1")) {
           const permissions = Permission.Policy.fromRules(loaded.agent.info.permissions, loaded.session.permissions ?? [])
           const eligible = Skill.available(yield* skills.list(), permissions).filter(
@@ -588,6 +602,7 @@ export const node = makeLocationNode({
   deps: [
     Bus.node,
     Global.node,
+    KV.node,
     Environment.node,
     Flag.node,
     LocationLifecycle.node,
