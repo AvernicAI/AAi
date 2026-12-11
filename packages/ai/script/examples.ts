@@ -21,7 +21,7 @@ export const exampleFiles = () =>
     .map((file) => file.split(path.sep).join("/"))
     .toSorted()
 
-const source = (file: string) => readFileSync(path.join(examplesDir, file), "utf8")
+const source = (file: string) => readFileSync(path.join(examplesDir, file), "utf8").replaceAll("\r\n", "\n")
 
 export interface Snippet {
   readonly file: string
@@ -65,7 +65,7 @@ const dedent = (lines: ReadonlyArray<string>) => {
 export const renderReadme = (readme: string, map = snippets()) => {
   const markers = readme.match(/^<!-- example: \S+ -->$/gm)?.length ?? 0
   let rendered = 0
-  const result = readme.replace(
+  const result = readme.replaceAll("\r\n", "\n").replace(
     /^(<!-- example: (\S+) -->\n\s*)```ts\n[\s\S]*?\n```/gm,
     (_, marker: string, key: string) => {
       const snippet = map[key]
@@ -75,7 +75,7 @@ export const renderReadme = (readme: string, map = snippets()) => {
     },
   )
   if (rendered !== markers) throw new Error("Every <!-- example: ... --> marker must be followed by a ts code block")
-  return result
+  return readme.includes("\r\n") ? result.replaceAll("\n", "\r\n") : result
 }
 
 const entryPoints = {
