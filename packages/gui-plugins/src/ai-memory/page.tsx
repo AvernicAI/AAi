@@ -44,7 +44,7 @@ export default function MemoryPage() {
     const server = ctx.servers.get(state.server)
 
     if (server?.connected && state.workspace)
-      return { rpc: server.client.rpc(AIMemory.Definition), location: { directory: state.workspace } }
+      return { rpc: server.client.rpc(AIMemory.Definition), location: { directory: state.workspace }, key: Symbol() }
   })
 
   const resource = createLatest(
@@ -54,7 +54,7 @@ export default function MemoryPage() {
       if (current) return { current, refresh: state.refresh }
     },
     async ({ current }, signal) => ({
-      target: current,
+      key: current.key,
       graph: await current.rpc.get(
         {},
         {
@@ -66,11 +66,9 @@ export default function MemoryPage() {
   )
 
   const graph = () => {
-    if (resource.state !== "ready" && resource.state !== "refreshing") return
-
     const value = resource.latest
 
-    if (value && target() === value.target) return value.graph
+    if (value && target()?.key === value.key) return value.graph
   }
 
   const visible = () =>
