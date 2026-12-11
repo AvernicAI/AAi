@@ -3,7 +3,7 @@ import { mkdtemp, readFile, readdir, rm } from "node:fs/promises"
 import os from "node:os"
 import path from "node:path"
 import { Effect } from "effect"
-import { AICore } from "../src/ai-core.js"
+import { AICore } from "@opencode/util/ai-core"
 import { CapabilityDiscovery } from "../src/capability-discovery.js"
 
 test("persists only supported outcome counts, with concurrent writes isolated by workspace", async () => {
