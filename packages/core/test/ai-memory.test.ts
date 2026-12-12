@@ -1,4 +1,7 @@
 import { expect, test } from "bun:test"
+import { mkdir, readdir } from "node:fs/promises"
+import path from "node:path"
+import { AIMemoryFiles } from "@opencode/core/ai-memory-files"
 import { AIMemoryBank } from "@opencode/core/ai-memory"
 import { KV } from "@opencode/core/kv"
 import { AbsolutePath } from "@opencode/core/schema"
@@ -6,6 +9,7 @@ import type { AIMemory } from "@opencode/schema/ai-memory"
 import { LayerNode } from "@opencode/util/effect/layer-node"
 import { Effect } from "effect"
 import { testEffect } from "./lib/effect"
+import { tmpdirScoped } from "./fixture/tmpdir"
 
 const it = testEffect(LayerNode.compile(KV.node))
 const notes: AIMemory.Node[] = [
@@ -40,6 +44,44 @@ it.effect("keeps notes and links in their exact workspace through a second read"
       total: 0,
       nodes: {},
     })
+  }),
+)
+
+it.live("archives complete project memory files and remembers which notes were already imported", () =>
+  Effect.gen(function* () {
+    const kv = yield* KV.Service
+    const temp = yield* tmpdirScoped()
+    const directory = AbsolutePath.make(path.join(temp.path, "workspace"))
+    const root = path.join(temp.path, "memorybank")
+    const folder = path.join(directory, ".agents", "memory")
+    const source = path.join(folder, "release-notes.md")
+    const content = `# Building releases\n${"Use the current SDK. ".repeat(80)}`
+    yield* Effect.tryPromise(async () => {
+      await mkdir(folder, { recursive: true })
+      await Bun.write(source, content)
+      await Bun.write(path.join(folder, ".env"), "fixture=ignore")
+    })
+
+    const originals = yield* Effect.tryPromise(() => AIMemoryFiles.project(root, temp.path, directory))
+    expect(originals.map((note) => note.title)).toEqual(["Building releases"])
+    expect(originals[0].detail.length).toBe(1_000)
+
+    const bank = AIMemoryBank.open(kv, { directory }, root)
+    const imported = yield* bank.importNotes(originals)
+    expect(imported.nodes).toEqual(originals)
+    expect(yield* bank.importNotes(originals)).toEqual(imported)
+    yield* bank.write({ nodes: [], links: [] })
+    expect((yield* bank.importNotes(originals)).nodes).toEqual([])
+
+    const sources = path.join(root, "sources")
+    const archive = yield* Effect.tryPromise(() => readdir(sources))
+    expect(archive).toHaveLength(1)
+    expect(yield* Effect.tryPromise(() => Bun.file(path.join(sources, archive[0])).json())).toEqual({ source, content })
+
+    const banks = path.join(root, "banks")
+    const snapshots = yield* Effect.tryPromise(() => readdir(banks))
+    expect(snapshots).toHaveLength(1)
+    expect(yield* Effect.tryPromise(() => Bun.file(path.join(banks, snapshots[0])).json())).toEqual({ nodes: [], links: [] })
   }),
 )
 
