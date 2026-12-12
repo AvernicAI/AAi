@@ -285,6 +285,19 @@ describe("Permission.isActionDenied", () => {
 })
 
 describe("Permission", () => {
+  it.effect("asks on every required operation even with a blanket allow", () =>
+    Effect.gen(function* () {
+      yield* setup([{ action: "*", resource: "*", effect: "allow" }])
+      const input = { action: "vercel_deploy", requireApproval: true, save: ["*"] }
+      const pending = yield* waitForRequest(input)
+      expect(pending.request.metadata?.required).toBe(true)
+      expect(pending.request.save).toBeUndefined()
+      yield* pending.service.reply({ requestID: pending.request.id, reply: "always" })
+      yield* Fiber.join(pending.fiber)
+      expect(yield* pending.service.allows(assertion(input))).toBe(false)
+    }),
+  )
+
   it.effect("returns the evaluated effect and only queues prompts", () =>
     Effect.gen(function* () {
       yield* setup([{ action: "read", resource: "*", effect: "allow" }])

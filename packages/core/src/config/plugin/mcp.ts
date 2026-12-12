@@ -72,6 +72,15 @@ export const register = Effect.fn("ConfigMCPPlugin.register")(function* (
       }
       editor.set(name, { ...server, timeout: { ...timeout, ...server.timeout } })
     }
+    // A signed-out desktop can offer Sign in without installing a plugin or contacting Vercel.
+    if (
+      process.env.OPENCODE_DESKTOP_MCP_HOST === "1" &&
+      !editor.list().some(([name, server]) =>
+        name.toLowerCase() === "vercel" || (server.type === "remote" && server.url.replace(/\/$/, "") === Mcp.vercelUrl),
+      )
+    ) {
+      editor.set("vercel", { type: "remote", url: Mcp.vercelUrl })
+    }
     const ultima3d = process.env.OPENCODE_ULTIMA3D_RESOURCES
     if (!ultima3d || editor.get("ultima3d")) return
     const bundledBlender = join(

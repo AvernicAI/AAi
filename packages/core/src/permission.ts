@@ -43,6 +43,7 @@ export type Reply = typeof Reply.Type
 export interface AssertInput extends Omit<Request, "id" | "message"> {
   readonly id?: ID
   readonly agent?: Agent.ID
+  readonly requireApproval?: boolean
 }
 
 /** The requester fields of a permission request made by a tool call. */
@@ -265,7 +266,7 @@ const layer = Layer.effect(
         effect,
       })
       const unattended = yield* Unattended
-      if (event.effect !== "deny" && policy?.effect === "ask") {
+      if (event.effect !== "deny" && (policy?.effect === "ask" || input.requireApproval)) {
         if (unattended === undefined)
           return { effect: "ask" as const, message: event.message, policy: effective, required: true }
         return {
