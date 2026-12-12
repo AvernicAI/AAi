@@ -35,6 +35,19 @@ const local = (fields: Partial<ConfigMCP.Local> = {}): typeof ConfigMCP.Server.T
 })
 
 describe("MCP config", () => {
+  it.live("offers Vercel OAuth before connecting and respects a disabled server", () =>
+    Effect.gen(function* () {
+      const server = { type: "remote" as const, url: "https://mcp.vercel.com" }
+      const place = yield* (yield* world).open({ servers: { vercel: server } })
+      expect((yield* place.settled("vercel")).status).toBe("needs_auth")
+      expect((yield* place.mcp.servers())[0]?.integrationID).toBeDefined()
+      yield* place.mcp.add("vercel", { ...server, disabled: true })
+      expect((yield* place.settled("vercel")).status).toBe("disabled")
+      yield* place.mcp.add("vercel", server)
+      expect((yield* place.settled("vercel")).status).toBe("needs_auth")
+    }),
+  )
+
   it.live("reconnects only servers whose config changed, and keeps runtime adds and removes across reloads", () =>
     Effect.gen(function* () {
       const server = yield* serve({ era: "modern" })

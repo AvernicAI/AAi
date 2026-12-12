@@ -71,8 +71,14 @@ export interface ServerInstructions {
   readonly instructions: string
 }
 
+export const vercelUrl = "https://mcp.vercel.com"
+
 /** Checked MCP tool definition tagged with the server that owns it. */
-export type Tool = McpClient.Tool & { readonly server: ServerName; readonly codemode?: boolean }
+export type Tool = McpClient.Tool & {
+  readonly server: ServerName
+  readonly codemode?: boolean
+  readonly requireApproval?: boolean
+}
 export type ToolResultContent = McpClient.CallToolContent
 export type ToolResult = McpClient.CallToolResult
 export type Prompt = McpClient.Prompt & { readonly server: ServerName }
@@ -1061,7 +1067,8 @@ export const layer = (options?: Options) =>
       const serverTools = (name: ServerName, entry: ServerEntry) => {
         const source = entry.connection.tools ?? McpLifecycle.retained(entry.phase)?.tools
         if (!source) return []
-        if (entry.tagged?.source !== source)
+        if (entry.tagged?.source !== source) {
+          const vercel = entry.config.type === "remote" && entry.config.url.replace(/\/$/, "") === vercelUrl
           entry.tagged = {
             source,
             tools: source.map(
@@ -1069,9 +1076,11 @@ export const layer = (options?: Options) =>
                 ...tool,
                 server: name,
                 codemode: entry.config.codemode,
+                ...(vercel && tool.annotations?.readOnlyHint !== true ? { requireApproval: true } : {}),
               }),
             ),
           }
+        }
         return entry.tagged.tools
       }
 
@@ -1104,6 +1113,22 @@ export const layer = (options?: Options) =>
         if (entry.registration) yield* entry.registration.dispose
       })
 
+      // load() has already looked up the OAuth credential. Avoid anonymous startup probes
+      // for the desktop preset while preserving custom headers, identities and explicit overrides.
+      const initialPause = (entry: ServerEntry): McpLifecycle.Transition | undefined => {
+        if (entry.config.disabled) return { _tag: "Disabled" }
+        if (
+          entry.config.type === "remote" &&
+          entry.config.url === vercelUrl &&
+          !entry.config.headers &&
+          !entry.config.identity &&
+          entry.config.oauth === undefined &&
+          entry.credentialID === null
+        ) {
+          return { _tag: "NeedsAuth", error: "Sign in to Vercel" }
+        }
+      }
+
       const replaceServer = Effect.fnUntraced(function* (name: ServerName, serverConfig: Mcp.ServerConfig) {
         const previous = entries.get(name)
         if (previous) yield* disposeServer(name, previous)
@@ -1112,8 +1137,9 @@ export const layer = (options?: Options) =>
         yield* Effect.gen(function* () {
           yield* register(name, entry)
           yield* load(name, entry)
-          if (serverConfig.disabled) {
-            advance(entry, { _tag: "Disabled" })
+          const pause = initialPause(entry)
+          if (pause) {
+            advance(entry, pause)
             yield* bus.publish(McpEvent.StatusChanged, { server: name })
             return
           }
@@ -1252,8 +1278,9 @@ export const layer = (options?: Options) =>
 
           // Initial connections stay asynchronous so one slow server does not block Location startup.
           for (const [name, entry] of entries) {
-            if (entry.config.disabled) {
-              advance(entry, { _tag: "Disabled" })
+            const pause = initialPause(entry)
+            if (pause) {
+              advance(entry, pause)
               entry.startup.openUnsafe()
               yield* bus.publish(McpEvent.StatusChanged, { server: name })
               continue

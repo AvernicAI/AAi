@@ -104,6 +104,7 @@ export const layer = Layer.effect(
                   Effect.gen(function* () {
                     yield* permission.assert({
                       action: name(tool.server, tool.name),
+                      requireApproval: tool.requireApproval,
                       resources: ["*"],
                       save: ["*"],
                       metadata: { input: input ?? {} },
@@ -243,6 +244,7 @@ export const layer = Layer.effect(
           return yield* refuse(`MCP server "${input.server}" has no tool "${input.name}" its app can call`)
         yield* ask({
           action: name(tool.server, tool.name),
+          requireApproval: tool.requireApproval,
           resources: ["*"],
           save: ["*"],
           metadata: { input: input.args, app: true },
