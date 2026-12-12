@@ -81,6 +81,7 @@ export function composerModelLabels(
       const suffix = same.length > 1 ? row.modelID.slice(sharedPrefix(same)).replace(/^[-_./:]+/, "") : ""
 
       const name = suffix ? `${row.model} (${suffix})` : row.model
+
       return [row.key, { provider, model: displayModelName(row.providerID, row.modelID, name) }]
     }),
   )
