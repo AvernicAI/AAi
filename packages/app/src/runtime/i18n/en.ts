@@ -459,7 +459,7 @@ export const dict = {
   "model.speed.fastest": "Fastest",
   "model.tag.free": "Free",
   "model.tag.latest": "Latest",
-  "model.details.unlimitedGo": "No AAi Go plan allowance cap",
+  "model.details.uncappedFree": "Free with no usage cap",
   "model.provider.anthropic": "Anthropic",
   "model.provider.openai": "OpenAI",
   "model.provider.google": "Google",

@@ -379,7 +379,7 @@ const Root = Spec.make(typeof OPENCODE_CLI_NAME === "string" ? OPENCODE_CLI_NAME
       globalFlags: ServerFlags,
       params: {
         names: Flag.Boolean("names").pipe(
-          Flag.withDescription("Show model names. A star identifies a model without a Go plan allowance cap."),
+          Flag.withDescription("Show model names. A star marks a free model with no usage cap."),
           Flag.withDefault(false),
         ),
       },
