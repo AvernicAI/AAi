@@ -377,6 +377,12 @@ const Root = Spec.make(typeof OPENCODE_CLI_NAME === "string" ? OPENCODE_CLI_NAME
     Spec.make("models", {
       description: "List all available models",
       globalFlags: ServerFlags,
+      params: {
+        names: Flag.Boolean("names").pipe(
+          Flag.withDescription("Show model names. A star identifies a model without a Go plan allowance cap."),
+          Flag.withDefault(false),
+        ),
+      },
     }),
     Spec.make("devin", {
       description: "Open Devin Bots, sign in to Devin, or resume a Devin Cloud session",

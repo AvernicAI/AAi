@@ -1,4 +1,5 @@
 import type { ModelInfo } from "@opencode/client"
+import { displayModelName } from "@opencode/schema/model-display"
 import { useRenderer } from "@opentui/solid"
 import { createMemo, createSignal, onCleanup, Show } from "solid-js"
 import { useLocal } from "../context/local"
@@ -135,7 +136,7 @@ function DialogConnectedModels(props: {
             value,
             providerID: model.providerID,
             providerName: provider?.name ?? model.providerID,
-            title: model.name,
+            title: displayModelName(model.providerID, model.id, model.name),
             releaseDate: model.time.released,
             description: newDesigns() ? undefined : favorite ? "(Favorite)" : undefined,
             category: connected() ? (freeGroup(model) ? "Free" : (provider?.name ?? model.providerID)) : undefined,
@@ -179,7 +180,7 @@ function DialogConnectedModels(props: {
           {
             key: item,
             value: { providerID: model.providerID, modelID: model.id },
-            title: model.name,
+            title: displayModelName(model.providerID, model.id, model.name),
             releaseDate: model.time.released,
             description: provider?.name ?? model.providerID,
             category,
