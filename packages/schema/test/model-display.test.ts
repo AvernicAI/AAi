@@ -1,5 +1,5 @@
 import { expect, test } from "bun:test"
-import { displayModelName, isUncappedFreeModel } from "../src/model-display"
+import { displayModelName, isUncappedFreeModel } from "../src/model-display.js"
 
 test("a public free model gains and loses its star with its advertised offer", () => {
   const id = "x-preview-f-free"
