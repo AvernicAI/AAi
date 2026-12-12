@@ -227,6 +227,7 @@ export type ModelType =
   | "realtime"
   | "embedding"
   | "transcription"
+  | "speech"
   | (string & {})
 
 export type ModelReasoningField = "reasoning" | "reasoning_content" | "reasoning_text" | (string & {})
@@ -4598,7 +4599,7 @@ export type ModelListInput = {
   readonly location?: { readonly directory?: string | undefined } | undefined
   readonly types?:
     | ReadonlyArray<
-        "chat" | "decision" | "image" | "video" | "realtime" | "embedding" | "transcription" | (string & {})
+        "chat" | "decision" | "image" | "video" | "realtime" | "embedding" | "transcription" | "speech" | (string & {})
       >
     | undefined
 }
@@ -4626,6 +4627,18 @@ export type ExperimentalGenerateImageInput = {
 }
 
 export type ExperimentalGenerateImageOutput = GenerateImageResponse["data"]
+
+export type ExperimentalGenerateSpeechInput = {
+  readonly model: { readonly id: string; readonly providerID: string; readonly variant?: string }
+  readonly text: string
+  readonly voice?: string | undefined
+  readonly format?: string | undefined
+  readonly speed?: number | undefined
+  readonly language?: string | undefined
+  readonly instructions?: string | undefined
+}
+
+export type ExperimentalGenerateSpeechOutput = globalThis.Uint8Array
 
 export type ExperimentalGenerateTranscriptionInput = {
   readonly model: { readonly id: string; readonly providerID: string; readonly variant?: string }
@@ -5906,6 +5919,7 @@ export type ExperimentalConfigUpdateInput = {
                 | "realtime"
                 | "embedding"
                 | "transcription"
+                | "speech"
                 | (string & {})
               readonly family?: string
               readonly name?: string
