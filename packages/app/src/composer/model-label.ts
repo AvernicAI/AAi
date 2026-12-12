@@ -1,3 +1,5 @@
+import { displayModelName } from "@opencode/schema/model-display"
+
 export type ComposerModelLabel = { provider?: string; model: string }
 
 type Provider = {
@@ -78,7 +80,9 @@ export function composerModelLabels(
       const same = peers.filter((other) => other.providerID === row.providerID).map((other) => other.modelID)
       const suffix = same.length > 1 ? row.modelID.slice(sharedPrefix(same)).replace(/^[-_./:]+/, "") : ""
 
-      return [row.key, { provider, model: suffix ? `${row.model} (${suffix})` : row.model }]
+      const name = suffix ? `${row.model} (${suffix})` : row.model
+
+      return [row.key, { provider, model: displayModelName(row.providerID, row.modelID, name) }]
     }),
   )
 

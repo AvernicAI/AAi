@@ -1,4 +1,5 @@
 import { type Accessor, createMemo } from "solid-js"
+import { displayModelName } from "@opencode/schema/model-display"
 import { createSimpleContext } from "@opencode/ui/context"
 import { useProviders } from "@/providers/catalog/providers"
 import { useGlobal } from "@/runtime/server/runtime"
@@ -107,7 +108,7 @@ const createModelsController = (directory: Accessor<string | undefined>) => {
   const list = createMemo(() =>
     available().map((m) => ({
       ...m,
-      name: m.name.replace("(latest)", "").trim(),
+      name: displayModelName(m.provider.id, m.id, m.name.replace("(latest)", "").trim()),
       latest: m.name.includes("(latest)"),
     })),
   )

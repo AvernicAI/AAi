@@ -1,3 +1,4 @@
+import { displayModelName } from "@opencode/schema/model-display"
 import * as fuzzysort from "fuzzysort"
 import { createMemo, createSignal } from "solid-js"
 import { useData } from "../context/data"
@@ -30,7 +31,7 @@ export function DialogFreeModels(props: {
         const value = { providerID: model.providerID, modelID: model.id }
         return {
           value,
-          title: model.name,
+          title: displayModelName(model.providerID, model.id, model.name),
           footer: isFavorite(value) ? <FavoriteMarker /> : undefined,
           detail: () => <ModelDetail model={model} price={false} />,
           onSelect: () => props.onSelect(model.providerID, model.id),

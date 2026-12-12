@@ -1,4 +1,5 @@
 import { For, Show } from "solid-js"
+import { hasUnlimitedGoAllowance } from "@opencode/schema/model-display"
 import { Icon } from "@opencode/ui/icon"
 import type { IconName } from "@opencode/ui/icons/catalog"
 import { useLanguage } from "@/runtime/i18n/language"
@@ -56,6 +57,9 @@ export function ModelDetails(props: {
             </div>
           </div>
           <div class="flex flex-col gap-1.5 py-1">
+            <Show when={hasUnlimitedGoAllowance(props.model.provider.id, props.model.id)}>
+              <p class="px-2">{language.t("model.details.unlimitedGo")}</p>
+            </Show>
             <dl>
               <div class="flex h-6 min-w-0 items-center gap-2 px-2">
                 <dt class="min-w-0 flex-1 truncate font-[530] text-v2-text-text-faint">
