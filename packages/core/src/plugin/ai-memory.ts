@@ -135,7 +135,10 @@ export const Plugin = define({
       yield* Effect.gen(function* () {
         yield* AIMemoryBank.backup(kv, root)
         const registered = Option.isSome(projects) ? yield* projects.value.list({ archived: true }) : []
-        const directories = new Set(registered.flatMap((project) => [project.canonical, ...project.sandboxes]))
+        const directories = new Set(
+          registered.filter((project) => project.id !== Project.ID.global)
+            .flatMap((project) => [project.canonical, ...project.sandboxes]),
+        )
         directories.delete(location.directory)
         yield* Effect.tryPromise(async () => {
           await AIMemoryFiles.machine(root, global)
