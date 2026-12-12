@@ -57,7 +57,7 @@ export function ModelDetails(props: {
             </div>
           </div>
           <div class="flex flex-col gap-1.5 py-1">
-            <Show when={isUncappedFreeModel(props.model.provider.id, props.model.id)}>
+            <Show when={isUncappedFreeModel(props.model.provider.id, props.model.id, props.model.name)}>
               <p class="px-2">{language.t("model.details.uncappedFree")}</p>
             </Show>
             <dl>
