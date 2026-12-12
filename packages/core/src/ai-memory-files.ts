@@ -54,6 +54,7 @@ export async function project(root: string, home: string, directory: string) {
 }
 
 export async function machine(root: string, global: Pick<Global.Interface, "home" | "config">) {
+  await mkdir(root, { recursive: true, mode: 0o700 })
   const claude = claudeProjects(global.home)
   const workspaces = await readdir(claude, { withFileTypes: true }).catch(() => [])
   await collect(root, claude, workspaces.filter((item) => item.isDirectory()).map((item) => path.join(item.name, "memory")))
