@@ -5,7 +5,8 @@ import { AIMemory } from "@opencode/schema/ai-memory"
 import type { Location } from "@opencode/schema/location"
 import { NonNegativeInt } from "@opencode/schema/schema"
 import { Effect, Option, Schema } from "effect"
-import type { KV } from "./kv.js"
+import { AIMemoryFiles } from "./ai-memory-files.js"
+import { KV } from "./kv.js"
 
 const decode = Schema.decodeUnknownOption(AIMemory.Graph)
 const RecallStats = Schema.Struct({
@@ -18,22 +19,69 @@ const stop = new Set(["also", "and", "for", "from", "that", "the", "this", "with
 const words = (text: string) =>
   new Set((text.toLowerCase().match(/[\p{L}\p{N}]{3,}/gu) ?? []).filter((w) => !stop.has(w)))
 
-export function open(kv: KV.Interface, location: Location.Ref) {
+const graphPrefix = "aai:memory:v1:"
+const recallPrefix = "aai:memory:recalls:v1:"
+const importPrefix = "aai:memory:imports:v1:"
+const decodeImports = Schema.decodeUnknownOption(Schema.Array(Schema.String))
+
+function mirror(root: string, bucket: AIMemoryFiles.Bucket, key: string, value: unknown, onlyIfMissing = false) {
+  return Effect.tryPromise(() => AIMemoryFiles.write(root, bucket, key, value, onlyIfMissing)).pipe(
+    Effect.catch(() => Effect.logWarning("Could not write the AAi Memory Bank backup", { root, bucket })),
+  )
+}
+
+export const backup = Effect.fn("AIMemoryBank.backup")(function* (kv: KV.Interface, root: string) {
+  for (const [bucket, prefix] of [["banks", graphPrefix], ["recalls", recallPrefix], ["imports", importPrefix]] as const) {
+    const entries = yield* KV.scanAll(kv, prefix)
+
+    for (const entry of entries) {
+      const key = entry.key.slice(prefix.length)
+
+      if (/^[a-f0-9]{64}$/.test(key)) yield* mirror(root, bucket, key, entry.value, true)
+    }
+  }
+})
+
+export function open(kv: KV.Interface, location: Location.Ref, root?: string) {
   const scope = createHash("sha256")
     .update(JSON.stringify([location.workspaceID ?? "", location.directory]))
     .digest("hex")
-  const key = `aai:memory:v1:${scope}`
-  const recallKey = `aai:memory:recalls:v1:${scope}`
+  const key = `${graphPrefix}${scope}`
+  const recallKey = `${recallPrefix}${scope}`
+  const importKey = `${importPrefix}${scope}`
+  const load = (key: string, bucket: AIMemoryFiles.Bucket) =>
+    kv.get(key).pipe(Effect.flatMap((value) =>
+      value === undefined && root ? Effect.promise(() => AIMemoryFiles.read(root, bucket, scope)) : Effect.succeed(value),
+    ))
+  const persist = (key: string, bucket: AIMemoryFiles.Bucket, value: KV.Value) =>
+    kv.set(key, value).pipe(Effect.tap(() => (root ? mirror(root, bucket, scope, value) : Effect.void)))
+  const read = load(key, "banks")
+    .pipe(Effect.map((value): AIMemory.Graph => Option.getOrElse(decode(value), () => ({ nodes: [], links: [] }))))
+  const write = (graph: AIMemory.Graph) => persist(key, "banks", graph)
+  const writeRecalls = (value: typeof RecallStats.Type) => persist(recallKey, "recalls", value)
 
-  const readRecalls = kv
-    .get(recallKey)
+  const readRecalls = load(recallKey, "recalls")
     .pipe(Effect.map((value): typeof RecallStats.Type => Option.getOrElse(decodeRecalls(value), emptyRecalls)))
 
   return {
-    read: kv
-      .get(key)
-      .pipe(Effect.map((value): AIMemory.Graph => Option.getOrElse(decode(value), () => ({ nodes: [], links: [] })))),
-    write: (graph: AIMemory.Graph) => kv.set(key, graph),
+    read,
+    write,
+    importNotes: Effect.fn("AIMemoryBank.importNotes")(function* (notes: readonly AIMemory.Node[]) {
+      const graph = yield* read
+      const prior = yield* load(importKey, "imports")
+      const seen = new Set(Option.getOrElse(decodeImports(prior), () => []))
+      const known = new Set(graph.nodes.map((node) => node.id))
+      const candidates = [...new Map(notes.map((note) => [note.id, note])).values()]
+        .filter((note) => !seen.has(note.id) && !known.has(note.id))
+        .slice(0, 128 - graph.nodes.length)
+
+      if (!candidates.length) return graph
+
+      const next = { ...graph, nodes: [...graph.nodes, ...candidates] }
+      yield* write(next)
+      yield* persist(importKey, "imports", [...seen, ...candidates.map((note) => note.id)])
+      return next
+    }),
     recalls: readRecalls,
     recordRecalls: (ids: ReadonlyArray<string>) => {
       if (ids.length === 0) return Effect.void
@@ -44,7 +92,7 @@ export function open(kv: KV.Interface, location: Location.Ref) {
 
           for (const id of ids) counts.set(id, (counts.get(id) ?? 0) + 1)
 
-          return kv.set(recallKey, { total: current.total + 1, nodes: Object.fromEntries(counts) })
+          return writeRecalls({ total: current.total + 1, nodes: Object.fromEntries(counts) })
         }),
       )
     },
@@ -53,7 +101,7 @@ export function open(kv: KV.Interface, location: Location.Ref) {
         Effect.flatMap((current) => {
           const next = Object.fromEntries(Object.entries(current.nodes).filter(([id]) => keep.has(id)))
 
-          return kv.set(recallKey, { total: current.total, nodes: next })
+          return writeRecalls({ total: current.total, nodes: next })
         }),
       ),
   }
